@@ -33,7 +33,7 @@ Recursion, seen through this lens, is simply defining how you get from the **Cu
 
 Your recursive function isn’t a mystical entity that calls itself into infinity. It’s a **State Transformation Function**. It takes the Current State, applies a specific rule based on _what that state is_, and returns the Next State(s) or the final answer if it’s a Base State.
 
-```html showLineNumbers {1-3,4} / title="index.html" caption="this file contains html code"
+```showLineNumbers {1-3,4}
 Current State (Complex Problem Chunk)  
 |  
 V  
@@ -59,7 +59,7 @@ Let’s build something real with this idea. Something that usually feels tricky
 
 Grab your editor. Let’s make a file, maybe `stateClone.ts`. We'll use TypeScript because types help us explicitly think about the _shape_ of our state.
 
-```typescript showLineNumbers {1-3,4} / title="index.html" caption="this file contains Javascript code"
+```typescript
 // stateClone.ts  
 // Let's define our transformation function. Its job:  
 // Take *any* value (our Current State)  
