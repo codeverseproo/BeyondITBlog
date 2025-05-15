@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useForm } from "react-hook-form";
+import { useEffect } from "react";
 import { DribbbleIcon, GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
@@ -14,17 +15,26 @@ const Footer = () => {
   const onSubmit = (data) => console.log(data);
   console.log(errors);
 
+    useEffect(() => {
+        // Load Google Analytics script
+        const script = document.createElement("script");
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K";
+        script.async = true;
+        document.head.appendChild(script);
+
+        // Inline script for gtag
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-9BPTLL3W8K');
+      }, []);
+
   return (
     <footer className="mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark">
     <script async data-uid="823d3bc289" src="https://beyondit.kit.com/823d3bc289/index.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-9BPTLL3W8K');
-        </script>
+   
     <h3 className="mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4">
         Fuel Your Focus, Find Your Purpose
       </h3>
