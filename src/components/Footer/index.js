@@ -53,7 +53,7 @@ const Footer = () => {
       >
         Subscribe to Beyond IT Newsletter
       </Link>*/}
-           <div className="mt-8 w-2/5 sm:w-3/5 px-4">
+    <div className="mt-8 w-5/5   px-4">
   <iframe
     src="https://embeds.beehiiv.com/eda09cdd-9f47-4d05-9356-5c98acce082c?slim=true"
     data-test-id="beehiiv-embed"
