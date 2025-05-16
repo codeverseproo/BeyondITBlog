@@ -33,8 +33,8 @@ const Footer = () => {
 
   return (
     <footer className="mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark">
-    <script async data-uid="823d3bc289" src="https://beyondit.kit.com/823d3bc289/index.js"></script>
    
+
     <h3 className="mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4">
         Fuel Your Focus, Find Your Purpose
       </h3>
@@ -45,14 +45,31 @@ const Footer = () => {
       </p>
 
       {/* Call to Action Button linking to the subscribe page */}
-      <Link
-        href="https://kit.beyondit.blog" // Link to your newsletter subscribe page
+      {/*<Link
+        href="https://newsletter.beyondit.blog/subscribe" // Link to your newsletter subscribe page
         className="mt-6 px-6 py-3 bg-accent dark:bg-dark text-light dark:text-light font-bold rounded-md hover:opacity-90 transition-opacity text-center inline-block" // Use inline-block to allow text-center styling
         target="_blank" // Added to open in a new tab
         rel="noopener noreferrer" // Recommended for security when using target="_blank"
       >
         Subscribe to Beyond IT Newsletter
-      </Link>
+      </Link>*/}
+           <div className="mt-8 w-2/5 sm:w-3/5 px-4">
+  <iframe
+    src="https://embeds.beehiiv.com/eda09cdd-9f47-4d05-9356-5c98acce082c?slim=true"
+    data-test-id="beehiiv-embed"
+    width="100%"
+    height="52"
+    frameBorder="0"
+    scrolling="no"
+    style={{
+      borderRadius: "4px",
+      
+      margin: "0",
+      backgroundColor: "transparent"
+    }}
+  ></iframe>
+
+</div>
       <div className="flex items-center mt-8">
         <a
           href={siteMetadata.linkedin}
