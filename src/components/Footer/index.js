@@ -36,12 +36,12 @@ const Footer = () => {
    
 
     <h3 className="mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4">
-        Fuel Your Focus, Find Your Purpose
+        Get the Ultimate Notion Template for Life Optimization($100)
       </h3>
 
       {/* Paragraph with the brand message */}
       <p className="mt-5 px-4 text-center w-full sm:w-3/5 font-light dark:font-medium text-sm sm:text-base">
-        Tech + Productivity + Purpose = 🚀 Beyond Idle. We're here to help you harness technology to live a more meaningful & productive life. Subscribe for daily dose.
+       Subscribe to the Beyond IT newsletter 📨 and get our exclusive Notion Life Architect™ template (a $100 value!) – designed to manage your goals, projects, career, mood, and habits all in one place 💼.
       </p>
 
       {/* Call to Action Button linking to the subscribe page */}
@@ -55,7 +55,7 @@ const Footer = () => {
       </Link>*/}
     <div className="mt-8 w-5/5   px-4">
   <iframe
-    src="https://embeds.beehiiv.com/eda09cdd-9f47-4d05-9356-5c98acce082c?slim=true"
+    src="https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3?slim=true"
     data-test-id="beehiiv-embed"
     width="100%"
     height="52"
