@@ -16,27 +16,19 @@ import { useState } from "react";
 import { cx } from "@/src/utils";
 import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
 
+// Navigation Links Component
 const NavLinks = ({ mode, setMode }) => (
   <>
-    <Link href="/" className="mx-2 text-dark dark:text-light">
-      Home
-    </Link>
-    <Link href="/about" className="mx-2 text-dark dark:text-light">
-      About
-    </Link>
-    <Link href="/contact" className="mx-2 text-dark dark:text-light">
-      Contact
-    </Link>
-    <Link href="/terms" className="mx-2 text-dark dark:text-light">
-      Terms & Conditions
-    </Link>
-    <Link href="/privacy-policy" className="mx-2 text-dark dark:text-light">
-      Privacy Policy
-    </Link>
+    <Link href="/" className="text-dark dark:text-light hover:underline">Home</Link>
+    <Link href="/about" className="text-dark dark:text-light hover:underline">About</Link>
+    <Link href="/contact" className="text-dark dark:text-light hover:underline">Contact</Link>
+    <Link href="/terms" className="text-dark dark:text-light hover:underline">Terms & Conditions</Link>
+    <Link href="/privacy-policy" className="text-dark dark:text-light hover:underline">Privacy Policy</Link>
+
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
       className={cx(
-        "w-6 h-6 ease ml-2 flex items-center justify-center rounded-full p-1",
+        "w-6 h-6 flex items-center justify-center rounded-full p-1 mt-1",
         mode === "light" ? "bg-dark text-light" : "bg-light text-dark"
       )}
       aria-label="theme-switcher"
@@ -50,55 +42,53 @@ const NavLinks = ({ mode, setMode }) => (
   </>
 );
 
+// Header Component
 const Header = () => {
   const [mode, setMode] = useThemeSwitch();
   const [click, setClick] = useState(false);
 
-  const toggle = () => {
-    setClick(!click);
-  };
+  const toggle = () => setClick(!click);
 
   return (
-    <header className="w-full p-4 px-5 sm:px-10 flex items-center justify-between">
+    <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between">
       <Logo />
       <SubscribePopup />
 
-      {/* Hamburger Menu Button */}
+      {/* Hamburger Button */}
       <button
         className="inline-block sm:hidden z-50"
         onClick={toggle}
         aria-label="Hamburger Menu"
       >
-        <div className="w-6 cursor-pointer transition-all ease duration-300">
-          <div className="relative">
-            <span
-              className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
-              style={{
-                transform: click
-                  ? "rotate(-45deg) translateY(0)"
-                  : "rotate(0deg) translateY(6px)",
-              }}
-            />
-            <span
-              className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
-              style={{ opacity: click ? 0 : 1 }}
-            />
-            <span
-              className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
-              style={{
-                transform: click
-                  ? "rotate(45deg) translateY(0)"
-                  : "rotate(0deg) translateY(-6px)",
-              }}
-            />
-          </div>
+        <div className="w-6 cursor-pointer relative transition-all ease duration-300 h-5">
+          <span
+            className="absolute top-0 left-0 w-full h-0.5 bg-dark dark:bg-light rounded transition-transform duration-300"
+            style={{
+              transform: click
+                ? "rotate(45deg) translateY(8px)"
+                : "rotate(0) translateY(0)",
+            }}
+          />
+          <span
+            className="absolute top-2 left-0 w-full h-0.5 bg-dark dark:bg-light rounded transition-opacity duration-300"
+            style={{ opacity: click ? 0 : 1 }}
+          />
+          <span
+            className="absolute bottom-0 left-0 w-full h-0.5 bg-dark dark:bg-light rounded transition-transform duration-300"
+            style={{
+              transform: click
+                ? "rotate(-45deg) translateY(-8px)"
+                : "rotate(0) translateY(0)",
+            }}
+          />
         </div>
       </button>
 
       {/* Mobile Nav */}
       <nav
         className={cx(
-          "py-3 px-6 border border-dark rounded-full font-medium capitalize items-center flex flex-col gap-2 sm:hidden fixed top-6 right-1/2 translate-x-1/2 bg-light/90 dark:bg-dark/90 backdrop-blur-md z-40 transition-all ease duration-300",
+          "sm:hidden fixed top-20 left-1/2 transform -translate-x-1/2 w-[90%] flex flex-col items-center text-center py-6 px-4 space-y-4 border rounded-xl backdrop-blur-md transition-all ease duration-300 z-40",
+          "bg-light/90 dark:bg-dark/90 border-dark dark:border-light",
           click ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >
@@ -106,47 +96,47 @@ const Header = () => {
       </nav>
 
       {/* Desktop Nav */}
-      <nav className="py-3 px-8 border border-dark rounded-full font-medium capitalize items-center hidden sm:flex fixed top-6 right-1/2 translate-x-1/2 bg-light/80 dark:bg-dark/80 backdrop-blur-sm z-40">
+      <nav className="hidden sm:flex gap-x-6 px-8 py-3 border border-dark dark:border-light rounded-full bg-light/80 dark:bg-dark/80 backdrop-blur-sm fixed top-6 right-1/2 translate-x-1/2 z-40">
         <NavLinks mode={mode} setMode={setMode} />
       </nav>
 
-      {/* Social Icons */}
-      <div className="hidden sm:flex items-center">
+      {/* Social Icons (Desktop Only) */}
+      <div className="hidden sm:flex items-center ml-4">
         <a
           href={siteMetadata.linkedin}
-          rel="noopener noreferrer"
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="LinkedIn"
+          className="w-6 h-6 mr-4"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
-          <LinkedinIcon className="hover:scale-125 transition-all ease duration-200" />
+          <LinkedinIcon className="hover:scale-125 transition-transform duration-200" />
         </a>
         <a
           href={siteMetadata.twitter}
-          rel="noopener noreferrer"
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="Twitter"
+          className="w-6 h-6 mr-4"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Twitter"
         >
-          <TwitterIcon className="hover:scale-125 transition-all ease duration-200" />
+          <TwitterIcon className="hover:scale-125 transition-transform duration-200" />
         </a>
         <a
           href={siteMetadata.github}
-          rel="noopener noreferrer"
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="GitHub"
+          className="w-6 h-6 mr-4"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
         >
-          <GithubIcon className="hover:scale-125 transition-all ease duration-200 dark:fill-light" />
+          <GithubIcon className="hover:scale-125 transition-transform duration-200 dark:fill-light" />
         </a>
         <a
           href={siteMetadata.dribbble}
-          rel="noopener noreferrer"
-          className="inline-block w-6 h-6 mr-4"
-          aria-label="Dribbble"
+          className="w-6 h-6"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Dribbble"
         >
-          <DribbbleIcon className="hover:scale-125 transition-all ease duration-200" />
+          <DribbbleIcon className="hover:scale-125 transition-transform duration-200" />
         </a>
       </div>
     </header>
