@@ -27,14 +27,14 @@ const BlogLayoutTwo = ({ blog }) => {
           {blog.tags[0]}
         </span>
         <Link href={blog.url} className="inline-block my-1">
-          <h2 className="font-semibold capitalize text-base sm:text-lg">
+          <h1 className="font-semibold capitalize text-base sm:text-lg">
             <span
               className="bg-gradient-to-r from-accent/50 dark:from-accentDark/50 to-accent/50 dark:to-accentDark/50 bg-[length:0px_6px]
                 group-hover:bg-[length:100%_6px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 "
             >
               {blog.title}
             </span>
-          </h2>
+          </h1>
         </Link>
 
         <span className="inline-block w-full capitalize text-gray dark:text-light/50 font-semibold  text-xs sm:text-base">
