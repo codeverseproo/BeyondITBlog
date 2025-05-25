@@ -51,6 +51,8 @@ const Header = () => {
 
   return (
     <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between">
+        <meta name="robots" content="max-image-preview:large" />
+
       <Logo />
       <SubscribePopup />
 
