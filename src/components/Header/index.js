@@ -52,8 +52,30 @@ const Header = () => {
   return (
     <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between">
         <meta name="robots" content="max-image-preview:large" />
-    
-       
+
+
+        {/* --- Google Publisher Script (Subscribe with Google) --- */}
+      <Script
+        src="https://news.google.com/swg/js/v1/swg-basic.js"
+        strategy="beforeInteractive"
+        async
+      />
+      <Script id="swg-init" strategy="afterInteractive">
+        {`
+          (self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => {
+            basicSubscriptions.init({
+              type: "NewsArticle",
+              isPartOfType: ["Product"],
+              isPartOfProductId: "CAow2ZW7DA:openaccess",
+              clientOptions: { theme: "light", lang: "en" },
+            });
+          });
+        `}
+      </Script>
+      {/* --- End Google Publisher Script --- */}
+
+
+      <Logo />
       <SubscribePopup />
 
       {/* Hamburger Button */}
@@ -141,7 +163,6 @@ const Header = () => {
           <DribbbleIcon className="hover:scale-125 transition-transform duration-200" />
         </a>
       </div>
-    
     </header>
   );
 };
