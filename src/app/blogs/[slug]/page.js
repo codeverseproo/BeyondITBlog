@@ -2,7 +2,7 @@ import BlogDetails from "@/src/components/Blog/BlogDetails";
 import RenderMdx from "@/src/components/Blog/RenderMdx";
 import Tag from "@/src/components/Elements/Tag";
 import siteMetadata from "@/src/utils/siteMetaData";
-import { blogs } from '@/.velite/generated'
+import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -14,23 +14,21 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = params;
   const blog = blogs.find((blog) => blog.slug === slug);
-  if (!blog) {
-    return;
-  }
+  if (!blog) return;
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
   const modifiedAt = new Date(blog.updatedAt || blog.publishedAt).toISOString();
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
-    imageList =
-      typeof blog.image.src === "string"
-        ? [siteMetadata.siteUrl + blog.image.src]
-        : blog.image;
+    imageList = typeof blog.image.src === "string"
+      ? [siteMetadata.siteUrl + blog.image.src]
+      : blog.image;
   }
-  const ogImages = imageList.map((img) => {
-    return { url: img.includes("http") ? img : siteMetadata.siteUrl + img };
-  });
+
+  const ogImages = imageList.map((img) => ({
+    url: img.includes("http") ? img : siteMetadata.siteUrl + img,
+  }));
 
   const authors = blog?.author ? [blog.author] : siteMetadata.author;
 
@@ -61,28 +59,14 @@ export async function generateMetadata({ params }) {
 function TableOfContentsItem({ item, level = "two" }) {
   return (
     <li className="py-1">
-      <a
-        href={item.url}
-        data-level={level}
-        className="data-[level=two]:pl-0 data-[level=two]:pt-2
-                  data-[level=two]:border-t border-solid border-dark/40
-                  data-[level=three]:pl-4
-                  sm:data-[level=three]:pl-6
-                  flex items-center justify-start"
-      >
-        {level === "three" && (
-          <span className="flex w-1 h-1 rounded-full bg-dark mr-2">&nbsp;</span>
-        )}
+      <a href={item.url} data-level={level} className="data-[level=two]:pl-0 data-[level=two]:pt-2 data-[level=two]:border-t border-solid border-dark/40 data-[level=three]:pl-4 sm:data-[level=three]:pl-6 flex items-center justify-start">
+        {level === "three" && <span className="flex w-1 h-1 rounded-full bg-dark mr-2">&nbsp;</span>}
         <span className="hover:underline">{item.title}</span>
       </a>
       {item.items.length > 0 && (
         <ul className="mt-1">
           {item.items.map((subItem) => (
-            <TableOfContentsItem
-              key={subItem.url}
-              item={subItem}
-              level="three"
-            />
+            <TableOfContentsItem key={subItem.url} item={subItem} level="three" />
           ))}
         </ul>
       )}
@@ -94,41 +78,45 @@ export default async function BlogPage({ params }) {
   const { slug } = params;
   const blog = blogs.find((blog) => blog.slug === slug);
 
-  if (!blog) {
-    notFound();
-  }
+  if (!blog) notFound();
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
-    imageList =
-      typeof blog.image.src === "string"
-        ? [siteMetadata.siteUrl + blog.image.src]
-        : blog.image;
+    imageList = typeof blog.image.src === "string"
+      ? [siteMetadata.siteUrl + blog.image.src]
+      : blog.image;
   }
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${siteMetadata.siteUrl}${blog.url}`,
+    },
     headline: blog.title,
     description: blog.description,
     image: imageList,
     datePublished: new Date(blog.publishedAt).toISOString(),
     dateModified: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
-    author: [
-      {
-        "@type": "Person",
-        name: blog?.author ? blog.author : siteMetadata.author,
-        url: siteMetadata.twitter,
+    author: {
+      "@type": "Person",
+      name: blog?.author || siteMetadata.author,
+      url: siteMetadata.authorWebsite || siteMetadata.siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteMetadata.title,
+      logo: {
+        "@type": "ImageObject",
+        url: siteMetadata.siteUrl + "/images/logo.png", // Ensure this logo exists
       },
-    ],
+    },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
         <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
           <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/70 dark:bg-dark/50 z-10" />
@@ -150,26 +138,20 @@ export default async function BlogPage({ params }) {
               link={`/categories/${slugify(blog.tags[0])}`}
               className="px-6 text-sm py-2 mb-4"
             />
-            <h1
-              className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-widest uppercase max-w-full max-w-[90vw] relative"
-              style={{
-                background: "rgba(0, 0, 0, 0.5)",
-                padding: "0.4rem 1.1rem",
-                borderRadius: "0.5rem",
-                boxShadow:
-                  "0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.1)",
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-                border: "1.5px solid rgba(255, 255, 255, 0.15)",
-                lineHeight: 1.1,
-                letterSpacing: "0.18em",
-                textShadow: "0 3px 6px rgba(0, 0, 0, 0.8)",
-                transition: "opacity 1s ease",
-                opacity: 1,
-              }}
-            >
-              {blog.title}
-            </h1>
+            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-widest uppercase max-w-[90vw] relative" style={{
+              background: "rgba(0, 0, 0, 0.5)",
+              padding: "0.4rem 1.1rem",
+              borderRadius: "0.5rem",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.1)",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+              border: "1.5px solid rgba(255, 255, 255, 0.15)",
+              lineHeight: 1.1,
+              letterSpacing: "0.18em",
+              textShadow: "0 3px 6px rgba(0, 0, 0, 0.8)",
+              transition: "opacity 1s ease",
+              opacity: 1,
+            }}>{blog.title}</h1>
           </div>
         </div>
 
@@ -177,13 +159,8 @@ export default async function BlogPage({ params }) {
 
         <div className="grid grid-cols-12 gap-y-8 lg:gap-8 sxl:gap-16 mt-8 px-5 md:px-10">
           <div className="col-span-12 lg:col-span-4">
-            <details
-              className="border-[1px] border-solid border-dark dark:border-light text-dark dark:text-light rounded-lg p-4 sticky top-6 max-h-[80vh] overflow-hidden overflow-y-auto"
-              open
-            >
-              <summary className="text-lg font-semibold capitalize cursor-pointer">
-                Table Of Content
-              </summary>
+            <details className="border-[1px] border-solid border-dark dark:border-light text-dark dark:text-light rounded-lg p-4 sticky top-6 max-h-[80vh] overflow-hidden overflow-y-auto" open>
+              <summary className="text-lg font-semibold capitalize cursor-pointer">Table Of Content</summary>
               <ul className="mt-4 font-in text-base">
                 {blog.toc.map((item) => (
                   <TableOfContentsItem key={item.url} item={item} />

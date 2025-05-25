@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
+        <link>https://beyondit.blog</link>
+        <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
+        <lastBuildDate>Sun, 25 May 2025 08:52:45 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en</language>
+        <image>
+            <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
+            <url>https://beyondit.blog/social-banner.png</url>
+            <link>https://beyondit.blog</link>
+        </image>
+        <copyright>All rights reserved 2025, BeyondIT</copyright>
+        <item>
+            <title><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
+            <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
+            <guid>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</guid>
+            <pubDate>Thu, 15 May 2025 08:30:00 GMT</pubDate>
+            <description><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></description>
+            <content:encoded><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+            <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
+            <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
+            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
+            <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
+            <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Your To-Do List Feels Empty? Add This One Tiny Thing]]></title>
+            <link>https://beyondit.blog/blogs/Your-To-Do-List-Feels-Empty-Add-This-One-Tiny-Thing</link>
+            <guid>https://beyondit.blog/blogs/Your-To-Do-List-Feels-Empty-Add-This-One-Tiny-Thing</guid>
+            <pubDate>Thu, 15 May 2025 13:30:00 GMT</pubDate>
+            <description><![CDATA[Feeling busy but empty? Discover 'Efficient Meaninglessness' & how adding small, purposeful micro-habits can bring meaning & unforced flow to your work. Beyond IT.]]></description>
+            <content:encoded><![CDATA[Feeling busy but empty? Discover 'Efficient Meaninglessness' & how adding small, purposeful micro-habits can bring meaning & unforced flow to your work. Beyond IT.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
+            <link>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</link>
+            <guid>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</guid>
+            <pubDate>Sat, 17 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></description>
+            <content:encoded><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
+            <link>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</link>
+            <guid>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</guid>
+            <pubDate>Sat, 17 May 2025 13:30:00 GMT</pubDate>
+            <description><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></description>
+            <content:encoded><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The 8 Rules of Getting Things Done (Even When You Don't Feel Like It)]]></title>
+            <link>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</link>
+            <guid>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</guid>
+            <pubDate>Sun, 18 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></description>
+            <content:encoded><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Escape the Specialist Trap: Engineer Career Breakthroughs with the Explore/Exploit Code]]></title>
+            <link>https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs</link>
+            <guid>https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs</guid>
+            <pubDate>Sun, 18 May 2025 14:30:00 GMT</pubDate>
+            <description><![CDATA[Feeling stuck in your career? Learn why hyper-specialization can limit growth & discover the 4-step Explore/Exploit Code. Engineer your own "hot streaks," build adaptability, and become an Adaptive Architect of your future. Get the framework now!]]></description>
+            <content:encoded><![CDATA[Feeling stuck in your career? Learn why hyper-specialization can limit growth & discover the 4-step Explore/Exploit Code. Engineer your own "hot streaks," build adaptability, and become an Adaptive Architect of your future. Get the framework now!]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Tired of Distraction? Try the 70/30 Formula for Peak Productivity (Top 1% Use It)]]></title>
+            <link>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</link>
+            <guid>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</guid>
+            <pubDate>Mon, 19 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></description>
+            <content:encoded><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Uncover History's Lost Genius Productivity Secrets: Success Archaeology]]></title>
+            <link>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</link>
+            <guid>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</guid>
+            <pubDate>Tue, 20 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></description>
+            <content:encoded><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Nostalgia's Power: 5 Steps to Boost Focus & Creativity by 23% (Science-Backed!)]]></title>
+            <link>https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity</link>
+            <guid>https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity</guid>
+            <pubDate>Wed, 21 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Unlock peak productivity! Discover nostalgia's 5-step brain hack to boost focus, creativity & beat overwhelm. Science-backed results you won't believe. Get your exclusive guide!]]></description>
+            <content:encoded><![CDATA[Unlock peak productivity! Discover nostalgia's 5-step brain hack to boost focus, creativity & beat overwhelm. Science-backed results you won't believe. Get your exclusive guide!]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[5 Habits of Transformative Leaders: Unlock Your Impact]]></title>
+            <link>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</link>
+            <guid>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</guid>
+            <pubDate>Fri, 23 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></description>
+            <content:encoded><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
+            <link>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</link>
+            <guid>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</guid>
+            <pubDate>Sat, 24 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></description>
+            <content:encoded><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[ADHD Hyperfocus Code: Unlock Your ADHD Brain's Secret Productivity Superpower]]></title>
+            <link>https://beyondit.blog/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower</link>
+            <guid>https://beyondit.blog/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower</guid>
+            <pubDate>Sun, 25 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></description>
+            <content:encoded><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></content:encoded>
+        </item>
+    </channel>
+</rss>
