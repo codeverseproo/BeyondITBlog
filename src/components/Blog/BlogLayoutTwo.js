@@ -34,6 +34,7 @@ const BlogLayoutTwo = ({ blog }) => {
             >
               {blog.title}
             </span>
+            
           </h1>
         </Link>
 
