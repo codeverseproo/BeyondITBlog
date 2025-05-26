@@ -138,7 +138,7 @@ export default async function BlogPage({ params }) {
               link={`/categories/${slugify(blog.tags[0])}`}
               className="px-6 text-sm py-2 mb-4"
             />
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-widest uppercase max-w-[90vw] relative" style={{
+            <h1 className="text-white text-3xl sm:text-4xl md:text-4xl lg:text-4xl font-extrabold tracking-widest uppercase max-w-[90vw] relative" style={{
               background: "rgba(0, 0, 0, 0.5)",
               padding: "0.4rem 1.1rem",
               borderRadius: "0.5rem",
