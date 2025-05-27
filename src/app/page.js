@@ -1,18 +1,21 @@
 import {blogs} from "@/.velite/generated";
+import { sortBlogs } from "@/src/utils";
 import HomeCoverSection from "../components/Home/HomeCoverSection";
 import FeaturedPosts from "../components/Home/FeaturedPosts";
 import RecentPosts from "../components/Home/RecentPosts";
 import CategoryPosts from '../components/Home/CategoryPosts'; // New
 
 export default function Home() {
+  const sortedBlogs = sortBlogs(blogs);
+
+  const excludedUrls = sortedBlogs.slice(0, 10).map(blog => blog.url);
   return (
     <main className="flex flex-col items-center justify-center">
-      <script async data-uid="eca3573820" src="https://beyondit.kit.com/eca3573820/index.js"></script>
       <HomeCoverSection blogs={blogs} />
       <FeaturedPosts blogs={blogs} />
-      <CategoryPosts blogs={blogs} tag="technology" title="Technology Posts" limit={3} />
-      <CategoryPosts blogs={blogs} tag="productivity" title="Productivity Posts" limit={3} />
       <RecentPosts blogs={blogs} />
+      <CategoryPosts blogs={blogs} tag="Productivity" title="Productivity Posts" limit={3} exclude={excludedUrls} />
+      <CategoryPosts blogs={blogs} tag="technology" title="Technology Posts" limit={3} exclude={excludedUrls} />
     </main>
   )
 }

@@ -2,6 +2,7 @@ import { blogs as allBlogs } from "@/.velite/generated";
 import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
 import Categories from "@/src/components/Blog/Categories";
 import { slug } from "github-slugger";
+import { sortBlogs } from "@/src/utils";
 
 export async function generateStaticParams() {
   const categories = new Set();
@@ -40,6 +41,8 @@ export default function CategoryPage({ params }) {
       : blog.tags.some((tag) => slug(tag) === currentSlug)
   );
 
+  const sortedBlogs = sortBlogs(blogs);
+
   return (
     <article className="mt-12 flex flex-col text-dark dark:text-light">
       <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
@@ -52,7 +55,7 @@ export default function CategoryPage({ params }) {
       <Categories categories={allCategories} currentSlug={currentSlug} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 mt-10 px-5 sm:px-10 md:px-24 sxl:px-32">
-        {blogs.map((blog, index) => (
+        {sortedBlogs.map((blog, index) => (
           <article key={index} className="col-span-1 row-span-1 relative">
             <BlogLayoutThree blog={blog} />
           </article>

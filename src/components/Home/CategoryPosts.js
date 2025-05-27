@@ -3,6 +3,7 @@ import React from "react";
 import BlogLayoutThree from "../Blog/BlogLayoutThree";
 import { slug } from "github-slugger";
 import Link from "next/link";
+import { sortBlogs } from "@/src/utils";
 
 const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [] }) => {
   const tagSlug = slug(tag);
@@ -13,9 +14,11 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [] }) => {
         blog.tags.some((t) => slug(t) === tagSlug) &&
         !exclude.includes(blog.url)
     )
-    .slice(0, limit);
+   
 
   if (filtered.length === 0) return null;
+
+  const sortedBlogs = sortBlogs(filtered).slice(0, limit);;
 
   return (
     <section className="w-full mt-16 sm:mt-24 md:mt-32 px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col items-center justify-center">
@@ -33,7 +36,7 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [] }) => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
-        {filtered.map((blog, index) => (
+        {sortedBlogs.map((blog, index) => (
           <article key={index} className="col-span-1">
             <BlogLayoutThree blog={blog} />
           </article>
