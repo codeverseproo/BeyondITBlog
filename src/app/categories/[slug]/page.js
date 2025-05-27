@@ -1,45 +1,64 @@
-// pages/index.js or app/page.js
 import { blogs as allBlogs } from "@/.velite/generated";
+import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
+import Categories from "@/src/components/Blog/Categories";
 import { slug } from "github-slugger";
-import { sortBlogs } from "@/src/utils";
 
-import HomeCoverSection from "@/src/components/Home/HomeCoverSection";
-import FeaturedPosts from "@/src/components/Home/FeaturedPosts";
-import CategoryPosts from "@/src/components/Home/CategoryPosts";
-import RecentPosts from "@/src/components/Home/RecentPosts";
+export async function generateStaticParams() {
+  const categories = new Set();
+  allBlogs.forEach((blog) => {
+    if (blog.isPublished) {
+      blog.tags.forEach((tag) => categories.add(slug(tag)));
+    }
+  });
 
-export default function Home() {
-  const sortedBlogs = sortBlogs(allBlogs.filter(blog => blog.isPublished));
+  return [...categories].map((slugified) => ({ slug: slugified }));
+}
 
-  const coverBlog = sortedBlogs[0];
-  const featuredBlogs = sortedBlogs.slice(1, 4);
+export async function generateMetadata({ params }) {
+  return {
+    title: `${params.slug.replaceAll("-", " ")} Blogs`,
+    description: `Explore blogs about ${params.slug}`,
+  };
+}
 
-  const techBlogs = sortedBlogs.filter(blog =>
-    blog.tags.some(tag => slug(tag) === "technology")
-  ).slice(0, 3);
+export default function CategoryPage({ params }) {
+  const currentSlug = params.slug;
 
-  const prodBlogs = sortedBlogs.filter(blog =>
-    blog.tags.some(tag => slug(tag) === "productivity")
-  ).slice(0, 3);
+  const allCategories = ["all"];
+  allBlogs.forEach((blog) => {
+    blog.tags.forEach((tag) => {
+      const tagSlug = slug(tag);
+      if (!allCategories.includes(tagSlug)) {
+        allCategories.push(tagSlug);
+      }
+    });
+  });
 
-  const shownUrls = new Set([
-    coverBlog.url,
-    ...featuredBlogs.map(b => b.url),
-    ...techBlogs.map(b => b.url),
-    ...prodBlogs.map(b => b.url),
-  ]);
-
-  const recentBlogs = sortedBlogs.filter(blog => !shownUrls.has(blog.url));
+  const blogs = allBlogs.filter((blog) =>
+    currentSlug === "all"
+      ? true
+      : blog.tags.some((tag) => slug(tag) === currentSlug)
+  );
 
   return (
-    <>
-      <HomeCoverSection blogs={sortedBlogs} />
-      <FeaturedPosts blogs={sortedBlogs} />
-      <CategoryPosts blogs={sortedBlogs} tag="productivity" title="Productivity Posts" limit={3} />
-      <CategoryPosts blogs={sortedBlogs} tag="technology" title="Technology Posts" limit={3} />
+    <article className="mt-12 flex flex-col text-dark dark:text-light">
+      <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
+        <h1 className="mt-6 font-semibold text-2xl md:text-4xl lg:text-5xl">
+          #{currentSlug}
+        </h1>
+        <span className="mt-2">Discover more categories and expand your knowledge!</span>
+      </div>
 
-      <RecentPosts blogs={recentBlogs} />
-    </>
+      <Categories categories={allCategories} currentSlug={currentSlug} />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 mt-10 px-5 sm:px-10 md:px-24 sxl:px-32">
+        {blogs.map((blog, index) => (
+          <article key={index} className="col-span-1 row-span-1 relative">
+            <BlogLayoutThree blog={blog} />
+          </article>
+        ))}
+      </div>
+    </article>
   );
 }
 
