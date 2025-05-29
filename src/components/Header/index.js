@@ -77,7 +77,7 @@ const Header = () => {
 
 
       <Logo />
-      <SubscribePopup />
+
 
       {/* Hamburger Button */}
       <button
