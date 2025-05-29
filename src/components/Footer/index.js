@@ -6,6 +6,8 @@ import { DribbbleIcon, GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
 import AdBanner from '@/src/components/ads/AdBanner';
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 
 const Footer = () => {
   const {
@@ -123,7 +125,8 @@ const Footer = () => {
         </div>
       </div>
         
-      
+      <SpeedInsights/>
+      <Analytics/>
     </footer>
   );
 };
