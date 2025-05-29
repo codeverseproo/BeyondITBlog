@@ -1,10 +1,13 @@
 "use client"
 import React from 'react'
 import MDXContent from './MdxContent'
+import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
+
 
 
 const mdxComponents = {
   // Add any custom components here
+    SubscriptionComponent: SubscriptionComponent
 }
 
 const RenderMdx = ({blog}) => {
