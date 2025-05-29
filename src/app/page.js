@@ -5,6 +5,7 @@ import FeaturedPosts from "../components/Home/FeaturedPosts";
 import RecentPosts from "../components/Home/RecentPosts";
 import CategoryPosts from '../components/Home/CategoryPosts'; // New
 import SubscriptionComponent from '../components/Home/SubscriptionComponent';
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
       <RecentPosts blogs={blogs} />
       <CategoryPosts blogs={blogs} tag="Productivity" title="Productivity Posts" limit={3} exclude={excludedUrls} />
       <CategoryPosts blogs={blogs} tag="technology" title="Technology Posts" limit={3} exclude={excludedUrls} />
+      <SpeedInsights/>
     </main>
   )
 }

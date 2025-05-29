@@ -6,6 +6,7 @@ import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export async function generateStaticParams() {
   return blogs.map((blog) => ({ slug: blog.slug }));
@@ -171,6 +172,7 @@ export default async function BlogPage({ params }) {
           <RenderMdx blog={blog} />
         </div>
       </article>
+      <SpeedInsights/>
     </>
   );
 }
