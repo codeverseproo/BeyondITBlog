@@ -2,7 +2,11 @@ import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
 
 const sharedComponents = {
-  Image
+   Image: (props) => (
+    <div className="flex justify-center">
+      <Image {...props} />
+    </div>
+  )
 }
 
 const useMDXComponent = (code) => {
