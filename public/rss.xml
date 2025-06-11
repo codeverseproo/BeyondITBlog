@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sun, 25 May 2025 08:52:45 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 11 Jun 2025 07:52:45 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -117,6 +117,54 @@
             <pubDate>Sun, 25 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></description>
             <content:encoded><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
+            <link>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</link>
+            <guid>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</guid>
+            <pubDate>Sun, 25 May 2025 09:30:00 GMT</pubDate>
+            <description><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></description>
+            <content:encoded><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+            <link>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</link>
+            <guid>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</guid>
+            <pubDate>Mon, 26 May 2025 15:30:00 GMT</pubDate>
+            <description><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></description>
+            <content:encoded><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
+            <link>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</link>
+            <guid>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</guid>
+            <pubDate>Tue, 27 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></description>
+            <content:encoded><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[8KB of Magic: How Alpine.js Creates Perfect Dropdowns for Static Sites]]></title>
+            <link>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</link>
+            <guid>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</guid>
+            <pubDate>Wed, 28 May 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></description>
+            <content:encoded><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[10 MCP Servers Every Developer Needs NOW!]]></title>
+            <link>https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW</link>
+            <guid>https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW</guid>
+            <pubDate>Tue, 10 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></description>
+            <content:encoded><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
+            <link>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</link>
+            <guid>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</guid>
+            <pubDate>Wed, 11 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></description>
+            <content:encoded><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content:encoded>
         </item>
     </channel>
 </rss>

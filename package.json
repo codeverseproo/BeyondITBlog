@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next-sitemap && node scripts/generate-rss.mjs",
+    "build": "next build && next-sitemap && node scripts/generate-rss.mjs && node scripts/submit-to-indexing.mjs && node scripts/smart-indexing.mjs",
     "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "next lint",
@@ -23,6 +23,7 @@
     "eslint-config-next": "^15.1.1",
     "feed": "^5.0.1",
     "github-slugger": "^2.0.0",
+    "googleapis": "^150.0.1",
     "next": "^15.2.4",
     "next-sitemap": "^4.2.2",
     "postcss": "^8.4.49",

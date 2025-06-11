@@ -1,5 +1,10 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+beyondit-462606-99f12530487a.json
+/beyondit-462606-99f12530487a.json
+beyondit-462606-99f12530487a.json/
+
+.indexing-cache.json
 
 # dependencies
 /node_modules
