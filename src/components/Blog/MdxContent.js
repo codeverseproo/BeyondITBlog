@@ -1,6 +1,7 @@
 import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
 import AdBanner from '../../components/ads/AdBanner'
+import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
 
 const sharedComponents = {
    Image: (props) => (
@@ -8,7 +9,9 @@ const sharedComponents = {
       <Image {...props} />
     </div>
   ),
-  AdBanner:AdBanner  
+  AdBanner:AdBanner,
+  SubscriptionComponent: SubscriptionComponent
+  
 }
 
 const useMDXComponent = (code) => {
