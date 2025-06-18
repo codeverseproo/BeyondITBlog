@@ -20,6 +20,11 @@ import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
 // Navigation Links Component
 const NavLinks = ({ mode, setMode }) => (
   <>
+
+
+
+
+
     <Link href="/" className="text-dark dark:text-light hover:underline">Home</Link>
     <Link href="/about" className="text-dark dark:text-light hover:underline">About</Link>
     <Link href="/contact" className="text-dark dark:text-light hover:underline">Contact</Link>
