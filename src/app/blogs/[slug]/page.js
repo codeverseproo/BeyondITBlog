@@ -57,7 +57,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function TableOfContentsItem({ item, level = "two" }) {
+function TableOfContentsItem({ item, level = "three" }) {
   return (
     <li className="py-1">
       <a href={item.url} data-level={level} className="data-[level=two]:pl-0 data-[level=two]:pt-2 data-[level=two]:border-t border-solid border-dark/40 data-[level=three]:pl-4 sm:data-[level=three]:pl-6 flex items-center justify-start">
