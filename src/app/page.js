@@ -19,8 +19,10 @@ export default function Home() {
       <SubscriptionComponent /> {/* Add this line */}
 
       <RecentPosts blogs={blogs} />
-      <CategoryPosts blogs={blogs} tag="Productivity" title="Productivity Posts" limit={3} exclude={excludedUrls} />
       <CategoryPosts blogs={blogs} tag="technology" title="Technology Posts" limit={3} exclude={excludedUrls} />
+      <CategoryPosts blogs={blogs} tag="dsa" title="Learn DSA" limit={3} exclude={excludedUrls} />
+      <CategoryPosts blogs={blogs} tag="Productivity" title="Productivity Posts" limit={3} exclude={excludedUrls} />
+
 
     </main>
   )
