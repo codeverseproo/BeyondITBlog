@@ -2,12 +2,14 @@
 import React from 'react'
 import MDXContent from './MdxContent'
 import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
+import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 
 
 
 const mdxComponents = {
   // Add any custom components here
-    SubscriptionComponent: SubscriptionComponent
+    SubscriptionComponent: SubscriptionComponent,
+    ChapterNavigation:ChapterNavigation
 }
 
 const RenderMdx = ({blog}) => {
