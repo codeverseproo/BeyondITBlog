@@ -2,6 +2,7 @@ import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
 import AdBanner from '../../components/ads/AdBanner'
 import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
+import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 
 const sharedComponents = {
    Image: (props) => (
@@ -10,7 +11,8 @@ const sharedComponents = {
     </div>
   ),
   AdBanner:AdBanner,
-  SubscriptionComponent: SubscriptionComponent
+  SubscriptionComponent: SubscriptionComponent,
+  ChapterNavigation:ChapterNavigation
   
 }
 
