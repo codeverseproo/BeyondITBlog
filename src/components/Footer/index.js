@@ -112,6 +112,24 @@ const Footer = () => {
         </a>
       </div>
 
+<div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-m font-bold  sm:text-base font-light dark:font-semibold">
+  <Link href="/about" className="text-white dark:text-black hover:underline">
+    About
+  </Link>
+  <Link href="/contact" className="text-white dark:text-black hover:underline">
+    Contact
+  </Link>
+  <Link href="/terms" className="text-white dark:text-black hover:underline">
+    Terms & Conditions
+  </Link>
+  <Link href="/privacy-policy" className="text-white dark:text-black hover:underline">
+    Privacy Policy
+  </Link>
+</div>
+
+
+
+
       <div className="w-full  mt-16 md:mt-24 relative font-medium border-t border-solid border-light py-6 px-8 flex  flex-col md:flex-row items-center justify-between">
         <span className="text-center">
           &copy;2025 BeyondIT. All rights reserved.
