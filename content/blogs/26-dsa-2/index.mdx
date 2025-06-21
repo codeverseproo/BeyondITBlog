@@ -567,24 +567,24 @@ print(f"a >> 2 = {a >> 2}") # Result: 23 (92 // 4)
 
 #### Number System Conversions
 
-- **Binary to Decimal:** Convert 110112​ to decimal.
+- **Binary to Decimal:** Convert 11011<sub>2</sub>​ to decimal.
     
-    - _Solution:_ (1×16)+(1×8)+(0×4)+(1×2)+(1×1)=16+8+2+1=2710​.
+    - _Solution:_ (1×16)+(1×8)+(0×4)+(1×2)+(1×1)=16+8+2+1=27<sub>10</sub>​.
         
-- **Decimal to Hexadecimal:** Convert 45210​ to hexadecimal.
+- **Decimal to Hexadecimal:** Convert 452<sub>10</sub>​ to hexadecimal.
     
-    - _Solution:_ 452÷16=28 R 4. 28÷16=1 R 12 (C). 1÷16=0 R 1. Reading remainders in reverse gives 1C416​.
+    - _Solution:_ 452÷16=28 R 4. 28÷16=1 R 12 (C). 1÷16=0 R 1. Reading remainders in reverse gives 1C4<sub>16​</sub>.
         
-- **Hexadecimal to Binary:** Convert DE016​ to binary.
+- **Hexadecimal to Binary:** Convert DE0<sub>16</sub>​ to binary.
     
-    - _Solution:_ D = `1101`, E = `1110`, 0 = `0000`. Combining gives 1101111000002​.
+    - _Solution:_ D = `1101`, E = `1110`, 0 = `0000`. Combining gives 110111100000<sub>2</sub>​.
         
 
 #### Two's Complement Arithmetic
 
 - **Negation:** Find the 8-bit two's complement of **-42**.
     
-    - _Solution:_ Positive 42 is `00101010`. Invert bits: `11010101`. Add 1: 110101102​.
+    - _Solution:_ Positive 42 is `00101010`. Invert bits: `11010101`. Add 1: 11010110<sub>2</sub>​.
         
 - **Subtraction:** Calculate **35 - 50** using 8-bit two's complement.
     
@@ -592,24 +592,24 @@ print(f"a >> 2 = {a >> 2}") # Result: 23 (92 // 4)
         
     - `00100011 + 11001110 = 11110001`.
         
-    - The result is negative. To find its magnitude, take its two's complement. Invert (`00001110`) and add 1 (`00001111`), which is 15. The answer is −1510​.
+    - The result is negative. To find its magnitude, take its two's complement. Invert (`00001110`) and add 1 (`00001111`), which is 15. The answer is −15<sub>10</sub>.
         
 
 #### Bitwise Operations
 
-- **Set a bit:** Given the number 77 (`01001101_2`), set the 6th bit.
+- **Set a bit:** Given the number 77 (`01001101<sub>2</sub>`), set the 6th bit.
     
-    - _Solution:_ The mask is `1 << 6`, which is `01000000_2`.
+    - _Solution:_ The mask is `1 << 6`, which is `01000000<sub>2</sub>`.
         
     - `01001101 | 01000000 = 01001101`. The bit was already set.
         
-- **Clear a bit:** Given the number 77 (`01001101_2`), clear the 2nd bit.
+- **Clear a bit:** Given the number 77 (`01001101<sub>2</sub>`), clear the 2nd bit.
     
-    - _Solution:_ The mask is `~(1 << 2)`, which is `11111011_2`.
+    - _Solution:_ The mask is `~(1 << 2)`, which is `11111011<sub>2</sub>`.
         
     - `01001101 & 11111011 = 01001001`, which is 73.
         
-- **Count set bits:** How many set bits are in the number 203 (`11001011_2`)?
+- **Count set bits:** How many set bits are in the number 203 (`11001011<sub>2</sub>`)?
     
     - _Solution:_ Using Brian Kernighan's algorithm, the answer is **5**.
         
