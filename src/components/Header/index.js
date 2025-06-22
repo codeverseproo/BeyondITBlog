@@ -58,8 +58,7 @@ const Header = () => {
         <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
 
            {/*ads code /*}
-        <script>(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('groleegni.net',9479686,document.createElement('script'))</script>
-            
+        
           {/* Google Publisher Script - Subscribe with Google */}
   <Script
     src="https://news.google.com/swg/js/v1/swg-basic.js"
