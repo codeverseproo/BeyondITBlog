@@ -57,9 +57,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {\* ads codes *\ }
+
         
-       <script>{`(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('groleegni.net',9479686,document.createElement('script'))`}</script>
+           <script>{`(function(d,z,s){s.src='https://'+d+'/400/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('vemtoutcheeg.com',9479755,document.createElement('script'))`}</script>
+                <script>{`(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('gizokraijaw.net',9479760,document.createElement('script'))`}</script>
+            
             
       </head>
       <body
