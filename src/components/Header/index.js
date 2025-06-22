@@ -56,6 +56,8 @@ const Header = () => {
     <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between">
         <meta name="robots" content="max-image-preview:large" />
         <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
+
+        <script src="https://fpyf8.com/88/tag.min.js" data-zone="153504" async data-cfasync="false" />
           {/* Google Publisher Script - Subscribe with Google */}
   <Script
     src="https://news.google.com/swg/js/v1/swg-basic.js"
