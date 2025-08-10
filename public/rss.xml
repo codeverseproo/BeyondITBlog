@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Wed, 11 Jun 2025 07:52:45 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 27 Jul 2025 07:37:41 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -165,6 +165,70 @@
             <pubDate>Wed, 11 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></description>
             <content:encoded><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
+            <link>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</link>
+            <guid>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</guid>
+            <pubDate>Thu, 12 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></description>
+            <content:encoded><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+            <link>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</link>
+            <guid>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</guid>
+            <pubDate>Fri, 13 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></description>
+            <content:encoded><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+            <link>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</link>
+            <guid>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</guid>
+            <pubDate>Mon, 16 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></description>
+            <content:encoded><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
+            <link>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</link>
+            <guid>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</guid>
+            <pubDate>Wed, 18 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></description>
+            <content:encoded><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
+            <link>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</link>
+            <guid>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</guid>
+            <pubDate>Fri, 20 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></description>
+            <content:encoded><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #4: Essential Number Theory for Competitive Programming]]></title>
+            <link>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</link>
+            <guid>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</guid>
+            <pubDate>Sat, 21 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></description>
+            <content:encoded><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+            <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
+            <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
+            <pubDate>Fri, 20 Jun 2025 09:30:00 GMT</pubDate>
+            <description><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></description>
+            <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+            <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
+            <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
+            <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
+            <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
+            <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
         </item>
     </channel>
 </rss>

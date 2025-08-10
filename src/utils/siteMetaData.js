@@ -9,7 +9,7 @@ const siteMetadata = {
     siteUrl: 'https://beyondit.blog', // your website URL
     siteLogo: '/logo.png',
     socialBanner: '/social-banner.png', // add social banner in the public folder
-    email: 'admin@beyondit.blog', 
+    email: 'codeversepro@gmail.com', 
     github: '#',
     twitter: 'https://x.com/Beyyond_IT',
     facebook: '#',

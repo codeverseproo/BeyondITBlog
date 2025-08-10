@@ -27,6 +27,7 @@ const NavLinks = ({ mode, setMode }) => (
     <Link href="/categories/dsa" className="text-dark dark:text-light hover:underline">Learn DSA</Link>
     <Link href="/categories/technology" className="text-dark dark:text-light hover:underline">Technology</Link>
     <Link href="/categories/productivity" className="text-dark dark:text-light hover:underline">Productivity</Link>
+    <Link href="/contact" className="text-dark dark:text-light hover:underline">Contact Us</Link>
     
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
