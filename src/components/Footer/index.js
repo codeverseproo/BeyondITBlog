@@ -125,6 +125,9 @@ const Footer = () => {
   <Link href="/privacy-policy" className="text-white dark:text-black hover:underline">
     Privacy Policy
   </Link>
+ <Link href="/disclaimer" className="text-white dark:text-black hover:underline">
+    Disclaimer
+  </Link>
 </div>
 
 
