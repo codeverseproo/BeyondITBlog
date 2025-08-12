@@ -39,12 +39,12 @@ const Footer = () => {
    
 
     <h3 className="mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4">
-        Get the Ultimate Notion Template for Life Optimization($100)
+        Stop Scrolling, Start Achieving: Get Actionable Tech & Productivity Insights.
       </h3>
 
       {/* Paragraph with the brand message */}
       <p className="mt-5 px-4 text-center w-full sm:w-3/5 font-light dark:font-medium text-sm sm:text-base">
-       Subscribe to the Beyond IT newsletter 📨 and get our exclusive Notion Life Architect™ template (a $100 value!) – designed to manage your goals, projects, career, mood, and habits all in one place 💼.
+       Join the inner circle receiving proven tactics for mastering technology, amplifying productivity, and finding deep focus. Delivered straight to your inbox – no fluff, just results.
       </p>
 
       {/* Call to Action Button linking to the subscribe page */}
@@ -112,7 +112,7 @@ const Footer = () => {
         </a>
       </div>
 
-<div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-m font-bold  sm:text-base font-light dark:font-semibold">
+<div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-m font-bold  sm:text-base font-light dark:font-semibold" id="footer-useful-links">
   <Link href="/about" className="text-white dark:text-black hover:underline">
     About
   </Link>

@@ -2,210 +2,259 @@ import React from "react";
 
 export const metadata = {
   title: "Terms & Conditions",
-  description: "Read the full terms and conditions for using beyondit.blog.",
+  description: "Comprehensive Terms & Conditions for using beyondit.blog.",
 };
 
 export default function TermsPage() {
   return (
     <div className="w-full px-4 md:px-12 lg:px-20 py-10 text-dark dark:text-light space-y-8">
-      <h1 className="text-3xl md:text-5xl font-bold text-center mb-8">
+      <h1 className="text-4xl md:text-6xl font-extrabold text-center mb-10">
         Terms & Conditions
       </h1>
 
       <section>
-        <p>
-          These terms and conditions outline the rules and regulations for the
-          use of beyondit.blog's Website, located at admin@beyondit.blog.
+        <h2 className="text-2xl font-semibold mb-2">Last Updated</h2>
+        <p className="text-lg">August 12, 2025</p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">1. Introduction</h2>
+        <p className="leading-relaxed">
+          Welcome to Beyondit (“Company”, “we”, “our”, “us”). These Terms &amp;
+          Conditions (“Terms”) govern your access to and use of
+          <a
+            href="https://beyondit.blog"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            &nbsp;beyondit.blog&nbsp;
+          </a>
+          (“Service”). By accessing or using the Service, you agree to comply
+          with these Terms and our&nbsp;
+          <a
+            href="https://beyondit.blog/privacy-policy"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Policy
+          </a>
+          . If you do not agree, you must cease use immediately and contact us
+          at&nbsp;
+          <a
+            href="mailto:admin@beyondit.blog"
+            className="text-blue-600 hover:underline"
+          >
+            admin@beyondit.blog
+          </a>
+          .
         </p>
-        <p>
-          By accessing this website, we assume you accept these terms and
-          conditions. <strong>Do not continue to use beyondit.blog if you do not agree to take all of the terms and conditions stated on this page.</strong>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">2. Communications</h2>
+        <p className="leading-relaxed">
+          You consent to receive operational, marketing, and promotional
+          communications. You may opt out at any time via the unsubscribe link
+          or by emailing&nbsp;
+          <a
+            href="mailto:admin@beyondit.blog"
+            className="text-blue-600 hover:underline"
+          >
+            admin@beyondit.blog
+          </a>
+          .
         </p>
-        <p>
-          The following terminology applies to these Terms and Conditions,
-          Privacy Statement and Disclaimer Notice and all Agreements:
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">3. Purchases</h2>
+        <p className="leading-relaxed">
+          All purchases (“Purchase”) require accurate payment and billing
+          information. You represent that you are authorized to use your
+          payment method. We utilize secure third-party processors under our
+          Privacy Policy. We reserve the right to cancel orders for suspected
+          fraud, pricing errors, or product unavailability.
         </p>
-        <ul className="list-disc ml-6">
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          4. Refunds &amp; Limitation of Liability
+        </h2>
+        <p className="leading-relaxed">
+          Refund requests must be submitted within 7 days of purchase by
+          emailing&nbsp;
+          <a
+            href="mailto:admin@beyondit.blog"
+            className="text-blue-600 hover:underline"
+          >
+            admin@beyondit.blog
+          </a>
+          . Except as prohibited by law, our aggregate liability is capped at
+          the amount you paid. We disclaim all indirect, incidental, and
+          consequential damages.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">5. Content Ownership</h2>
+        <p className="leading-relaxed">
+          All content on the Service is owned by Beyondit or used with
+          permission. Unauthorized copying, distribution, or modification is
+          strictly prohibited.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">6. Acceptable Use</h2>
+        <p className="leading-relaxed">
+          You may not use the Service for any unlawful, harmful, or abusive
+          purpose, including spamming, hacking, impersonation, or overloading
+          our infrastructure.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          7. Cookies &amp; Tracking
+        </h2>
+        <p className="leading-relaxed">
+          We and our partners (e.g., Google AdSense, Ezoic) use cookies,
+          pixels, and similar technologies to deliver, analyze, and optimize
+          ads and track usage. You can manage cookies via your browser settings
+          but this may impact functionality.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          8. Advertising
+        </h2>
+        <p className="leading-relaxed">
+          We display ads through Google AdSense and Ezoic. These third parties
+          may collect data about your browsing activity to provide
+          personalized ads. To opt out, visit&nbsp;
+          <a
+            href="https://adssettings.google.com"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Ad Settings
+          </a>
+          .
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">9. Analytics</h2>
+        <p className="leading-relaxed">
+          We employ analytics services (e.g., Google Analytics, Ezoic) to
+          monitor performance and improve user experience.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">10. Minors</h2>
+        <p className="leading-relaxed">
+          The Service is strictly for users aged 18 or older. By using the
+          Service, you confirm you meet this requirement.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          11. Intellectual Property
+        </h2>
+        <p className="leading-relaxed">
+          The Service’s design, content, and trademarks are protected by
+          global intellectual property laws. Use without authorization is
+          prohibited.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          12. External Links
+        </h2>
+        <p className="leading-relaxed">
+          We may link to third-party sites. We are not responsible for their
+          content or policies. Please review their terms and privacy notices.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">
+          13. Disclaimer of Warranty
+        </h2>
+        <p className="leading-relaxed">
+          THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE.” WE DISCLAIM ALL
+          WARRANTIES, EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY LAW.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">14. Termination</h2>
+        <p className="leading-relaxed">
+          We reserve the right to suspend or terminate access at any time,
+          without notice, for violations of these Terms or other policies.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">15. Governing Law</h2>
+        <p className="leading-relaxed">
+          These Terms are governed by the laws of India, without regard to
+          conflict of law principles.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">16. Updates</h2>
+        <p className="leading-relaxed">
+          We may revise these Terms at any time by posting updates here.
+          Continued use after changes implies acceptance.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mt-8 mb-2">17. Contact & Support</h2>
+        <p className="leading-relaxed">
+          For assistance or inquiries, choose any of the following:
+        </p>
+        <ul className="list-disc ml-6 space-y-1">
           <li>
-            <strong>"Client"</strong>, <strong>"You"</strong> and{" "}
-            <strong>"Your"</strong> refers to you, the person logging on this
-            website and compliant with the Company’s terms and conditions.
+            Email:{" "}
+            <a
+              href="mailto:admin@beyondit.blog"
+              className="text-blue-600 hover:underline"
+            >
+              admin@beyondit.blog
+            </a>
           </li>
           <li>
-            <strong>"The Company"</strong>, <strong>"Ourselves"</strong>,{" "}
-            <strong>"We"</strong>, <strong>"Our"</strong> and{" "}
-            <strong>"Us"</strong>, refers to our Company.
+            Contact Form:{" "}
+            <a
+              href="https://beyondit.blog/contact"
+              className="text-blue-600 hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              beyondit.blog/contact
+            </a>
           </li>
           <li>
-            <strong>"Party"</strong>, <strong>"Parties"</strong>, or{" "}
-            <strong>"Us"</strong>, refers to both the Client and ourselves.
+            Mail:  
+            <address className="not-italic ml-4">
+              1 Hitesh Solanki<br />
+              Galwadiya WAS, Chandisar<br />
+              Palanpur, Gujarat, India 385510
+            </address>
           </li>
         </ul>
-        <p>
-          All terms refer to the offer, acceptance, and consideration of payment
-          necessary to undertake the process of our assistance to the Client in
-          the most appropriate manner for the express purpose of meeting the
-          Client’s needs in respect of the provision of the Company’s stated
-          services, in accordance with and subject to, prevailing law of
-          Netherlands.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Cookies</h2>
-        <p>
-          We employ the use of cookies. By accessing beyondit.blog, you agreed
-          to use cookies in agreement with beyondit.blog's Privacy Policy.
-        </p>
-        <p>
-          Most interactive websites use cookies to let us retrieve the user’s
-          details for each visit. Cookies are used by our website to enable the
-          functionality of certain areas to make it easier for people visiting
-          our website. Some of our affiliate/advertising partners may also use
-          cookies.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">License</h2>
-        <p>
-          Unless otherwise stated, beyondit.blog and/or its licensors own the
-          intellectual property rights for all material on beyondit.blog. All
-          intellectual property rights are reserved. You may access this from
-          beyondit.blog for your own personal use subject to restrictions set in
-          these terms and conditions.
-        </p>
-        <strong>You must not:</strong>
-        <ul className="list-disc ml-6">
-          <li>Republish material from beyondit.blog</li>
-          <li>Sell, rent or sub-license material from beyondit.blog</li>
-          <li>Reproduce, duplicate or copy material from beyondit.blog</li>
-          <li>Redistribute content from beyondit.blog</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">User Comments</h2>
-        <p>
-          Parts of this website offer an opportunity for users to post and
-          exchange opinions and information. beyondit.blog does not filter,
-          edit, publish, or review Comments prior to their presence. Comments
-          reflect the views and opinions of the person who post them.
-        </p>
-        <p>
-          To the extent permitted by applicable laws, beyondit.blog shall not be
-          liable for the Comments or for any liability caused by their use or
-          appearance.
-        </p>
-        <p>
-          We reserve the right to monitor all Comments and remove inappropriate
-          ones.
-        </p>
-        <p>You warrant that:</p>
-        <ul className="list-disc ml-6">
-          <li>You have rights to post the Comments</li>
-          <li>
-            Comments do not infringe any copyright, patent, or trademark
-          </li>
-          <li>
-            Comments are not defamatory, offensive, indecent, or otherwise
-            unlawful
-          </li>
-          <li>
-            Comments won’t be used to solicit business or promote unlawful
-            activity
-          </li>
-        </ul>
-        <p>
-          You hereby grant beyondit.blog a non-exclusive license to use,
-          reproduce, and edit any of your Comments in any and all forms or
-          media.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Hyperlinking to Our Content</h2>
-        <p>The following organizations may link to our Website without approval:</p>
-        <ul className="list-disc ml-6">
-          <li>Government agencies</li>
-          <li>Search engines</li>
-          <li>News organizations</li>
-          <li>Online directory distributors</li>
-          <li>
-            Accredited Businesses except non-profit or fundraising groups
-          </li>
-        </ul>
-        <p>
-          Links must not be deceptive, imply false sponsorship, or be out of
-          context.
-        </p>
-        <p>
-          We may approve links from other organizations at our discretion and
-          under certain conditions.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">iFrames</h2>
-        <p>
-          Without prior written permission, you may not create frames around our
-          webpages that alter the visual presentation of our site.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Content Liability</h2>
-        <p>
-          We are not responsible for content on your site. You agree to protect
-          and defend us against all claims. No link(s) should appear on any site
-          that may be interpreted as libelous, obscene, criminal, or infringing
-          third-party rights.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Reservation of Rights</h2>
-        <p>
-          We reserve the right to request link removal or modify these terms at
-          any time. Continued linking means you agree to abide by these terms.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Removal of Links</h2>
-        <p>
-          If you find offensive links on our website, contact us. We may remove
-          them but are not obligated to respond directly.
-        </p>
-        <p>
-          We do not ensure all information on the site is accurate or up to
-          date.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mt-10 mb-4">Disclaimer</h2>
-        <p>
-          We exclude all warranties and conditions to the extent permitted by
-          law. Nothing in this disclaimer will:
-        </p>
-        <ul className="list-disc ml-6">
-          <li>Limit liability for death or personal injury</li>
-          <li>Limit liability for fraud or fraudulent misrepresentation</li>
-          <li>
-            Limit any liabilities in ways not permitted under applicable law
-          </li>
-          <li>
-            Exclude any liabilities that may not be excluded under applicable
-            law
-          </li>
-        </ul>
-        <p>
-          As long as the website is free to use, we are not liable for any loss
-          or damage of any nature.
-        </p>
       </section>
     </div>
   );
 }
-
