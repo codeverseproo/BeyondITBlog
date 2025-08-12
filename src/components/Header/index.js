@@ -20,8 +20,6 @@ import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
 // Navigation Links Component
 const NavLinks = ({ mode, setMode }) => (
   <>
-
-
     
     <Link href="/" className="text-dark dark:text-light hover:underline">Home</Link>
     <Link href="/categories/dsa" className="text-dark dark:text-light hover:underline">Learn DSA</Link>
@@ -59,6 +57,8 @@ const Header = () => {
         <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
 
            {/*ads code /*}
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
+     crossorigin="anonymous" />
         
           {/* Google Publisher Script - Subscribe with Google */}
   <Script
