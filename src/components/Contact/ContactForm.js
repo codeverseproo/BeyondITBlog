@@ -8,7 +8,7 @@ export default function ContactForm() {
   const [submitStatus, setSubmitStatus] = useState('')
 
   const handleSubmit = async (event) => {
-    event.preventDefault()                      // stop native form POST
+    event.preventDefault() // stop native form POST
     setIsSubmitting(true)
     setSubmitStatus('Please wait...')
 
@@ -27,19 +27,17 @@ export default function ContactForm() {
       })
 
       const json = await response.json()
-
+      
       if (response.ok && json.success) {
         setSubmitStatus('✅ Form submitted successfully!')
       } else {
         console.error('Web3Forms error:', json)
         setSubmitStatus(json.message || '❌ Submission failed. Please try again.')
       }
-
     } catch (error) {
       console.error('Network error:', error)
       setSubmitStatus(`❌ Something went wrong. Email me directly at ${siteMetadata.email}`)
     } finally {
-      // reset form and hide status after a delay
       event.currentTarget.reset()
       setIsSubmitting(false)
       setTimeout(() => setSubmitStatus(''), 3000)
@@ -62,7 +60,7 @@ export default function ContactForm() {
             type="text"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-solid border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
             placeholder="Your Name"
           />
         </div>
@@ -78,7 +76,7 @@ export default function ContactForm() {
             type="email"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-solid border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
             placeholder="your.email@example.com"
           />
         </div>
@@ -94,7 +92,7 @@ export default function ContactForm() {
             rows="6"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-solid border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 resize-none"
+            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 resize-none"
             placeholder="I'd like to share..."
           />
         </div>
@@ -103,15 +101,27 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full px-6 py-3 bg-dark dark:bg-light text-light dark:text-dark border-2 border-solid border-dark dark:border-light hover:bg-light hover:text-dark dark:hover:bg-dark dark:hover:text-light hover:border-dark dark:hover:border-light disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accentDark"
+          className="w-full px-6 py-3 bg-dark dark:bg-light text-light dark:text-dark border-2 border-dark dark:border-light hover:bg-light hover:text-dark dark:hover:bg-dark dark:hover:text-light disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accentDark"
         >
           {isSubmitting ? 'Sending Message...' : 'Send Message'}
         </button>
 
-        {/* Status */}
+        {/* Status Message */}
         {submitStatus && (
-          <div className={`w-full p-4 border-2 ${submitStatus.startsWith('✅') ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : 'border-red-500 bg-red-50 dark:bg-red-900/20'}`}>
-            <p className={`text-sm font-medium ${submitStatus.startsWith('✅') ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300'}`}>
+          <div
+            className={`w-full p-4 border-2 ${
+              submitStatus.startsWith('✅')
+                ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
+                : 'border-red-500 bg-red-50 dark:bg-red-900/20'
+            }`}
+          >
+            <p
+              className={`text-sm font-medium ${
+                submitStatus.startsWith('✅')
+                  ? 'text-green-700 dark:text-green-300'
+                  : 'text-red-700 dark:text-red-300'
+              }`}
+            >
               {submitStatus}
             </p>
           </div>

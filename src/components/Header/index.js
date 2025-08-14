@@ -1,8 +1,7 @@
 "use client";
-
 import Link from "next/link";
 import Logo from "./Logo";
-import Script from "next/script"; // <-- Add this import
+import Script from "next/script";
 import {
   DribbbleIcon,
   GithubIcon,
@@ -20,13 +19,13 @@ import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
 // Navigation Links Component
 const NavLinks = ({ mode, setMode }) => (
   <>
-    
     <Link href="/" className="text-dark dark:text-light hover:underline">Home</Link>
     <Link href="/categories/dsa" className="text-dark dark:text-light hover:underline">Learn DSA</Link>
     <Link href="/categories/technology" className="text-dark dark:text-light hover:underline">Technology</Link>
     <Link href="/categories/productivity" className="text-dark dark:text-light hover:underline">Productivity</Link>
     <Link href="/#footer-useful-links" className="text-dark dark:text-light hover:underline">Useful Links</Link>
-    
+
+    {/* Theme Switcher */}
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
       className={cx(
@@ -44,48 +43,42 @@ const NavLinks = ({ mode, setMode }) => (
   </>
 );
 
-// Header Component
 const Header = () => {
   const [mode, setMode] = useThemeSwitch();
   const [click, setClick] = useState(false);
-
   const toggle = () => setClick(!click);
 
   return (
-    <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between">
-        <meta name="robots" content="max-image-preview:large" />
-        <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
-
-           {/*ads code /*}
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
-     crossorigin="anonymous" />
-        
-          {/* Google Publisher Script - Subscribe with Google */}
-  <Script
-    src="https://news.google.com/swg/js/v1/swg-basic.js"
-    strategy="beforeInteractive"
-    async
-  />
-  <Script id="swg-init" strategy="afterInteractive">
-    {`
-      (self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => {
-        basicSubscriptions.init({
-          type: "NewsArticle",
-          isPartOfType: ["Product"],
-          isPartOfProductId: "CAow2ZW7DA:openaccess",
-          clientOptions: { theme: "light", lang: "en" },
+    <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between z-50 relative">
+      {/* Meta & Ads */}
+      <meta name="robots" content="max-image-preview:large" />
+      <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
+        crossOrigin="anonymous"
+      />
+      {/* Google Publisher Script */}
+      <Script
+        src="https://news.google.com/swg/js/v1/swg-basic.js"
+        strategy="beforeInteractive"
+        async
+      />
+      <Script id="swg-init" strategy="afterInteractive">{`
+        (self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => {
+          basicSubscriptions.init({
+            type: "NewsArticle",
+            isPartOfType: ["Product"],
+            isPartOfProductId: "CAow2ZW7DA:openaccess",
+            clientOptions: { theme: "light", lang: "en" },
+          });
         });
-      });
-    `}
-  </Script>
-  {/* End Google Publisher Script */}
-        
+      `}</Script>
 
-
+      {/* Logo */}
       <Logo />
 
-
-      {/* Hamburger Button */}
+      {/* Hamburger (Mobile) */}
       <button
         className="inline-block sm:hidden z-50"
         onClick={toggle}
@@ -115,14 +108,26 @@ const Header = () => {
         </div>
       </button>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav (Full Screen Overlay) */}
       <nav
         className={cx(
-          "sm:hidden fixed top-20 left-1/2 transform -translate-x-1/2 w-[90%] flex flex-col items-center text-center py-6 px-4 space-y-4 border rounded-xl backdrop-blur-md transition-all ease duration-300 z-40",
-          "bg-light/90 dark:bg-dark/90 border-dark dark:border-light",
+          "sm:hidden fixed top-0 left-0 w-full h-full flex flex-col items-center text-center py-10 px-6 space-y-6 border-t border-dark dark:border-light backdrop-blur-md transition-all ease duration-300 z-40 overflow-y-auto",
+          "bg-light/90 dark:bg-dark/90",
           click ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >
+        {/* Close Button inside menu */}
+        <button
+          onClick={toggle}
+          className={cx(
+            "absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full p-1",
+            mode === "light" ? "bg-dark text-light" : "bg-light text-dark"
+          )}
+          aria-label="close-mobile-menu"
+        >
+          ✕
+        </button>
+
         <NavLinks mode={mode} setMode={setMode} />
       </nav>
 
@@ -175,4 +180,3 @@ const Header = () => {
 };
 
 export default Header;
-
