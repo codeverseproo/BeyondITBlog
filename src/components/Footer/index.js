@@ -116,7 +116,7 @@ const Footer = () => {
   <Link href="/about" className="text-white dark:text-black hover:underline">
     About
   </Link>
-  <Link href="/contact" className="text-white dark:text-black hover:underline">
+  <Link href="/contactus" className="text-white dark:text-black hover:underline">
     Contact
   </Link>
   <Link href="/terms" className="text-white dark:text-black hover:underline">
