@@ -10,7 +10,11 @@ export const metadata = {
 
 export default function Contact() {
   return (
-    <section className="w-full min-h-screen flex flex-col lg:flex-row items-center justify-center bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 py-16 px-6 lg:px-20 space-y-12 lg:space-y-0 lg:space-x-12">
+    <section
+      className="w-full min-h-screen flex flex-col lg:flex-row items-center justify-center 
+      bg-light dark:bg-dark text-dark dark:text-light 
+      py-16 px-6 lg:px-20 space-y-12 lg:space-y-0 lg:space-x-12 transition-colors duration-300"
+    >
       {/* Illustration */}
       <div className="w-full lg:w-1/2 flex items-center justify-center">
         <LottieAnimation className="w-80 h-80" />
@@ -26,13 +30,17 @@ export default function Contact() {
 
         {/* Quick Contact Options */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+          {/* Email */}
           <a
             href={`mailto:${siteMetadata.email}`}
-            className="flex items-center space-x-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+            className="flex items-center space-x-3 p-4 
+              bg-lightSecondary dark:bg-darkSecondary rounded-lg 
+              hover:opacity-90 transition-colors duration-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-blue-600"
+              className="w-6 h-6 text-accent dark:text-accentDark transition-colors"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -42,13 +50,16 @@ export default function Contact() {
             <span className="font-medium">Email</span>
           </a>
 
+          {/* Contact Form */}
           <a
             href="https://beyondit.blog/contact"
-            className="flex items-center space-x-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+            className="flex items-center space-x-3 p-4 
+              bg-lightSecondary dark:bg-darkSecondary rounded-lg 
+              hover:opacity-90 transition-colors duration-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-green-600"
+              className="w-6 h-6 text-green-600 dark:text-green-400 transition-colors"
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -58,10 +69,12 @@ export default function Contact() {
             <span className="font-medium">Contact Form</span>
           </a>
 
-          <div className="flex items-center space-x-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+          {/* Address */}
+          <div className="flex items-center space-x-3 p-4 
+            bg-lightSecondary dark:bg-darkSecondary rounded-lg">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-gray-600"
+              className="w-6 h-6 text-gray-600 dark:text-gray-300 transition-colors"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -69,7 +82,7 @@ export default function Contact() {
             </svg>
             <div>
               <p className="font-medium">Address</p>
-              <address className="not-italic text-sm">
+              <address className="not-italic text-sm opacity-80">
                 1 Hitesh Solanki<br />
                 Galwadiya WAS, Chandisar<br />
                 Palanpur, Gujarat, India 385510
@@ -77,13 +90,16 @@ export default function Contact() {
             </div>
           </div>
 
+          {/* Website */}
           <a
             href="https://beyondit.blog"
-            className="flex items-center space-x-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+            className="flex items-center space-x-3 p-4 
+              bg-lightSecondary dark:bg-darkSecondary rounded-lg 
+              hover:opacity-90 transition-colors duration-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-purple-600"
+              className="w-6 h-6 text-purple-600 dark:text-purple-400 transition-colors"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -95,7 +111,7 @@ export default function Contact() {
         </div>
 
         {/* Contact Form */}
-        <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
+        <div className="pt-6 border-t border-dark/10 dark:border-light/10">
           <ContactForm />
         </div>
       </div>
