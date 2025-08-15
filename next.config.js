@@ -3,7 +3,7 @@ module.exports = {
     async redirects() {
     return [
       {
-        source: 'blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower',       // Old article URL
+        source: '/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower',       // Old article URL
         destination: '/',          // New URL or relevant page
         permanent: true,                       // This sets a 308 (permanent) redirect, SEO-safe
       },
