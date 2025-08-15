@@ -1,5 +1,15 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
+    async redirects() {
+    return [
+      {
+        source: 'blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower',       // Old article URL
+        destination: '/',          // New URL or relevant page
+        permanent: true,                       // This sets a 308 (permanent) redirect, SEO-safe
+      },
+      // Add more redirects as needed
+    ]
+  },
     // othor next config here...
     compiler: {
       removeConsole: process.env.NODE_ENV === 'production' ? true : false,
