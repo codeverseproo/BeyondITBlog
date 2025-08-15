@@ -52,7 +52,7 @@ export default function Contact() {
 
           {/* Contact Form */}
           <a
-            href="https://beyondit.blog/contact"
+            href="https://beyondit.blog/contactus"
             className="flex items-center space-x-3 p-4 
               bg-lightSecondary dark:bg-darkSecondary rounded-lg 
               hover:opacity-90 transition-colors duration-200"
