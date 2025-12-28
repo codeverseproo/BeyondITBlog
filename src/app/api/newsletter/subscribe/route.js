@@ -19,7 +19,39 @@ export async function POST(request) {
 
         const supabase = createServerClient();
 
-        // Try to insert subscriber
+        // Check if already subscribed
+        const { data: existing } = await supabase
+            .from('newsletter_subscribers')
+            .select('email, is_active')
+            .eq('email', email.toLowerCase().trim())
+            .single();
+
+        if (existing) {
+            if (existing.is_active) {
+                return NextResponse.json(
+                    {
+                        message: '✅ You are already subscribed!',
+                        alreadySubscribed: true
+                    },
+                    { status: 200 }
+                );
+            } else {
+                // Reactivate subscription
+                const { error: updateError } = await supabase
+                    .from('newsletter_subscribers')
+                    .update({ is_active: true })
+                    .eq('email', email.toLowerCase().trim());
+
+                if (updateError) throw updateError;
+
+                return NextResponse.json(
+                    { message: '🎉 Welcome back! Your subscription has been reactivated.' },
+                    { status: 200 }
+                );
+            }
+        }
+
+        // Try to insert new subscriber
         const { data, error } = await supabase
             .from('newsletter_subscribers')
             .insert({
@@ -30,20 +62,11 @@ export async function POST(request) {
             .select()
             .single();
 
-        if (error) {
-            // Check if it's a duplicate email error
-            if (error.code === '23505') {
-                return NextResponse.json(
-                    { message: 'You are already subscribed to our newsletter!' },
-                    { status: 200 }
-                );
-            }
-            throw error;
-        }
+        if (error) throw error;
 
         return NextResponse.json(
             {
-                message: 'Successfully subscribed! Check your inbox for confirmation.',
+                message: '🎉 Successfully subscribed! Check your inbox for confirmation.',
                 subscriber: data
             },
             { status: 201 }

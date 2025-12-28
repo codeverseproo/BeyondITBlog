@@ -1,3 +1,4 @@
+```javascript
 "use client";
 import { useState } from 'react';
 
@@ -7,7 +8,7 @@ export default function NewsletterForm({
     source = 'website'
 }) {
     const [email, setEmail] = useState('');
-    const [status, setStatus] = useState('idle'); // 'idle', 'loading', 'success', 'error'
+    const [status, setStatus] = useState('idle'); // 'idle', 'loading', 'success', 'error', 'already-subscribed'
     const [message, setMessage] = useState('');
 
     const handleSubmit = async (e) => {
@@ -25,7 +26,11 @@ export default function NewsletterForm({
             const data = await response.json();
 
             if (response.ok) {
-                setStatus('success');
+                if (data.alreadySubscribed) {
+                    setStatus('already-subscribed');
+                } else {
+                    setStatus('success');
+                }
                 setMessage(data.message);
                 setEmail('');
 
@@ -47,7 +52,7 @@ export default function NewsletterForm({
     // Hero variant (large, centered)
     if (variant === 'hero') {
         return (
-            <div className={`max-w-4xl mx-auto ${className}`}>
+            <div className={`max - w - 4xl mx - auto ${ className } `}>
                 <div className="glass-strong rounded-3xl p-12 text-center">
                     <div className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center" style={{
                         background: 'var(--gradient-primary)'
@@ -89,7 +94,7 @@ export default function NewsletterForm({
                     </form>
 
                     {message && (
-                        <p className={`text-sm mt-4 ${status === 'success' ? 'text-green-500' : 'text-red-500'}`}>
+                        <p className={`text - sm mt - 4 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
                             {message}
                         </p>
                     )}
@@ -138,7 +143,7 @@ export default function NewsletterForm({
                     </button>
                 </form>
                 {message && (
-                    <p className={`text-xs mt-2 ${status === 'success' ? 'text-green-500' : 'text-red-500'}`}>
+                    <p className={`text - xs mt - 2 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
                         {message}
                     </p>
                 )}
@@ -148,7 +153,7 @@ export default function NewsletterForm({
 
     // Default variant (medium, flexible)
     return (
-        <div className={`glass-strong rounded-2xl p-6 ${className}`}>
+        <div className={`glass - strong rounded - 2xl p - 6 ${ className } `}>
             <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{
                     background: 'var(--gradient-primary)'
@@ -192,7 +197,7 @@ export default function NewsletterForm({
             </form>
 
             {message && (
-                <p className={`text-xs mt-3 ${status === 'success' ? 'text-green-500' : 'text-red-500'}`}>
+                <p className={`text - xs mt - 3 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
                     {message}
                 </p>
             )}
