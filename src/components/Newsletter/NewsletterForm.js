@@ -1,4 +1,3 @@
-```javascript
 "use client";
 import { useState } from 'react';
 
@@ -52,24 +51,24 @@ export default function NewsletterForm({
     // Hero variant (large, centered)
     if (variant === 'hero') {
         return (
-            <div className={`max - w - 4xl mx - auto ${ className } `}>
-                <div className="glass-strong rounded-3xl p-12 text-center">
-                    <div className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center" style={{
+            <div className={`max-w-4xl mx-auto px-4 ${className}`}>
+                <div className="glass-strong rounded-3xl p-8 sm:p-12 text-center">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl flex items-center justify-center" style={{
                         background: 'var(--gradient-primary)'
                     }}>
-                        <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
 
-                    <h3 className="text-4xl font-bold mb-4">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4">
                         <span className="gradient-text">Stay Updated</span>
                     </h3>
-                    <p className="text-xl mb-8 max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
                         Get the latest tech insights and tutorials delivered straight to your inbox
                     </p>
 
-                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto">
                         <input
                             type="email"
                             value={email}
@@ -77,7 +76,7 @@ export default function NewsletterForm({
                             placeholder="Enter your email"
                             required
                             disabled={status === 'loading'}
-                            className="flex-1 px-6 py-4 glass-strong rounded-2xl focus:outline-none transition-all"
+                            className="flex-1 px-4 sm:px-6 py-3 sm:py-4 glass-strong rounded-2xl focus:outline-none transition-all text-sm sm:text-base"
                             style={{
                                 color: 'var(--text-primary)',
                                 border: '1px solid var(--border-secondary)'
@@ -86,7 +85,7 @@ export default function NewsletterForm({
                         <button
                             type="submit"
                             disabled={status === 'loading'}
-                            className="px-8 py-4 text-white font-semibold rounded-2xl hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="px-6 sm:px-8 py-3 sm:py-4 text-white font-semibold rounded-2xl hover-lift disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base whitespace-nowrap"
                             style={{ background: 'var(--gradient-primary)' }}
                         >
                             {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
@@ -94,13 +93,16 @@ export default function NewsletterForm({
                     </form>
 
                     {message && (
-                        <p className={`text - sm mt - 4 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
+                        <p className={`text-sm sm:text-base mt-4 font-medium ${status === 'success' ? 'text-green-500' :
+                                status === 'already-subscribed' ? 'text-blue-500' :
+                                    'text-red-500'
+                            }`}>
                             {message}
                         </p>
                     )}
 
                     {!message && (
-                        <p className="text-sm mt-4" style={{ color: 'var(--text-tertiary)' }}>
+                        <p className="text-xs sm:text-sm mt-4" style={{ color: 'var(--text-tertiary)' }}>
                             No spam, unsubscribe anytime. We respect your privacy.
                         </p>
                     )}
@@ -113,10 +115,10 @@ export default function NewsletterForm({
     if (variant === 'footer') {
         return (
             <div className={className}>
-                <h4 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+                <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4" style={{ color: 'var(--text-primary)' }}>
                     Newsletter
                 </h4>
-                <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-xs sm:text-sm mb-3 sm:mb-4" style={{ color: 'var(--text-secondary)' }}>
                     Get weekly tech insights
                 </p>
                 <form onSubmit={handleSubmit} className="flex gap-2">
@@ -127,7 +129,7 @@ export default function NewsletterForm({
                         placeholder="Your email"
                         required
                         disabled={status === 'loading'}
-                        className="flex-1 px-4 py-2 glass rounded-lg text-sm focus:outline-none"
+                        className="flex-1 px-3 sm:px-4 py-2 glass rounded-lg text-xs sm:text-sm focus:outline-none"
                         style={{
                             color: 'var(--text-primary)',
                             border: '1px solid var(--border-secondary)'
@@ -136,14 +138,17 @@ export default function NewsletterForm({
                     <button
                         type="submit"
                         disabled={status === 'loading'}
-                        className="px-4 py-2 text-white text-sm font-medium rounded-lg hover-scale disabled:opacity-50"
+                        className="px-3 sm:px-4 py-2 text-white text-xs sm:text-sm font-medium rounded-lg hover-scale disabled:opacity-50 whitespace-nowrap"
                         style={{ background: 'var(--gradient-primary)' }}
                     >
                         {status === 'loading' ? '...' : 'Join'}
                     </button>
                 </form>
                 {message && (
-                    <p className={`text - xs mt - 2 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
+                    <p className={`text-xs mt-2 ${status === 'success' ? 'text-green-500' :
+                            status === 'already-subscribed' ? 'text-blue-500' :
+                                'text-red-500'
+                        }`}>
                         {message}
                     </p>
                 )}
@@ -153,26 +158,26 @@ export default function NewsletterForm({
 
     // Default variant (medium, flexible)
     return (
-        <div className={`glass - strong rounded - 2xl p - 6 ${ className } `}>
+        <div className={`glass-strong rounded-2xl p-4 sm:p-6 ${className}`}>
             <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{
                     background: 'var(--gradient-primary)'
                 }}>
-                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                 </div>
-                <div>
-                    <h4 className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-sm sm:text-base truncate" style={{ color: 'var(--text-primary)' }}>
                         Subscribe to Newsletter
                     </h4>
-                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-xs sm:text-sm truncate" style={{ color: 'var(--text-secondary)' }}>
                         Weekly tech insights
                     </p>
                 </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="flex gap-2">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
                 <input
                     type="email"
                     value={email}
@@ -180,7 +185,7 @@ export default function NewsletterForm({
                     placeholder="your@email.com"
                     required
                     disabled={status === 'loading'}
-                    className="flex-1 px-4 py-3 glass rounded-xl text-sm focus:outline-none"
+                    className="flex-1 px-3 sm:px-4 py-2 sm:py-3 glass rounded-xl text-xs sm:text-sm focus:outline-none"
                     style={{
                         color: 'var(--text-primary)',
                         border: '1px solid var(--border-secondary)'
@@ -189,7 +194,7 @@ export default function NewsletterForm({
                 <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="px-6 py-3 text-white text-sm font-semibold rounded-xl hover-lift disabled:opacity-50"
+                    className="px-4 sm:px-6 py-2 sm:py-3 text-white text-xs sm:text-sm font-semibold rounded-xl hover-lift disabled:opacity-50 whitespace-nowrap"
                     style={{ background: 'var(--gradient-primary)' }}
                 >
                     {status === 'loading' ? 'Joining...' : 'Subscribe'}
@@ -197,7 +202,10 @@ export default function NewsletterForm({
             </form>
 
             {message && (
-                <p className={`text - xs mt - 3 ${ status === 'success' ? 'text-green-500' : 'text-red-500' } `}>
+                <p className={`text-xs mt-3 ${status === 'success' ? 'text-green-500' :
+                        status === 'already-subscribed' ? 'text-blue-500' :
+                            'text-red-500'
+                    }`}>
                     {message}
                 </p>
             )}
