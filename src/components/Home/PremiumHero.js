@@ -1,5 +1,6 @@
 "use client";
 import { useScrollAnimation } from '../Hooks/useScrollAnimation';
+import Link from 'next/link';
 
 export default function PremiumHero() {
     const { ref, isVisible } = useScrollAnimation({ once: true, threshold: 0.1 });
@@ -62,14 +63,16 @@ export default function PremiumHero() {
 
                 {/* CTA Buttons - Responsive stack */}
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-12 sm:mb-16 px-4">
-                    <button className="w-full sm:w-auto group relative px-6 sm:px-8 py-3 sm:py-4 text-white font-semibold rounded-2xl overflow-hidden hover-lift" style={{
-                        background: 'var(--gradient-primary)'
-                    }}>
-                        <span className="relative z-10">Explore Articles</span>
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                            background: 'var(--gradient-tech)'
-                        }}></div>
-                    </button>
+                    <Link href="/categories/all">
+                        <button className="w-full sm:w-auto group relative px-6 sm:px-8 py-3 sm:py-4 text-white font-semibold rounded-2xl overflow-hidden hover-lift" style={{
+                            background: 'var(--gradient-primary)'
+                        }}>
+                            <span className="relative z-10">Explore Articles</span>
+                            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
+                                background: 'var(--gradient-tech)'
+                            }}></div>
+                        </button>
+                    </Link>
                 </div>
 
                 {/* Stats - Responsive grid */}
