@@ -15,7 +15,7 @@ export default function PremiumBlogCard({ blog, index = 0 }) {
                 style={{ transitionDelay: `${index * 100}ms` }}
             >
                 {/* Image Container */}
-                <div className="relative h-64 overflow-hidden bg-surface">
+                <div className="relative h-64 overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)' }}>
                     {blog.image?.src || blog.image ? (
                         <Image
                             src={blog.image?.src || blog.image}
@@ -32,13 +32,13 @@ export default function PremiumBlogCard({ blog, index = 0 }) {
 
                     {/* Category Badge */}
                     {blog.tags && blog.tags[0] && (
-                        <div className="absolute top-4 left-4 px-3 py-1 glass rounded-full text-xs font-semibold text-white backdrop-blur-md">
+                        <div className="absolute top-4 left-4 px-3 py-1 glass rounded-full text-xs font-semibold text-white">
                             {blog.tags[0]}
                         </div>
                     )}
 
                     {/* Reading Time */}
-                    <div className="absolute top-4 right-4 px-3 py-1 glass rounded-full text-xs font-medium text-white backdrop-blur-md flex items-center gap-1">
+                    <div className="absolute top-4 right-4 px-3 py-1 glass rounded-full text-xs font-medium text-white flex items-center gap-1">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -49,28 +49,36 @@ export default function PremiumBlogCard({ blog, index = 0 }) {
                 {/* Content */}
                 <div className="p-6">
                     {/* Title */}
-                    <h3 className="text-2xl font-bold text-text-primary mb-3 line-clamp-2 group-hover:gradient-text transition-all duration-300">
+                    <h3 className="text-2xl font-bold mb-3 line-clamp-2 group-hover:gradient-text transition-all duration-300" style={{
+                        color: 'var(--text-primary)'
+                    }}>
                         {blog.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-text-secondary line-clamp-3 mb-4 leading-relaxed">
+                    <p className="line-clamp-3 mb-4 leading-relaxed" style={{
+                        color: 'var(--text-secondary)'
+                    }}>
                         {blog.description || blog.excerpt}
                     </p>
 
                     {/* Meta Info */}
-                    <div className="flex items-center justify-between pt-4 border-t border-border-light">
+                    <div className="flex items-center justify-between pt-4" style={{
+                        borderTop: '1px solid var(--border-secondary)'
+                    }}>
                         <div className="flex items-center gap-3">
                             {/* Author Avatar */}
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
+                            <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold" style={{
+                                background: 'var(--gradient-primary)'
+                            }}>
                                 {blog.author?.charAt(0) || 'B'}
                             </div>
 
                             <div>
-                                <p className="text-sm font-medium text-text-primary">
+                                <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
                                     {blog.author || 'Beyond IT'}
                                 </p>
-                                <p className="text-xs text-text-tertiary">
+                                <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>
                                     {new Date(blog.publishedAt || blog.date).toLocaleDateString('en-US', {
                                         month: 'short',
                                         day: 'numeric',
@@ -81,17 +89,14 @@ export default function PremiumBlogCard({ blog, index = 0 }) {
                         </div>
 
                         {/* Arrow Icon */}
-                        <div className="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <div className="w-10 h-10 rounded-full glass flex items-center justify-center transition-all duration-300" style={{
+                            color: 'var(--text-secondary)'
+                        }}>
                             <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                             </svg>
                         </div>
                     </div>
-                </div>
-
-                {/* Hover Glow Effect */}
-                <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <div className="absolute inset-0 rounded-3xl shadow-2xl"></div>
                 </div>
             </article>
         </Link>
