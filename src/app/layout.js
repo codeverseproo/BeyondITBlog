@@ -80,11 +80,13 @@ export default function RootLayout({ children }) {
   }`}
         </Script>
 
-        <AdManager>
-          <Header />
-          {children}
-          <Footer />
-        </AdManager>
+        <AuthProvider>
+          <AdManager>
+            <Header />
+            {children}
+            <Footer />
+          </AdManager>
+        </AuthProvider>
 
         {/* Vercel Analytics & Speed Insights */}
         <Analytics />
