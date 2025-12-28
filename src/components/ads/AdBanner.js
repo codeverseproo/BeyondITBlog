@@ -1,62 +1,26 @@
 "use client";
-import { useEffect, useRef } from "react";
+import AdSlot from './AdSlot';
+import { ADSENSE_CONFIG } from '@/src/utils/ad-config';
 
-const AdBanner = () => {
-  const adRef = useRef(null);
+/**
+ * AdBanner Component - Wrapper for in-article ads
+ * Now uses the optimized AdSlot component
+ */
 
-  useEffect(() => {
-    try {
-      if (typeof window !== "undefined" && window.adsbygoogle && adRef.current) {
-        window.adsbygoogle.push({});
-      }
-    } catch (e) {
-      console.error("AdSense error:", e);
-    }
-  }, []);
-
+const AdBanner = ({ className = '', minHeight = 250 }) => {
   return (
-    <div
-      className="
-        my-5
-        p-4
-        border border-gray-200
-        rounded-md
-        text-center
-        bg-gray-50
-        shadow-sm
-      "
-    >
-      <p
-        className="
-          text-xs
-          text-gray-600
-          mb-2
-          uppercase
-          tracking-wide
-        "
-      >
-        Advertisement
-      </p>
-
-      {/* Google AdSense Script */}
-      <script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
-        crossOrigin="anonymous"
-      ></script>
-
-      {/* AdSense Container */}
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", textAlign: "center" }}
-        data-ad-layout="in-article"
-        data-ad-format="fluid"
-        data-ad-client="ca-pub-7639947557992763"
-        data-ad-slot="3037914578"
-        ref={adRef}
-      ></ins>
+    <div className={`my-8 ${className}`}>
+      <AdSlot
+        slotId={ADSENSE_CONFIG.slots.inArticle}
+        format="fluid"
+        layout="in-article"
+        responsive={true}
+        minHeight={minHeight}
+        className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50 shadow-sm"
+      />
     </div>
   );
 };
 
 export default AdBanner;
+
