@@ -1,5 +1,6 @@
 "use client";
 import { useScrollAnimation } from '../Hooks/useScrollAnimation';
+import NewsletterForm from '../Newsletter/NewsletterForm';
 
 export default function PremiumHero() {
     const { ref, isVisible } = useScrollAnimation({ once: true, threshold: 0.1 });
@@ -61,7 +62,7 @@ export default function PremiumHero() {
                 </p>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
                     <button className="group relative px-8 py-4 text-white font-semibold rounded-2xl overflow-hidden hover-lift" style={{
                         background: 'var(--gradient-primary)'
                     }}>
@@ -71,11 +72,8 @@ export default function PremiumHero() {
                         }}></div>
                     </button>
 
-                    <button className="px-8 py-4 rounded-2xl font-semibold hover-scale glass-strong" style={{
-                        color: 'var(--text-primary)'
-                    }}>
-                        Subscribe Now
-                    </button>
+                    {/* Quick Newsletter Signup */}
+                    <NewsletterForm variant="default" source="hero-cta" className="max-w-md" />
                 </div>
 
                 {/* Stats */}

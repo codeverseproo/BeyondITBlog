@@ -2,6 +2,7 @@ import { blogs } from "@/.velite/generated";
 import { sortBlogs } from "@/src/utils";
 import PremiumHero from "../components/Home/PremiumHero";
 import PremiumBlogCard from "../components/Blog/PremiumBlogCard";
+import NewsletterForm from "../components/Newsletter/NewsletterForm";
 
 export default function Home() {
   const sortedBlogs = sortBlogs(blogs);
@@ -47,52 +48,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Newsletter Section */}
+      {/* Newsletter Section - Using Universal Component */}
       <section className="relative py-24 px-6 overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-        {/* Background Elements */}
         <div className="absolute inset-0 animated-gradient opacity-10"></div>
-
-        <div className="relative max-w-4xl mx-auto">
-          <div className="glass-strong rounded-3xl p-12 text-center">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center" style={{
-              background: 'var(--gradient-primary)'
-            }}>
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </div>
-
-            <h3 className="text-4xl font-bold mb-4">
-              <span className="gradient-text">Stay Updated</span>
-            </h3>
-            <p className="text-xl mb-8 max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              Get the latest tech insights and tutorials delivered straight to your inbox
-            </p>
-
-            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 glass-strong rounded-2xl focus:outline-none transition-all"
-                style={{
-                  color: 'var(--text-primary)',
-                  border: '1px solid var(--border-secondary)'
-                }}
-              />
-              <button
-                type="submit"
-                className="px-8 py-4 text-white font-semibold rounded-2xl hover-lift"
-                style={{ background: 'var(--gradient-primary)' }}
-              >
-                Subscribe
-              </button>
-            </form>
-
-            <p className="text-sm mt-4" style={{ color: 'var(--text-tertiary)' }}>
-              No spam, unsubscribe anytime. We respect your privacy.
-            </p>
-          </div>
-        </div>
+        <NewsletterForm variant="hero" source="homepage" />
       </section>
     </main>
   )
