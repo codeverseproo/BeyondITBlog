@@ -3,6 +3,7 @@ import { sortBlogs } from "@/src/utils";
 import PremiumHero from "../components/Home/PremiumHero";
 import PremiumBlogCard from "../components/Blog/PremiumBlogCard";
 import NewsletterForm from "../components/Newsletter/NewsletterForm";
+import Link from 'next/link';
 
 export default function Home() {
   const sortedBlogs = sortBlogs(blogs);
@@ -34,16 +35,18 @@ export default function Home() {
             ))}
           </div>
 
-          {/* View All Button */}
+          {/* View All Button - Fixed with Link */}
           <div className="text-center mt-16">
-            <button className="px-8 py-4 glass-strong rounded-2xl font-semibold hover-lift inline-flex items-center gap-2" style={{
-              color: 'var(--text-primary)'
-            }}>
-              View All Articles
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </button>
+            <Link href="/blogs">
+              <button className="px-8 py-4 glass-strong rounded-2xl font-semibold hover-lift inline-flex items-center gap-2" style={{
+                color: 'var(--text-primary)'
+              }}>
+                View All Articles
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </Link>
           </div>
         </div>
       </section>
