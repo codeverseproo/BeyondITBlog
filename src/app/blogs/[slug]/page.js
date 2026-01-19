@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
   const blog = blogs.find((blog) => blog.slug === slug);
   if (!blog) return;
 
@@ -108,7 +108,7 @@ function TableOfContentsItem({ item, level = 2 }) {
 
 
 export default async function BlogPage({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
   const blog = blogs.find((blog) => blog.slug === slug);
 
   if (!blog) notFound();
@@ -162,6 +162,7 @@ export default async function BlogPage({ params }) {
             height={blog.image.height}
             className="aspect-square w-full h-full object-cover object-center brightness-75"
             priority
+            fetchPriority="high"
             sizes="100vw"
           />
 
@@ -188,7 +189,7 @@ export default async function BlogPage({ params }) {
           </div>
         </div>
 
-        <BlogDetails blog={blog} slug={params.slug} />
+        <BlogDetails blog={blog} slug={slug} />
 
         <div className="grid grid-cols-12 gap-y-8 lg:gap-8 sxl:gap-16 mt-8 px-5 md:px-10">
           <div className="col-span-12 lg:col-span-4">

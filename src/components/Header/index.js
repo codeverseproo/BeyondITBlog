@@ -54,15 +54,14 @@ const Header = () => {
       <meta name="robots" content="max-image-preview:large" />
       <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
       <Script
-        async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
         crossOrigin="anonymous"
+        strategy="lazyOnload"
       />
       {/* Google Publisher Script */}
       <Script
         src="https://news.google.com/swg/js/v1/swg-basic.js"
-        strategy="beforeInteractive"
-        async
+        strategy="lazyOnload"
       />
       <Script id="swg-init" strategy="afterInteractive">{`
         (self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => {
