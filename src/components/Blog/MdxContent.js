@@ -5,15 +5,20 @@ import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust pat
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 
 const sharedComponents = {
-   Image: (props) => (
+  Image: (props) => (
     <div className="flex justify-center">
       <Image {...props} />
     </div>
   ),
-  AdBanner:AdBanner,
+  img: (props) => (
+    <div className="flex justify-center my-6">
+      <img {...props} className="rounded-lg shadow-md max-w-full h-auto" />
+    </div>
+  ),
+  AdBanner: AdBanner,
   SubscriptionComponent: SubscriptionComponent,
-  ChapterNavigation:ChapterNavigation
-  
+  ChapterNavigation: ChapterNavigation
+
 }
 
 const useMDXComponent = (code) => {
@@ -21,7 +26,7 @@ const useMDXComponent = (code) => {
   return fn({ ...runtime }).default
 }
 
- const MDXContent = ({ code, components, ...props }) => {
+const MDXContent = ({ code, components, ...props }) => {
   const Component = useMDXComponent(code)
   return <Component components={{ ...sharedComponents, ...components }} {...props} />
 }
