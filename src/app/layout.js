@@ -65,6 +65,17 @@ export default function RootLayout({ children }) {
         )}
       >
         <PreconnectLinks />
+        {/* Google Publisher Tag (GPT) for Ad.Plus */}
+        <Script
+          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+          strategy="beforeInteractive"
+          id="gpt-script"
+        />
+        <Script id="gpt-init" strategy="beforeInteractive">
+          {`
+            window.googletag = window.googletag || { cmd: [] };
+          `}
+        </Script>
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark')
