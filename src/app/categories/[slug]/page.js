@@ -16,14 +16,15 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
+  const { slug: slugParam } = await params;
   return {
-    title: `${params.slug.replaceAll("-", " ")} Blogs`,
-    description: `Explore blogs about ${params.slug}`,
+    title: `${slugParam.replaceAll("-", " ")} Blogs`,
+    description: `Explore blogs about ${slugParam}`,
   };
 }
 
-export default function CategoryPage({ params }) {
-  const currentSlug = params.slug;
+export default async function CategoryPage({ params }) {
+  const { slug: currentSlug } = await params;
 
   const allCategories = ["all"];
   allBlogs.forEach((blog) => {
