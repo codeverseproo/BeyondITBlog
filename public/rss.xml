@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sun, 27 Jul 2025 07:37:41 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 19 Jan 2026 18:45:39 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -13,7 +13,7 @@
             <url>https://beyondit.blog/social-banner.png</url>
             <link>https://beyondit.blog</link>
         </image>
-        <copyright>All rights reserved 2025, BeyondIT</copyright>
+        <copyright>All rights reserved 2026, BeyondIT</copyright>
         <item>
             <title><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
             <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
@@ -29,14 +29,6 @@
             <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
             <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
             <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[Your To-Do List Feels Empty? Add This One Tiny Thing]]></title>
-            <link>https://beyondit.blog/blogs/Your-To-Do-List-Feels-Empty-Add-This-One-Tiny-Thing</link>
-            <guid>https://beyondit.blog/blogs/Your-To-Do-List-Feels-Empty-Add-This-One-Tiny-Thing</guid>
-            <pubDate>Thu, 15 May 2025 13:30:00 GMT</pubDate>
-            <description><![CDATA[Feeling busy but empty? Discover 'Efficient Meaninglessness' & how adding small, purposeful micro-habits can bring meaning & unforced flow to your work. Beyond IT.]]></description>
-            <content:encoded><![CDATA[Feeling busy but empty? Discover 'Efficient Meaninglessness' & how adding small, purposeful micro-habits can bring meaning & unforced flow to your work. Beyond IT.]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
@@ -109,14 +101,6 @@
             <pubDate>Sat, 24 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></description>
             <content:encoded><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[ADHD Hyperfocus Code: Unlock Your ADHD Brain's Secret Productivity Superpower]]></title>
-            <link>https://beyondit.blog/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower</link>
-            <guid>https://beyondit.blog/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower</guid>
-            <pubDate>Sun, 25 May 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></description>
-            <content:encoded><![CDATA[Unlock your ADHD brain's hidden power: hyperfocus. Discover how this unique ability fuels unprecedented productivity & creative genius. Stop fighting, start thriving.]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
@@ -215,6 +199,30 @@
             <content:encoded><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content:encoded>
         </item>
         <item>
+            <title><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
+            <link>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</link>
+            <guid>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</guid>
+            <pubDate>Sun, 27 Jul 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></description>
+            <content:encoded><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</link>
+            <guid>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</guid>
+            <pubDate>Mon, 11 Aug 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></description>
+            <content:encoded><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
+            <link>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</link>
+            <guid>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</guid>
+            <pubDate>Tue, 12 Aug 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></description>
+            <content:encoded><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
             <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
             <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
@@ -223,12 +231,52 @@
             <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
         </item>
         <item>
+            <title><![CDATA[Your CDN Won't Save Web Vitals - The No-Nonsense Guide to Fixing Web Vitals]]></title>
+            <link>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</link>
+            <guid>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</guid>
+            <pubDate>Mon, 19 Jan 2026 16:22:00 GMT</pubDate>
+            <description><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></description>
+            <content:encoded><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>
+            <link>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</link>
+            <guid>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</guid>
+            <pubDate>Fri, 10 Sep 2021 07:30:00 GMT</pubDate>
+            <description><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></description>
+            <content:encoded><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
+            <link>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</link>
+            <guid>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</guid>
+            <pubDate>Fri, 10 Sep 2021 05:30:00 GMT</pubDate>
+            <description><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></description>
+            <content:encoded><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
             <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
             <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
             <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
             <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
             <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
+            <link>https://beyondit.blog/blogs/estate-planning-strategies-2025</link>
+            <guid>https://beyondit.blog/blogs/estate-planning-strategies-2025</guid>
+            <pubDate>Fri, 10 Sep 2021 06:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></description>
+            <content:encoded><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[E-Commerce Wealth in 2025 – Building a Tax-Efficient Online Business Empire]]></title>
+            <link>https://beyondit.blog/blogs/ecommerce-wealth-blueprint-2025</link>
+            <guid>https://beyondit.blog/blogs/ecommerce-wealth-blueprint-2025</guid>
+            <pubDate>Fri, 10 Sep 2021 06:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></description>
+            <content:encoded><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></content:encoded>
         </item>
     </channel>
 </rss>
