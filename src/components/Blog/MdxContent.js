@@ -1,8 +1,7 @@
 import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
-import AdBanner from '../../components/ads/AdBanner'
 import AdSlot from '../../components/ads/adplus/AdSlot'
-import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
+import SubscriptionComponent from '../Home/SubscriptionComponent';
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 import CurrentTaxSavingsCalculator from '../algoviz/finance/CurrentTaxSavingsCalculator';
 import TaxBracketAnalysisTool from '../algoviz/finance/TaxBracketAnalysisTool';
@@ -15,11 +14,10 @@ const sharedComponents = {
     </div>
   ),
   img: (props) => (
-    <div className="flex justify-center my-6">
+    <span className="flex justify-center my-6" style={{ display: 'flex' }}>
       <img {...props} className="rounded-lg shadow-md max-w-full h-auto" />
-    </div>
+    </span>
   ),
-  AdBanner: AdBanner,
   AdSlot: AdSlot,
   SubscriptionComponent: SubscriptionComponent,
   ChapterNavigation: ChapterNavigation,

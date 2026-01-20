@@ -1,17 +1,18 @@
 "use client"
 import React from 'react'
 import MDXContent from './MdxContent'
-import SubscriptionComponent from '../Home/SubscriptionComponent'; // Adjust path if needed
+import SubscriptionComponent from '../Home/SubscriptionComponent';
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
+import AdInjector from './AdInjector';
 
 
 const mdxComponents = {
   // Add any custom components here
-    SubscriptionComponent: SubscriptionComponent,
-    ChapterNavigation:ChapterNavigation
+  SubscriptionComponent: SubscriptionComponent,
+  ChapterNavigation: ChapterNavigation
 }
 
-const RenderMdx = ({blog}) => {
+const RenderMdx = ({ blog }) => {
   return (
     <div className='col-span-12  lg:col-span-8 font-in prose sm:prose-base md:prose-lg max-w-max
     prose-blockquote:bg-accent/20 
@@ -33,9 +34,11 @@ const RenderMdx = ({blog}) => {
     dark:prose-li:marker:text-accentDark
 
     first-letter:text-3xl
-    sm:first-letter:text-5xl'> 
+    sm:first-letter:text-5xl'>
 
-        <MDXContent code={blog.body} components={mdxComponents}/>
+      <AdInjector>
+        <MDXContent code={blog.body} components={mdxComponents} />
+      </AdInjector>
 
     </div>
   )
