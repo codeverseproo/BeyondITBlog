@@ -68,63 +68,68 @@ export default function RootLayout({ children }) {
 
         {/* Google Publisher Tag (GPT) - Load before interactive */}
         <Script
-          id="gpt-script"
-          strategy="beforeInteractive"
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+          strategy="beforeInteractive"
           crossOrigin="anonymous"
         />
 
         {/* Ad.Plus Interstitial */}
-        <Script id="adplus-interstitial" strategy="afterInteractive">
-          {`
-            window.googletag = window.googletag || {cmd: []};
-            googletag.cmd.push(function() {
-              var interstitialSlot = googletag.defineOutOfPageSlot(
-                '/21849154601,22883051288/Ad.Plus-Interstitial',
-                googletag.enums.OutOfPageFormat.INTERSTITIAL
-              );
-              if (interstitialSlot) {
-                interstitialSlot.addService(googletag.pubads());
-              }
-              if (!window.gptServicesEnabled) {
+        {/* Your interstitial setup */}
+        <Script
+          id="gpt-interstitial"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.googletag = window.googletag || { cmd: [] };
+              googletag.cmd.push(function() {
+                var interstitialSlot = googletag.defineOutOfPageSlot(
+                  '/21849154601,22883051288/Ad.Plus-Interstitial',
+                  googletag.enums.OutOfPageFormat.INTERSTITIAL
+                );
+
+                if (interstitialSlot) {
+                  interstitialSlot.addService(googletag.pubads());
+                }
+
                 googletag.pubads().enableSingleRequest();
-                googletag.pubads().collapseEmptyDivs();
                 googletag.enableServices();
-                window.gptServicesEnabled = true;
-              }
-              if (interstitialSlot) googletag.display(interstitialSlot);
-            });
-          `}
-        </Script>
+                googletag.display(interstitialSlot);
+              });
+            `,
+          }}
+        />
 
         {/* Ad.Plus Premium Sticky Anchor (Bottom) with 30s refresh */}
-        <Script id="adplus-anchor" strategy="afterInteractive">
-          {`
-            window.googletag = window.googletag || {cmd: []};
-            var anchorSlot;
-            googletag.cmd.push(function() {
-              anchorSlot = googletag.defineOutOfPageSlot(
-                '/21849154601,22883051288/Ad.Plus-Anchor',
-                googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
-              );
-              if (anchorSlot) {
+        {/* Anchor Ad setup */}
+        <Script
+          id="gpt-anchor"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.googletag = window.googletag || { cmd: [] };
+              var anchorSlot;
+
+              googletag.cmd.push(function () {
+                anchorSlot = googletag.defineOutOfPageSlot(
+                  '/21849154601,22883051288/Ad.Plus-Anchor',
+                  googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+                );
+
                 anchorSlot.addService(googletag.pubads());
-              }
-              if (!window.gptServicesEnabled) {
                 googletag.pubads().enableSingleRequest();
-                googletag.pubads().collapseEmptyDivs();
                 googletag.enableServices();
-                window.gptServicesEnabled = true;
-              }
-              if (anchorSlot) googletag.display(anchorSlot);
-            });
-            setInterval(function() {
-              if (anchorSlot && window.googletag && window.googletag.pubads) {
-                googletag.pubads().refresh([anchorSlot]);
-              }
-            }, 30000);
-          `}
-        </Script>
+                googletag.display(anchorSlot);
+              });
+
+              // Safe refresh every 30 seconds
+              setInterval(function () {
+                if (anchorSlot && googletag.pubads) {
+                  googletag.pubads().refresh([anchorSlot]);
+                }
+              }, 30000);
+            `,
+          }}
+        />
 
         {/* Ad.Plus Sticky Side Rails (Desktop) with 30s refresh */}
         <Script id="adplus-side-rails" strategy="afterInteractive">
