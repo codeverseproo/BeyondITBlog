@@ -66,14 +66,14 @@ export default function RootLayout({ children }) {
       >
         <PreconnectLinks />
 
-        {/* Google Publisher Tag (GPT) - Load before interactive */}
+        {/* Google Publisher Tag (GPT) - Load ONCE */}
         <Script
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           strategy="beforeInteractive"
           crossOrigin="anonymous"
         />
 
-        {/* GPT Initialization - All Ad Slots */}
+        {/* GPT Initialization - All Out-of-Page Ads */}
         <Script
           id="gpt-init"
           strategy="afterInteractive"
@@ -82,54 +82,48 @@ export default function RootLayout({ children }) {
               window.googletag = window.googletag || { cmd: [] };
               
               googletag.cmd.push(function() {
-                // Define all ad slots
+                // Interstitial (best performing)
                 var interstitialSlot = googletag.defineOutOfPageSlot(
                   '/21849154601,22883051288/Ad.Plus-Interstitial',
                   googletag.enums.OutOfPageFormat.INTERSTITIAL
                 );
+                if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
                 
+                // Premium Anchor (best performing)
                 var anchorSlot = googletag.defineOutOfPageSlot(
                   '/21849154601,22883051288/Ad.Plus-Anchor',
                   googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
                 );
+                if (anchorSlot) anchorSlot.addService(googletag.pubads());
                 
-                var leftSideRailSlot = googletag.defineOutOfPageSlot(
+                // Side Rails (desktop)
+                var leftRail = googletag.defineOutOfPageSlot(
                   '/21849154601,22883051288/Ad.Plus-Side-Anchor',
                   googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL
                 );
+                if (leftRail) leftRail.addService(googletag.pubads());
                 
-                var rightSideRailSlot = googletag.defineOutOfPageSlot(
+                var rightRail = googletag.defineOutOfPageSlot(
                   '/21849154601,22883051288/Ad.Plus-Side-Anchor',
                   googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL
                 );
-                
-                // Add all slots to pubads service
-                if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
-                if (anchorSlot) anchorSlot.addService(googletag.pubads());
-                if (leftSideRailSlot) leftSideRailSlot.addService(googletag.pubads());
-                if (rightSideRailSlot) rightSideRailSlot.addService(googletag.pubads());
+                if (rightRail) rightRail.addService(googletag.pubads());
                 
                 // Enable services ONCE
                 googletag.pubads().enableSingleRequest();
                 googletag.pubads().collapseEmptyDivs();
                 googletag.enableServices();
                 
-                // Display all slots
+                // Display all
                 if (interstitialSlot) googletag.display(interstitialSlot);
                 if (anchorSlot) googletag.display(anchorSlot);
-                if (leftSideRailSlot) googletag.display(leftSideRailSlot);
-                if (rightSideRailSlot) googletag.display(rightSideRailSlot);
+                if (leftRail) googletag.display(leftRail);
+                if (rightRail) googletag.display(rightRail);
                 
-                // Set up refresh for anchor and side rails
+                // Refresh anchor and rails every 30s
                 setInterval(function() {
-                  var slotsToRefresh = [];
-                  if (anchorSlot) slotsToRefresh.push(anchorSlot);
-                  if (leftSideRailSlot) slotsToRefresh.push(leftSideRailSlot);
-                  if (rightSideRailSlot) slotsToRefresh.push(rightSideRailSlot);
-                  
-                  if (slotsToRefresh.length > 0 && googletag.pubads) {
-                    googletag.pubads().refresh(slotsToRefresh);
-                  }
+                  var slots = [anchorSlot, leftRail, rightRail].filter(Boolean);
+                  if (slots.length > 0) googletag.pubads().refresh(slots);
                 }, 30000);
               });
             `,
