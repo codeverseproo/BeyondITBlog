@@ -78,12 +78,21 @@ const AdSlot = ({ baseLabel = "inarticle", slotNumber = 1, isAboveFold = false }
           .build();
         sizes = [[970, 250], [336, 280], [300, 250], [320, 50]];
       } else if (baseLabel === "inarticle") {
-        // Strategy: 336x280 is a good standard for in-article
-        adUnitPath = `/21849154601,22883051288/Ad.Plus-336x280`;
+        // Strategy: Maximize revenue by sizing up
+        // Desktop (> 1024): 970x250, 970x90, 728x90, 336x280
+        // Tablet (> 768): 728x90, 336x280, 300x250
+        // Mobile: 300x250, 336x280, 320x100
+
+        // Use a generic premium responsive unit path that supports mapping
+        adUnitPath = `/21849154601,22883051288/Ad.Plus-ResponsivePremium`;
+
         mapping = window.googletag.sizeMapping()
-          .addSize([0, 0], [[336, 280], [300, 250]])
+          .addSize([1024, 0], [[970, 250], [970, 90], [728, 90], [336, 280]])
+          .addSize([768, 0], [[728, 90], [336, 280], [300, 250]])
+          .addSize([0, 0], [[300, 250], [336, 280], [320, 100], [320, 50]])
           .build();
-        sizes = [[336, 280], [300, 250]];
+
+        sizes = [[300, 250], [336, 280], [728, 90], [970, 90], [970, 250]];
       } else {
         // Direct mapping for specific sizes requested by user
         // e.g. baseLabel="300x250"

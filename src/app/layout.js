@@ -84,8 +84,6 @@ export default function RootLayout({ children }) {
               if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
 
               // Premium Sticky Anchor (Bottom - Default)
-              // Logic: Show "Ad.Plus-Anchor" (Bottom) by default.
-              // Note: User provided multiple anchor tags. We'll implement the "Ad.Plus-Anchor" which is likely the main premium one.
               var anchorSlot = googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Anchor', googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
               if (anchorSlot) anchorSlot.addService(googletag.pubads());
 
@@ -101,20 +99,19 @@ export default function RootLayout({ children }) {
               googletag.enableServices();
               window.gptServicesEnabled = true;
 
-              // Display Global Units
-              if (interstitialSlot) googletag.display(interstitialSlot);
-              if (anchorSlot) googletag.display(anchorSlot);
-              if (LeftSideRailSlot) googletag.display(LeftSideRailSlot);
-              if (RightSideRailSlot) googletag.display(RightSideRailSlot);
+              // Note: Out-of-page slots (Interstitial/Anchor) are automatically displayed by GPT
+              // when defined and services are enabled. We do NOT call display() for them.
             });
 
             // Refresh Anchors & Rails every 30s
             setInterval(function(){
-              var slotsToRefresh = window.googletag.pubads().getSlots().filter(s => 
-                s.getAdUnitPath().includes('Anchor') || s.getAdUnitPath().includes('Rail')
-              );
-              if (slotsToRefresh.length > 0) {
-                 googletag.pubads().refresh(slotsToRefresh);
+              if (window.googletag && window.googletag.pubads) {
+                var slotsToRefresh = window.googletag.pubads().getSlots().filter(s => 
+                  s.getAdUnitPath().includes('Anchor') || s.getAdUnitPath().includes('Rail')
+                );
+                if (slotsToRefresh.length > 0) {
+                   googletag.pubads().refresh(slotsToRefresh);
+                }
               }
             }, 30000);
           `}
