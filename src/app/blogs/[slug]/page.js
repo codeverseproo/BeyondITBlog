@@ -6,6 +6,7 @@ import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import AdDisplay from "@/src/components/ads/AdDisplay";
 
 
 export async function generateStaticParams() {
@@ -151,6 +152,11 @@ export default async function BlogPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
+        {/* Banner Ad Above Featured Image */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+          <AdDisplay type="banner-top" isAboveFold={true} />
+        </div>
+
         <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
           <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/70 dark:bg-dark/50 z-10" />
           <Image

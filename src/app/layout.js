@@ -65,52 +65,104 @@ export default function RootLayout({ children }) {
         )}
       >
         <PreconnectLinks />
-        {/* Google Publisher Tag (GPT) */}
+
+        {/* Google Publisher Tag (GPT) - Load before interactive */}
         <Script
-          id="gpt-init"
+          id="gpt-script"
           strategy="beforeInteractive"
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           crossOrigin="anonymous"
         />
 
-        {/* Ad.Plus Global Units (Interstitial, Anchors, Side Rails) */}
-        <Script id="adplus-global-units" strategy="afterInteractive">
+        {/* Ad.Plus Interstitial */}
+        <Script id="adplus-interstitial" strategy="afterInteractive">
           {`
             window.googletag = window.googletag || {cmd: []};
-            
             googletag.cmd.push(function() {
-              // Interstitial
-              var interstitialSlot = googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', googletag.enums.OutOfPageFormat.INTERSTITIAL);
-              if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
-
-              // Premium Sticky Anchor (Bottom - Default)
-              var anchorSlot = googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Anchor', googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
-              if (anchorSlot) anchorSlot.addService(googletag.pubads());
-
-              // Sticky Side Rails (Desktop)
-              var LeftSideRailSlot = googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL);
-              if (LeftSideRailSlot) LeftSideRailSlot.addService(googletag.pubads());
-              
-              var RightSideRailSlot = googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL);
-              if (RightSideRailSlot) RightSideRailSlot.addService(googletag.pubads());
-
-              googletag.pubads().enableSingleRequest();
-              googletag.pubads().collapseEmptyDivs();
-              googletag.enableServices();
-              window.gptServicesEnabled = true;
-
-              // Note: Out-of-page slots (Interstitial/Anchor) are automatically displayed by GPT
-              // when defined and services are enabled. We do NOT call display() for them.
+              var interstitialSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Interstitial',
+                googletag.enums.OutOfPageFormat.INTERSTITIAL
+              );
+              if (interstitialSlot) {
+                interstitialSlot.addService(googletag.pubads());
+              }
+              if (!window.gptServicesEnabled) {
+                googletag.pubads().enableSingleRequest();
+                googletag.pubads().collapseEmptyDivs();
+                googletag.enableServices();
+                window.gptServicesEnabled = true;
+              }
+              if (interstitialSlot) googletag.display(interstitialSlot);
             });
+          `}
+        </Script>
 
-            // Refresh Anchors & Rails every 30s
-            setInterval(function(){
+        {/* Ad.Plus Premium Sticky Anchor (Bottom) with 30s refresh */}
+        <Script id="adplus-anchor" strategy="afterInteractive">
+          {`
+            window.googletag = window.googletag || {cmd: []};
+            var anchorSlot;
+            googletag.cmd.push(function() {
+              anchorSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Anchor',
+                googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+              );
+              if (anchorSlot) {
+                anchorSlot.addService(googletag.pubads());
+              }
+              if (!window.gptServicesEnabled) {
+                googletag.pubads().enableSingleRequest();
+                googletag.pubads().collapseEmptyDivs();
+                googletag.enableServices();
+                window.gptServicesEnabled = true;
+              }
+              if (anchorSlot) googletag.display(anchorSlot);
+            });
+            setInterval(function() {
+              if (anchorSlot && window.googletag && window.googletag.pubads) {
+                googletag.pubads().refresh([anchorSlot]);
+              }
+            }, 30000);
+          `}
+        </Script>
+
+        {/* Ad.Plus Sticky Side Rails (Desktop) with 30s refresh */}
+        <Script id="adplus-side-rails" strategy="afterInteractive">
+          {`
+            window.googletag = window.googletag || {cmd: []};
+            var LeftSideRailSlot, RightSideRailSlot;
+            googletag.cmd.push(function() {
+              LeftSideRailSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Side-Anchor',
+                googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL
+              );
+              if (LeftSideRailSlot) {
+                LeftSideRailSlot.addService(googletag.pubads());
+              }
+              
+              RightSideRailSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Side-Anchor',
+                googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL
+              );
+              if (RightSideRailSlot) {
+                RightSideRailSlot.addService(googletag.pubads());
+              }
+              
+              if (!window.gptServicesEnabled) {
+                googletag.pubads().enableSingleRequest();
+                googletag.pubads().collapseEmptyDivs();
+                googletag.enableServices();
+                window.gptServicesEnabled = true;
+              }
+              
+              if (LeftSideRailSlot) googletag.display(LeftSideRailSlot);
+              if (RightSideRailSlot) googletag.display(RightSideRailSlot);
+            });
+            setInterval(function() {
               if (window.googletag && window.googletag.pubads) {
-                var slotsToRefresh = window.googletag.pubads().getSlots().filter(s => 
-                  s.getAdUnitPath().includes('Anchor') || s.getAdUnitPath().includes('Rail')
-                );
-                if (slotsToRefresh.length > 0) {
-                   googletag.pubads().refresh(slotsToRefresh);
+                var railSlots = [LeftSideRailSlot, RightSideRailSlot].filter(Boolean);
+                if (railSlots.length > 0) {
+                  googletag.pubads().refresh(railSlots);
                 }
               }
             }, 30000);
@@ -122,17 +174,18 @@ export default function RootLayout({ children }) {
           src="https://cdn.ad.plus/player/adplus.js"
           strategy="lazyOnload"
         />
-        <Script id="adplus-video-init" strategy="lazyOnload">
+        <Script id="adplus-video" strategy="lazyOnload">
           {`
-            (function(){
-              var s = document.currentScript || document.scripts[document.scripts.length - 1]; // Fallback if currentScript null
-              // Find a safe insertion point if s is null or not in DOM
-              if (!s || !s.parentNode) {
-                 // Creating a dummy script element as anchor if needed, but 's' should work in inline script
-              }
-              (window.playerPro=window.playerPro||[]).push({
-                id:"z2I717k6zq5b",
-                appParams:{"C_NETWORK_CODE":"22883051288", "C_WEBSITE":"beyondit.blog"}
+            (function() {
+              var s = document.querySelector('script[data-playerPro="current"]') || document.currentScript;
+              if (s) s.removeAttribute && s.removeAttribute("data-playerPro");
+              (window.playerPro = window.playerPro || []).push({
+                id: "z2I717k6zq5b",
+                after: s,
+                appParams: {
+                  "C_NETWORK_CODE": "22883051288",
+                  "C_WEBSITE": "beyondit.blog"
+                }
               });
             })();
           `}
