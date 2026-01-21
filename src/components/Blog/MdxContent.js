@@ -1,7 +1,7 @@
 import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
 import AdSlot from '../../components/ads/adplus/AdSlot'
-import SubscriptionComponent from '../Home/SubscriptionComponent';
+
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 import CurrentTaxSavingsCalculator from '../algoviz/finance/CurrentTaxSavingsCalculator';
 import TaxBracketAnalysisTool from '../algoviz/finance/TaxBracketAnalysisTool';
@@ -19,7 +19,7 @@ const sharedComponents = {
     </span>
   ),
   AdSlot: AdSlot,
-  SubscriptionComponent: SubscriptionComponent,
+
   ChapterNavigation: ChapterNavigation,
   CurrentTaxSavingsCalculator: CurrentTaxSavingsCalculator,
   TaxBracketAnalysisTool: TaxBracketAnalysisTool,
