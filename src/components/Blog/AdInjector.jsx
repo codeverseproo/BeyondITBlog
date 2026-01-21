@@ -28,8 +28,8 @@ export default function AdInjector({ children }) {
             injectionPoints.push(paragraphs[i]);
         }
 
-        // Inject ads at calculated points
-        injectionPoints.forEach((paragraph, index) => {
+        // Inject ads at calculated points (max 5 ads)
+        injectionPoints.slice(0, 5).forEach((paragraph, index) => {
             // Check if ad already injected
             if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
                 return;
