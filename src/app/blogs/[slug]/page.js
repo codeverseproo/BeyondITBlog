@@ -152,19 +152,7 @@ export default async function BlogPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
-        {/* Banner Ad Above Featured Image - Responsive */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-          {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
-          <div className="hidden lg:block">
-            <DisplayAd size="970x250" index={1} />
-          </div>
-          <div className="hidden md:block lg:hidden">
-            <DisplayAd size="728x90" index={1} />
-          </div>
-          <div className="block md:hidden">
-            <DisplayAd size="320x100" index={1} />
-          </div>
-        </div>
+
 
         <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
           <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/70 dark:bg-dark/50 z-10" />
@@ -180,6 +168,19 @@ export default async function BlogPage({ params }) {
             fetchPriority="high"
             sizes="100vw"
           />
+          {/* Banner Ad Above Featured Image - Responsive */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
+            <div className="hidden lg:block">
+              <DisplayAd size="970x250" index={1} />
+            </div>
+            <div className="hidden md:block lg:hidden">
+              <DisplayAd size="728x90" index={1} />
+            </div>
+            <div className="block md:hidden">
+              <DisplayAd size="320x100" index={1} />
+            </div>
+          </div>
 
           <div className="w-full z-20 flex flex-col items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4">
             <Tag
