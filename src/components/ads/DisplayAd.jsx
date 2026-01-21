@@ -22,9 +22,11 @@ export default function DisplayAd({
     useEffect(() => {
         if (typeof window === "undefined" || !window.googletag) return;
 
+        let slot;
+
         googletag.cmd.push(function () {
             // Define slot
-            const slot = googletag
+            slot = googletag
                 .defineSlot(
                     `/21849154601,22883051288/Ad.Plus-${size}`,
                     [width, height],
@@ -44,7 +46,19 @@ export default function DisplayAd({
 
             // Services already enabled in layout.js, just display
             googletag.display(adId);
+
+            // Critical for SPA: Force refresh to fetch new ad
+            googletag.pubads().refresh([slot]);
         });
+
+        // Cleanup on unmount (SPA Navigation)
+        return () => {
+            googletag.cmd.push(function () {
+                if (slot) {
+                    googletag.destroySlots([slot]);
+                }
+            });
+        };
     }, [adId, size, width, height]);
 
     // Don't render container if ad is empty
