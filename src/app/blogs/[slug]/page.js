@@ -169,18 +169,7 @@ export default async function BlogPage({ params }) {
             sizes="100vw"
           />
           {/* Banner Ad Above Featured Image - Responsive */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 my-8 relative z-10">
-            {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
-            <div className="hidden lg:block">
-              <DisplayAd size="970x250" index={1} />
-            </div>
-            <div className="hidden md:block lg:hidden">
-              <DisplayAd size="728x90" index={1} />
-            </div>
-            <div className="block md:hidden">
-              <DisplayAd size="320x100" index={1} />
-            </div>
-          </div>
+
 
           <div className="w-full z-20 flex flex-col items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4">
             <Tag
@@ -202,6 +191,18 @@ export default async function BlogPage({ params }) {
               transition: "opacity 1s ease",
               opacity: 1,
             }}>{blog.title}</h1>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 my-8 relative z-10">
+          {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
+          <div className="hidden lg:block">
+            <DisplayAd size="970x250" index={1} />
+          </div>
+          <div className="hidden md:block lg:hidden">
+            <DisplayAd size="728x90" index={1} />
+          </div>
+          <div className="block md:hidden">
+            <DisplayAd size="320x100" index={1} />
           </div>
         </div>
 
