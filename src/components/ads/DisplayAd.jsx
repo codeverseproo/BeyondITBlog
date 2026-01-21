@@ -13,6 +13,7 @@ export default function DisplayAd({
     index = 1,
     className = ""
 }) {
+    const [width, height] = size.split('x').map(Number);
     const [adId] = useState(`${size}-${index}`);
     const [isLoaded, setIsLoaded] = useState(false);
     const [isEmpty, setIsEmpty] = useState(false);
@@ -22,8 +23,6 @@ export default function DisplayAd({
         if (typeof window === "undefined" || !window.googletag) return;
 
         googletag.cmd.push(function () {
-            const [width, height] = size.split('x').map(Number);
-
             // Define slot
             const slot = googletag
                 .defineSlot(
@@ -46,7 +45,7 @@ export default function DisplayAd({
             // Services already enabled in layout.js, just display
             googletag.display(adId);
         });
-    }, [adId, size]);
+    }, [adId, size, width, height]);
 
     // Don't render container if ad is empty
     if (isEmpty) {
@@ -56,12 +55,13 @@ export default function DisplayAd({
     return (
         <div
             ref={containerRef}
-            className={`flex justify-center items-center ${isLoaded ? 'my-6' : ''} ${className}`}
+            className={`flex justify-center items-center my-6 ${className}`}
             style={{
-                minHeight: isLoaded ? 'auto' : '0px',
+                minHeight: `${height}px`, // Reserve height immediately
+                width: '100%',
             }}
         >
-            <div id={adId} />
+            <div id={adId} style={{ width: `${width}px`, height: `${height}px` }} />
         </div>
     );
 }

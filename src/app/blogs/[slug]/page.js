@@ -169,7 +169,7 @@ export default async function BlogPage({ params }) {
             sizes="100vw"
           />
           {/* Banner Ad Above Featured Image - Responsive */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 my-8 relative z-10">
             {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
             <div className="hidden lg:block">
               <DisplayAd size="970x250" index={1} />
