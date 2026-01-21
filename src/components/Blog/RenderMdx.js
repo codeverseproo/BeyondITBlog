@@ -1,14 +1,14 @@
 "use client"
 import React from 'react'
 import MDXContent from './MdxContent'
-import SubscriptionComponent from '../Home/SubscriptionComponent';
+
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 import AdInjector from './AdInjector';
 
 
 const mdxComponents = {
   // Add any custom components here
-  SubscriptionComponent: SubscriptionComponent,
+
   ChapterNavigation: ChapterNavigation
 }
 

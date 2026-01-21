@@ -131,27 +131,7 @@ export default function RootLayout({ children }) {
         />
 
 
-        {/* Ad.Plus In-Page Video Player */}
-        <Script
-          src="https://cdn.ad.plus/player/adplus.js"
-          strategy="lazyOnload"
-        />
-        <Script id="adplus-video" strategy="lazyOnload">
-          {`
-            (function() {
-              var s = document.querySelector('script[data-playerPro="current"]') || document.currentScript;
-              if (s) s.removeAttribute && s.removeAttribute("data-playerPro");
-              (window.playerPro = window.playerPro || []).push({
-                id: "z2I717k6zq5b",
-                after: s,
-                appParams: {
-                  "C_NETWORK_CODE": "22883051288",
-                  "C_WEBSITE": "beyondit.blog"
-                }
-              });
-            })();
-          `}
-        </Script>
+
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark')
