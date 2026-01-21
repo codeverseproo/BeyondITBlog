@@ -19,6 +19,7 @@ const sharedComponents = {
     </span>
   ),
   AdSlot: AdSlot,
+  SubscriptionComponent: () => null,
 
   ChapterNavigation: ChapterNavigation,
   CurrentTaxSavingsCalculator: CurrentTaxSavingsCalculator,
