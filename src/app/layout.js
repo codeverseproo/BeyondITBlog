@@ -120,11 +120,11 @@ export default function RootLayout({ children }) {
                 if (leftRail) googletag.display(leftRail);
                 if (rightRail) googletag.display(rightRail);
                 
-                // Refresh anchor and rails every 30s
+                // Refresh anchor and rails every 300s (5 mins)
                 setInterval(function() {
                   var slots = [anchorSlot, leftRail, rightRail].filter(Boolean);
                   if (slots.length > 0) googletag.pubads().refresh(slots);
-                }, 30000);
+                }, 300000);
               });
             `,
           }}
