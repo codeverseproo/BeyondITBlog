@@ -66,6 +66,13 @@ export default function RootLayout({ children }) {
       >
         <PreconnectLinks />
 
+        {/* Google AdSense */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
+
         {/* Google Publisher Tag (GPT) - Load ONCE */}
         <Script
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
