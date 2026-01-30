@@ -20,34 +20,39 @@ export default function AdInjector({ children }) {
 
         if (paragraphs.length < 4) return; // Don't inject if article is too short
 
-        // Calculate injection points (every 4 paragraphs)
-        const injectionPoints = [];
-        const interval = 4;
+        // Defer ad injection to prioritize main content loading (Web Vitals protection)
+        const timer = setTimeout(() => {
+            // Calculate injection points (every 4 paragraphs)
+            const injectionPoints = [];
+            const interval = 4;
 
-        for (let i = interval; i < paragraphs.length; i += interval) {
-            injectionPoints.push(paragraphs[i]);
-        }
-
-        // Inject ads at calculated points (max 5 ads)
-        injectionPoints.slice(0, 5).forEach((paragraph, index) => {
-            // Check if ad already injected
-            if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
-                return;
+            for (let i = interval; i < paragraphs.length; i += interval) {
+                injectionPoints.push(paragraphs[i]);
             }
 
-            const adContainer = document.createElement("div");
-            adContainer.className = "injected-ad my-6";
-            adContainer.setAttribute("data-ad-index", index);
+            // Inject ads at calculated points (max 5 ads)
+            injectionPoints.slice(0, 5).forEach((paragraph, index) => {
+                // Check if ad already injected
+                if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
+                    return;
+                }
 
-            // Insert after the paragraph
-            paragraph.parentNode.insertBefore(adContainer, paragraph.nextSibling);
+                const adContainer = document.createElement("div");
+                adContainer.className = "injected-ad my-6";
+                adContainer.setAttribute("data-ad-index", index);
 
-            // Mount React component
-            const root = createRoot(adContainer);
-            root.render(
-                <DisplayAd size="300x250" index={index + 2} />
-            );
-        });
+                // Insert after the paragraph
+                paragraph.parentNode.insertBefore(adContainer, paragraph.nextSibling);
+
+                // Mount React component
+                const root = createRoot(adContainer);
+                root.render(
+                    <DisplayAd size="300x250" index={index + 2} enableRefresh={true} />
+                );
+            });
+        }, 1500); // 1.5s delay
+
+        return () => clearTimeout(timer);
     }, [children]);
 
     return (
