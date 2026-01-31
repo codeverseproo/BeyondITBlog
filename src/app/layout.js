@@ -57,33 +57,38 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={cx(
-          inter.variable,
-          manrope.variable,
-          "font-mr bg-light dark:bg-dark"
-        )}
-      >
-        <PreconnectLinks />
+      <head>
+        {/* Ezoic Privacy Scripts - STRICT ORDER REQUIRED: data-cfasync="false" BEFORE src */}
+        <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+        <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+
+        {/* Ezoic Header Script */}
+        <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.ezstandalone = window.ezstandalone || {};
+            ezstandalone.cmd = ezstandalone.cmd || [];
+          `,
+          }}
+        />
 
         {/* Google AdSense */}
-        <Script
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
-        />
+        ></script>
 
-        {/* Google Publisher Tag (GPT) - Load ONCE */}
-        <Script
+        {/* Google Publisher Tag (GPT) */}
+        <script
+          async
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
-          strategy="beforeInteractive"
           crossOrigin="anonymous"
-        />
+        ></script>
 
-        {/* GPT Initialization - All Out-of-Page Ads */}
-        <Script
-          id="gpt-init"
-          strategy="afterInteractive"
+        {/* GPT Initialization */}
+        <script
           dangerouslySetInnerHTML={{
             __html: `
               window.googletag = window.googletag || { cmd: [] };
@@ -137,19 +142,29 @@ export default function RootLayout({ children }) {
           }}
         />
 
-
-
-        <Script id="theme-switcher" strategy="beforeInteractive">
-          {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }`}
-        </Script>
+        {/* Theme Switcher */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              document.documentElement.classList.add('dark')
+            } else {
+              document.documentElement.classList.remove('dark')
+            }`,
+          }}
+        />
+      </head>
+      <body
+        className={cx(
+          inter.variable,
+          manrope.variable,
+          "font-mr bg-light dark:bg-dark"
+        )}
+      >
+        <PreconnectLinks />
         <Header />
         {children}
         <Footer />
       </body>
-    </html >
+    </html>
   );
 }
