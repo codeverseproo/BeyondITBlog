@@ -52,6 +52,7 @@ blogs.forEach((post) => {
     description: post.description,
     content: post.html || post.description,
     date: new Date(post.publishedAt),
+    image: post.image ? { url: `${siteMetadata.siteUrl}${post.image.src}`, type: 'image/png' } : undefined, // Add image for Discover
     author: [{ name: post.author || siteMetadata.author }],
   });
 });

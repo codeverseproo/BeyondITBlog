@@ -143,7 +143,7 @@ export default async function BlogPage({ params }) {
       name: siteMetadata.title,
       logo: {
         "@type": "ImageObject",
-        url: siteMetadata.siteUrl + "/images/logo.png", // Ensure this logo exists
+        url: siteMetadata.siteUrl + "/logo1.png", // Corrected logo path
       },
     },
   };
