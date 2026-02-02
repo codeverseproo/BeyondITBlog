@@ -7,6 +7,11 @@ module.exports = {
         destination: '/',          // New URL or relevant page
         permanent: true,                       // This sets a 308 (permanent) redirect, SEO-safe
       },
+      {
+        source: '/ads.txt',
+        destination: 'https://srv.adstxtmanager.com/19390/beyondit.blog',
+        permanent: true
+      }
       // Add more redirects as needed
     ]
   },
