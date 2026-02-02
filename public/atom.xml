@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://beyondit.blog</id>
+    <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
+    <updated>2026-02-02T12:14:29.494Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <author>
+        <name>BeyondIT</name>
+        <email>codeversepro@gmail.com</email>
+        <uri>https://x.com/Beyyond_IT</uri>
+    </author>
+    <link rel="alternate" href="https://beyondit.blog"/>
+    <subtitle>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</subtitle>
+    <logo>https://beyondit.blog/social-banner.png</logo>
+    <icon>https://beyondit.blog/favicon.ico</icon>
+    <rights>All rights reserved 2026, BeyondIT</rights>
+    <entry>
+        <title type="html"><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
+        <id>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</id>
+        <link href="https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-05-15T08:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
+        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
+        <updated>2025-05-15T07:35:00.000Z</updated>
+        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
+        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
+        <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
+        <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-ef74ffb4.jpg" type="image/jpg"/>
+        <updated>2025-05-17T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></summary>
+        <content type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
+        <id>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</id>
+        <link href="https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-fcdc3943.jpg" type="image/jpg"/>
+        <updated>2025-05-17T13:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The 8 Rules of Getting Things Done (Even When You Don't Feel Like It)]]></title>
+        <id>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</id>
+        <link href="https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6c408823.jpg" type="image/jpg"/>
+        <updated>2025-05-18T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Escape the Specialist Trap: Engineer Career Breakthroughs with the Explore/Exploit Code]]></title>
+        <id>https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs</id>
+        <link href="https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e56e29af.jpg" type="image/jpg"/>
+        <updated>2025-05-18T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feeling stuck in your career? Learn why hyper-specialization can limit growth & discover the 4-step Explore/Exploit Code. Engineer your own "hot streaks," build adaptability, and become an Adaptive Architect of your future. Get the framework now!]]></summary>
+        <content type="html"><![CDATA[Feeling stuck in your career? Learn why hyper-specialization can limit growth & discover the 4-step Explore/Exploit Code. Engineer your own "hot streaks," build adaptability, and become an Adaptive Architect of your future. Get the framework now!]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Tired of Distraction? Try the 70/30 Formula for Peak Productivity (Top 1% Use It)]]></title>
+        <id>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</id>
+        <link href="https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-787bab2e.jpg" type="image/jpg"/>
+        <updated>2025-05-19T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></summary>
+        <content type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Uncover History's Lost Genius Productivity Secrets: Success Archaeology]]></title>
+        <id>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</id>
+        <link href="https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-50fe4f2f.jpg" type="image/jpg"/>
+        <updated>2025-05-20T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></summary>
+        <content type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Nostalgia's Power: 5 Steps to Boost Focus & Creativity by 23% (Science-Backed!)]]></title>
+        <id>https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity</id>
+        <link href="https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-1bb9c5c7.jpg" type="image/jpg"/>
+        <updated>2025-05-21T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Unlock peak productivity! Discover nostalgia's 5-step brain hack to boost focus, creativity & beat overwhelm. Science-backed results you won't believe. Get your exclusive guide!]]></summary>
+        <content type="html"><![CDATA[Unlock peak productivity! Discover nostalgia's 5-step brain hack to boost focus, creativity & beat overwhelm. Science-backed results you won't believe. Get your exclusive guide!]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[5 Habits of Transformative Leaders: Unlock Your Impact]]></title>
+        <id>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</id>
+        <link href="https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-37d551b4.jpg" type="image/jpg"/>
+        <updated>2025-05-23T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></summary>
+        <content type="html"><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
+        <id>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</id>
+        <link href="https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d8a1badb.jpg" type="image/jpg"/>
+        <updated>2025-05-24T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></summary>
+        <content type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
+        <id>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</id>
+        <link href="https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e286050b.jpg" type="image/jpg"/>
+        <updated>2025-05-25T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></summary>
+        <content type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
+        <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
+        <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e388cc.jpg" type="image/jpg"/>
+        <updated>2025-05-27T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
+        <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[8KB of Magic: How Alpine.js Creates Perfect Dropdowns for Static Sites]]></title>
+        <id>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</id>
+        <link href="https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2e428a1d.jpg" type="image/jpg"/>
+        <updated>2025-05-28T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></summary>
+        <content type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[10 MCP Servers Every Developer Needs NOW!]]></title>
+        <id>https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW</id>
+        <link href="https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5c50bb46.jpg" type="image/jpg"/>
+        <updated>2025-06-10T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></summary>
+        <content type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
+        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
+        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
+        <updated>2025-06-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
+        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
+        <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
+        <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-79ef0fd0.jpg" type="image/jpg"/>
+        <updated>2025-06-12T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
+        <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
+        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
+        <updated>2025-06-13T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
+        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
+        <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
+        <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e1cdfed9.jpg" type="image/jpg"/>
+        <updated>2025-06-18T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
+        <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f177cb16.jpg" type="image/jpg"/>
+        <updated>2025-06-20T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></summary>
+        <content type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
+        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
+        <updated>2025-06-16T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
+        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #4: Essential Number Theory for Competitive Programming]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2f925177.jpg" type="image/jpg"/>
+        <updated>2025-06-21T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></summary>
+        <content type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
+        <id>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</id>
+        <link href="https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-659ef4b5.jpg" type="image/jpg"/>
+        <updated>2025-07-27T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></summary>
+        <content type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</id>
+        <link href="https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-7021cec7.jpg" type="image/jpg"/>
+        <updated>2025-08-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></summary>
+        <content type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
+        <id>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</id>
+        <link href="https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-898a54a2.jpg" type="image/jpg"/>
+        <updated>2025-08-12T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></summary>
+        <content type="html"><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
+        <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
+        <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e0cab9.jpg" type="image/jpg"/>
+        <updated>2026-01-19T16:22:00.000Z</updated>
+        <summary type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></summary>
+        <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
+        <author>
+            <name>Beyond IT Team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>
+        <id>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</id>
+        <link href="https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></summary>
+        <content type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></content>
+        <author>
+            <name>The Wealth Architect</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
+        <updated>2025-06-20T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
+        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
+        <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
+        <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T05:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
+        <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
+        <author>
+            <name>Wealth Insights Editorial</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
+        <id>https://beyondit.blog/blogs/estate-planning-strategies-2025</id>
+        <link href="https://beyondit.blog/blogs/estate-planning-strategies-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T06:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
+        <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
+        <author>
+            <name>Wealth Insights Editorial</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[E-Commerce Wealth in 2025 – Building a Tax-Efficient Online Business Empire]]></title>
+        <id>https://beyondit.blog/blogs/ecommerce-wealth-blueprint-2025</id>
+        <link href="https://beyondit.blog/blogs/ecommerce-wealth-blueprint-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></summary>
+        <content type="html"><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></content>
+        <author>
+            <name>Ecom Wealth Insider</name>
+        </author>
+    </entry>
+</feed>

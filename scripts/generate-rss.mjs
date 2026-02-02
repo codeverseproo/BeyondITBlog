@@ -61,5 +61,9 @@ blogs.forEach((post) => {
 const outputPath = path.join(__dirname, '../public/rss.xml');
 fs.writeFileSync(outputPath, feed.rss2());
 
-console.log('✅ RSS feed successfully written to public/rss.xml');
+// Write Atom feed to public/atom.xml
+const atomOutputPath = path.join(__dirname, '../public/atom.xml');
+fs.writeFileSync(atomOutputPath, feed.atom1());
+
+console.log('✅ RSS and Atom feeds successfully written to public/');
 
