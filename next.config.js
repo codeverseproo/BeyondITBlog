@@ -9,7 +9,7 @@ module.exports = {
       },
       {
         source: '/ads.txt',
-        destination: 'https://srv.adstxtmanager.com/19390/beyondit.blog',
+        destination: 'https://srv.adstxtmanager.com/82990/beyondit.blog',
         permanent: true
       }
       // Add more redirects as needed
