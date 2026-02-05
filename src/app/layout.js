@@ -82,8 +82,8 @@ export default function RootLayout({ children }) {
           "font-mr bg-light dark:bg-dark"
         )}
       >
-        <Script id="cmp-gatekeeper" strategy="lazyOnload" data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
-        <Script id="cmp-consent" strategy="lazyOnload" data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
+        <Script id="cmp-gatekeeper" strategy="afterInteractive" data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
+        <Script id="cmp-consent" strategy="afterInteractive" data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
 
         <Script id="ezoic-main" strategy="lazyOnload" src="//www.ezojs.com/ezoic/sa.min.js" />
         <Script id="ezoic-init" strategy="lazyOnload">
