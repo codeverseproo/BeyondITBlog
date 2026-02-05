@@ -103,8 +103,11 @@ export default function RootLayout({ children }) {
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           crossOrigin="anonymous"
         />
+        <Script id="gpt-init-stub" strategy="beforeInteractive">
+          {`window.googletag = window.googletag || { cmd: [] };`}
+        </Script>
         <Script id="gpt-init" strategy="lazyOnload">
-          {`window.googletag = window.googletag || { cmd: [] };
+          {`
             window.googletag.cmd.push(function () {
               var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
               if (interstitialSlot) interstitialSlot.addService(window.googletag.pubads());
