@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
-    <updated>2026-02-02T12:14:29.494Z</updated>
+    <updated>2026-02-05T08:35:36.978Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -243,6 +243,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
+        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
+        <updated>2025-06-16T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
+        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
         <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
         <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
@@ -262,18 +274,6 @@
         <updated>2025-06-20T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></summary>
         <content type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
-        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
-        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
-        <updated>2025-06-16T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
-        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -331,7 +331,7 @@
         <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
         <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
         <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e0cab9.jpg" type="image/jpg"/>
-        <updated>2026-01-19T16:22:00.000Z</updated>
+        <updated>2026-02-02T10:22:00.000Z</updated>
         <summary type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></summary>
         <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
         <author>
@@ -351,18 +351,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
-        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
-        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
-        <updated>2025-06-20T09:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
-        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
         <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
         <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
@@ -370,6 +358,18 @@
         <updated>2025-06-20T14:30:00.000Z</updated>
         <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
         <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
+        <updated>2025-06-20T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
+        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
