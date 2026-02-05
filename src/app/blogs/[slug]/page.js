@@ -221,7 +221,7 @@ export default async function BlogPage({ params }) {
               </details>
               {/* Premium Sticky Sidebar Ad - High Viewability */}
               <div className="mt-8">
-                <DisplayAd size="300x250" index={3} enableRefresh={true} />
+                <DisplayAd size="300x250" index={3} />
               </div>
             </div>
           </div>

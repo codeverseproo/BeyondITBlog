@@ -1,30 +1,37 @@
 import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import AdSlot from '../../components/ads/adplus/AdSlot'
 
-import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
-import CurrentTaxSavingsCalculator from '../algoviz/finance/CurrentTaxSavingsCalculator';
-import TaxBracketAnalysisTool from '../algoviz/finance/TaxBracketAnalysisTool';
-import RetirementContributionPlanner from '../algoviz/finance/RetirementContributionPlanner';
+import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
+
+const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'))
+const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'))
+const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'))
 
 const sharedComponents = {
   Image: (props) => (
     <div className="flex justify-center">
-      <Image {...props} />
+      <Image {...props} sizes={props.sizes || '100vw'} />
     </div>
   ),
   img: (props) => (
     <span className="flex justify-center my-6" style={{ display: 'flex' }}>
-      <img {...props} className="rounded-lg shadow-md max-w-full h-auto" />
+      <img
+        {...props}
+        loading={props.loading || 'lazy'}
+        decoding="async"
+        className="rounded-lg shadow-md max-w-full h-auto"
+      />
     </span>
   ),
-  AdSlot: AdSlot,
+  AdSlot,
   SubscriptionComponent: () => null,
 
-  ChapterNavigation: ChapterNavigation,
-  CurrentTaxSavingsCalculator: CurrentTaxSavingsCalculator,
-  TaxBracketAnalysisTool: TaxBracketAnalysisTool,
-  RetirementContributionPlanner: RetirementContributionPlanner
+  ChapterNavigation,
+  CurrentTaxSavingsCalculator,
+  TaxBracketAnalysisTool,
+  RetirementContributionPlanner,
 }
 
 const useMDXComponent = (code) => {
