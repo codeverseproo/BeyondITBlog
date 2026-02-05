@@ -5,7 +5,6 @@ import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
-import PreconnectLinks from "@/src/components/PreconnectLinks";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,7 +22,7 @@ export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
     template: `%s | ${siteMetadata.title}`,
-    default: siteMetadata.title, // a default is required when creating a template
+    default: siteMetadata.title,
   },
   description: siteMetadata.description,
   openGraph: {
@@ -60,100 +59,21 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
-        {/* Ezoic Privacy Scripts - STRICT ORDER REQUIRED: data-cfasync="false" BEFORE src */}
-        <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
-        <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
 
-        {/* Ezoic Header Script */}
-        <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.ezstandalone = window.ezstandalone || {};
-            ezstandalone.cmd = ezstandalone.cmd || [];
-          `,
-          }}
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net" />
+        <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
 
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
-          crossOrigin="anonymous"
-        ></script>
-
-        {/* Google Publisher Tag (GPT) */}
-        <script
-          async
-          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
-          crossOrigin="anonymous"
-        ></script>
-
-        {/* GPT Initialization */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.googletag = window.googletag || { cmd: [] };
-              
-              googletag.cmd.push(function() {
-                // Interstitial (best performing)
-                var interstitialSlot = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Interstitial',
-                  googletag.enums.OutOfPageFormat.INTERSTITIAL
-                );
-                if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
-                
-                // Premium Anchor (best performing)
-                var anchorSlot = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Anchor',
-                  googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
-                );
-                if (anchorSlot) anchorSlot.addService(googletag.pubads());
-                
-                // Side Rails (desktop)
-                var leftRail = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Side-Anchor',
-                  googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL
-                );
-                if (leftRail) leftRail.addService(googletag.pubads());
-                
-                var rightRail = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Side-Anchor',
-                  googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL
-                );
-                if (rightRail) rightRail.addService(googletag.pubads());
-                
-                // Enable services ONCE
-                googletag.pubads().enableSingleRequest();
-                googletag.pubads().collapseEmptyDivs();
-                googletag.enableServices();
-                
-                // Display all
-                if (interstitialSlot) googletag.display(interstitialSlot);
-                if (anchorSlot) googletag.display(anchorSlot);
-                if (leftRail) googletag.display(leftRail);
-                if (rightRail) googletag.display(rightRail);
-                
-                // Refresh anchor and rails every 300s (5 mins)
-                setInterval(function() {
-                  var slots = [anchorSlot, leftRail, rightRail].filter(Boolean);
-                  if (slots.length > 0) googletag.pubads().refresh(slots);
-                }, 300000);
-              });
-            `,
-          }}
-        />
-
-        {/* Theme Switcher */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        <Script id="theme-switcher" strategy="beforeInteractive">
+          {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
               document.documentElement.classList.add('dark')
             } else {
               document.documentElement.classList.remove('dark')
-            }`,
-          }}
-        />
+            }`}
+        </Script>
       </head>
       <body
         className={cx(
@@ -162,7 +82,53 @@ export default function RootLayout({ children }) {
           "font-mr bg-light dark:bg-dark"
         )}
       >
-        <PreconnectLinks />
+        <Script id="cmp-gatekeeper" strategy="afterInteractive" data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
+        <Script id="cmp-consent" strategy="afterInteractive" data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
+
+        <Script id="ezoic-main" strategy="lazyOnload" src="//www.ezojs.com/ezoic/sa.min.js" />
+        <Script id="ezoic-init" strategy="lazyOnload">
+          {`window.ezstandalone = window.ezstandalone || {}; window.ezstandalone.cmd = window.ezstandalone.cmd || [];`}
+        </Script>
+
+        <Script
+          id="google-adsense"
+          strategy="lazyOnload"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
+          crossOrigin="anonymous"
+        />
+
+        <Script
+          id="gpt-core"
+          strategy="lazyOnload"
+          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+          crossOrigin="anonymous"
+        />
+        <Script id="gpt-init" strategy="lazyOnload">
+          {`window.googletag = window.googletag || { cmd: [] };
+            window.googletag.cmd.push(function () {
+              var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
+              if (interstitialSlot) interstitialSlot.addService(window.googletag.pubads());
+
+              var anchorSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Anchor', window.googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
+              if (anchorSlot) anchorSlot.addService(window.googletag.pubads());
+
+              var leftRail = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', window.googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL);
+              if (leftRail) leftRail.addService(window.googletag.pubads());
+
+              var rightRail = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', window.googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL);
+              if (rightRail) rightRail.addService(window.googletag.pubads());
+
+              window.googletag.pubads().enableSingleRequest();
+              window.googletag.pubads().collapseEmptyDivs();
+              window.googletag.enableServices();
+
+              if (interstitialSlot) window.googletag.display(interstitialSlot);
+              if (anchorSlot) window.googletag.display(anchorSlot);
+              if (leftRail) window.googletag.display(leftRail);
+              if (rightRail) window.googletag.display(rightRail);
+            });`}
+        </Script>
+
         <Header />
         {children}
         <Footer />
