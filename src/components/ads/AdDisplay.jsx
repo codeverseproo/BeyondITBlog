@@ -132,12 +132,15 @@ export default function AdDisplay({ type = "in-article", isAboveFold = false }) 
         return null;
     }
 
-    // Don't render anything until uniqueId is set and ad has loaded
+    // Don't render anything until uniqueId is set and ad has loaded, but keep space reserved
     if (!uniqueId || !hasRendered) {
         return (
             <div
                 ref={containerRef}
-                style={{ minHeight: "0px", height: "0px", overflow: "hidden" }}
+                className="w-full my-6 flex justify-center items-center"
+                style={{
+                    minHeight: config.minHeight,
+                }}
             >
                 {uniqueId && (
                     <div
