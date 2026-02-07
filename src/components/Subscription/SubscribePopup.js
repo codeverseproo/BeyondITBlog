@@ -13,18 +13,26 @@ const SubscribePopup = () => {
 
 
   useEffect(() => {
-    // Create and preload iframe manually
-    const iframe = document.createElement("iframe");
-    iframe.src =
-      "https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3";
-    iframe.width = "100%";
-    iframe.height = "320";
-    iframe.style.display = "none";
-    iframe.onload = () => {
-      setIframeLoaded(true);
-      iframe.remove(); // Cleanup hidden one
+    // Defer iframe creation
+    const loadIframe = () => {
+      const iframe = document.createElement("iframe");
+      iframe.src =
+        "https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3";
+      iframe.width = "100%";
+      iframe.height = "320";
+      iframe.style.display = "none";
+      iframe.onload = () => {
+        setIframeLoaded(true);
+        iframe.remove(); // Cleanup hidden one
+      };
+      document.body.appendChild(iframe);
     };
-    document.body.appendChild(iframe);
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadIframe, { timeout: 5000 });
+    } else {
+      setTimeout(loadIframe, 3000);
+    }
   }, []);
 
   // Now allow popup to show on exit intent
