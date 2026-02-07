@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
-    <updated>2026-02-07T05:08:16.368Z</updated>
+    <updated>2026-02-07T05:25:32.673Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -27,6 +27,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
+        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
+        <updated>2025-05-15T07:35:00.000Z</updated>
+        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
+        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
         <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
         <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
@@ -46,18 +58,6 @@
         <updated>2025-05-17T13:30:00.000Z</updated>
         <summary type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></summary>
         <content type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
-        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
-        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
-        <updated>2025-05-15T07:35:00.000Z</updated>
-        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
-        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -219,18 +219,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
-        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
-        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
-        <updated>2025-06-13T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
-        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
         <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
         <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
@@ -238,6 +226,18 @@
         <updated>2025-06-12T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
         <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
+        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
+        <updated>2025-06-13T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
+        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
