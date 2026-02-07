@@ -3,16 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev & npm run partytown",
     "prebuild": "velite",
-    "build": "next build && next-sitemap && node scripts/generate-rss.mjs",
+    "build": "npm run partytown && next build && next-sitemap && node scripts/generate-rss.mjs",
     "postbuild": "next-sitemap",
     "start": "next start",
+    "partytown": "partytown copylib public/~partytown",
     "lint": "next lint",
     "content": "velite --clean",
     "perf:lhci": "lhci autorun --config=./lighthouserc.json"
   },
   "dependencies": {
+    "@builder.io/partytown": "^0.10.3",
     "@lottiefiles/dotlottie-react": "^0.12.0",
     "@supabase/supabase-js": "^2.47.9",
     "@tailwindcss/forms": "^0.5.5",

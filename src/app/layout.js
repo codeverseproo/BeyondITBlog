@@ -5,6 +5,7 @@ import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
+import { Partytown } from '@builder.io/partytown/react';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -67,6 +68,12 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
 
+        <Partytown
+          debug={true}
+          forward={['googletag.cmd.push', 'adsbygoogle.push']}
+          lib="/~partytown/"
+        />
+
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
               document.documentElement.classList.add('dark')
@@ -82,31 +89,27 @@ export default function RootLayout({ children }) {
           "font-mr bg-light dark:bg-dark"
         )}
       >
-        <Script id="cmp-gatekeeper" strategy="afterInteractive" data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
-        <Script id="cmp-consent" strategy="afterInteractive" data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
 
-        <Script id="ezoic-main" strategy="lazyOnload" src="//www.ezojs.com/ezoic/sa.min.js" />
-        <Script id="ezoic-init" strategy="lazyOnload">
-          {`window.ezstandalone = window.ezstandalone || {}; window.ezstandalone.cmd = window.ezstandalone.cmd || [];`}
-        </Script>
 
         <Script
           id="google-adsense"
-          strategy="lazyOnload"
+          type="text/partytown"
+          strategy="worker"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
           crossOrigin="anonymous"
         />
 
         <Script
           id="gpt-core"
-          strategy="lazyOnload"
+          type="text/partytown"
+          strategy="worker"
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           crossOrigin="anonymous"
         />
         <Script id="gpt-init-stub" strategy="beforeInteractive">
           {`window.googletag = window.googletag || { cmd: [] };`}
         </Script>
-        <Script id="gpt-init" strategy="lazyOnload">
+        <Script id="gpt-init" type="text/partytown" strategy="worker">
           {`
             window.googletag.cmd.push(function () {
               var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
