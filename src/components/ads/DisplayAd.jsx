@@ -21,7 +21,11 @@ export default function DisplayAd({
   const refreshCountRef = useRef(0);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.googletag) return;
+    // window.googletag is guaranteed by layout.js 'gpt-stub'
+    if (typeof window === "undefined") return;
+
+    // Ensure stub exists just in case (though layout.js handles it)
+    window.googletag = window.googletag || { cmd: [] };
 
     let slot;
 

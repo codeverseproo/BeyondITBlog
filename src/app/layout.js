@@ -95,6 +95,16 @@ export default function RootLayout({ children }) {
       >
 
 
+        <Script id="gpt-stub" strategy="beforeInteractive">
+          {`
+            window.googletag = window.googletag || { cmd: [] };
+            window.googletag.cmd.push(function() {
+              window.googletag.pubads().enableSingleRequest();
+              window.googletag.pubads().collapseEmptyDivs();
+            });
+          `}
+        </Script>
+
         <Script
           id="google-adsense"
           strategy="lazyOnload"
@@ -111,7 +121,6 @@ export default function RootLayout({ children }) {
 
         <Script id="gpt-init" strategy="lazyOnload">
           {`
-            window.googletag = window.googletag || { cmd: [] };
             window.googletag.cmd.push(function () {
               var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
               if (interstitialSlot) interstitialSlot.addService(window.googletag.pubads());
@@ -125,8 +134,6 @@ export default function RootLayout({ children }) {
               var rightRail = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', window.googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL);
               if (rightRail) rightRail.addService(window.googletag.pubads());
 
-              window.googletag.pubads().enableSingleRequest();
-              window.googletag.pubads().collapseEmptyDivs();
               window.googletag.enableServices();
 
               if (interstitialSlot) window.googletag.display(interstitialSlot);
