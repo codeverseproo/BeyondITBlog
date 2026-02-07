@@ -18,7 +18,7 @@ const BlogLayoutTwo = ({ blog }) => {
           width={blog.image.width}
           height={blog.image.height}
           className="aspect-square w-full h-full object-cover object-center group-hover:scale-105 transition-all ease duration-300"
-          sizes="(max-width: 1024px) 100vw, 33vw"
+          sizes="(max-width: 640px) 100vw, 50vw"
 
         />
       </Link>
@@ -35,7 +35,7 @@ const BlogLayoutTwo = ({ blog }) => {
             >
               {blog.title}
             </span>
-            
+
           </h1>
         </Link>
 

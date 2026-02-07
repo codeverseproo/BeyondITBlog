@@ -6,7 +6,7 @@ import { useEffect } from "react";
 function PreconnectLinks() {
     useEffect(() => {
         const links = [
-            { rel: "preconnect", href: "https://fonts.googleapis.com" },
+
             {
                 rel: "preconnect",
                 href: "https://fonts.gstatic.com",
