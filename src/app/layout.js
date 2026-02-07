@@ -68,15 +68,6 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.googletag = window.googletag || { cmd: [] };
-              window.adsbygoogle = window.adsbygoogle || [];
-            `,
-          }}
-        />
-
         <Partytown
           debug={true}
           forward={[]}
@@ -102,22 +93,21 @@ export default function RootLayout({ children }) {
 
         <Script
           id="google-adsense"
-          type="text/partytown"
-          strategy="worker"
+          strategy="lazyOnload"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
           crossOrigin="anonymous"
         />
 
         <Script
           id="gpt-core"
-          type="text/partytown"
-          strategy="worker"
+          strategy="lazyOnload"
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           crossOrigin="anonymous"
         />
 
-        <Script id="gpt-init" type="text/partytown" strategy="worker">
+        <Script id="gpt-init" strategy="lazyOnload">
           {`
+            window.googletag = window.googletag || { cmd: [] };
             window.googletag.cmd.push(function () {
               var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
               if (interstitialSlot) interstitialSlot.addService(window.googletag.pubads());

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
-    <updated>2026-02-07T04:27:30.351Z</updated>
+    <updated>2026-02-07T04:38:19.014Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -255,18 +255,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
-        <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
-        <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e1cdfed9.jpg" type="image/jpg"/>
-        <updated>2025-06-18T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
-        <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
         <id>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</id>
         <link href="https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"/>
@@ -286,6 +274,18 @@
         <updated>2025-06-21T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></summary>
         <content type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
+        <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
+        <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e1cdfed9.jpg" type="image/jpg"/>
+        <updated>2025-06-18T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
+        <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>

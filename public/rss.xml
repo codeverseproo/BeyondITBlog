@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sat, 07 Feb 2026 04:27:30 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 07 Feb 2026 04:38:19 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -195,15 +195,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-5be9a680.jpg"/>
         </item>
         <item>
-            <title><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
-            <link>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</link>
-            <guid>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</guid>
-            <pubDate>Wed, 18 Jun 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></description>
-            <content:encoded><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-e1cdfed9.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
             <link>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</link>
             <guid>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</guid>
@@ -220,6 +211,15 @@
             <description><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></description>
             <content:encoded><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-2f925177.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
+            <link>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</link>
+            <guid>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</guid>
+            <pubDate>Wed, 18 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></description>
+            <content:encoded><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-e1cdfed9.jpg"/>
         </item>
         <item>
             <title><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
