@@ -5,9 +5,9 @@ import AdSlot from '../../components/ads/adplus/AdSlot'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
 
-const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'))
-const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'))
-const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'))
+const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'), { ssr: false })
+const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'), { ssr: false })
+const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'), { ssr: false })
 
 const sharedComponents = {
   Image: (props) => (
