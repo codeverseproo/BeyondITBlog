@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sat, 07 Feb 2026 06:22:52 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 07 Feb 2026 06:24:03 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -240,15 +240,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-7021cec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
-            <link>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</link>
-            <guid>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</guid>
-            <pubDate>Mon, 02 Feb 2026 10:22:00 GMT</pubDate>
-            <description><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></description>
-            <content:encoded><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-18e0cab9.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
             <link>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</link>
             <guid>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</guid>
@@ -256,6 +247,15 @@
             <description><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></description>
             <content:encoded><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-898a54a2.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
+            <link>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</link>
+            <guid>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</guid>
+            <pubDate>Mon, 02 Feb 2026 10:22:00 GMT</pubDate>
+            <description><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></description>
+            <content:encoded><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-18e0cab9.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>

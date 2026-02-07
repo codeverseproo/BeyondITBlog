@@ -32,6 +32,9 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? true : false,
   },
+  experimental: {
+    reactCompiler: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },
