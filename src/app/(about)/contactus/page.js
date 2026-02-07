@@ -1,6 +1,5 @@
-// app/contact/page.js
 import ContactForm from "@/src/components/Contact/ContactForm";
-import LottieAnimation from "@/src/components/Contact/LottieAnimation";
+import LottieWrapper from "@/src/components/Contact/LottieWrapper";
 import siteMetadata from "@/src/utils/siteMetaData";
 
 export const metadata = {
@@ -17,7 +16,7 @@ export default function Contact() {
     >
       {/* Illustration */}
       <div className="w-full lg:w-1/2 flex items-center justify-center">
-        <LottieAnimation className="w-80 h-80" />
+        <LottieWrapper className="w-80 h-80" />
       </div>
 
       {/* Contact Details & Form */}

@@ -11,10 +11,11 @@ const Footer = () => {
     <footer className="mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark">
       <Script
         id="google-analytics"
-        strategy="lazyOnload"
+        type="text/partytown"
+        strategy="worker"
         src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"
       />
-      <Script id="google-analytics-config" strategy="lazyOnload">
+      <Script id="google-analytics-config" type="text/partytown" strategy="worker">
         {`window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
