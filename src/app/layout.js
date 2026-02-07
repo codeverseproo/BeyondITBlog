@@ -56,7 +56,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
@@ -68,9 +68,18 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
 
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.googletag = window.googletag || { cmd: [] };
+              window.adsbygoogle = window.adsbygoogle || [];
+            `,
+          }}
+        />
+
         <Partytown
           debug={true}
-          forward={['googletag.cmd.push', 'adsbygoogle.push']}
+          forward={[]}
           lib="/~partytown/"
         />
 
@@ -106,9 +115,7 @@ export default function RootLayout({ children }) {
           src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
           crossOrigin="anonymous"
         />
-        <Script id="gpt-init-stub" strategy="beforeInteractive">
-          {`window.googletag = window.googletag || { cmd: [] };`}
-        </Script>
+
         <Script id="gpt-init" type="text/partytown" strategy="worker">
           {`
             window.googletag.cmd.push(function () {
