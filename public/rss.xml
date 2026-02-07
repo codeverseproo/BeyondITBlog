@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Thu, 05 Feb 2026 08:35:36 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 07 Feb 2026 04:14:42 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -267,15 +267,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-aecdd95d.jpg"/>
         </item>
         <item>
-            <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-            <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
-            <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
-            <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
-            <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
-            <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-56fdf36c.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
             <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
             <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
@@ -283,6 +274,15 @@
             <description><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></description>
             <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-839a483a.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+            <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
+            <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
+            <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
+            <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
+            <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-56fdf36c.jpg"/>
         </item>
         <item>
             <title><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>

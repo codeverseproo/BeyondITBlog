@@ -6,11 +6,6 @@ module.exports = {
         source: '/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower',       // Old article URL
         destination: '/',          // New URL or relevant page
         permanent: true,                       // This sets a 308 (permanent) redirect, SEO-safe
-      },
-      {
-        source: '/ads.txt',
-        destination: 'https://srv.adstxtmanager.com/82990/beyondit.blog',
-        permanent: true
       }
       // Add more redirects as needed
     ]
