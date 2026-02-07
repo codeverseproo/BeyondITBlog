@@ -48,6 +48,7 @@
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.15.1",
     "@next/bundle-analyzer": "^16.1.6",
     "cross-env": "^10.1.0",
     "encoding": "^0.1.13",
