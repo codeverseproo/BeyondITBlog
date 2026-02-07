@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Your Purpose</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sat, 07 Feb 2026 05:40:16 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 07 Feb 2026 06:22:52 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -14,6 +14,15 @@
             <link>https://beyondit.blog</link>
         </image>
         <copyright>All rights reserved 2026, BeyondIT</copyright>
+        <item>
+            <title><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
+            <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
+            <guid>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</guid>
+            <pubDate>Thu, 15 May 2025 08:30:00 GMT</pubDate>
+            <description><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></description>
+            <content:encoded><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
         <item>
             <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
             <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
@@ -31,15 +40,6 @@
             <description><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></description>
             <content:encoded><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-ef74ffb4.jpg"/>
-        </item>
-        <item>
-            <title><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
-            <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
-            <guid>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</guid>
-            <pubDate>Thu, 15 May 2025 08:30:00 GMT</pubDate>
-            <description><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></description>
-            <content:encoded><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
@@ -177,15 +177,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-79ef0fd0.jpg"/>
         </item>
         <item>
-            <title><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
-            <link>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</link>
-            <guid>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</guid>
-            <pubDate>Mon, 16 Jun 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></description>
-            <content:encoded><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-5be9a680.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
             <link>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</link>
             <guid>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</guid>
@@ -193,6 +184,15 @@
             <description><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></description>
             <content:encoded><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-081d4073.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+            <link>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</link>
+            <guid>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</guid>
+            <pubDate>Mon, 16 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></description>
+            <content:encoded><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-5be9a680.jpg"/>
         </item>
         <item>
             <title><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
@@ -240,15 +240,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-7021cec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
-            <link>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</link>
-            <guid>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</guid>
-            <pubDate>Tue, 12 Aug 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></description>
-            <content:encoded><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-898a54a2.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
             <link>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</link>
             <guid>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</guid>
@@ -256,6 +247,15 @@
             <description><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></description>
             <content:encoded><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-18e0cab9.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
+            <link>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</link>
+            <guid>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</guid>
+            <pubDate>Tue, 12 Aug 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></description>
+            <content:encoded><![CDATA[Discover how Netflix’s cutting-edge recommendation algorithm uses millions of data points and AI magic to serve personalized binge-worthy content — and why it saves them over $1 billion annually.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-898a54a2.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>

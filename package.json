@@ -11,10 +11,12 @@
     "partytown": "partytown copylib public/~partytown",
     "lint": "next lint",
     "content": "velite --clean",
-    "perf:lhci": "lhci autorun --config=./lighthouserc.json"
+    "perf:lhci": "lhci autorun --config=./lighthouserc.json",
+    "analyze": "node scripts/analyze-perf.mjs"
   },
   "dependencies": {
     "@builder.io/partytown": "^0.10.3",
+    "@ducanh2912/next-pwa": "^10.2.9",
     "@lottiefiles/dotlottie-react": "^0.12.0",
     "@supabase/supabase-js": "^2.47.9",
     "@tailwindcss/forms": "^0.5.5",
@@ -46,6 +48,8 @@
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^16.1.6",
+    "cross-env": "^10.1.0",
     "encoding": "^0.1.13",
     "sharp": "^0.32.6",
     "velite": "^0.2.1"
