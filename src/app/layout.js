@@ -61,7 +61,7 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net" />
         <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />

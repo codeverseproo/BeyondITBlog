@@ -30,6 +30,7 @@ const HomeCoverSection = ({ blogs }) => {
           className="w-full h-full object-cover object-center -z-10 brightness-90"
           sizes="100vw"
           priority
+          fetchPriority="high"
         />
 
         {/* Text Section */}
