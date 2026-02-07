@@ -115,6 +115,7 @@ export default function DisplayAd({
       style={{
         minHeight: `${height}px`,
         width: "100%",
+        contain: "content",
       }}
       aria-hidden={!isValid}
     >
