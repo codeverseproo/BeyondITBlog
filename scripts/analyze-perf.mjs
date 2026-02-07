@@ -6,7 +6,7 @@ try {
     // 1. Bundle Analysis
     console.log('\n📦 Running Bundle Analysis...');
     console.log('   (This will open visual reports in your browser)');
-    execSync('cross-env ANALYZE=true npm run build', { stdio: 'inherit' });
+    execSync('cross-env ANALYZE=true npm run build -- --webpack', { stdio: 'inherit' });
 
     // 2. Lighthouse CI
     console.log('\n💡 Running Lighthouse CI...');
