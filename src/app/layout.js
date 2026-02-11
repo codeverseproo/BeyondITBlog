@@ -4,6 +4,7 @@ import { Inter, Manrope } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
+import SignalInitializer from "@/src/components/ads/SignalInitializer";
 import Script from "next/script";
 import { Partytown } from '@builder.io/partytown/react';
 
@@ -144,6 +145,7 @@ export default function RootLayout({ children }) {
         </Script>
 
         <Header />
+        <SignalInitializer />
         {children}
         <Footer />
       </body>
