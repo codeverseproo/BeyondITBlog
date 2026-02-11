@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { initializeSignals } from "@/src/utils/SignalManager";
 
 /**
  * AdDisplay - Dynamic Ad Component
