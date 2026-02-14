@@ -2,25 +2,11 @@ import React from "react";
 import { DribbbleIcon, GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
-import Script from "next/script";
+
 
 const Footer = () => {
   return (
     <footer className="mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark">
-      <Script
-        id="google-analytics"
-        type="text/partytown"
-        strategy="worker"
-        src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"
-      />
-      <Script id="google-analytics-config" type="text/partytown" strategy="worker">
-        {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-9BPTLL3W8K');`}
-      </Script>
 
       <h3 className="mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4">
         Stop Scrolling, Start Achieving: Get Actionable Tech & Productivity Insights.
@@ -79,9 +65,6 @@ const Footer = () => {
           </a>
         </div>
       </div>
-
-      <SpeedInsights />
-      <Analytics />
     </footer>
   );
 };

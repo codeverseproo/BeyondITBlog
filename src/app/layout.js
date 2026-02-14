@@ -5,8 +5,11 @@ import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import SignalInitializer from "@/src/components/ads/SignalInitializer";
+import Link from "next/link";
 import Script from "next/script";
 import { Partytown } from '@builder.io/partytown/react';
+import Analytics from '@/src/components/Analytics';
+import AdScripts from '@/src/components/ads/AdScripts';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -75,7 +78,7 @@ export default function RootLayout({ children }) {
 
         <Partytown
           debug={true}
-          forward={[]}
+          forward={['dataLayer.push', 'gtag']}
           lib="/~partytown/"
         />
 
@@ -94,56 +97,8 @@ export default function RootLayout({ children }) {
           "font-mr bg-light dark:bg-dark"
         )}
       >
-
-
-        <Script id="gpt-stub" strategy="beforeInteractive">
-          {`
-            window.googletag = window.googletag || { cmd: [] };
-            window.googletag.cmd.push(function() {
-              window.googletag.pubads().enableSingleRequest();
-              window.googletag.pubads().collapseEmptyDivs();
-            });
-          `}
-        </Script>
-
-        <Script
-          id="google-adsense"
-          strategy="lazyOnload"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
-          crossOrigin="anonymous"
-        />
-
-        <Script
-          id="gpt-core"
-          strategy="lazyOnload"
-          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
-          crossOrigin="anonymous"
-        />
-
-        <Script id="gpt-init" strategy="lazyOnload">
-          {`
-            window.googletag.cmd.push(function () {
-              var interstitialSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Interstitial', window.googletag.enums.OutOfPageFormat.INTERSTITIAL);
-              if (interstitialSlot) interstitialSlot.addService(window.googletag.pubads());
-
-              var anchorSlot = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Anchor', window.googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
-              if (anchorSlot) anchorSlot.addService(window.googletag.pubads());
-
-              var leftRail = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', window.googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL);
-              if (leftRail) leftRail.addService(window.googletag.pubads());
-
-              var rightRail = window.googletag.defineOutOfPageSlot('/21849154601,22883051288/Ad.Plus-Side-Anchor', window.googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL);
-              if (rightRail) rightRail.addService(window.googletag.pubads());
-
-              window.googletag.enableServices();
-
-              if (interstitialSlot) window.googletag.display(interstitialSlot);
-              if (anchorSlot) window.googletag.display(anchorSlot);
-              if (leftRail) window.googletag.display(leftRail);
-              if (rightRail) window.googletag.display(rightRail);
-            });`}
-        </Script>
-
+        <AdScripts />
+        <Analytics />
         <Header />
         <SignalInitializer />
         {children}
