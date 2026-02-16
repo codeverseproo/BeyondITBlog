@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import AdSlot from '../../components/ads/adplus/AdSlot'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
+import JsonLd from './JsonLd'
 
 const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'), { ssr: false })
 const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'), { ssr: false })
@@ -27,6 +28,7 @@ const sharedComponents = {
   ),
   AdSlot,
   SubscriptionComponent: () => null,
+  JsonLd,
 
   ChapterNavigation,
   CurrentTaxSavingsCalculator,
