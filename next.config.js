@@ -37,6 +37,13 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '3jnky0vh98.ucarecd.net',
+        pathname: '/**',
+      },
+    ],
   },
   async headers() {
     return [
