@@ -114,7 +114,7 @@ export const config = {
   matcher: ['/dashboard/:path*', '/api/:path*'],
 };
 ```
-*[Sources: 8, 14, 315]*
+
 
 You can automate this step by running the official [Vercel codemod script](https://github.com/vercel/next.js/tree/canary/packages/next-codemod):
 ```bash
@@ -166,7 +166,7 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 ```
-*[Sources: 10, 11, 12, 467]*
+
 
 <AdSlot baseLabel="inarticle" slotNumber={3} />
 
@@ -194,7 +194,7 @@ export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 }
 ```
-*[Sources: 296, 298]*
+
 
 #### Clerk
 Rename `middleware.ts` to `proxy.ts`. The `clerkMiddleware()` helper remains the standard entry point and fully supports the new naming convention. It handles the "thin proxy" logic for you by default.
