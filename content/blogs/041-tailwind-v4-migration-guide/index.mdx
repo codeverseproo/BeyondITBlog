@@ -106,11 +106,9 @@ This architectural guide provides exact remediation steps for the most prevalent
 
 > **TL;DR: Quick Fix**
 >
-> **Replace Entry Point:** Swap `@tailwind base;` with `@import "tailwindcss";`.
->
-> **Fix Components:** In isolated files (CSS Modules, Vue, Svelte), add `@reference "../../global.css";` at the top.
->
-> **VS Code Config:** Don't disable linting. Map `*.css` to `tailwindcss` in settings.
+> * **Replace Entry Point:** Swap `@tailwind base;` with `@import "tailwindcss";`.
+> * **Fix Components:** In isolated files (CSS Modules, Vue, Svelte), add `@reference "../../global.css";` at the top.
+> * **VS Code Config:** Don't disable linting. Map `*.css` to `tailwindcss` in settings.
 
 <Image
   src="https://3jnky0vh98.ucarecd.net/f275a46f-15d0-4b46-a246-013ed3fd56c9/-/preview/700x700/"
