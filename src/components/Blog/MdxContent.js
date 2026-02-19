@@ -9,8 +9,11 @@ import JsonLd from './JsonLd'
 const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'), { ssr: false })
 const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'), { ssr: false })
 const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'), { ssr: false })
+import Blockquote from '../MDX/Blockquote'
 
 const sharedComponents = {
+  blockquote: Blockquote,
+
   Image: (props) => (
     <div className="flex justify-center">
       <Image {...props} sizes={props.sizes || '100vw'} />
