@@ -1,8 +1,12 @@
 "use client";
 
 import Script from "next/script";
+import useInteraction from "../Hooks/useInteraction";
 
 const AdScripts = () => {
+    const interaction = useInteraction();
+    if (!interaction) return null;
+
     return (
         <>
             <Script id="gpt-stub" strategy="beforeInteractive">

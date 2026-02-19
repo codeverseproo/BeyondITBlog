@@ -1,0 +1,16 @@
+# BeyondIT Blog
+
+BeyondIT is a blog dedicated to helping developers and knowledge workers fuel their focus, find their purpose, and go beyond idle. We cover topics like:
+- Web Development (React, Next.js, Tailwind CSS)
+- Productivity & Workflow Optimization
+- Algorithms & Data Structures
+- Career Growth & Purpose
+
+## Site Structure
+- /: Home page with featured and recent posts
+- /blogs: All blog posts
+- /categories: Post categories (Technology, DSA, Productivity)
+- /about: About the mission and author
+
+## Content
+Our content is written for intermediate to advanced developers. We focus on practical guides, deep dives into modern tech stacks, and philosophical takes on work-life balance.

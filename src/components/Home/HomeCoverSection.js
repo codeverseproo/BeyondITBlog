@@ -40,24 +40,7 @@ const HomeCoverSection = ({ blogs }) => {
 
           <Link href={blog.url} className="mt-6">
             <h1
-              className="font-bold capitalize text-lg sm:text-xl md:text-3xl lg:text-4xl drop-shadow-lg relative"
-              style={{
-                background: "rgba(0, 0, 0, 0.5)",
-                padding: "0.3rem 0.9rem",
-                borderRadius: "0.5rem",
-                boxShadow:
-                  "0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.1)",
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-                border: "1.5px solid rgba(255, 255, 255, 0.15)",
-                lineHeight: 1.1,
-                letterSpacing: "0.1em",
-                textShadow: "0 3px 6px rgba(0, 0, 0, 0.7)",
-                transition: "opacity 1s ease",
-                opacity: 1,
-                display: "inline-block",
-                backgroundClip: "padding-box",
-              }}
+              className="font-bold capitalize text-lg sm:text-xl md:text-3xl lg:text-4xl drop-shadow-lg relative glass-card"
             >
               {blog.title}
             </h1>

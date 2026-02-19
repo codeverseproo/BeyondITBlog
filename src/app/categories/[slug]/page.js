@@ -20,6 +20,9 @@ export async function generateMetadata({ params }) {
   return {
     title: `${slugParam.replaceAll("-", " ")} Blogs`,
     description: `Explore blogs about ${slugParam}`,
+    alternates: {
+      canonical: `/categories/${slugParam}`,
+    },
   };
 }
 
