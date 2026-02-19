@@ -33,7 +33,7 @@ const nextConfig = {
     removeConsole: process.env.NODE_ENV === 'production' ? true : false,
   },
   experimental: {
-    reactCompiler: true,
+    optimizePackageImports: ['date-fns', 'lucide-react', 'framer-motion', 'github-slugger'],
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -48,12 +48,42 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/:all*(svg|jpg|png|webp|avif)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          }
+        ],
+      },
+      {
+        source: '/:all*(woff2|ttf)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          }
+        ]
+      },
+      {
         source: '/(.*)',
         headers: [
           {
             key: 'X-Content-Type-Options',
             value: 'nosniff',
           },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on'
+          },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload'
+          }
         ],
       },
       {

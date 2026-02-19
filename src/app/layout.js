@@ -101,6 +101,39 @@ export default function RootLayout({ children }) {
         <Analytics />
         <Header />
         <SignalInitializer />
+        <Script id="schema-org-graph" type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "${siteMetadata.siteUrl}/#organization",
+                  "name": "${siteMetadata.title}",
+                  "url": "${siteMetadata.siteUrl}",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}${siteMetadata.siteLogo}"
+                  },
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)},
+                  "foundingDate": "${siteMetadata.foundingDate}",
+                  "contactPoint": ${JSON.stringify(siteMetadata.contactPoint)}
+                },
+                {
+                  "@type": "Person",
+                  "@id": "${siteMetadata.siteUrl}/#person",
+                  "name": "${siteMetadata.author}",
+                  "url": "${siteMetadata.siteUrl}",
+                  "image": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}/profile-img.png"
+                  },
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)}
+                }
+              ]
+            }
+          `}
+        </Script>
         {children}
         <Footer />
       </body>

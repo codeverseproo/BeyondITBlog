@@ -7,6 +7,8 @@ import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import DisplayAd from "@/src/components/ads/DisplayAd";
+import ArticleSchema from "@/src/components/Blog/ArticleSchema";
+import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
 
 
 export async function generateStaticParams() {
@@ -54,6 +56,9 @@ export async function generateMetadata({ params }) {
       title: blog.title,
       description: blog.description,
       images: ogImages,
+    },
+    alternates: {
+      canonical: `/blogs/${blog.slug}`,
     },
   };
 }
@@ -121,36 +126,14 @@ export default async function BlogPage({ params }) {
       : blog.image;
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `${siteMetadata.siteUrl}${blog.url}`,
-    },
-    headline: blog.title,
-    description: blog.description,
-    image: imageList,
-    datePublished: new Date(blog.publishedAt).toISOString(),
-    dateModified: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
-    author: {
-      "@type": "Person",
-      name: blog?.author || siteMetadata.author,
-      url: siteMetadata.authorWebsite || siteMetadata.siteUrl,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteMetadata.title,
-      logo: {
-        "@type": "ImageObject",
-        url: siteMetadata.siteUrl + "/logo1.png", // Corrected logo path
-      },
-    },
-  };
+  /* 
+     JSON-LD is now handled by ArticleSchema component 
+  */
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ArticleSchema blog={blog} imageList={imageList} />
+      <BreadcrumbSchema blog={blog} />
       <article>
 
 
@@ -177,20 +160,9 @@ export default async function BlogPage({ params }) {
               link={`/categories/${slugify(blog.tags[0])}`}
               className="px-6 text-sm py-2 mb-4"
             />
-            <h1 className="text-white text-3xl sm:text-4xl md:text-4xl lg:text-4xl font-extrabold tracking-widest uppercase max-w-[90vw] relative" style={{
-              background: "rgba(0, 0, 0, 0.5)",
-              padding: "0.4rem 1.1rem",
-              borderRadius: "0.5rem",
-              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.1)",
-              backdropFilter: "blur(6px)",
-              WebkitBackdropFilter: "blur(6px)",
-              border: "1.5px solid rgba(255, 255, 255, 0.15)",
-              lineHeight: 1.1,
-              letterSpacing: "0.18em",
-              textShadow: "0 3px 6px rgba(0, 0, 0, 0.8)",
-              transition: "opacity 1s ease",
-              opacity: 1,
-            }}>{blog.title}</h1>
+            <h1 className="text-white text-3xl sm:text-4xl md:text-4xl lg:text-4xl font-extrabold tracking-widest uppercase max-w-[90vw] relative glass-card !tracking-[0.18em] !p-[0.4rem_1.1rem] !shadow-[0_8px_24px_rgba(0,0,0,0.6),0_0_10px_rgba(255,255,255,0.1)] !text-shadow-[0_3px_6px_rgba(0,0,0,0.8)]">
+              {blog.title}
+            </h1>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 my-8 relative z-10">

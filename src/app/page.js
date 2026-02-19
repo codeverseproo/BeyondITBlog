@@ -8,6 +8,12 @@ import CategoryPosts from '../components/Home/CategoryPosts'; // New
 
 
 
+export const metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
+
 export default function Home() {
   const sortedBlogs = sortBlogs(blogs);
 

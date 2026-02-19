@@ -13,6 +13,7 @@ import Blockquote from '../MDX/Blockquote'
 
 const sharedComponents = {
   blockquote: Blockquote,
+  h1: (props) => <h2 {...props} />,
 
   Image: (props) => (
     <div className="flex justify-center">
