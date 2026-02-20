@@ -2,7 +2,7 @@ import React from "react";
 import { DribbbleIcon, GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
-
+import NewsletterEmbed from "./NewsletterEmbed";
 
 const Footer = () => {
   return (
@@ -16,21 +16,8 @@ const Footer = () => {
         Join the inner circle receiving proven tactics for mastering technology, amplifying productivity, and finding deep focus. Delivered straight to your inbox – no fluff, just results.
       </p>
 
-      <div className="mt-8 w-5/5 px-4">
-        <iframe
-          src="https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3?slim=true"
-          data-test-id="beehiiv-embed"
-          width="100%"
-          height="52"
-          frameBorder="0"
-          scrolling="no"
-          loading="lazy"
-          style={{
-            borderRadius: "4px",
-            margin: "0",
-            backgroundColor: "transparent",
-          }}
-        ></iframe>
+      <div className="mt-8 w-5/5 px-4 h-[52px]">
+        <NewsletterEmbed />
       </div>
 
       <div className="flex items-center mt-8">
@@ -42,9 +29,6 @@ const Footer = () => {
         </a>
         <a href={siteMetadata.github} className="inline-block w-6 h-6 mr-4 fill-light" aria-label="Check my profile on Github" target="_blank" rel="noopener noreferrer">
           <GithubIcon className="fill-light dark:fill-dark  hover:scale-125 transition-all ease duration-200" />
-        </a>
-        <a href={siteMetadata.dribbble} className="inline-block w-6 h-6 mr-4" aria-label="Check my profile on Dribbble" target="_blank" rel="noopener noreferrer">
-          <DribbbleIcon className="hover:scale-125 transition-all ease duration-200" />
         </a>
       </div>
 

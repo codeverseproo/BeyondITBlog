@@ -77,7 +77,6 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://www.googletagservices.com" crossOrigin="anonymous" />
 
         <Partytown
-          debug={true}
           forward={['dataLayer.push', 'gtag']}
           lib="/~partytown/"
         />
