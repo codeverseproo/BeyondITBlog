@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "browserslist": [
-    "defaults",
-    "not IE 11",
-    "not dead"
+    "Chrome >= 96",
+    "Safari >= 15.4",
+    "iOS >= 15.4",
+    "Firefox >= 96",
+    "Edge >= 96"
   ],
   "scripts": {
     "dev": "next dev & npm run partytown",

@@ -79,15 +79,6 @@ const SocialIcons = () => (
     >
       <GithubIcon className="hover:scale-125 transition-transform duration-200 dark:fill-light" />
     </a>
-    <a
-      href={siteMetadata.dribbble}
-      className="w-7 h-7"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Dribbble"
-    >
-      <DribbbleIcon className="hover:scale-125 transition-transform duration-200" />
-    </a>
   </>
 );
 
@@ -160,11 +151,11 @@ const Header = () => {
         )}
       >
         <div className="flex flex-col items-center space-y-8">
-            <NavLinks mode={mode} setMode={setMode} />
+          <NavLinks mode={mode} setMode={setMode} />
         </div>
-        
+
         <div className="flex items-center space-x-8 mt-12">
-            <SocialIcons />
+          <SocialIcons />
         </div>
       </nav>
 
@@ -176,11 +167,11 @@ const Header = () => {
       {/* Social Icons (Desktop Only) */}
       <div className="hidden sm:flex items-center space-x-4 ml-4">
         <SocialIcons />
-      
+
       </div>
-    
-   
- 
+
+
+
     </header>
   );
 };
