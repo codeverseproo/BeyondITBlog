@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Fri, 20 Feb 2026 07:36:01 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 20 Feb 2026 07:52:31 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -15,15 +15,6 @@
         </image>
         <copyright>All rights reserved 2026, BeyondIT</copyright>
         <item>
-            <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
-            <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
-            <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
-            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
-            <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
-            <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-6e4238a8.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
             <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
             <guid>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</guid>
@@ -31,6 +22,15 @@
             <description><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></description>
             <content:encoded><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+            <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
+            <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
+            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
+            <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
+            <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-6e4238a8.jpg"/>
         </item>
         <item>
             <title><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
@@ -159,15 +159,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-5c50bb46.jpg"/>
         </item>
         <item>
-            <title><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
-            <link>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</link>
-            <guid>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</guid>
-            <pubDate>Thu, 12 Jun 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></description>
-            <content:encoded><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-79ef0fd0.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
             <link>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</link>
             <guid>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</guid>
@@ -175,6 +166,15 @@
             <description><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></description>
             <content:encoded><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-b207e0da.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
+            <link>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</link>
+            <guid>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</guid>
+            <pubDate>Thu, 12 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></description>
+            <content:encoded><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-79ef0fd0.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
@@ -294,15 +294,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-40a05ac6.jpg"/>
         </item>
         <item>
-            <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-            <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
-            <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
-            <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
-            <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
-            <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-56fdf36c.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
             <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
             <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
@@ -310,6 +301,15 @@
             <description><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></description>
             <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-839a483a.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+            <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
+            <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
+            <pubDate>Fri, 20 Jun 2025 14:30:00 GMT</pubDate>
+            <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
+            <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-56fdf36c.jpg"/>
         </item>
         <item>
             <title><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
