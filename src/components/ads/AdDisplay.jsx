@@ -71,9 +71,10 @@ export default function AdDisplay({ type = "in-article", isAboveFold = false }) 
         }
     }, [isAboveFold]);
 
-    // Define and display ad slot
     useEffect(() => {
-        if (!isVisible || !uniqueId || typeof window === "undefined" || !window.googletag) return;
+        if (!isVisible || !uniqueId || typeof window === "undefined") return;
+
+        window.googletag = window.googletag || { cmd: [] };
 
         const width = window.innerWidth;
         const config = getAdConfig(width);
@@ -104,14 +105,8 @@ export default function AdDisplay({ type = "in-article", isAboveFold = false }) 
                     }
                 });
 
-                if (!window.gptServicesEnabled) {
-                    window.googletag.pubads().enableSingleRequest();
-                    window.googletag.pubads().collapseEmptyDivs();
-                    window.googletag.enableServices();
-                    window.gptServicesEnabled = true;
-                }
-
                 window.googletag.display(uniqueId);
+                window.googletag.pubads().refresh([slot]);
                 slotRef.current = slot;
             }
         });
