@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-20T06:38:16.388Z</updated>
+    <updated>2026-02-20T07:21:57.771Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -15,18 +15,6 @@
     <icon>https://beyondit.blog/favicon.ico</icon>
     <rights>All rights reserved 2026, BeyondIT</rights>
     <entry>
-        <title type="html"><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
-        <id>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</id>
-        <link href="https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
-        <updated>2025-05-15T08:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></summary>
-        <content type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
         <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
         <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
@@ -34,6 +22,18 @@
         <updated>2025-05-15T07:35:00.000Z</updated>
         <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
         <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
+        <id>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</id>
+        <link href="https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-05-15T08:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -243,18 +243,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
-        <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
-        <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e1cdfed9.jpg" type="image/jpg"/>
-        <updated>2025-06-18T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
-        <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
         <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
         <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
@@ -262,6 +250,18 @@
         <updated>2025-06-16T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
         <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
+        <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
+        <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e1cdfed9.jpg" type="image/jpg"/>
+        <updated>2025-06-18T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
+        <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -327,18 +327,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>
-        <id>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</id>
-        <link href="https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
-        <updated>2021-09-10T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></summary>
-        <content type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></content>
-        <author>
-            <name>The Wealth Architect</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
         <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
         <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
@@ -348,6 +336,18 @@
         <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
         <author>
             <name>Beyond IT Team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>
+        <id>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</id>
+        <link href="https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></summary>
+        <content type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></content>
+        <author>
+            <name>The Wealth Architect</name>
         </author>
     </entry>
     <entry>
@@ -375,18 +375,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
-        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
-        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
-        <updated>2025-06-20T09:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
-        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -394,6 +382,18 @@
         <updated>2026-02-19T08:26:45.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
         <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
+        <updated>2025-06-20T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
+        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
