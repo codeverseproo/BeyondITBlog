@@ -12,11 +12,11 @@ const Analytics = () => {
             <Script
                 id="google-analytics"
                 src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"
-                strategy="afterInteractive"
+                strategy="lazyOnload"
             />
             <Script
                 id="google-analytics-config"
-                strategy="afterInteractive"
+                strategy="lazyOnload"
             >
                 {`
           window.dataLayer = window.dataLayer || [];

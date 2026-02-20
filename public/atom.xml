@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-20T07:52:31.962Z</updated>
+    <updated>2026-02-20T08:22:05.901Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -159,18 +159,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
-        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
-        <updated>2025-05-26T15:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
-        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
         <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
         <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
@@ -178,6 +166,18 @@
         <updated>2025-05-27T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
         <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -267,18 +267,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
-        <id>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</id>
-        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f177cb16.jpg" type="image/jpg"/>
-        <updated>2025-06-20T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></summary>
-        <content type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #4: Essential Number Theory for Competitive Programming]]></title>
         <id>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</id>
         <link href="https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers"/>
@@ -286,6 +274,18 @@
         <updated>2025-06-21T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></summary>
         <content type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f177cb16.jpg" type="image/jpg"/>
+        <updated>2025-06-20T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></summary>
+        <content type="html"><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
-        <updated>2026-02-18T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
-        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -382,6 +370,18 @@
         <updated>2026-02-19T08:26:45.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
         <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
+        <updated>2026-02-18T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
+        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
