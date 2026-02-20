@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-20T07:21:57.771Z</updated>
+    <updated>2026-02-20T07:36:01.456Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>BeyondIT</name>
@@ -207,18 +207,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
-        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
-        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
-        <updated>2025-06-11T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
-        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
         <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
         <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
@@ -226,6 +214,18 @@
         <updated>2025-06-12T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
         <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
+        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
+        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
+        <updated>2025-06-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
+        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
         <author>
             <name>BeyondIT</name>
         </author>
@@ -387,18 +387,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
-        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
-        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
-        <updated>2025-06-20T09:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
-        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
-        <author>
-            <name>BeyondIT</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
         <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
         <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
@@ -406,6 +394,18 @@
         <updated>2025-06-20T14:30:00.000Z</updated>
         <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
         <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <author>
+            <name>BeyondIT</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
+        <updated>2025-06-20T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
+        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
         <author>
             <name>BeyondIT</name>
         </author>

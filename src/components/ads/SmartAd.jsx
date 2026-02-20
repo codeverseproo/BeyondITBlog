@@ -55,12 +55,13 @@ const SmartAd = ({ slotId, width, height, adUnitPath }) => {
     }, [isVisible]);
 
     const loadAd = () => {
-        if (typeof window !== 'undefined' && window.googletag && window.googletag.cmd) {
+        if (typeof window !== 'undefined') {
+            window.googletag = window.googletag || { cmd: [] };
             window.googletag.cmd.push(() => {
                 const slot = window.googletag.defineSlot(adUnitPath, [width, height], slotId)
                     .addService(window.googletag.pubads());
-                window.googletag.enableServices();
                 window.googletag.display(slotId);
+                window.googletag.pubads().refresh([slot]);
             });
         }
     };
