@@ -27,7 +27,7 @@ const AdScripts = () => {
             id="google-adsense"
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
             crossOrigin="anonymous"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
 
           {/* 2. Load GPT Core Async */}
@@ -35,11 +35,11 @@ const AdScripts = () => {
             id="gpt-core"
             src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
             crossOrigin="anonymous"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
 
           {/* 3. Initialize Out Of Page Slots once interaction happens */}
-          <Script id="gpt-oop-init" strategy="afterInteractive">
+          <Script id="gpt-oop-init" strategy="lazyOnload">
             {`
               window.googletag = window.googletag || { cmd: [] };
               window.googletag.cmd.push(function () {
