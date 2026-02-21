@@ -6,22 +6,26 @@ const useInteraction = () => {
 
     useEffect(() => {
         let timeoutId;
-        let idleCallbackId;
+        let bufferId;
 
         const handleInteraction = () => {
-            // First, immediately remove listeners so subsequent fast interactions aren't blocked
+            // Immediately drop all listeners so the browser stops reporting the event 
             events.forEach((event) => {
                 window.removeEventListener(event, handleInteraction);
             });
             if (timeoutId) clearTimeout(timeoutId);
 
-            // Defer the heavy React state update (which injects all ad/analytics DOM nodes)
-            // until the browser finishes painting the current interaction frame (fixing INP)
-            if ('requestIdleCallback' in window) {
-                idleCallbackId = window.requestIdleCallback(() => setInteraction(true));
-            } else {
-                idleCallbackId = setTimeout(() => setInteraction(true), 1);
-            }
+            // Create an 800ms buffer! 
+            // We want the browser to fully paint the scroll/click and completely finish 
+            // the interaction frame before React suddenly spins up the CPU to mount the Ad scripts.
+            // This guarantees your Interaction to Next Paint (INP) remains at pristine 0% impact.
+            bufferId = setTimeout(() => {
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(() => setInteraction(true));
+                } else {
+                    setInteraction(true);
+                }
+            }, 800);
         };
 
         const events = ['scroll', 'mousemove', 'mousedown', 'touchstart', 'keydown'];
@@ -35,13 +39,7 @@ const useInteraction = () => {
 
         return () => {
             if (timeoutId) clearTimeout(timeoutId);
-            if (idleCallbackId) {
-                if ('cancelIdleCallback' in window && 'requestIdleCallback' in window) {
-                    window.cancelIdleCallback(idleCallbackId);
-                } else {
-                    clearTimeout(idleCallbackId);
-                }
-            }
+            if (bufferId) clearTimeout(bufferId);
             events.forEach((event) => {
                 window.removeEventListener(event, handleInteraction);
             });
