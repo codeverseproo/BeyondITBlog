@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T10:14:11.113Z</updated>
+    <updated>2026-02-21T10:28:23.182Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -159,18 +159,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
-        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
-        <updated>2025-05-26T15:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
-        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
         <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
         <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
@@ -178,6 +166,18 @@
         <updated>2025-05-27T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
         <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -207,18 +207,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
-        <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
-        <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-79ef0fd0.jpg" type="image/jpg"/>
-        <updated>2025-06-12T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
-        <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
         <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
         <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
@@ -226,6 +214,18 @@
         <updated>2025-06-11T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
         <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
+        <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
+        <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-79ef0fd0.jpg" type="image/jpg"/>
+        <updated>2025-06-12T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
+        <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
-        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
-        <updated>2026-02-19T08:26:45.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
-        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
@@ -387,6 +375,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
+        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
+        <updated>2026-02-19T08:26:45.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
+        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
         <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
         <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
@@ -394,6 +394,18 @@
         <updated>2026-02-21T03:30:00.000Z</updated>
         <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
         <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
+        <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
+        <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-bceea51b.jpg" type="image/jpg"/>
+        <updated>2026-02-21T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
+        <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -430,18 +442,6 @@
         <updated>2021-09-10T05:30:00.000Z</updated>
         <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
         <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
-        <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
-        <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-bceea51b.jpg" type="image/jpg"/>
-        <updated>2026-02-21T06:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
-        <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

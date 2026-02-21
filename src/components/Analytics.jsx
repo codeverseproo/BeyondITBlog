@@ -23,11 +23,11 @@ const Analytics = () => {
             <Script
                 id="google-analytics"
                 src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"
-                type="text/partytown"
+                strategy="lazyOnload"
             />
             <Script
                 id="google-analytics-config"
-                type="text/partytown"
+                strategy="lazyOnload"
             >
                 {`
           window.dataLayer = window.dataLayer || [];
