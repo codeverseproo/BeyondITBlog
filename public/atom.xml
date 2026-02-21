@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T07:07:53.912Z</updated>
+    <updated>2026-02-21T07:09:14.282Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -171,6 +171,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
+        <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
+        <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e388cc.jpg" type="image/jpg"/>
+        <updated>2025-05-27T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
+        <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[8KB of Magic: How Alpine.js Creates Perfect Dropdowns for Static Sites]]></title>
         <id>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</id>
         <link href="https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"/>
@@ -190,18 +202,6 @@
         <updated>2025-06-10T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></summary>
         <content type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
-        <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
-        <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e388cc.jpg" type="image/jpg"/>
-        <updated>2025-05-27T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
-        <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -243,18 +243,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
-        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
-        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
-        <updated>2025-06-16T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
-        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
         <id>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</id>
         <link href="https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"/>
@@ -262,6 +250,18 @@
         <updated>2025-06-18T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></summary>
         <content type="html"><![CDATA[Is your Create React App slow and bad for SEO? This guide shows you how to migrate to Next.js for huge performance gains and better search rankings. Code included.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
+        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
+        <updated>2025-06-16T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
+        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
-        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
-        <updated>2026-02-19T08:26:45.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
-        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
@@ -387,13 +375,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
-        <updated>2025-06-20T14:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
-        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
+        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
+        <updated>2026-02-19T08:26:45.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
+        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -423,13 +411,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
-        <id>https://beyondit.blog/blogs/estate-planning-strategies-2025</id>
-        <link href="https://beyondit.blog/blogs/estate-planning-strategies-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
-        <updated>2021-09-10T06:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
-        <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -442,6 +430,18 @@
         <updated>2021-09-10T05:30:00.000Z</updated>
         <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
         <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
+        <id>https://beyondit.blog/blogs/estate-planning-strategies-2025</id>
+        <link href="https://beyondit.blog/blogs/estate-planning-strategies-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T06:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
+        <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
