@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T06:51:23.006Z</updated>
+    <updated>2026-02-21T07:07:53.912Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -147,18 +147,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
-        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
-        <updated>2025-05-26T15:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
-        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
         <id>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</id>
         <link href="https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"/>
@@ -171,13 +159,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
-        <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
-        <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e388cc.jpg" type="image/jpg"/>
-        <updated>2025-05-27T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
-        <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -202,6 +190,18 @@
         <updated>2025-06-10T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></summary>
         <content type="html"><![CDATA[Tired of AI being a silo? Discover 10 Model Context Protocol (MCP) servers that bridge the gap between your AI assistant and your dev environment. Learn how to automate tasks, manage code, and boost productivity like never before. Read now!]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
+        <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
+        <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e388cc.jpg" type="image/jpg"/>
+        <updated>2025-05-27T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
+        <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
-        <updated>2026-02-18T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
-        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -387,25 +375,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
-        <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
-        <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-10bd9832.jpg" type="image/jpg"/>
-        <updated>2026-02-21T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
-        <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
-        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
-        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
-        <updated>2025-06-20T09:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
-        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
+        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
+        <updated>2026-02-18T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
+        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -423,13 +399,25 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
-        <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
-        <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
-        <updated>2021-09-10T05:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
-        <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
+        <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+        <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
+        <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-839a483a.jpg" type="image/jpg"/>
+        <updated>2025-06-20T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
+        <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
+        <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
+        <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-10bd9832.jpg" type="image/jpg"/>
+        <updated>2026-02-21T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
+        <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -442,6 +430,18 @@
         <updated>2021-09-10T06:00:00.000Z</updated>
         <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
         <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
+        <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
+        <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T05:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
+        <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
