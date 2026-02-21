@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T10:39:00.664Z</updated>
+    <updated>2026-02-21T10:50:54.677Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -123,18 +123,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
-        <id>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</id>
-        <link href="https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d8a1badb.jpg" type="image/jpg"/>
-        <updated>2025-05-24T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></summary>
-        <content type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[5 Habits of Transformative Leaders: Unlock Your Impact]]></title>
         <id>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</id>
         <link href="https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact"/>
@@ -142,6 +130,18 @@
         <updated>2025-05-23T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></summary>
         <content type="html"><![CDATA[Ready to lead differently? Discover 5 game-changing habits—Self-Awareness, Vision, Adaptability, Trust, & Intellectual Stimulation—to ignite impact & empower your team. Backed by science & real-life examples.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
+        <id>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</id>
+        <link href="https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d8a1badb.jpg" type="image/jpg"/>
+        <updated>2025-05-24T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></summary>
+        <content type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -171,18 +171,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[8KB of Magic: How Alpine.js Creates Perfect Dropdowns for Static Sites]]></title>
-        <id>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</id>
-        <link href="https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2e428a1d.jpg" type="image/jpg"/>
-        <updated>2025-05-28T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></summary>
-        <content type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
         <id>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</id>
         <link href="https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"/>
@@ -190,6 +178,18 @@
         <updated>2025-05-27T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
         <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[8KB of Magic: How Alpine.js Creates Perfect Dropdowns for Static Sites]]></title>
+        <id>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</id>
+        <link href="https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2e428a1d.jpg" type="image/jpg"/>
+        <updated>2025-05-28T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></summary>
+        <content type="html"><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -219,18 +219,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
-        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
-        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
-        <updated>2025-06-13T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
-        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
         <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
         <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
@@ -238,6 +226,18 @@
         <updated>2025-06-12T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
         <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
+        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
+        <updated>2025-06-13T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
+        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -291,18 +291,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</id>
-        <link href="https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-7021cec7.jpg" type="image/jpg"/>
-        <updated>2025-08-11T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></summary>
-        <content type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
         <id>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</id>
         <link href="https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"/>
@@ -310,6 +298,18 @@
         <updated>2025-07-27T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></summary>
         <content type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</id>
+        <link href="https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-7021cec7.jpg" type="image/jpg"/>
+        <updated>2025-08-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></summary>
+        <content type="html"><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
-        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
-        <updated>2026-02-19T08:26:45.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
-        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
@@ -382,6 +370,18 @@
         <updated>2026-02-18T03:30:00.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
         <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
+        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
+        <updated>2026-02-19T08:26:45.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
+        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -411,18 +411,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
-        <updated>2025-06-20T14:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
-        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
         <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
         <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
@@ -442,6 +430,18 @@
         <updated>2021-09-10T05:30:00.000Z</updated>
         <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
         <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

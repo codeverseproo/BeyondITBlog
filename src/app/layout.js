@@ -98,7 +98,6 @@ export default function RootLayout({ children }) {
         )}
       >
         <AdScripts />
-        <Analytics />
         <Header />
         <SignalInitializer />
         <WebMCP />
