@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sat, 21 Feb 2026 07:12:05 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 21 Feb 2026 08:45:37 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -24,15 +24,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
-            <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
-            <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
-            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
-            <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
-            <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-6e4238a8.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
             <link>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</link>
             <guid>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</guid>
@@ -40,6 +31,15 @@
             <description><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></description>
             <content:encoded><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-ef74ffb4.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+            <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
+            <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
+            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
+            <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
+            <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-6e4238a8.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
@@ -276,6 +276,15 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-c496c9d9.jpg"/>
         </item>
         <item>
+            <title><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
+            <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
+            <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
+            <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
+            <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-84011ced.jpg"/>
+        </item>
+        <item>
             <title><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
             <link>https://beyondit.blog/blogs/tailwind-v4-migration-guide</link>
             <guid>https://beyondit.blog/blogs/tailwind-v4-migration-guide</guid>
@@ -294,13 +303,13 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-10bd9832.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-            <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
-            <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
-            <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
-            <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
-            <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-84011ced.jpg"/>
+            <title><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
+            <link>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</link>
+            <guid>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</guid>
+            <pubDate>Sat, 21 Feb 2026 06:30:00 GMT</pubDate>
+            <description><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></description>
+            <content:encoded><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-1fef84b8.jpg"/>
         </item>
         <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
