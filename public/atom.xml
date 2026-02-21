@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T10:50:54.677Z</updated>
+    <updated>2026-02-21T11:08:00.784Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -27,18 +27,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
-        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
-        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
-        <updated>2025-05-15T07:35:00.000Z</updated>
-        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
-        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
         <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
         <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
@@ -46,6 +34,18 @@
         <updated>2025-05-17T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></summary>
         <content type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
+        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
+        <updated>2025-05-15T07:35:00.000Z</updated>
+        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
+        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -423,18 +423,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
-        <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
-        <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
-        <updated>2021-09-10T05:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
-        <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
         <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
         <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
@@ -442,6 +430,18 @@
         <updated>2025-06-20T14:30:00.000Z</updated>
         <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
         <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
+        <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
+        <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T05:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
+        <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
