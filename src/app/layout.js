@@ -124,7 +124,7 @@ export default function RootLayout({ children }) {
                   "@type": "Person",
                   "@id": "${siteMetadata.siteUrl}/#person",
                   "name": "${siteMetadata.author}",
-                  "url": "${siteMetadata.siteUrl}",
+                  "url": "${siteMetadata.authorUrl}",
                   "image": {
                     "@type": "ImageObject",
                     "url": "${siteMetadata.siteUrl}/profile-img.png"
