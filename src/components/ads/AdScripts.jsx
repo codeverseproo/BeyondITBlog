@@ -23,16 +23,16 @@ const AdScripts = () => {
 
       {interaction && (
         <>
-          {/* 2. Load GPT Core Async */}
+          {/* 2. Load GPT Core Async (Waits for the 800ms Buffer frame from useInteraction) */}
           <Script
             id="gpt-core"
             src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
             crossOrigin="anonymous"
-            strategy="lazyOnload"
+            strategy="afterInteractive"
           />
 
           {/* 3. Initialize Out Of Page Slots once interaction happens (pushed to queue after setup) */}
-          <Script id="gpt-oop-init" strategy="lazyOnload">
+          <Script id="gpt-oop-init" strategy="afterInteractive">
             {`
               window.googletag = window.googletag || { cmd: [] };
               window.googletag.cmd.push(function () {
@@ -67,7 +67,7 @@ const AdScripts = () => {
             id="google-adsense"
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
             crossOrigin="anonymous"
-            strategy="lazyOnload"
+            strategy="afterInteractive"
           />
         </>
       )}
