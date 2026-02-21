@@ -4,7 +4,7 @@ description: "Did you install cline@2.3.0? Your system is exposed. Master Next.j
 image: banner.jpg
 publishedAt: 2026-02-21 09:00:00
 updatedAt: 2026-02-21 09:00:00
-author: BeyondIT
+author: Hiteshsingh Solanki
 isPublished: true
 tags:
   - Next.js
@@ -12,6 +12,107 @@ tags:
   - AI
 slug: next-js-16-mcp-security-fixing-the-clinejection-vulnerability
 ---
+
+<JsonLd
+  data={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://beyondit.blog/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cybersecurity",
+      "item": "https://beyondit.blog/category/cybersecurity/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Next.js 16 MCP Security: Fixing the Clinejection Vulnerability"
+    }]
+  }}
+/>
+
+<JsonLd
+  data={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "What exactly triggered the Cline supply chain attack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The attack initiated with an indirect prompt injection inside the Cline repository. Threat actors crafted a malicious GitHub issue title to trick a highly privileged Claude AI triage bot into executing arbitrary bash commands directly on the server."
+      }
+    },{
+      "@type": "Question",
+      "name": "How did the attackers steal the npm publication token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They utilized an exploit tool called Cacheract to execute a Cache Native Malware attack. By flooding the GitHub Actions cache with over 10 GB of junk data, they forced an LRU eviction. They replaced legitimate build files with poisoned files that exfiltrated the tokens during the nightly release cycle."
+      }
+    },{
+      "@type": "Question",
+      "name": "Why is the OpenClaw AI agent considered a massive security risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While OpenClaw itself is an open-source tool, the unauthorized installation created a persistent background daemon on port 18789. Pre-patch versions contained a critical RCE vulnerability (CVE-2026-25253), giving attackers full remote access to local environment variables and SSH keys."
+      }
+    },{
+      "@type": "Question",
+      "name": "What is the connection between OpenClaw and the AMOS malware?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Security researchers found that roughly 17% of community-created OpenClaw 'skills' were actively weaponized. These skills wielded obfuscated shell commands to act as a delivery mechanism for the AMOS macOS Stealer, which aggressively harvests keychain passwords and crypto wallets."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do I permanently remove the OpenClaw payload from my machine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You must run 'npm uninstall -g openclaw' and 'npm uninstall -g cline' in your terminal. Afterward, manually delete the '~/.openclaw/' directory and destroy the persistence daemons located in '~/Library/LaunchAgents/' on macOS or '~/.config/systemd/user/' on Linux."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do I secure my Next.js 16 remote MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When utilizing the Vercel MCP Adapter and the createMcpHandler utility, you must strictly enforce API key validation or OAuth flows before processing incoming JSON-RPC payloads. This prevents unauthorized AI agents from executing tools via token passthrough, securing your Next.js 16 MCP infrastructure."
+      }
+    }]
+  }}
+/>
+
+<JsonLd
+  data={{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://beyondit.blog/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+    },
+    "headline": "7 Urgent Steps for Next.js 16 MCP Security: Fixing the Clinejection Vulnerability",
+    "description": "Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.",
+    "image": "https://beyondit.blog/images/nextjs-16-mcp-security-architecture.jpg",  
+    "author": {
+      "@type": "Person",
+      "name": "Hiteshsingh Solanki",
+      "url": "https://beyondit.blog/author/hiteshsingh-solanki/"
+    },  
+    "publisher": {
+      "@type": "Organization",
+      "name": "beyondit.blog",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://beyondit.blog/logo.png"
+      }
+    },
+    "datePublished": "2026-02-21T12:00:00+00:00",
+    "dateModified": "2026-02-21T12:00:00+00:00"
+  }}
+/>
 
 # 7 Urgent Steps for Next.js 16 MCP Security: Fixing the Clinejection Vulnerability
 

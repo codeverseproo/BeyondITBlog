@@ -1,7 +1,7 @@
 // please update required information
 const siteMetadata = {
   title: 'BeyondIT | Fuel Your Focus, Find Purpose & Go Beyond',
-  author: 'BeyondIT',
+  author: 'Hiteshsingh Solanki',
   headerTitle: 'BeyondIT Blog',
   description: 'Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips & insights.',
   language: 'en-us',
