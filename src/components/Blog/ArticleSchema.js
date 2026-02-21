@@ -29,7 +29,8 @@ const ArticleSchema = ({ blog, imageList }) => {
         author: {
             "@type": "Person",
             name: blog?.author || siteMetadata.author,
-            url: siteMetadata.twitter || siteMetadata.siteUrl,
+            url: siteMetadata.authorUrl,
+            sameAs: siteMetadata.sameAs,
             jobTitle: "Software Engineer & Content Creator",
             knowsAbout: siteMetadata.knowsAbout || []
         },

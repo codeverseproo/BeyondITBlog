@@ -10,7 +10,7 @@ const siteMetadata = {
   siteLogo: '/logo.png',
   socialBanner: '/social-banner.png', // add social banner in the public folder
   email: 'codeversepro@gmail.com',
-  github: '#',
+  github: 'https://github.com/codeverseproo',
   twitter: 'https://x.com/Beyyond_IT',
   facebook: '#',
   youtube: '#',
@@ -19,13 +19,14 @@ const siteMetadata = {
   locale: 'en-US',
   // Social Signals for Knowledge Graph
   sameAs: [
-    'https://twitter.com/Beyyond_IT',
     'https://www.linkedin.com/in/codeversepro/',
-    'https://github.com/codeversepro',
+    'https://github.com/codeverseproo',
+    'https://twitter.com/Beyyond_IT',
     'https://medium.com/@codeversepro'
   ],
   foundingDate: '2023-01-01',
-  knowsAbout: ['Software Development', 'Web Development', 'Technology', 'Productivity'],
+  knowsAbout: ['Agentic Engine Optimization', 'Large Language Models', 'Next.js', 'Web Performance'],
+  authorUrl: 'https://beyondit.blog/author/hiteshsingh-solanki/',
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'codeversepro@gmail.com',
