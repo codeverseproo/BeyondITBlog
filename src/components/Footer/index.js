@@ -3,6 +3,7 @@ import { DribbbleIcon, GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
 import NewsletterEmbed from "./NewsletterEmbed";
+import Analytics from "@/src/components/Analytics";
 
 const Footer = () => {
   return (
@@ -49,6 +50,7 @@ const Footer = () => {
           </a>
         </div>
       </div>
+      <Analytics />
     </footer>
   );
 };
