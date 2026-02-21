@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T08:45:37.575Z</updated>
+    <updated>2026-02-21T08:48:41.479Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -27,18 +27,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
-        <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
-        <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-ef74ffb4.jpg" type="image/jpg"/>
-        <updated>2025-05-17T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></summary>
-        <content type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
         <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
         <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
@@ -46,6 +34,18 @@
         <updated>2025-05-15T07:35:00.000Z</updated>
         <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
         <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
+        <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
+        <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-ef74ffb4.jpg" type="image/jpg"/>
+        <updated>2025-05-17T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></summary>
+        <content type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
