@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T08:48:41.479Z</updated>
+    <updated>2026-02-21T09:09:03.972Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -14,18 +14,6 @@
     <logo>https://beyondit.blog/social-banner.png</logo>
     <icon>https://beyondit.blog/favicon.ico</icon>
     <rights>All rights reserved 2026, Hiteshsingh Solanki</rights>
-    <entry>
-        <title type="html"><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
-        <id>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</id>
-        <link href="https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
-        <updated>2025-05-15T08:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></summary>
-        <content type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
     <entry>
         <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
         <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
@@ -51,25 +39,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
-        <id>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</id>
-        <link href="https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-fcdc3943.jpg" type="image/jpg"/>
-        <updated>2025-05-17T13:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></summary>
-        <content type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[The 8 Rules of Getting Things Done (Even When You Don't Feel Like It)]]></title>
-        <id>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</id>
-        <link href="https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6c408823.jpg" type="image/jpg"/>
-        <updated>2025-05-18T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></summary>
-        <content type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></content>
+        <title type="html"><![CDATA[Bored Out vs. Burned Out: The Real Reason You're Exhausted]]></title>
+        <id>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</id>
+        <link href="https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-05-15T08:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Feeling exhausted but not overworked? Discover the hidden culprit behind your fatigue – it might be boredom, not burnout. Learn to find meaningful tension with Beyond IT.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -87,25 +63,25 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Tired of Distraction? Try the 70/30 Formula for Peak Productivity (Top 1% Use It)]]></title>
-        <id>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</id>
-        <link href="https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-787bab2e.jpg" type="image/jpg"/>
-        <updated>2025-05-19T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></summary>
-        <content type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></content>
+        <title type="html"><![CDATA[The 8 Rules of Getting Things Done (Even When You Don't Feel Like It)]]></title>
+        <id>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</id>
+        <link href="https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6c408823.jpg" type="image/jpg"/>
+        <updated>2025-05-18T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Tired of relying on willpower? Discover the 8 simple rules that help productive people get things done consistently, even when motivation is low. Learn how to build smarter systems with Beyond IT.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Uncover History's Lost Genius Productivity Secrets: Success Archaeology]]></title>
-        <id>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</id>
-        <link href="https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-50fe4f2f.jpg" type="image/jpg"/>
-        <updated>2025-05-20T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></summary>
-        <content type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></content>
+        <title type="html"><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
+        <id>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</id>
+        <link href="https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-fcdc3943.jpg" type="image/jpg"/>
+        <updated>2025-05-17T13:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></summary>
+        <content type="html"><![CDATA[Feel pressured by age milestones? Ditch the linear myth. Discover The Five Seasons of You framework to navigate your unique path & unlock wild, intentional growth. Beyond IT.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -135,13 +111,25 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
-        <id>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</id>
-        <link href="https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d8a1badb.jpg" type="image/jpg"/>
-        <updated>2025-05-24T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></summary>
-        <content type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content>
+        <title type="html"><![CDATA[Tired of Distraction? Try the 70/30 Formula for Peak Productivity (Top 1% Use It)]]></title>
+        <id>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</id>
+        <link href="https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-787bab2e.jpg" type="image/jpg"/>
+        <updated>2025-05-19T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></summary>
+        <content type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Uncover History's Lost Genius Productivity Secrets: Success Archaeology]]></title>
+        <id>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</id>
+        <link href="https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-50fe4f2f.jpg" type="image/jpg"/>
+        <updated>2025-05-20T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></summary>
+        <content type="html"><![CDATA[History's most productive figures held the key to unlocking peak performance. Are you missing out? Discover 5 universal patterns from our exclusive "Success Archaeology" research and transform your life, or stay stuck.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -159,13 +147,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
-        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
-        <updated>2025-05-26T15:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
-        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
+        <title type="html"><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
+        <id>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</id>
+        <link href="https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d8a1badb.jpg" type="image/jpg"/>
+        <updated>2025-05-24T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></summary>
+        <content type="html"><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -178,6 +166,18 @@
         <updated>2025-05-27T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></summary>
         <content type="html"><![CDATA[Tired of React's complexity? Learn how to build the same interactive features with HTMX using 90% less code. Real-world example included.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -207,18 +207,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
-        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
-        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
-        <updated>2025-06-11T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
-        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
         <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
         <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
@@ -226,6 +214,18 @@
         <updated>2025-06-12T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
         <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
+        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
+        <updated>2025-06-16T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
+        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -243,13 +243,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
-        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
-        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
-        <updated>2025-06-16T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
-        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
+        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
+        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
+        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
+        <updated>2025-06-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
+        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -351,18 +351,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
-        <id>https://beyondit.blog/blogs/zerobrew-guide</id>
-        <link href="https://beyondit.blog/blogs/zerobrew-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-c496c9d9.jpg" type="image/jpg"/>
-        <updated>2026-02-16T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></summary>
-        <content type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
@@ -370,18 +358,6 @@
         <updated>2026-02-18T03:30:00.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
         <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
-        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
-        <updated>2026-02-19T08:26:45.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
-        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -399,10 +375,34 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
+        <id>https://beyondit.blog/blogs/zerobrew-guide</id>
+        <link href="https://beyondit.blog/blogs/zerobrew-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-c496c9d9.jpg" type="image/jpg"/>
+        <updated>2026-02-16T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></summary>
+        <content type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
+        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-40a05ac6.jpg" type="image/jpg"/>
+        <updated>2026-02-19T08:26:45.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
+        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
         <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
         <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-1fef84b8.jpg" type="image/jpg"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-bceea51b.jpg" type="image/jpg"/>
         <updated>2026-02-21T06:30:00.000Z</updated>
         <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
         <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
@@ -423,18 +423,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
-        <updated>2025-06-20T14:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
-        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>
         <id>https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025</id>
         <link href="https://beyondit.blog/blogs/life-insurance-vs-roth-ira-2025"/>
@@ -447,13 +435,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
-        <id>https://beyondit.blog/blogs/estate-planning-strategies-2025</id>
-        <link href="https://beyondit.blog/blogs/estate-planning-strategies-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
-        <updated>2021-09-10T06:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
-        <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -466,6 +454,18 @@
         <updated>2021-09-10T06:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></summary>
         <content type="html"><![CDATA[Discover how U.S. e-commerce entrepreneurs can scale revenue, minimize taxes, and build long-term wealth in 2025. Learn high-CPM strategies for business structuring, tax efficiency, and estate planning.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
+        <id>https://beyondit.blog/blogs/estate-planning-strategies-2025</id>
+        <link href="https://beyondit.blog/blogs/estate-planning-strategies-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-aecdd95d.jpg" type="image/jpg"/>
+        <updated>2021-09-10T06:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></summary>
+        <content type="html"><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
