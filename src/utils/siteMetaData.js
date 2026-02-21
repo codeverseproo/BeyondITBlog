@@ -24,7 +24,8 @@ const siteMetadata = {
     'https://github.com/codeversepro',
     'https://medium.com/@codeversepro'
   ],
-  foundingDate: '2023-01-01', // Update with actual date if known
+  foundingDate: '2023-01-01',
+  knowsAbout: ['Software Development', 'Web Development', 'Technology', 'Productivity'],
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'codeversepro@gmail.com',

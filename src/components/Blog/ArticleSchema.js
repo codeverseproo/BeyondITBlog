@@ -15,10 +15,23 @@ const ArticleSchema = ({ blog, imageList }) => {
         image: imageList,
         datePublished: new Date(blog.publishedAt).toISOString(),
         dateModified: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
+        speakable: {
+            "@type": "SpeakableSpecification",
+            "xpath": [
+                "//h1",
+                "//*[@id='ai-summary']"
+            ]
+        },
+        about: blog.tags?.map(tag => ({
+            "@type": "Thing",
+            name: tag
+        })) || [],
         author: {
             "@type": "Person",
             name: blog?.author || siteMetadata.author,
             url: siteMetadata.twitter || siteMetadata.siteUrl,
+            jobTitle: "Software Engineer & Content Creator",
+            knowsAbout: siteMetadata.knowsAbout || []
         },
         publisher: {
             "@type": "Organization",

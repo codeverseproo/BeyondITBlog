@@ -135,7 +135,11 @@ export default async function BlogPage({ params }) {
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
       <article>
-
+        {/* Zero-Click / AI Agent Summary Section */}
+        <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
+          <h2>Article Summary</h2>
+          <p>{blog.description}</p>
+        </section>
 
         <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
           <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/70 dark:bg-dark/50 z-10" />

@@ -10,6 +10,7 @@ import Script from "next/script";
 import { Partytown } from '@builder.io/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import AdScripts from '@/src/components/ads/AdScripts';
+import WebMCP from '@/src/components/SEO/WebMCP';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -100,6 +101,7 @@ export default function RootLayout({ children }) {
         <Analytics />
         <Header />
         <SignalInitializer />
+        <WebMCP />
         <Script id="schema-org-graph" type="application/ld+json">
           {`
             {
@@ -116,6 +118,7 @@ export default function RootLayout({ children }) {
                   },
                   "sameAs": ${JSON.stringify(siteMetadata.sameAs)},
                   "foundingDate": "${siteMetadata.foundingDate}",
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
                   "contactPoint": ${JSON.stringify(siteMetadata.contactPoint)}
                 },
                 {
@@ -127,6 +130,8 @@ export default function RootLayout({ children }) {
                     "@type": "ImageObject",
                     "url": "${siteMetadata.siteUrl}/profile-img.png"
                   },
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
+                  "jobTitle": "Software Engineer & Content Creator",
                   "sameAs": ${JSON.stringify(siteMetadata.sameAs)}
                 }
               ]
