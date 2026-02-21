@@ -11,7 +11,7 @@ const AdScripts = () => {
   return (
     <>
       {/* 1. GPT Setup Stub definition */}
-      <Script id="gpt-stub" strategy="afterInteractive">
+      <Script id="gpt-stub" strategy="lazyOnload">
         {`
           window.googletag = window.googletag || { cmd: [] };
           window.googletag.cmd.push(function() {
@@ -28,11 +28,11 @@ const AdScripts = () => {
         id="gpt-core"
         src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
         crossOrigin="anonymous"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
 
       {/* 3. Initialize Out Of Page Slots once interaction happens (pushed to queue after setup) */}
-      <Script id="gpt-oop-init" strategy="afterInteractive">
+      <Script id="gpt-oop-init" strategy="lazyOnload">
         {`
           window.googletag = window.googletag || { cmd: [] };
           window.googletag.cmd.push(function () {
@@ -67,7 +67,7 @@ const AdScripts = () => {
         id="google-adsense"
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7639947557992763"
         crossOrigin="anonymous"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
     </>
   );

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T09:58:43.577Z</updated>
+    <updated>2026-02-21T10:14:11.113Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -207,18 +207,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
-        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
-        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
-        <updated>2025-06-11T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
-        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript : Stop API Type Hell]]></title>
         <id>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</id>
         <link href="https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript"/>
@@ -226,6 +214,18 @@
         <updated>2025-06-12T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></summary>
         <content type="html"><![CDATA[Tired of runtime TypeErrors at your API boundary? Discover how tRPC eradicates 100% of TypeScript API type errors, boosting developer sanity and velocity in your full-stack projects. A game-changer you need to know.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
+        <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
+        <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-b207e0da.jpg" type="image/jpg"/>
+        <updated>2025-06-11T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></summary>
+        <content type="html"><![CDATA[Discover how MCP servers can eliminate frontend complexity while enabling powerful AI-driven applications. A developer's journey from frontend fatigue to streamlined development]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,18 +363,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
-        <updated>2026-02-18T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
-        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -387,13 +375,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
-        <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
-        <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-bceea51b.jpg" type="image/jpg"/>
-        <updated>2026-02-21T06:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
-        <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
+        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
+        <updated>2026-02-18T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
+        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -442,6 +430,18 @@
         <updated>2021-09-10T05:30:00.000Z</updated>
         <summary type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></summary>
         <content type="html"><![CDATA[Should you invest in life insurance or a Roth IRA? We break down tax advantages, long-term growth, and wealth protection strategies for high-income earners in the U.S. for 2025.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
+        <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
+        <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-bceea51b.jpg" type="image/jpg"/>
+        <updated>2026-02-21T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
+        <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
