@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-02-21T07:12:05.612Z</updated>
+    <updated>2026-02-21T08:45:37.575Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -27,18 +27,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
-        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
-        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
-        <updated>2025-05-15T07:35:00.000Z</updated>
-        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
-        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
         <id>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</id>
         <link href="https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort"/>
@@ -46,6 +34,18 @@
         <updated>2025-05-17T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></summary>
         <content type="html"><![CDATA[Tired of studying hard but forgetting? Discover the science of Ultralearning: Metalearning, Directness, & Active Recall to learn faster & retain more. Beyond IT guide.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Understand Recursion Easily: The State Transformation Method]]></title>
+        <id>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</id>
+        <link href="https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6e4238a8.jpg" type="image/jpg"/>
+        <updated>2025-05-15T07:35:00.000Z</updated>
+        <summary type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></summary>
+        <content type="html"><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -363,6 +363,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
+        <updated>2026-02-18T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
+        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -387,13 +399,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-84011ced.jpg" type="image/jpg"/>
-        <updated>2026-02-18T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></summary>
-        <content type="html"><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content>
+        <title type="html"><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
+        <id>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</id>
+        <link href="https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-1fef84b8.jpg" type="image/jpg"/>
+        <updated>2026-02-21T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></summary>
+        <content type="html"><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
