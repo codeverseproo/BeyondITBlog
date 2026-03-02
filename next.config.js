@@ -43,6 +43,16 @@ const nextConfig = {
         hostname: '3jnky0vh98.ucarecd.net',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'ucarecd.net',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ucarecdn.com',
+        pathname: '/**',
+      },
     ],
   },
   async headers() {

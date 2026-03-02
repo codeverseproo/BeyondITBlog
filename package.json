@@ -10,7 +10,7 @@
     "Edge >= 96"
   ],
   "scripts": {
-    "dev": "next dev & npm run partytown",
+    "dev": "velite --watch & npm run partytown & next dev",
     "prebuild": "velite",
     "build": "npm run partytown && next build && next-sitemap && node scripts/generate-rss.mjs",
     "postbuild": "next-sitemap",
