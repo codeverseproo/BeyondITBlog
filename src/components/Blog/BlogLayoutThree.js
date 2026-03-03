@@ -9,10 +9,10 @@ const BlogLayoutThree = ({ blog }) => {
     <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-8 border-b border-dark/10 dark:border-light/10 w-full transition-colors hover:bg-dark/5 dark:hover:bg-light/5 rounded-xl px-2 sm:px-4">
 
       <div className="flex flex-col w-[65%] sm:w-[75%] pr-4 sm:pr-8">
-        <Link href={`/categories/${slug(blog.tags[0])}`} className="inline-block uppercase text-dark/70 dark:text-light/70 font-medium text-xs tracking-wider mb-2 hover:text-accent dark:hover:text-accentDark">
+        <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block uppercase text-dark/70 dark:text-light/70 font-medium text-xs tracking-wider mb-2 hover:text-accent dark:hover:text-accentDark">
           {blog.tags[0]}
         </Link>
-        <Link href={blog.url} className="inline-block w-full">
+        <Link href={blog.url} prefetch={false} className="inline-block w-full">
           <h2 className="font-bold text-lg sm:text-2xl text-dark dark:text-light leading-snug tracking-tight">
             {blog.title}
           </h2>
@@ -30,7 +30,7 @@ const BlogLayoutThree = ({ blog }) => {
         </div>
       </div>
 
-      <Link href={blog.url} className="w-[30%] sm:w-[20%] rounded overflow-hidden flex-shrink-0 flex items-center justify-center bg-dark/5 dark:bg-light/5">
+      <Link href={blog.url} prefetch={false} className="w-[30%] sm:w-[20%] rounded overflow-hidden flex-shrink-0 flex items-center justify-center bg-dark/5 dark:bg-light/5">
         <Image
           src={blog.image.src}
           placeholder="blur"
