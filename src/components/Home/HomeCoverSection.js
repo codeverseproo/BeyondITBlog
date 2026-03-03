@@ -14,10 +14,10 @@ const HomeCoverSection = ({ blogs }) => {
       <article className="group flex flex-col lg:flex-row items-center justify-between w-full rounded-3xl overflow-hidden gap-10 lg:gap-16">
 
         {/* Text Section (Left half on desktop) */}
-        <div className="w-full lg:w-1/2 flex flex-col items-start justify-center z-20 text-dark dark:text-light py-4">
+        <div className="w-full lg:w-1/2 flex flex-col items-center text-center justify-center z-20 text-dark dark:text-light py-4">
           <Tag link={`/categories/${slug(blog.tags[0])}`} name={blog.tags[0]} />
 
-          <Link href={blog.url} className="mt-6 mb-4">
+          <Link href={blog.url} prefetch={false} className="mt-6 mb-4">
             <h1 className="font-bold capitalize text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.15] tracking-tight">
               <span className="hover:underline underline-offset-4 decoration-2 decoration-dark/50 dark:decoration-light/50 transition-all duration-300">
                 {blog.title}
@@ -33,6 +33,7 @@ const HomeCoverSection = ({ blogs }) => {
         {/* Image Section (Right half on desktop) */}
         <Link
           href={blog.url}
+          prefetch={false}
           className="w-full lg:w-1/2 relative rounded-3xl overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 flex-shrink-0 flex items-center justify-center bg-dark/5 dark:bg-light/5"
         >
           <Image

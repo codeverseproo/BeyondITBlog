@@ -9,8 +9,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        dark: "#121212", // Deeper, richer dark (OLED-friendly)
-        light: "#F5F5F7", // Apple-style off-white text/bg
+        dark: "#050505", // OLED Pitch Black
+        light: "#FCFBF7", // Editor's Paper (Off-white reading comfort)
         accent: "#007AFF", // Apple System Blue (vibrant, trusty)
         accentDark: "#5E5CE6", // Apple System Indigo (premium dark mode accent)
         gray: "#86868b", // Apple-style semantic gray

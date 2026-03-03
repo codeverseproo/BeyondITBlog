@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-03-03T07:42:24.324Z</updated>
+    <updated>2026-03-03T08:26:16.045Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -267,18 +267,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #4: Essential Number Theory for Competitive Programming]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2f925177.jpg" type="image/jpg"/>
-        <updated>2025-06-21T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></summary>
-        <content type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #1: A Practical Guide to Propositional Logic]]></title>
         <id>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</id>
         <link href="https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"/>
@@ -291,13 +279,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
-        <id>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</id>
-        <link href="https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-659ef4b5.jpg" type="image/jpg"/>
-        <updated>2025-07-27T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></summary>
-        <content type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content>
+        <title type="html"><![CDATA[DSA Fundamentals #4: Essential Number Theory for Competitive Programming]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2f925177.jpg" type="image/jpg"/>
+        <updated>2025-06-21T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></summary>
+        <content type="html"><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -315,10 +303,22 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
+        <id>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</id>
+        <link href="https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-659ef4b5.jpg" type="image/jpg"/>
+        <updated>2025-07-27T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></summary>
+        <content type="html"><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
         <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
         <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-18e0cab9.jpg" type="image/jpg"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-67de01e9.jpg" type="image/jpg"/>
         <updated>2026-02-02T10:22:00.000Z</updated>
         <summary type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></summary>
         <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
@@ -375,18 +375,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
-        <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
-        <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-10bd9832.jpg" type="image/jpg"/>
-        <updated>2026-02-21T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
-        <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
         <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
         <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
@@ -394,6 +382,18 @@
         <updated>2026-02-19T08:26:45.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
         <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
+        <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
+        <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-10bd9832.jpg" type="image/jpg"/>
+        <updated>2026-02-21T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
+        <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -423,18 +423,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
-        <updated>2025-06-20T14:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
-        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
         <id>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</id>
         <link href="https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems"/>
@@ -442,6 +430,18 @@
         <updated>2025-06-20T09:30:00.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
         <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

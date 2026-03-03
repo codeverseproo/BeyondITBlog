@@ -1,0 +1,98 @@
+
+> developer-blog-starter-code@0.1.0 prebuild
+> velite
+
+[32m[VELITE][0m building... 
+[32m[VELITE][0m build finished in 13880.58ms
+
+> developer-blog-starter-code@0.1.0 build
+> next build && next-sitemap && node scripts/generate-rss.mjs
+
+▲ Next.js 16.1.3 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.6s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/56) ...
+  Generating static pages using 11 workers (14/56) 
+  Generating static pages using 11 workers (28/56) 
+  Generating static pages using 11 workers (42/56) 
+✓ Generating static pages using 11 workers (56/56) in 1017.7ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /apple-icon.png
+├ ● /blogs/[slug]
+│ ├ /blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted
+│ ├ /blogs/what-if-recursion-isnt-about-the-stack-but-the-now
+│ ├ /blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort
+│ └ [+30 more paths]
+├ ● /categories/[slug]
+│ ├ /categories/productivity
+│ ├ /categories/technology
+│ ├ /categories/life-lesson
+│ └ [+10 more paths]
+├ ○ /contactus
+├ ○ /disclaimer
+├ ○ /manifest.webmanifest
+├ ○ /privacy-policy
+└ ○ /terms
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/antigravity/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+
+✅ RSS feed successfully written to public/rss.xml
+
+> developer-blog-starter-code@0.1.0 postbuild
+> next-sitemap
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/antigravity/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+
