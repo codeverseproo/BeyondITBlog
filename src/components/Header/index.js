@@ -35,8 +35,8 @@ const NavLinks = ({ mode, setMode }) => (
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
       className={cx(
-        "w-8 h-8 flex items-center justify-center rounded-full p-1 mt-2",
-        mode === "light" ? "bg-dark text-light" : "bg-light text-dark"
+        "w-8 h-8 flex items-center justify-center rounded-full p-1 transition-colors duration-200",
+        mode === "light" ? "bg-dark text-light hover:bg-dark/80" : "bg-light text-dark hover:bg-light/80"
       )}
       aria-label="theme-switcher"
     >

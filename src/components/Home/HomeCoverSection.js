@@ -10,46 +10,44 @@ const HomeCoverSection = ({ blogs }) => {
   const blog = sortedBlogs[0];
 
   return (
-    <div className="w-full inline-block">
-      <article className="group flex flex-col items-start justify-end mx-5 sm:mx-10 relative h-[60vh] sm:h-[85vh] rounded-3xl overflow-hidden">
+    <div className="w-full max-w-[1200px] mx-auto flex flex-col items-center justify-center mt-12 px-4 sm:px-6 lg:px-8">
+      <article className="group flex flex-col lg:flex-row items-center justify-between w-full rounded-3xl overflow-hidden gap-10 lg:gap-16">
 
-        {/* Stronger dark gradient overlay */}
-        <div
-          className="absolute top-0 left-0 right-0 bottom-0 h-full 
-          bg-gradient-to-b from-transparent via-black/60 to-black/80 
-          z-10 pointer-events-none transition-opacity duration-300"
-        />
-
-        {/* Background image with optional brightness control */}
-        <Image
-          src={blog.image.src}
-          placeholder="blur"
-          blurDataURL={blog.image.blurDataURL}
-          alt={blog.title}
-          fill
-          className="w-full h-full object-cover object-center -z-10 brightness-90"
-          sizes="100vw"
-          priority
-          fetchPriority="high"
-        />
-
-        {/* Text Section */}
-        <div className="w-full lg:w-3/4 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center z-20 text-light">
-
+        {/* Text Section (Left half on desktop) */}
+        <div className="w-full lg:w-1/2 flex flex-col items-start justify-center z-20 text-dark dark:text-light py-4">
           <Tag link={`/categories/${slug(blog.tags[0])}`} name={blog.tags[0]} />
 
-          <Link href={blog.url} className="mt-6">
-            <h1
-              className="font-bold capitalize text-lg sm:text-xl md:text-3xl lg:text-4xl drop-shadow-lg relative glass-card"
-            >
-              {blog.title}
+          <Link href={blog.url} className="mt-6 mb-4">
+            <h1 className="font-bold capitalize text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.15] tracking-tight">
+              <span className="hover:underline underline-offset-4 decoration-2 decoration-dark/50 dark:decoration-light/50 transition-all duration-300">
+                {blog.title}
+              </span>
             </h1>
           </Link>
 
-          <p className="hidden sm:inline-block mt-4 md:text-lg lg:text-xl font-in drop-shadow-md">
+          <p className="inline-block md:text-lg lg:text-xl font-in text-dark/70 dark:text-light/70 max-w-lg leading-relaxed">
             {blog.description}
           </p>
         </div>
+
+        {/* Image Section (Right half on desktop) */}
+        <Link
+          href={blog.url}
+          className="w-full lg:w-1/2 relative rounded-3xl overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 flex-shrink-0 flex items-center justify-center bg-dark/5 dark:bg-light/5"
+        >
+          <Image
+            src={blog.image.src}
+            placeholder="blur"
+            blurDataURL={blog.image.blurDataURL}
+            alt={blog.title}
+            width={blog.image.width || 800}
+            height={blog.image.height || 600}
+            className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500 ease-in-out"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            priority
+            fetchPriority="high"
+          />
+        </Link>
       </article>
     </div>
   );

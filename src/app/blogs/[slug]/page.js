@@ -110,6 +110,23 @@ function TableOfContentsItem({ item, level = 2 }) {
   );
 }
 
+function InlineTOC({ toc }) {
+  if (!toc || toc.length === 0) return null;
+
+  return (
+    <details className="w-full max-w-2xl mx-auto border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-4 mb-8 overflow-hidden">
+      <summary className="text-base sm:text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:ring-accentDark/50 rounded-sm">
+        In this article
+      </summary>
+      <ul className="mt-4 font-in text-sm sm:text-base">
+        {toc.map((item) => (
+          <TableOfContentsItem key={item.url} item={item} level={2} />
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 
 
 
@@ -134,78 +151,100 @@ export default async function BlogPage({ params }) {
     <>
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
-      <article>
-        {/* Zero-Click / AI Agent Summary Section */}
-        <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
-          <h2>Article Summary</h2>
-          <p>{blog.description}</p>
-        </section>
 
-        <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
-          <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/70 dark:bg-dark/50 z-10" />
-          <Image
-            src={blog.image.src}
-            placeholder="blur"
-            blurDataURL={blog.image.blurDataURL}
-            alt={blog.title}
-            width={blog.image.width}
-            height={blog.image.height}
-            className="aspect-square w-full h-full object-cover object-center brightness-75"
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-          />
-          {/* Banner Ad Above Featured Image - Responsive */}
+      {/* 2-Column Desktop Grid */}
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-20 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-16">
 
+        {/* Main Article Content (Left Column on Desktop) */}
+        <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-dark dark:text-light">
+          {/* Zero-Click / AI Agent Summary Section */}
+          <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
+            <h2>Article Summary</h2>
+            <p>{blog.description}</p>
+          </section>
 
-          <div className="w-full z-20 flex flex-col items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4">
+          {/* Medium Style Header Flow */}
+          <header className="flex flex-col items-start w-full mb-8">
             <Tag
               name={blog.tags[0]}
               link={`/categories/${slugify(blog.tags[0])}`}
-              className="px-6 text-sm py-2 mb-4"
+              className="uppercase text-dark/60 dark:text-light/60 font-medium text-sm tracking-widest mb-4 hover:text-dark dark:hover:text-light transition-colors"
             />
-            <h1 className="text-white text-3xl sm:text-4xl md:text-4xl lg:text-4xl font-extrabold tracking-widest uppercase max-w-[90vw] relative glass-card !tracking-[0.18em] !p-[0.4rem_1.1rem] !shadow-[0_8px_24px_rgba(0,0,0,0.6),0_0_10px_rgba(255,255,255,0.1)] !text-shadow-[0_3px_6px_rgba(0,0,0,0.8)]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[42px] font-bold tracking-tight text-dark dark:text-light mb-6 leading-[1.2]">
               {blog.title}
             </h1>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 my-8 relative z-10">
-          {/* Desktop: 970x250, Tablet: 728x90, Mobile: 320x100 */}
-          <div className="hidden lg:block">
-            <DisplayAd size="970x250" index={1} />
-          </div>
-          <div className="hidden md:block lg:hidden">
-            <DisplayAd size="728x90" index={1} />
-          </div>
-          <div className="block md:hidden">
-            <DisplayAd size="320x100" index={1} />
-          </div>
-        </div>
+            <div className="w-full border-b border-y border-dark/10 dark:border-light/10 py-4 mb-8">
+              <BlogDetails blog={blog} slug={slug} />
+            </div>
+          </header>
 
-        <BlogDetails blog={blog} slug={slug} />
+          {/* Render Ad slot 1 Below Title */}
+          <div className="w-full flex justify-center lg:justify-start mb-8">
+            <DisplayAd size="Responsive" index={1} />
+          </div>
 
-        <div className="grid grid-cols-12 gap-y-8 lg:gap-8 sxl:gap-16 mt-8 px-5 md:px-10">
-          <div className="col-span-12 lg:col-span-4">
-            <div className="sticky top-6">
-              <details className="border-[1px] border-solid border-dark dark:border-light text-dark dark:text-light rounded-lg p-4 max-h-[60vh] overflow-hidden overflow-y-auto">
-                <summary className="text-lg font-semibold capitalize cursor-pointer">Table Of Content</summary>
-                <ul className="mt-4 font-in text-base">
-                  {blog.toc.map((item) => (
-                    <TableOfContentsItem key={item.url} item={item} />
-                  ))}
-                </ul>
-              </details>
-              {/* Premium Sticky Sidebar Ad - High Viewability */}
-              <div className="mt-8">
-                <DisplayAd size="300x250" index={3} enableRefresh={true} />
-              </div>
+          {/* Standardized Hero Image (Uncropped) */}
+          <div className="relative w-full rounded-2xl overflow-hidden mb-12 flex items-center justify-center bg-dark/5 dark:bg-light/5">
+            <Image
+              src={blog.image.src}
+              placeholder="blur"
+              blurDataURL={blog.image.blurDataURL}
+              alt={blog.title}
+              width={blog.image.width || 1200}
+              height={blog.image.height || 600}
+              className="w-full h-auto object-contain"
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 800px"
+            />
+          </div>
+
+          {/* Inline TOC for Mobile/Tablet ONLY */}
+          <div className="block lg:hidden w-full">
+            <InlineTOC toc={blog.toc} />
+          </div>
+
+          {/* MDX Content */}
+          <div className="w-full prose prose-lg md:prose-xl leading-relaxed text-dark/80 dark:text-light/80 mt-8">
+            <RenderMdx blog={blog} />
+          </div>
+
+          {/* Medium-style Footer Elements */}
+          <hr className="my-10 w-full border-dark/10 dark:border-light/10" />
+        </article>
+
+        {/* Right Sidebar (Desktop ONLY) */}
+        <aside className="hidden lg:block lg:col-span-4 relative">
+          <div className="sticky top-24 flex flex-col items-start w-full">
+            {/* Table of Contents Box (Collapsible & Scrollable) */}
+            <details
+              className="w-full border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-6 mb-12 shadow-sm"
+              open
+            >
+              <summary className="text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:ring-accentDark/50 rounded-sm mb-4">
+                In this article
+              </summary>
+              <ul className="font-in text-sm space-y-2 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
+                {blog.toc.map((item) => (
+                  <TableOfContentsItem key={item.url} item={item} level={2} />
+                ))}
+              </ul>
+            </details>
+
+            {/* Premium Sticky Sidebar Ad */}
+            <div className="w-full flex justify-center">
+              <DisplayAd size="300x250" index={3} enableRefresh={true} />
             </div>
           </div>
-          <RenderMdx blog={blog} />
+        </aside>
+
+        {/* Mobile/Tablet Ad slot 3 (Fallback below content if sidebar is hidden) */}
+        <div className="lg:hidden col-span-1 w-full flex justify-center mt-6">
+          <DisplayAd size="300x250" index={3} enableRefresh={true} />
         </div>
-      </article>
+
+      </div>
 
     </>
   );
 }
-

@@ -5,18 +5,15 @@ import { slug } from "github-slugger";
 
 const BlogDetails = ({ blog, slug: blogSlug }) => {
   return (
-    <div className="px-2  md:px-10 bg-accent dark:bg-accentDark text-light dark:text-dark py-2 flex items-center justify-around flex-wrap text-lg sm:text-xl font-medium mx-5  md:mx-10 rounded-lg">
-      <time className="m-3">
-        {format(parseISO(blog.publishedAt), "LLLL d, yyyy")}
+    <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm sm:text-base text-dark/60 dark:text-light/60 font-medium">
+      <time className="">
+        {format(parseISO(blog.publishedAt), "MMM d, yyyy")}
       </time>
-   {/*
-     <span className="m-3">
-        <ViewCounter slug={blogSlug} />
-      </span>
-    */}
-      <div className="m-3">{blog.readingTime.text}</div>
-      <Link href={`/categories/${slug(blog.tags[0])}`} className="m-3">
-        #{blog.tags[0]}
+      <span className="hidden sm:inline-block text-dark/30 dark:text-light/30">•</span>
+      <div className="">{blog.readingTime.text}</div>
+      <span className="hidden sm:inline-block text-dark/30 dark:text-light/30">•</span>
+      <Link href={`/categories/${slug(blog.tags[0])}`} className="hover:underline text-accent dark:text-accentDark">
+        {blog.tags[0]}
       </Link>
     </div>
   );
