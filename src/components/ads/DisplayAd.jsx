@@ -12,8 +12,9 @@ export default function DisplayAd({
   refreshInterval = 300000,
   maxRefreshes = 2,
 }) {
-  const [width, height] = size.split("x").map(Number);
-  const [adId] = useState(`${size}-${index}`);
+  const isResponsive = size === "Responsive";
+  const [width, height] = isResponsive ? [null, null] : size.split("x").map(Number);
+  const [adId] = useState(`${size.replace(/[^a-zA-Z0-9]/g, "")}-${index}`);
   const [isValid, setIsValid] = useState(true);
   const containerRef = useRef(null);
   const [isViewable, setIsViewable] = useState(false);
@@ -41,7 +42,11 @@ export default function DisplayAd({
       }
 
       slot = window.googletag
-        .defineSlot(`/21849154601,22883051288/Ad.Plus-${size}`, [width, height], adId)
+        .defineSlot(
+          `/21849154601,22883051288/Ad.Plus-${size}`,
+          isResponsive ? [[970, 250], [728, 90], [320, 100], [300, 250]] : [width, height],
+          adId
+        )
         .addService(window.googletag.pubads());
 
       slotRef.current = slot;
@@ -113,13 +118,16 @@ export default function DisplayAd({
       ref={containerRef}
       className={`flex justify-center items-center my-6 ${className}`}
       style={{
-        minHeight: `${height}px`,
+        minHeight: isResponsive ? "90px" : `${height}px`,
         width: "100%",
         contain: "content",
       }}
       aria-hidden={!isValid}
     >
-      <div id={adId} style={{ width: `${width}px`, height: `${height}px` }} />
+      <div
+        id={adId}
+        style={isResponsive ? { width: "100%", minHeight: "90px" } : { width: `${width}px`, height: `${height}px` }}
+      />
     </div>
   );
 }
