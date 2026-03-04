@@ -67,15 +67,11 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
 
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net" />
         <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
-        <link rel="preconnect" href="https://tpc.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagservices.com" />
-        <link rel="preconnect" href="https://www.googletagservices.com" crossOrigin="anonymous" />
 
         <Partytown
           forward={['dataLayer.push', 'gtag']}
@@ -118,7 +114,7 @@ export default function RootLayout({ children }) {
                   "sameAs": ${JSON.stringify(siteMetadata.sameAs)},
                   "foundingDate": "${siteMetadata.foundingDate}",
                   "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
-                  "contactPoint": ${JSON.stringify(siteMetadata.contactPoint)}
+                  "contactPoint": ${JSON.stringify(siteMetadata.contactPoint).replace("@", "\\u0040")}
                 },
                 {
                   "@type": "Person",
