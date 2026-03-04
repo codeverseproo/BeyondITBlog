@@ -178,8 +178,8 @@ export default async function BlogPage({ params }) {
             </div>
           </header>
 
-          {/* Render Ad slot 1 Below Title */}
-          <div className="w-full flex justify-center lg:justify-start mb-8">
+          {/* Render Ad slot 1 Below Title but Above Featured Image */}
+          <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[90px]">
             <DisplayAd size="Responsive" index={1} />
           </div>
 
@@ -216,6 +216,12 @@ export default async function BlogPage({ params }) {
         {/* Right Sidebar (Desktop ONLY) */}
         <aside className="hidden lg:block lg:col-span-4 relative">
           <div className="sticky top-24 flex flex-col items-start w-full">
+
+            {/* Premium Sidebar Ad (Above TOC) */}
+            <div className="w-full flex justify-center mb-8 min-h-[250px]">
+              <DisplayAd size="300x250" index={3} enableRefresh={true} />
+            </div>
+
             {/* Table of Contents Box (Collapsible & Scrollable) */}
             <details
               className="w-full border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-6 mb-12 shadow-sm"
@@ -230,19 +236,10 @@ export default async function BlogPage({ params }) {
                 ))}
               </ul>
             </details>
-
-            {/* Premium Sticky Sidebar Ad */}
-            <div className="w-full flex justify-center">
-              <DisplayAd size="300x250" index={3} enableRefresh={true} />
-            </div>
           </div>
         </aside>
 
-        {/* Mobile/Tablet Ad slot 3 (Fallback below content if sidebar is hidden) */}
-        <div className="lg:hidden col-span-1 w-full flex justify-center mt-6">
-          <DisplayAd size="300x250" index={3} enableRefresh={true} />
-        </div>
-
+        {/* Mobile/Tablet Ad slot 3 (Fallback) has been removed per request (only show on large display) */}
       </div>
 
     </>
