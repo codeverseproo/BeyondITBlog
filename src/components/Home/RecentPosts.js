@@ -22,7 +22,7 @@ const RecentPosts = ({ blogs }) => {
       </div>
 
       <div className="flex flex-col w-full">
-        {sortedBlogs.slice(4, 15).map((blog, index) => {
+        {sortedBlogs.slice(3, 15).map((blog, index) => {
           return (
             <BlogLayoutThree key={index} blog={blog} />
           );

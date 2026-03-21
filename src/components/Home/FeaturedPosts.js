@@ -13,9 +13,9 @@ const FeaturedPosts = ({ blogs }) => {
       </div>
 
       <div className="flex flex-col w-full">
+        <BlogLayoutThree blog={sortedBlogs[0]} />
         <BlogLayoutThree blog={sortedBlogs[1]} />
         <BlogLayoutThree blog={sortedBlogs[2]} />
-        <BlogLayoutThree blog={sortedBlogs[3]} />
       </div>
     </section>
   );
