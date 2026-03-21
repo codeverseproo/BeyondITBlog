@@ -2,43 +2,12 @@
 import { useEffect, useState, useRef } from "react";
 
 const SubscribePopup = () => {
-  const [iframeLoaded, setIframeLoaded] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [hasShown, setHasShown] = useState(false);
   const popupRef = useRef();
 
-  // Load iframe invisibly first
-  const [iframeReady, setIframeReady] = useState(false);
-
-
-
+  // Allow popup to show on exit intent
   useEffect(() => {
-    // Defer iframe creation
-    const loadIframe = () => {
-      const iframe = document.createElement("iframe");
-      iframe.src =
-        "https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3";
-      iframe.width = "100%";
-      iframe.height = "320";
-      iframe.style.display = "none";
-      iframe.onload = () => {
-        setIframeLoaded(true);
-        iframe.remove(); // Cleanup hidden one
-      };
-      document.body.appendChild(iframe);
-    };
-
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(loadIframe, { timeout: 5000 });
-    } else {
-      setTimeout(loadIframe, 3000);
-    }
-  }, []);
-
-  // Now allow popup to show on exit intent
-  useEffect(() => {
-    if (!iframeLoaded) return;
-
     const handleMouseLeave = (e) => {
       if (e.clientY <= 0 && !hasShown) {
         setShowPopup(true);
@@ -48,19 +17,19 @@ const SubscribePopup = () => {
 
     document.addEventListener("mouseleave", handleMouseLeave);
     return () => document.removeEventListener("mouseleave", handleMouseLeave);
-  }, [iframeLoaded, hasShown]);
+  }, [hasShown]);
 
-  // Optional fallback after 10s
+  // Optional fallback after 15s to not be too aggressive
   useEffect(() => {
-    if (!iframeLoaded || hasShown) return;
+    if (hasShown) return;
 
     const timer = setTimeout(() => {
       setShowPopup(true);
       setHasShown(true);
-    }, 10000);
+    }, 15000);
 
     return () => clearTimeout(timer);
-  }, [iframeLoaded, hasShown]);
+  }, [hasShown]);
 
   // Close on outside click
   useEffect(() => {
@@ -80,37 +49,58 @@ const SubscribePopup = () => {
   if (!showPopup) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] bg-dark/60 backdrop-blur-md flex items-center justify-center p-4">
       <div
         ref={popupRef}
-        className="relative w-full max-w-lg bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 animate-fadeInUp overflow-hidden"
+        className="relative w-full max-w-lg bg-light dark:bg-surfaceDark rounded-3xl shadow-premium border border-dark/10 dark:border-light/10 animate-slideInUp overflow-hidden"
       >
+        {/* Decorative corner glows */}
+        <div className="absolute top-[-20%] right-[-20%] w-48 h-48 bg-primary/20 rounded-full blur-[60px] pointer-events-none"></div>
+
         {/* Close Button */}
         <button
           onClick={() => setShowPopup(false)}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 dark:hover:text-white text-xl"
+          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-dark/5 dark:bg-light/10 text-dark/60 hover:text-dark dark:text-light/60 dark:hover:text-light transition-colors z-20"
           aria-label="Close"
         >
           ✕
         </button>
 
-        {/* Render iframe only when popup is shown */}
-        <iframe
-          src="https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3"
-          width="100%"
-          height="320"
-          frameBorder="0"
-          scrolling="no"
-          style={{
-            border: "none",
-            width: "100%",
-            backgroundColor: "transparent",
-          }}
-        ></iframe>
+        <div className="p-8 md:p-12 text-center flex flex-col items-center relative z-10">
+          <div className="w-16 h-16 bg-primary/10 rounded-max flex items-center justify-center mb-6 border border-primary/20">
+            <span className="text-3xl">🚀</span>
+          </div>
+          
+          <h3 className="text-2xl md:text-3xl font-bold font-mr text-dark dark:text-light mb-3 tracking-tight">
+            Join the <span className="text-primary">Signal</span>
+          </h3>
+          
+          <p className="text-dark/70 dark:text-mutedDark font-in mb-8 leading-relaxed">
+            Get deep technical clarity on AI, systems, and performance optimization straight to your inbox. Join 10,000+ builders.
+          </p>
+          
+          <form className="w-full flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); setShowPopup(false); }}>
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              className="w-full px-5 py-4 rounded-xl bg-surfaceLight dark:bg-dark text-dark dark:text-light border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary font-in shadow-inner"
+              required
+            />
+            <button 
+              type="submit" 
+              className="w-full px-5 py-4 rounded-xl bg-primary text-light font-bold text-lg hover:bg-primaryDark transition-all duration-300 shadow-premium hover:-translate-y-1 font-mr"
+            >
+              Get Free Access
+            </button>
+          </form>
+          
+          <p className="text-xs text-muted dark:text-mutedDark mt-6 font-in opacity-80">
+            No spam. Only signal. Unsubscribe anytime.
+          </p>
+        </div>
       </div>
     </div>
   );
 };
 
 export default SubscribePopup;
-

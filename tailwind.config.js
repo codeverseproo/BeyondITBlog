@@ -9,15 +9,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        dark: "#050505", // OLED Pitch Black
-        light: "#FCFBF7", // Editor's Paper (Off-white reading comfort)
-        accent: "#007AFF", // Apple System Blue (vibrant, trusty)
-        accentDark: "#5E5CE6", // Apple System Indigo (premium dark mode accent)
-        gray: "#86868b", // Apple-style semantic gray
+        dark: "#0B0F14", 
+        light: "#FFFFFF", 
+        surfaceDark: "#121821",
+        surfaceLight: "#F3F4F6",
+        primary: "#4F46E5", 
+        primaryDark: "#6366F1", 
+        accent: "#06B6D4", 
+        accentDark: "#22D3EE", 
+        muted: "#6B7280", 
+        mutedDark: "#9CA3AF", 
       },
       fontFamily: {
         mr: ["var(--font-mr)"],
-        in: ["var(--font-in)"]
+        in: ["var(--font-in)"],
+        mono: ["var(--font-mono)"]
       },
       boxShadow: {
         'premium': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)', // Deep, diffuse shadow

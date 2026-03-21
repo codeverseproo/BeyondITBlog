@@ -1,6 +1,6 @@
 import "./globals.css";
 import { cx } from "@/src/utils";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
@@ -18,10 +18,16 @@ const inter = Inter({
   variable: "--font-in",
 });
 
-const manrope = Manrope({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mr",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata = {
@@ -89,8 +95,9 @@ export default function RootLayout({ children }) {
       <body
         className={cx(
           inter.variable,
-          manrope.variable,
-          "font-mr bg-light dark:bg-dark"
+          spaceGrotesk.variable,
+          jetbrainsMono.variable,
+          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
         )}
       >
         <AdScripts />
