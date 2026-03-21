@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Tue, 03 Mar 2026 08:26:16 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 21 Mar 2026 05:12:49 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -222,15 +222,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-2f925177.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
-            <link>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</link>
-            <guid>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</guid>
-            <pubDate>Mon, 11 Aug 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></description>
-            <content:encoded><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-7021cec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[10 JavaScript Data Structure Tricks to Ace Coding Interviews]]></title>
             <link>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</link>
             <guid>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</guid>
@@ -238,6 +229,15 @@
             <description><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></description>
             <content:encoded><![CDATA[Discover ten advanced JavaScript data-structure patterns—sliding window, bitwise flags, WeakMap caching, and more—each with fully tested code, benchmarks, and interview-ready insights.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-659ef4b5.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</link>
+            <guid>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</guid>
+            <pubDate>Mon, 11 Aug 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></description>
+            <content:encoded><![CDATA[Build a full-stack CRM using Nextjs 14 Server Actions. This guide is for real-world devs. error boundaries, validation, caching, production deployment, and performance—everything the docs miss.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-7021cec7.jpg"/>
         </item>
         <item>
             <title><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
@@ -258,6 +258,15 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-898a54a2.jpg"/>
         </item>
         <item>
+            <title><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
+            <link>https://beyondit.blog/blogs/zerobrew-guide</link>
+            <guid>https://beyondit.blog/blogs/zerobrew-guide</guid>
+            <pubDate>Mon, 16 Feb 2026 03:30:00 GMT</pubDate>
+            <description><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></description>
+            <content:encoded><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-252fc1c5.jpg"/>
+        </item>
+        <item>
             <title><![CDATA[The Ultimate Tax-Free Wealth Blueprint - Roth IRA vs. Traditional 401(k) for High Earners]]></title>
             <link>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</link>
             <guid>https://beyondit.blog/blogs/roth-ira-vs-401k-tax-free-wealth-blueprint</guid>
@@ -267,22 +276,13 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-aecdd95d.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
-            <link>https://beyondit.blog/blogs/zerobrew-guide</link>
-            <guid>https://beyondit.blog/blogs/zerobrew-guide</guid>
-            <pubDate>Mon, 16 Feb 2026 03:30:00 GMT</pubDate>
-            <description><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></description>
-            <content:encoded><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-c496c9d9.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
             <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
             <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
             <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
             <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
             <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-84011ced.jpg"/>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-093ac598.jpg"/>
         </item>
         <item>
             <title><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
@@ -291,7 +291,7 @@
             <pubDate>Thu, 19 Feb 2026 08:26:45 GMT</pubDate>
             <description><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></description>
             <content:encoded><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-40a05ac6.jpg"/>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-70941a09.jpg"/>
         </item>
         <item>
             <title><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
@@ -300,7 +300,7 @@
             <pubDate>Sat, 21 Feb 2026 03:30:00 GMT</pubDate>
             <description><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></description>
             <content:encoded><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-10bd9832.jpg"/>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-bd839376.jpg"/>
         </item>
         <item>
             <title><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
@@ -309,7 +309,7 @@
             <pubDate>Sat, 21 Feb 2026 06:30:00 GMT</pubDate>
             <description><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></description>
             <content:encoded><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-bceea51b.jpg"/>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-98838406.jpg"/>
         </item>
         <item>
             <title><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
@@ -321,15 +321,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-650315f7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
-            <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
-            <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
-            <pubDate>Fri, 20 Jun 2025 09:30:00 GMT</pubDate>
-            <description><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></description>
-            <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-839a483a.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
             <link>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</link>
             <guid>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</guid>
@@ -337,6 +328,15 @@
             <description><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></description>
             <content:encoded><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-56fdf36c.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
+            <link>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</link>
+            <guid>https://beyondit.blog/blogs/DSA-Fundamentals-2-guide-to-computer-number-systems</guid>
+            <pubDate>Fri, 20 Jun 2025 09:30:00 GMT</pubDate>
+            <description><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></description>
+            <content:encoded><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-839a483a.jpg"/>
         </item>
         <item>
             <title><![CDATA[Life Insurance vs. Roth IRA – The Hidden Wealth Strategy for U.S. High Earners in 2025]]></title>

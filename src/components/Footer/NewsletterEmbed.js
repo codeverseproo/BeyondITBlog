@@ -1,34 +1,23 @@
 "use client";
-
-import useInteraction from "../Hooks/useInteraction";
+import React from 'react';
 
 const NewsletterEmbed = () => {
-    const interaction = useInteraction();
-
-    if (!interaction) {
-        return (
-            <div className="w-full h-[52px] bg-dark/5 dark:bg-light/5 rounded flex items-center justify-center animate-pulse">
-                <span className="text-sm font-medium opacity-50">Loading newsletter...</span>
-            </div>
-        );
-    }
-
-    return (
-        <iframe
-            src="https://embeds.beehiiv.com/a4614dfe-c09f-47c9-89d0-8d3304086cb3?slim=true"
-            data-test-id="beehiiv-embed"
-            width="100%"
-            height="52"
-            frameBorder="0"
-            scrolling="no"
-            loading="lazy"
-            style={{
-                borderRadius: "4px",
-                margin: "0",
-                backgroundColor: "transparent",
-            }}
-        ></iframe>
-    );
+  return (
+    <form className="w-full flex sm:flex-row flex-col gap-2 relative z-10" onSubmit={(e) => e.preventDefault()}>
+      <input 
+        type="email" 
+        placeholder="Enter your email" 
+        className="flex-grow px-4 py-3 rounded-lg bg-light dark:bg-dark text-dark dark:text-light border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary font-in text-sm"
+        required
+      />
+      <button 
+        type="submit" 
+        className="px-6 py-3 rounded-lg bg-primary text-light font-semibold text-sm hover:bg-primaryDark transition-colors shadow-sm font-mr whitespace-nowrap"
+      >
+        Subscribe
+      </button>
+    </form>
+  );
 };
 
 export default NewsletterEmbed;
