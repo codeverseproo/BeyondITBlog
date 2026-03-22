@@ -106,7 +106,6 @@ const Header = () => {
     <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between z-[9999] relative bg-transparent bg-grid-pattern-light dark:bg-grid-pattern-dark bg-grid-size">
       {/* Meta & Ads */}
       <meta name="robots" content="max-image-preview:large" />
-      <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
 
       {/* Logo */}
       <Logo />
