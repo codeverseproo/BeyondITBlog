@@ -9,12 +9,12 @@ export default function AdPlusHead() {
         id="adplus-gpt"
         src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
         crossOrigin="anonymous"
-        strategy="lazyOnload"
+        strategy="afterInteractive"
       />
       
       <Script
         id="adplus-init"
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.googletag = window.googletag || {cmd: []};

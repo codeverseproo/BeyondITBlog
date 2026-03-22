@@ -43,6 +43,8 @@ export default function AdPlusDisplay({
         }
         window.googletag.enableServices();
         window.googletag.display(slotId);
+        // Force refresh for dynamically injected slots to fix first-load issues in SRA (Single Request Architecture)
+        window.googletag.pubads().refresh([adSlot]);
       });
     }
 
