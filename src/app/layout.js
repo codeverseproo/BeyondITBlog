@@ -9,7 +9,6 @@ import Link from "next/link";
 import Script from "next/script";
 import { Partytown } from '@builder.io/partytown/react';
 import Analytics from '@/src/components/Analytics';
-import AdScripts from '@/src/components/ads/AdScripts';
 import WebMCP from '@/src/components/SEO/WebMCP';
 
 const inter = Inter({
@@ -100,7 +99,6 @@ export default function RootLayout({ children }) {
           "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
         )}
       >
-        <AdScripts />
         <Header />
         <SignalInitializer />
         <WebMCP />

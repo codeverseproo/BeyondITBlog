@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-03-21T05:12:49.815Z</updated>
+    <updated>2026-03-22T14:44:55.058Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -315,18 +315,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
-        <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
-        <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-67de01e9.jpg" type="image/jpg"/>
-        <updated>2026-02-02T10:22:00.000Z</updated>
-        <summary type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></summary>
-        <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Inside Netflix’s $1 Billion Algorithm - How Recommendations Predict Your Next Binge]]></title>
         <id>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</id>
         <link href="https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm"/>
@@ -339,13 +327,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
-        <id>https://beyondit.blog/blogs/zerobrew-guide</id>
-        <link href="https://beyondit.blog/blogs/zerobrew-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-252fc1c5.jpg" type="image/jpg"/>
-        <updated>2026-02-16T03:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></summary>
-        <content type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content>
+        <title type="html"><![CDATA[CDNs Don’t Fix Web Vitals — Netflix Learned This the Hard Way]]></title>
+        <id>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</id>
+        <link href="https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-67de01e9.jpg" type="image/jpg"/>
+        <updated>2026-02-02T10:22:00.000Z</updated>
+        <summary type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></summary>
+        <content type="html"><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -358,6 +346,18 @@
         <updated>2021-09-10T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></summary>
         <content type="html"><![CDATA[A definitive guide for 2025 on maximizing retirement wealth. We break down the critical tax implications of Roth IRAs vs. Traditional 401(k)s, contribution strategies for high-income earners, and how to build a tax-diversified portfolio for ultimate financial freedom.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Zerobrew Guide 2026: The 20x Faster Rust Client for Homebrew]]></title>
+        <id>https://beyondit.blog/blogs/zerobrew-guide</id>
+        <link href="https://beyondit.blog/blogs/zerobrew-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-252fc1c5.jpg" type="image/jpg"/>
+        <updated>2026-02-16T03:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></summary>
+        <content type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -423,13 +423,13 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
-        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
-        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
-        <updated>2025-06-20T14:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
-        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
+        <title type="html"><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-525a0840.jpg" type="image/jpg"/>
+        <updated>2026-03-21T11:27:32.000Z</updated>
+        <summary type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></summary>
+        <content type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -442,6 +442,18 @@
         <updated>2025-06-20T09:30:00.000Z</updated>
         <summary type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></summary>
         <content type="html"><![CDATA[A complete guide to computer number systems. Learn binary, hexadecimal, two's complement, floating-point numbers (IEEE 754), and bitwise operations with practical examples]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[DSA Fundamentals #3: The Complete Guide to Flowcharts and Code Tracing]]></title>
+        <id>https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing</id>
+        <link href="https://beyondit.blog/blogs/dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-56fdf36c.jpg" type="image/jpg"/>
+        <updated>2025-06-20T14:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></summary>
+        <content type="html"><![CDATA[Learn the essential pre-coding skills of flowcharting and code tracing. This complete guide for beginners breaks down how to visualize logic and debug code.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

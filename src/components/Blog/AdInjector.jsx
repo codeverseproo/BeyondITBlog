@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import DisplayAd from "../ads/DisplayAd";
+import AdPlusDisplay from "../ads/adplus/AdPlusDisplay";
+import AdPlusVideo from "../ads/adplus/AdPlusVideo";
 
 export default function AdInjector({ children }) {
   const contentRef = useRef(null);
@@ -33,15 +34,13 @@ export default function AdInjector({ children }) {
         paragraph.parentNode.insertBefore(adContainer, paragraph.nextSibling);
 
         const root = createRoot(adContainer);
-        root.render(
-          <DisplayAd
-            size="300x250"
-            index={index + 20}
-            enableRefresh={true}
-            maxRefreshes={1}
-            refreshInterval={360000}
-          />
-        );
+        if (index === 0) {
+          root.render(<AdPlusDisplay adType="customPause" idSuffix="pause" />);
+        } else if (index === 1) {
+          root.render(<AdPlusVideo />);
+        } else {
+          root.render(<AdPlusDisplay adType="300x250" idSuffix={`body-${index}`} className="my-8" />);
+        }
       });
     }, 2000);
 
