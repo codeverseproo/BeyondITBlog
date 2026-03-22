@@ -182,10 +182,10 @@ export default async function BlogPage({ params }) {
 
           {/* Render Ad slot 1 Below Title but Above Featured Image */}
           <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[90px]">
-            <div className="hidden sm:block w-full">
-               <AdPlusDisplay adType="970x250" idSuffix="hero" />
+            <div className="hidden sm:block w-full text-center lg:text-left">
+               <AdPlusDisplay adType="728x90" idSuffix="hero" />
             </div>
-            <div className="block sm:hidden w-full">
+            <div className="block sm:hidden w-full text-center">
                <AdPlusDisplay adType="300x250" idSuffix="hero-mobile" />
             </div>
           </div>
