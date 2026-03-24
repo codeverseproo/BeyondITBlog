@@ -67,18 +67,15 @@ And it's costing you more than just money.
 
 <AdSlot baseLabel="inarticle" slotNumber={1} isAboveFold={true} />
 
-***
+> **TL;DR: The 3 Agent Architectures Defined**
+>
+> **Raw MCP:** The agent dynamically discovers tools at runtime by reading massive JSON schemas. High flexibility, but catastrophic token overhead.
+>
+> **CLI / Skills:** The agent executes targeted bash scripts or opinionated Markdown commands. Zero schema overhead, highly deterministic, but requires manual tool wiring.
+>
+> **Code Mode MCP:** The agent writes a one-off orchestration script that executes in a secure sandbox. Combines MCP's standardisation with the token efficiency of CLI — but requires dedicated infrastructure to run and audit.
 
-**In this article:**
 
-1. [The Universal AI Adapter That Is Quietly Breaking Production](#the-universal-ai-adapter-that-is-quietly-breaking-production)
-2. [Why Top Engineering Teams Are Abandoning the Model Context Protocol](#why-top-engineering-teams-are-abandoning-the-model-context-protocol)
-3. [Deconstructing the MCP Token Bloat Architecture](#deconstructing-the-mcp-token-bloat-architecture)
-4. [Reverting to Token-Efficient Command Line Interfaces](#reverting-to-token-efficient-command-line-interfaces)
-5. [Architectural Anti-patterns Destroying AI Agent Reliability](#architectural-anti-patterns-destroying-ai-agent-reliability)
-6. [Future-Proofing Agentic Systems With Stateless Execution](#future-proofing-agentic-systems-with-stateless-execution)
-
-***
 
 ## The Universal AI Adapter That Is Quietly Breaking Production
 
@@ -103,14 +100,6 @@ The culprit isn't the model. It's the context window.
 MCP's tool schema overhead had already consumed **72–74% of the available 200,000-token window** before the agent processed its first real prompt. The "USB-C" metaphor is seductive but misleading — USB-C transfers data at near-zero overhead. MCP transfers *metadata describing tools* at a catastrophic cost.
 
 ***
-
-### TL;DR: The 3 Agent Architectures Defined
-
-**Raw MCP:** The agent dynamically discovers tools at runtime by reading massive JSON schemas. High flexibility, but catastrophic token overhead.
-
-**CLI / Skills:** The agent executes targeted bash scripts or opinionated Markdown commands. Zero schema overhead, highly deterministic, but requires manual tool wiring.
-
-**Code Mode MCP:** The agent writes a one-off orchestration script that executes in a secure sandbox. Combines MCP's standardisation with the token efficiency of CLI — but requires dedicated infrastructure to run and audit.
 
 <Image
   src="https://3jnky0vh98.ucarecd.net/a516bfcf-2e99-4243-90fa-85510221a47a/-/preview/1000x666/"
