@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sun, 22 Mar 2026 14:44:55 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 29 Mar 2026 17:37:04 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -177,15 +177,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-79ef0fd0.jpg"/>
         </item>
         <item>
-            <title><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
-            <link>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</link>
-            <guid>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</guid>
-            <pubDate>Fri, 13 Jun 2025 07:30:00 GMT</pubDate>
-            <description><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></description>
-            <content:encoded><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-081d4073.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
             <link>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</link>
             <guid>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</guid>
@@ -193,6 +184,15 @@
             <description><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></description>
             <content:encoded><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-5be9a680.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+            <link>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</link>
+            <guid>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</guid>
+            <pubDate>Fri, 13 Jun 2025 07:30:00 GMT</pubDate>
+            <description><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></description>
+            <content:encoded><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-081d4073.jpg"/>
         </item>
         <item>
             <title><![CDATA[CRA to Next.js: Unlock 5x Performance & Perfect SEO (2025 Migration)]]></title>
@@ -328,6 +328,24 @@
             <description><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></description>
             <content:encoded><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-525a0840.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
+            <link>https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production</link>
+            <guid>https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production</guid>
+            <pubDate>Tue, 24 Mar 2026 06:44:14 GMT</pubDate>
+            <description><![CDATA[MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code.]]></description>
+            <content:encoded><![CDATA[MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-c87efdfe.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[7 Signs You're in the AI Career Trap — And the 3-Step Exit]]></title>
+            <link>https://beyondit.blog/blogs/ai-identity-crisis-software-engineers-2026</link>
+            <guid>https://beyondit.blog/blogs/ai-identity-crisis-software-engineers-2026</guid>
+            <pubDate>Wed, 25 Mar 2026 07:10:07 GMT</pubDate>
+            <description><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></description>
+            <content:encoded><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-a455ea43.jpg"/>
         </item>
         <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>

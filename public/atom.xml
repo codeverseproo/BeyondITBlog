@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-03-22T14:44:55.058Z</updated>
+    <updated>2026-03-29T17:37:04.218Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -231,18 +231,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
-        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
-        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
-        <updated>2025-06-13T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
-        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
         <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
         <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
@@ -250,6 +238,18 @@
         <updated>2025-06-16T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
         <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
+        <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
+        <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-081d4073.jpg" type="image/jpg"/>
+        <updated>2025-06-13T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
+        <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -430,6 +430,30 @@
         <updated>2026-03-21T11:27:32.000Z</updated>
         <summary type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></summary>
         <content type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
+        <id>https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production</id>
+        <link href="https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-c87efdfe.jpg" type="image/jpg"/>
+        <updated>2026-03-24T06:44:14.000Z</updated>
+        <summary type="html"><![CDATA[MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code.]]></summary>
+        <content type="html"><![CDATA[MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[7 Signs You're in the AI Career Trap — And the 3-Step Exit]]></title>
+        <id>https://beyondit.blog/blogs/ai-identity-crisis-software-engineers-2026</id>
+        <link href="https://beyondit.blog/blogs/ai-identity-crisis-software-engineers-2026"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-a455ea43.jpg" type="image/jpg"/>
+        <updated>2026-03-25T07:10:07.000Z</updated>
+        <summary type="html"><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></summary>
+        <content type="html"><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

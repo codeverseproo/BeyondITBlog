@@ -1,7 +1,7 @@
 import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
-import AdSlot from '../../components/ads/adplus/AdSlot'
+import AdManagerDisplay from '../ads/AdManagerDisplay'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
 import JsonLd from './JsonLd'
@@ -30,7 +30,7 @@ const sharedComponents = {
       />
     </span>
   ),
-  AdSlot,
+  AdSlot: AdManagerDisplay,
   SubscriptionComponent: () => null,
   JsonLd,
 

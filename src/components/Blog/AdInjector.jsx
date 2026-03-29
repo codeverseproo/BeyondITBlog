@@ -1,8 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import AdPlusDisplay from "../ads/adplus/AdPlusDisplay";
-import AdPlusVideo from "../ads/adplus/AdPlusVideo";
+import AdManagerDisplay from "../ads/AdManagerDisplay";
 
 export default function AdInjector({ children }) {
   const contentRef = useRef(null);
@@ -35,11 +34,11 @@ export default function AdInjector({ children }) {
 
         const root = createRoot(adContainer);
         if (index === 0) {
-          root.render(<AdPlusDisplay adType="customPause" idSuffix="pause" />);
+          root.render(<AdManagerDisplay adType="in-article-content" idSuffix="pause" />);
         } else if (index === 1) {
-          root.render(<AdPlusVideo />);
+          root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} />);
         } else {
-          root.render(<AdPlusDisplay adType="300x250" idSuffix={`body-${index}`} className="my-8" />);
+          root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} className="my-8" />);
         }
       });
     }, 2000);
