@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-03-29T17:37:04.218Z</updated>
+    <updated>2026-03-29T18:41:50.383Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -147,18 +147,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
-        <id>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</id>
-        <link href="https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e286050b.jpg" type="image/jpg"/>
-        <updated>2025-05-25T09:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></summary>
-        <content type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
         <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
         <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
@@ -166,6 +154,18 @@
         <updated>2025-05-26T15:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
         <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
+        <id>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</id>
+        <link href="https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-e286050b.jpg" type="image/jpg"/>
+        <updated>2025-05-25T09:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></summary>
+        <content type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -231,18 +231,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
-        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
-        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
-        <updated>2025-06-16T07:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
-        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[The Open-Source AI Browser Agents: Revolution Changing How We Work]]></title>
         <id>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</id>
         <link href="https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"/>
@@ -250,6 +238,18 @@
         <updated>2025-06-13T07:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></summary>
         <content type="html"><![CDATA[Discover how H Company's Runner H, Surfer H, and Holo1 are democratizing web automation. This open-source AI is a game-changer for productivity and the future of work.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
+        <id>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</id>
+        <link href="https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-5be9a680.jpg" type="image/jpg"/>
+        <updated>2025-06-16T07:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></summary>
+        <content type="html"><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -411,18 +411,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-650315f7.jpg" type="image/jpg"/>
-        <updated>2026-03-02T05:28:35.000Z</updated>
-        <summary type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></summary>
-        <content type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md"/>
@@ -430,6 +418,18 @@
         <updated>2026-03-21T11:27:32.000Z</updated>
         <summary type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></summary>
         <content type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-650315f7.jpg" type="image/jpg"/>
+        <updated>2026-03-02T05:28:35.000Z</updated>
+        <summary type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></summary>
+        <content type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

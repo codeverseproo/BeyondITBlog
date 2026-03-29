@@ -18,8 +18,7 @@ export default function AdManagerDisplay({
       size: [[970, 250], [970, 90], [728, 90]],
       sizeMapping: [
         { viewport: [1024, 0], sizes: [[970, 250], [970, 90], [728, 90]] },
-        { viewport: [768, 0], sizes: [[728, 90]] },
-        { viewport: [0, 0], sizes: [] } // Hide on mobile screens
+        { viewport: [0, 0], sizes: [[728, 90]] } 
       ]
     },
     "banner-rectangle": {
@@ -62,12 +61,8 @@ export default function AdManagerDisplay({
         adSlot.addService(window.googletag.pubads());
         window.googletag.display(slotId);
         
-        // Wait and refresh safely since we use Single Request Architecture
-        setTimeout(() => {
-           if (window.googletag && window.googletag.pubads) {
-               window.googletag.pubads().refresh([adSlot]);
-           }
-        }, 50);
+        // Fetch ad explicitely
+        window.googletag.pubads().refresh([adSlot]);
       });
     }
 
