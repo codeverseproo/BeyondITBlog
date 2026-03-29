@@ -6,8 +6,8 @@ import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import AdPlusHead from "@/src/components/ads/adplus/AdPlusHead";
-import AdPlusDisplay from "@/src/components/ads/adplus/AdPlusDisplay";
+import AdManagerHead from "@/src/components/ads/AdManagerHead";
+import AdManagerDisplay from "@/src/components/ads/AdManagerDisplay";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
 
@@ -150,7 +150,7 @@ export default async function BlogPage({ params }) {
 
   return (
     <>
-      <AdPlusHead />
+      <AdManagerHead />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
 
@@ -183,10 +183,10 @@ export default async function BlogPage({ params }) {
           {/* Render Ad slot 1 Below Title but Above Featured Image */}
           <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[90px]">
             <div className="hidden sm:block w-full text-center lg:text-left">
-               <AdPlusDisplay adType="728x90" idSuffix="hero" />
+               <AdManagerDisplay adType="banner-leaderboard" idSuffix="hero" />
             </div>
             <div className="block sm:hidden w-full text-center">
-               <AdPlusDisplay adType="300x250" idSuffix="hero-mobile" />
+               <AdManagerDisplay adType="banner-rectangle" idSuffix="hero-mobile" />
             </div>
           </div>
 
@@ -226,7 +226,7 @@ export default async function BlogPage({ params }) {
 
             {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
-              <AdPlusDisplay adType="300x250" idSuffix="sidebar" />
+              <AdManagerDisplay adType="banner-sidebar" idSuffix="sidebar" />
             </div>
 
             {/* Table of Contents Box (Collapsible & Scrollable) */}
