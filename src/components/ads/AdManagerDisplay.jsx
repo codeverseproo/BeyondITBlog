@@ -8,9 +8,10 @@ export default function AdManagerDisplay({
   adType = "in-article-content",
   idSuffix = "1",
   className = "",
+  idOverride,
 }) {
   const adRef = useRef(null);
-  const slotId = `div-gpt-ad-${adType}-${idSuffix}`;
+  const slotId = idOverride || `div-gpt-ad-${adType}-${idSuffix}`;
 
   const adMap = {
     "banner-leaderboard": {
@@ -37,6 +38,10 @@ export default function AdManagerDisplay({
     "in-article-content": {
       path: "/22883051288/in-article-content",
       size: [[300, 250], 'fluid']
+    },
+    "teste-ad": {
+      path: "/22883051288/Teste",
+      size: ['fluid']
     }
   };
 
