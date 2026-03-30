@@ -38,10 +38,6 @@ export default function AdManagerDisplay({
     "in-article-content": {
       path: "/22883051288/in-article-content",
       size: [[300, 250], 'fluid']
-    },
-    "teste2-ad": {
-      path: "/22883051288/teste2",
-      size: ['fluid', [300, 50]]
     }
   };
 

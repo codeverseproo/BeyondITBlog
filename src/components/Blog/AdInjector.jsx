@@ -16,16 +16,11 @@ export default function AdInjector({ children }) {
       const interval = 6;
       const injectionPoints = [];
 
-      // Test ad specifically below first paragraph
-      if (paragraphs[0]) {
-         injectionPoints.push(paragraphs[0]);
-      }
-
       for (let i = interval; i < paragraphs.length; i += interval) {
         injectionPoints.push(paragraphs[i]);
       }
 
-      injectionPoints.slice(0, 4).forEach((paragraph, index) => {
+      injectionPoints.slice(0, 3).forEach((paragraph, index) => {
         if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
           return;
         }
@@ -39,9 +34,9 @@ export default function AdInjector({ children }) {
 
         const root = createRoot(adContainer);
         if (index === 0) {
-          root.render(<AdManagerDisplay adType="teste2-ad" idOverride="div-gpt-ad-1774812165358-0" className="my-8" />);
-        } else if (index === 1) {
           root.render(<AdManagerDisplay adType="in-article-content" idSuffix="pause" />);
+        } else if (index === 1) {
+          root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} />);
         } else {
           root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} className="my-8" />);
         }
