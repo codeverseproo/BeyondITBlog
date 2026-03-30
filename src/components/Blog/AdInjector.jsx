@@ -34,11 +34,11 @@ export default function AdInjector({ children }) {
 
         const root = createRoot(adContainer);
         if (index === 0) {
-          root.render(<AdManagerDisplay adType="in-article-content" idSuffix="pause" />);
+          root.render(<AdManagerDisplay adType="Display" idSuffix="pause" />);
         } else if (index === 1) {
-          root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} />);
+          root.render(<AdManagerDisplay adType="Display" idSuffix={`body-${index}`} />);
         } else {
-          root.render(<AdManagerDisplay adType="in-article-content" idSuffix={`body-${index}`} className="my-8" />);
+          root.render(<AdManagerDisplay adType="Display" idSuffix={`body-${index}`} className="my-8" />);
         }
       });
     }, 2000);
