@@ -183,10 +183,10 @@ export default async function BlogPage({ params }) {
           {/* Render Ad slot 1 Below Title but Above Featured Image */}
           <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[90px]">
             <div className="hidden sm:block w-full text-center lg:text-left">
-               <AdManagerDisplay adType="banner-leaderboard" idSuffix="hero" />
+               <AdManagerDisplay adType="Display" idSuffix="hero" />
             </div>
             <div className="block sm:hidden w-full text-center">
-               <AdManagerDisplay adType="banner-rectangle" idSuffix="hero-mobile" />
+               <AdManagerDisplay adType="Display" idSuffix="hero-mobile" />
             </div>
           </div>
 
@@ -226,7 +226,7 @@ export default async function BlogPage({ params }) {
 
             {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
-              <AdManagerDisplay adType="banner-sidebar" idSuffix="sidebar" />
+              <AdManagerDisplay adType="Display" idSuffix="sidebar" />
             </div>
 
             {/* Table of Contents Box (Collapsible & Scrollable) */}

@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
  * AdManagerDisplay - Render generic GPT display units based on adType with responsive size mapping.
  */
 export default function AdManagerDisplay({
-  adType = "in-article-content",
+  adType = "Display",
   idSuffix = "1",
   className = "",
   idOverride,
@@ -14,34 +14,13 @@ export default function AdManagerDisplay({
   const slotId = idOverride || `div-gpt-ad-${adType}-${idSuffix}`;
 
   const adMap = {
-    "banner-leaderboard": {
-      path: "/22883051288/banner-leaderboard",
-      size: [[970, 250], [970, 90], [728, 90]],
-      sizeMapping: [
-        { viewport: [1024, 0], sizes: [[970, 250], [970, 90], [728, 90]] },
-        { viewport: [0, 0], sizes: [[728, 90]] } 
-      ]
-    },
-    "banner-rectangle": {
-      path: "/22883051288/banner-rectangle",
-      size: [[336, 280], [300, 250]],
-      sizeMapping: [
-        { viewport: [350, 0], sizes: [[336, 280], [300, 250]] },
-        { viewport: [0, 0], sizes: [[300, 250]] } // Fallback strictly to 300x250 for small screens
-      ]
-    },
-    "banner-sidebar": {
-      path: "/22883051288/banner-sidebar",
-      size: [[300, 600], [160, 600]]
-      // Generally sidebar drops down on mobile or hidden, standard sizes
-    },
-    "in-article-content": {
-      path: "/22883051288/in-article-content",
-      size: [[300, 250], 'fluid']
+    "Display": {
+      path: "/22883051288/Display",
+      size: [[300, 100], [1024, 768], [300, 250], [336, 280], 'fluid', [250, 250], [320, 50], [320, 100], [300, 50]]
     }
   };
 
-  const adConfig = adMap[adType] || adMap["in-article-content"];
+  const adConfig = adMap[adType] || adMap["Display"];
 
   useEffect(() => {
     let adSlot;
