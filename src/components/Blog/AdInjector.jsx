@@ -20,7 +20,7 @@ export default function AdInjector({ children }) {
         injectionPoints.push(paragraphs[i]);
       }
 
-      injectionPoints.slice(0, 3).forEach((paragraph, index) => {
+      injectionPoints.slice(0, 2).forEach((paragraph, index) => {
         if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
           return;
         }
