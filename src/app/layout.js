@@ -7,7 +7,7 @@ import siteMetadata from "../utils/siteMetaData";
 import SignalInitializer from "@/src/components/ads/SignalInitializer";
 import Link from "next/link";
 import Script from "next/script";
-import { Partytown } from '@builder.io/partytown/react';
+import { Partytown } from '@qwik.dev/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
 

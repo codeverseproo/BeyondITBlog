@@ -33,6 +33,9 @@ export default function AdInjector({ children }) {
         paragraph.parentNode.insertBefore(adContainer, paragraph.nextSibling);
 
         const root = createRoot(adContainer);
+        contentRef.current.roots = contentRef.current.roots || [];
+        contentRef.current.roots.push(root);
+        
         if (index === 0) {
           root.render(<AdManagerDisplay adType="Display" idSuffix="pause" />);
         } else if (index === 1) {
@@ -43,7 +46,15 @@ export default function AdInjector({ children }) {
       });
     }, 2000);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (contentRef.current && contentRef.current.roots) {
+        contentRef.current.roots.forEach(root => {
+          setTimeout(() => root.unmount(), 0);
+        });
+        contentRef.current.roots = [];
+      }
+    };
   }, [children]);
 
   return <div ref={contentRef}>{children}</div>;

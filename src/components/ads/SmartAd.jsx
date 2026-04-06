@@ -58,10 +58,19 @@ const SmartAd = ({ slotId, width, height, adUnitPath }) => {
         if (typeof window !== 'undefined') {
             window.googletag = window.googletag || { cmd: [] };
             window.googletag.cmd.push(() => {
-                const slot = window.googletag.defineSlot(adUnitPath, [width, height], slotId)
-                    .addService(window.googletag.pubads());
-                window.googletag.display(slotId);
-                window.googletag.pubads().refresh([slot]);
+                const existingSlots = window.googletag.pubads().getSlots();
+                const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+
+                if (existingSlot) {
+                    window.googletag.destroySlots([existingSlot]);
+                }
+
+                const slot = window.googletag.defineSlot(adUnitPath, [width, height], slotId);
+                if (slot) {
+                    slot.addService(window.googletag.pubads());
+                    window.googletag.display(slotId);
+                    window.googletag.pubads().refresh([slot]);
+                }
             });
         }
     };
