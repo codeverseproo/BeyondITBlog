@@ -8,7 +8,7 @@ export default function AdManagerHead() {
         id="gpt-script"
         src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
         crossOrigin="anonymous"
-        strategy="afterInteractive"
+        strategy="beforeInteractive"
       />
       <Script
         id="gpt-init"
