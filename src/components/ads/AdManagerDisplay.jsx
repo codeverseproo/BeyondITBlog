@@ -29,20 +29,31 @@ export default function AdManagerDisplay({
       
       window.googletag = window.googletag || { cmd: [] };
       window.googletag.cmd.push(() => {
-        adSlot = window.googletag.defineSlot(adConfig.path, adConfig.size, slotId);
-        
-        // Apply responsive size mapping if defined
-        if (adConfig.sizeMapping) {
-          const mapping = window.googletag.sizeMapping();
-          adConfig.sizeMapping.forEach(m => mapping.addSize(m.viewport, m.sizes));
-          adSlot.defineSizeMapping(mapping.build());
+        const existingSlots = window.googletag.pubads().getSlots();
+        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+
+        if (existingSlot) {
+            window.googletag.destroySlots([existingSlot]);
         }
 
-        adSlot.addService(window.googletag.pubads());
-        window.googletag.display(slotId);
+        adSlot = window.googletag.defineSlot(adConfig.path, adConfig.size, slotId);
         
-        // Fetch ad explicitely
-        window.googletag.pubads().refresh([adSlot]);
+        if (adSlot) {
+          // Apply responsive size mapping if defined
+          if (adConfig.sizeMapping) {
+            const mapping = window.googletag.sizeMapping();
+            adConfig.sizeMapping.forEach(m => mapping.addSize(m.viewport, m.sizes));
+            adSlot.defineSizeMapping(mapping.build());
+          }
+
+          adSlot.addService(window.googletag.pubads());
+          window.googletag.display(slotId);
+          
+          // Fetch ad explicitely
+          window.googletag.pubads().refresh([adSlot]);
+        } else {
+           console.warn(`[GPT] Warning: Could not create slot for ID ${slotId}.`);
+        }
       });
     }
 
