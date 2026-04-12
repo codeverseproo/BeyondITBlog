@@ -96,7 +96,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://securepubads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googletagservices.com https://www.googletagmanager.com; connect-src 'self' https://securepubads.g.doubleclick.net https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com; img-src 'self' data: https://*.doubleclick.net https://*.googlesyndication.com; frame-src https://securepubads.g.doubleclick.net https://googleads.g.doubleclick.net;"
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://securepubads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googletagservices.com https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://securepubads.g.doubleclick.net https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://vitals.vercel-insights.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' data: blob: https:; frame-src 'self' https://securepubads.g.doubleclick.net https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com; worker-src 'self' blob:;"
           }
         ],
       },
