@@ -1,14 +1,14 @@
 "use client";
 import Script from "next/script";
 
-export default function AdManagerHead() {
+export default function GoogleAdProvider() {
   return (
     <>
       <Script
         id="gpt-script"
         src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
         crossOrigin="anonymous"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
       />
       <Script
         id="gpt-init"

@@ -4,7 +4,6 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
-import SignalInitializer from "@/src/components/ads/SignalInitializer";
 import Link from "next/link";
 import Script from "next/script";
 import { Partytown } from '@qwik.dev/partytown/react';
@@ -100,7 +99,6 @@ export default function RootLayout({ children }) {
         )}
       >
         <Header />
-        <SignalInitializer />
         <WebMCP />
         <Script id="schema-org-graph" type="application/ld+json">
           {`

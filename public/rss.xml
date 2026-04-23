@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Sun, 29 Mar 2026 18:41:50 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 23 Apr 2026 05:11:42 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -114,15 +114,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-d8a1badb.jpg"/>
         </item>
         <item>
-            <title><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-            <link>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</link>
-            <guid>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</guid>
-            <pubDate>Mon, 26 May 2025 15:30:00 GMT</pubDate>
-            <description><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></description>
-            <content:encoded><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-9a3c38e8.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
             <link>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</link>
             <guid>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</guid>
@@ -130,6 +121,15 @@
             <description><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></description>
             <content:encoded><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-e286050b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+            <link>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</link>
+            <guid>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</guid>
+            <pubDate>Mon, 26 May 2025 15:30:00 GMT</pubDate>
+            <description><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></description>
+            <content:encoded><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-9a3c38e8.jpg"/>
         </item>
         <item>
             <title><![CDATA[Replace Your Entire React App with 20 Lines of HTMX: A Step-by-Step Guide]]></title>
@@ -285,15 +285,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-093ac598.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-            <link>https://beyondit.blog/blogs/tailwind-v4-migration-guide</link>
-            <guid>https://beyondit.blog/blogs/tailwind-v4-migration-guide</guid>
-            <pubDate>Thu, 19 Feb 2026 08:26:45 GMT</pubDate>
-            <description><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></description>
-            <content:encoded><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-70941a09.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
             <link>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</link>
             <guid>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</guid>
@@ -301,6 +292,15 @@
             <description><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></description>
             <content:encoded><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-bd839376.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+            <link>https://beyondit.blog/blogs/tailwind-v4-migration-guide</link>
+            <guid>https://beyondit.blog/blogs/tailwind-v4-migration-guide</guid>
+            <pubDate>Thu, 19 Feb 2026 08:26:45 GMT</pubDate>
+            <description><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></description>
+            <content:encoded><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-70941a09.jpg"/>
         </item>
         <item>
             <title><![CDATA[Optimize Website for AI Agents: 7 Powerful AEO Strategies 2026]]></title>
@@ -312,15 +312,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-98838406.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
-            <link>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</link>
-            <guid>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</guid>
-            <pubDate>Sat, 21 Mar 2026 11:27:32 GMT</pubDate>
-            <description><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></description>
-            <content:encoded><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-525a0840.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
             <link>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</link>
             <guid>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</guid>
@@ -328,6 +319,15 @@
             <description><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></description>
             <content:encoded><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-650315f7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</link>
+            <guid>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</guid>
+            <pubDate>Sat, 21 Mar 2026 11:27:32 GMT</pubDate>
+            <description><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></description>
+            <content:encoded><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-525a0840.jpg"/>
         </item>
         <item>
             <title><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
@@ -346,6 +346,69 @@
             <description><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></description>
             <content:encoded><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-a455ea43.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[I Let 3 AI Agents Touch My TypeScript Codebase. grep 'as unknown as' Was Horrifying.]]></title>
+            <link>https://beyondit.blog/blogs/i-let-3-ai-agents-touch-my-typescript-codebase</link>
+            <guid>https://beyondit.blog/blogs/i-let-3-ai-agents-touch-my-typescript-codebase</guid>
+            <pubDate>Tue, 31 Mar 2026 06:30:00 GMT</pubDate>
+            <description><![CDATA[Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it.]]></description>
+            <content:encoded><![CDATA[Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f657472a.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Three Tools in Your TypeScript Stack Will Break on the 7.0 Upgrade. Here's the Command That Finds Them Before CI Does.]]></title>
+            <link>https://beyondit.blog/blogs/three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade</link>
+            <guid>https://beyondit.blog/blogs/three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade</guid>
+            <pubDate>Tue, 31 Mar 2026 08:00:00 GMT</pubDate>
+            <description><![CDATA[I bumped TypeScript to the native preview in our monorepo, three tools I never audited stopped working mid-pipeline, and the real reason wasn't in any changelog — the compiler stopped being a library the moment it became Go.]]></description>
+            <content:encoded><![CDATA[I bumped TypeScript to the native preview in our monorepo, three tools I never audited stopped working mid-pipeline, and the real reason wasn't in any changelog — the compiler stopped being a library the moment it became Go.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-61e0340e.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The 5-Millisecond React 19 Fibre Deadlock Inside Next.js Server Actions That Froze 30% of Production UIs]]></title>
+            <link>https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions</link>
+            <guid>https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions</guid>
+            <pubDate>Tue, 31 Mar 2026 08:10:00 GMT</pubDate>
+            <description><![CDATA[I spent three days rewriting my revalidatePath calls. The network tab showed a perfect 200. The real failure was a 3-line dispatcher switch two abstraction layers below anything the docs told me to look at.]]></description>
+            <content:encoded><![CDATA[I spent three days rewriting my revalidatePath calls. The network tab showed a perfect 200. The real failure was a 3-line dispatcher switch two abstraction layers below anything the docs told me to look at.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-d7ca7936.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[The Only CLAUDE.md Post Worth Reading Before You Write Another Rule]]></title>
+            <link>https://beyondit.blog/blogs/only-claude-md-post-worth-reading-hidden-disclaimer</link>
+            <guid>https://beyondit.blog/blogs/only-claude-md-post-worth-reading-hidden-disclaimer</guid>
+            <pubDate>Tue, 31 Mar 2026 08:15:00 GMT</pubDate>
+            <description><![CDATA[Anthropic injects a hidden disclaimer into every CLAUDE.md making your rules optional. Here's why and how to fix it.]]></description>
+            <content:encoded><![CDATA[Anthropic injects a hidden disclaimer into every CLAUDE.md making your rules optional. Here's why and how to fix it.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-16689016.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[7 Signs You're in the AI Career Trap — And the 3-Step Exit]]></title>
+            <link>https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap</link>
+            <guid>https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap</guid>
+            <pubDate>Tue, 31 Mar 2026 08:20:00 GMT</pubDate>
+            <description><![CDATA[The Survival Guide Senior Engineers Are Quietly Hiding.]]></description>
+            <content:encoded><![CDATA[The Survival Guide Senior Engineers Are Quietly Hiding.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-0db3663e.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
+            <link>https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp</link>
+            <guid>https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp</guid>
+            <pubDate>Tue, 31 Mar 2026 08:40:00 GMT</pubDate>
+            <description><![CDATA[Why are top engineering teams quietly ripping MCP out of their production stacks?]]></description>
+            <content:encoded><![CDATA[Why are top engineering teams quietly ripping MCP out of their production stacks?]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-2bfc857b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[300 Million Companies Extract From Open Source. Only 4,200 Pay. Your Cluster Has the CVE.]]></title>
+            <link>https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability</link>
+            <guid>https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability</guid>
+            <pubDate>Fri, 17 Apr 2026 06:30:00 GMT</pubDate>
+            <description><![CDATA[$8.8 trillion in demand. $4.15 billion in supply. That 2,000x gap just claimed its first named casualty — and it went dark on March 24, 2026. Run kubectl get ingress -A right now and find out if your cluster is next.]]></description>
+            <content:encoded><![CDATA[$8.8 trillion in demand. $4.15 billion in supply. That 2,000x gap just claimed its first named casualty — and it went dark on March 24, 2026. Run kubectl get ingress -A right now and find out if your cluster is next.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-6fc53b91.jpg"/>
         </item>
         <item>
             <title><![CDATA[DSA Fundamentals #2 : From Bits to Bytes Understand the Number Systems]]></title>
