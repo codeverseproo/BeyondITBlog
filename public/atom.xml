@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-03-29T18:41:50.383Z</updated>
+    <updated>2026-04-23T05:11:42.055Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -147,18 +147,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
-        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
-        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
-        <updated>2025-05-26T15:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
-        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
         <id>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</id>
         <link href="https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"/>
@@ -166,6 +154,18 @@
         <updated>2025-05-25T09:30:00.000Z</updated>
         <summary type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></summary>
         <content type="html"><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
+        <id>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</id>
+        <link href="https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-9a3c38e8.jpg" type="image/jpg"/>
+        <updated>2025-05-26T15:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></summary>
+        <content type="html"><![CDATA[Discover why relentless optimization is killing innovation. Learn the Strategic Inefficiency Framework used by Google and 3M to create breakthrough value while reducing burnout.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -375,18 +375,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
-        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
-        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-70941a09.jpg" type="image/jpg"/>
-        <updated>2026-02-19T08:26:45.000Z</updated>
-        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
-        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16 MCP Security: Fixing the Clinejection Vulnerability]]></title>
         <id>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</id>
         <link href="https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability"/>
@@ -394,6 +382,18 @@
         <updated>2026-02-21T03:30:00.000Z</updated>
         <summary type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></summary>
         <content type="html"><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
+        <id>https://beyondit.blog/blogs/tailwind-v4-migration-guide</id>
+        <link href="https://beyondit.blog/blogs/tailwind-v4-migration-guide"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-70941a09.jpg" type="image/jpg"/>
+        <updated>2026-02-19T08:26:45.000Z</updated>
+        <summary type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></summary>
+        <content type="html"><![CDATA[A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -411,18 +411,6 @@
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
-        <id>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</id>
-        <link href="https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md"/>
-        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-525a0840.jpg" type="image/jpg"/>
-        <updated>2026-03-21T11:27:32.000Z</updated>
-        <summary type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></summary>
-        <content type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content>
-        <author>
-            <name>Hiteshsingh Solanki</name>
-        </author>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
         <id>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</id>
         <link href="https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison"/>
@@ -430,6 +418,18 @@
         <updated>2026-03-02T05:28:35.000Z</updated>
         <summary type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></summary>
         <content type="html"><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
+        <id>https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md</id>
+        <link href="https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-525a0840.jpg" type="image/jpg"/>
+        <updated>2026-03-21T11:27:32.000Z</updated>
+        <summary type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></summary>
+        <content type="html"><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>
@@ -454,6 +454,90 @@
         <updated>2026-03-25T07:10:07.000Z</updated>
         <summary type="html"><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></summary>
         <content type="html"><![CDATA[84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[I Let 3 AI Agents Touch My TypeScript Codebase. grep 'as unknown as' Was Horrifying.]]></title>
+        <id>https://beyondit.blog/blogs/i-let-3-ai-agents-touch-my-typescript-codebase</id>
+        <link href="https://beyondit.blog/blogs/i-let-3-ai-agents-touch-my-typescript-codebase"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f657472a.jpg" type="image/jpg"/>
+        <updated>2026-03-31T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it.]]></summary>
+        <content type="html"><![CDATA[Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Three Tools in Your TypeScript Stack Will Break on the 7.0 Upgrade. Here's the Command That Finds Them Before CI Does.]]></title>
+        <id>https://beyondit.blog/blogs/three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade</id>
+        <link href="https://beyondit.blog/blogs/three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-61e0340e.jpg" type="image/jpg"/>
+        <updated>2026-03-31T08:00:00.000Z</updated>
+        <summary type="html"><![CDATA[I bumped TypeScript to the native preview in our monorepo, three tools I never audited stopped working mid-pipeline, and the real reason wasn't in any changelog — the compiler stopped being a library the moment it became Go.]]></summary>
+        <content type="html"><![CDATA[I bumped TypeScript to the native preview in our monorepo, three tools I never audited stopped working mid-pipeline, and the real reason wasn't in any changelog — the compiler stopped being a library the moment it became Go.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The 5-Millisecond React 19 Fibre Deadlock Inside Next.js Server Actions That Froze 30% of Production UIs]]></title>
+        <id>https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions</id>
+        <link href="https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-d7ca7936.jpg" type="image/jpg"/>
+        <updated>2026-03-31T08:10:00.000Z</updated>
+        <summary type="html"><![CDATA[I spent three days rewriting my revalidatePath calls. The network tab showed a perfect 200. The real failure was a 3-line dispatcher switch two abstraction layers below anything the docs told me to look at.]]></summary>
+        <content type="html"><![CDATA[I spent three days rewriting my revalidatePath calls. The network tab showed a perfect 200. The real failure was a 3-line dispatcher switch two abstraction layers below anything the docs told me to look at.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Only CLAUDE.md Post Worth Reading Before You Write Another Rule]]></title>
+        <id>https://beyondit.blog/blogs/only-claude-md-post-worth-reading-hidden-disclaimer</id>
+        <link href="https://beyondit.blog/blogs/only-claude-md-post-worth-reading-hidden-disclaimer"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-16689016.jpg" type="image/jpg"/>
+        <updated>2026-03-31T08:15:00.000Z</updated>
+        <summary type="html"><![CDATA[Anthropic injects a hidden disclaimer into every CLAUDE.md making your rules optional. Here's why and how to fix it.]]></summary>
+        <content type="html"><![CDATA[Anthropic injects a hidden disclaimer into every CLAUDE.md making your rules optional. Here's why and how to fix it.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[7 Signs You're in the AI Career Trap — And the 3-Step Exit]]></title>
+        <id>https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap</id>
+        <link href="https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-0db3663e.jpg" type="image/jpg"/>
+        <updated>2026-03-31T08:20:00.000Z</updated>
+        <summary type="html"><![CDATA[The Survival Guide Senior Engineers Are Quietly Hiding.]]></summary>
+        <content type="html"><![CDATA[The Survival Guide Senior Engineers Are Quietly Hiding.]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
+        <id>https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp</id>
+        <link href="https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-2bfc857b.jpg" type="image/jpg"/>
+        <updated>2026-03-31T08:40:00.000Z</updated>
+        <summary type="html"><![CDATA[Why are top engineering teams quietly ripping MCP out of their production stacks?]]></summary>
+        <content type="html"><![CDATA[Why are top engineering teams quietly ripping MCP out of their production stacks?]]></content>
+        <author>
+            <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[300 Million Companies Extract From Open Source. Only 4,200 Pay. Your Cluster Has the CVE.]]></title>
+        <id>https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability</id>
+        <link href="https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-6fc53b91.jpg" type="image/jpg"/>
+        <updated>2026-04-17T06:30:00.000Z</updated>
+        <summary type="html"><![CDATA[$8.8 trillion in demand. $4.15 billion in supply. That 2,000x gap just claimed its first named casualty — and it went dark on March 24, 2026. Run kubectl get ingress -A right now and find out if your cluster is next.]]></summary>
+        <content type="html"><![CDATA[$8.8 trillion in demand. $4.15 billion in supply. That 2,000x gap just claimed its first named casualty — and it went dark on March 24, 2026. Run kubectl get ingress -A right now and find out if your cluster is next.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
         </author>

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import AdManagerDisplay from "../ads/AdManagerDisplay";
+import InArticleAd from "../ads/InArticleAd";
 
 export default function AdInjector({ children }) {
   const contentRef = useRef(null);
@@ -36,13 +36,7 @@ export default function AdInjector({ children }) {
         contentRef.current.roots = contentRef.current.roots || [];
         contentRef.current.roots.push(root);
         
-        if (index === 0) {
-          root.render(<AdManagerDisplay adType="Display" idSuffix="pause" />);
-        } else if (index === 1) {
-          root.render(<AdManagerDisplay adType="Display" idSuffix={`body-${index}`} />);
-        } else {
-          root.render(<AdManagerDisplay adType="Display" idSuffix={`body-${index}`} className="my-8" />);
-        }
+        root.render(<InArticleAd index={index} className={index > 1 ? "my-8" : ""} />);
       });
     }, 2000);
 

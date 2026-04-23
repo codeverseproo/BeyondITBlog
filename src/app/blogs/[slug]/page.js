@@ -6,8 +6,9 @@ import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "github-slugger";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import AdManagerHead from "@/src/components/ads/AdManagerHead";
-import AdManagerDisplay from "@/src/components/ads/AdManagerDisplay";
+import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
+import HeaderAd from "@/src/components/ads/HeaderAd";
+import InArticleAd from "@/src/components/ads/InArticleAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
 
@@ -150,7 +151,7 @@ export default async function BlogPage({ params }) {
 
   return (
     <>
-      <AdManagerHead />
+      <GoogleAdProvider />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
 
@@ -181,13 +182,8 @@ export default async function BlogPage({ params }) {
           </header>
 
           {/* Render Ad slot 1 Below Title but Above Featured Image */}
-          <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[90px]">
-            <div className="hidden sm:block w-full text-center lg:text-left">
-               <AdManagerDisplay adType="Display" idSuffix="hero" />
-            </div>
-            <div className="block sm:hidden w-full text-center">
-               <AdManagerDisplay adType="Display" idSuffix="hero-mobile" />
-            </div>
+          <div className="w-full flex justify-center lg:justify-start mb-8">
+            <HeaderAd />
           </div>
 
           {/* Standardized Hero Image (Uncropped) */}
@@ -226,7 +222,7 @@ export default async function BlogPage({ params }) {
 
             {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
-              <AdManagerDisplay adType="Display" idSuffix="sidebar" />
+              <InArticleAd index="sidebar" />
             </div>
 
             {/* Table of Contents Box (Collapsible & Scrollable) */}
