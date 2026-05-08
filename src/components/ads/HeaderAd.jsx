@@ -17,9 +17,11 @@ export default function HeaderAd() {
     if (isMobile === null) return;
     
     let adSlot;
-    const slotId = isMobile ? "div-gpt-ad-1776920648307-0" : "div-gpt-ad-1776920614082-0";
-    const adUnitPath = isMobile ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" : "/22883051288/ca-pub-1469539638475845-tag/Header";
-    const sizes = isMobile ? [[320, 50], [320, 100]] : [[970, 250], [970, 90], [728, 90]];
+    const slotId = isMobile ? "div-gpt-ad-1778226017617-0" : "div-gpt-ad-1778226067806-0";
+    const adUnitPath = isMobile 
+      ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" 
+      : "/22883051288/ca-pub-1469539638475845-tag/Header";
+    const sizes = isMobile ? [[320, 100], [320, 50]] : [[970, 250], [970, 90], [728, 90]];
 
     if (typeof window !== "undefined" && adRef.current && !adRef.current.hasAttribute('data-ad-loaded')) {
       adRef.current.setAttribute('data-ad-loaded', 'true');
@@ -56,7 +58,7 @@ export default function HeaderAd() {
       return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
   }
 
-  const slotId = isMobile ? "div-gpt-ad-1776920648307-0" : "div-gpt-ad-1776920614082-0";
+  const slotId = isMobile ? "div-gpt-ad-1778226017617-0" : "div-gpt-ad-1778226067806-0";
   const minW = isMobile ? "320px" : "728px";
   const minH = isMobile ? "50px" : "90px";
 
