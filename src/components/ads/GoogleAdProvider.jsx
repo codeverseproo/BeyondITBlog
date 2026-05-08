@@ -17,7 +17,6 @@ export default function GoogleAdProvider() {
           __html: `
             window.googletag = window.googletag || {cmd: []};
             googletag.cmd.push(function() {
-              googletag.pubads().disableInitialLoad();
               googletag.pubads().enableSingleRequest();
               googletag.pubads().collapseEmptyDivs();
               googletag.enableServices();

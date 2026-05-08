@@ -17,9 +17,12 @@ export default function InArticleAd({ index = 0, className = "" }) {
     if (isMobile === null) return;
     
     let adSlot;
-    const slotId = isMobile ? `div-gpt-ad-1776920725068-0-${index}` : `div-gpt-ad-1776920685968-0-${index}`;
-    const adUnitPath = isMobile ? "/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile" : "/22883051288/ca-pub-1469539638475845-tag/In-Article";
-    const sizes = isMobile ? ['fluid', [300, 250]] : ['fluid', [300, 250], [336, 280]];
+    const baseSlotId = isMobile ? "div-gpt-ad-1778226176953-0" : "div-gpt-ad-1778226131432-0";
+    const slotId = `${baseSlotId}-${index}`;
+    const adUnitPath = isMobile 
+      ? "/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile" 
+      : "/22883051288/ca-pub-1469539638475845-tag/In-Article";
+    const sizes = isMobile ? ['fluid', [300, 250]] : [[300, 250], 'fluid', [336, 280]];
 
     if (typeof window !== "undefined" && adRef.current && !adRef.current.hasAttribute('data-ad-loaded')) {
       adRef.current.setAttribute('data-ad-loaded', 'true');
@@ -56,7 +59,8 @@ export default function InArticleAd({ index = 0, className = "" }) {
       return <div className={`w-full flex justify-center text-center overflow-hidden min-h-[250px] ${className}`} aria-hidden={true}></div>;
   }
 
-  const slotId = isMobile ? `div-gpt-ad-1776920725068-0-${index}` : `div-gpt-ad-1776920685968-0-${index}`;
+  const baseSlotId = isMobile ? "div-gpt-ad-1778226176953-0" : "div-gpt-ad-1778226131432-0";
+  const slotId = `${baseSlotId}-${index}`;
 
   return (
     <div className={`w-full flex justify-center text-center overflow-hidden min-h-[250px] ${className}`} aria-hidden={true}>
