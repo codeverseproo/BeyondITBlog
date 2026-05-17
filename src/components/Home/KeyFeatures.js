@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { slug } from 'github-slugger';
+import { slug } from '@/src/utils/slug';
 
 const features = [
   {
@@ -30,31 +30,31 @@ const features = [
 
 const KeyFeatures = () => {
   return (
-    <section className="w-full max-w-[1200px] mx-auto py-16 px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-dark dark:text-light inline-block relative">
-          What You’ll Discover
+    <section className="w-full max-w-[1200px] mx-auto py-10 px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-8">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-light inline-block relative">
+          What You'll Discover
           <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-accent rounded-full"></span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {features.map((feature, idx) => (
-          <Link href={`/categories/${slug(feature.tag)}`} key={idx} className={`group relative p-8 rounded-3xl bg-gradient-to-b ${feature.color} border flex-1 ${feature.border} hover:shadow-premium transition-all duration-300 backdrop-blur-sm overflow-hidden flex flex-col items-start`}>
+          <Link href={`/categories/${slug(feature.tag)}`} key={idx} className={`group relative p-6 rounded-2xl bg-gradient-to-b ${feature.color} border flex-1 ${feature.border} hover:shadow-premium transition-all duration-300 backdrop-blur-sm overflow-hidden flex flex-col items-start`}>
             
-            <div className="text-4xl mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+            <div className="text-3xl mb-4 transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
               {feature.icon}
             </div>
             
-            <h3 className="text-2xl font-bold text-dark dark:text-light mb-3">
+            <h3 className="text-xl font-bold text-dark dark:text-light mb-2">
               {feature.title}
             </h3>
             
-            <p className="text-dark/70 dark:text-light/70 font-in leading-relaxed flex-grow">
+            <p className="text-dark/70 dark:text-light/70 font-in leading-relaxed flex-grow text-sm">
               {feature.description}
             </p>
 
-            <div className="mt-8 font-semibold text-accent dark:text-accentDark group-hover:translate-x-2 transition-transform duration-300 flex items-center gap-2">
+            <div className="mt-6 font-semibold text-accent dark:text-accentDark group-hover:translate-x-2 transition-transform duration-300 flex items-center gap-2 text-sm">
               Browse Topics 
               <span className="text-lg">→</span>
             </div>

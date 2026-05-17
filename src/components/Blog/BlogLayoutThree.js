@@ -2,11 +2,11 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { slug } from "github-slugger";
+import { slug } from "@/src/utils/slug";
 
-const BlogLayoutThree = ({ blog }) => {
+const BlogLayoutThree = ({ blog, priority = false }) => {
   return (
-    <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-8 border-b border-dark/10 dark:border-light/10 w-full transition-colors hover:bg-dark/5 dark:hover:bg-light/5 rounded-xl px-2 sm:px-4">
+    <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-5 border-b border-dark/10 dark:border-light/10 w-full transition-colors hover:bg-dark/5 dark:hover:bg-light/5 rounded-xl px-2 sm:px-4">
 
       <div className="flex flex-col w-[65%] sm:w-[75%] pr-4 sm:pr-8">
         <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block uppercase text-dark/70 dark:text-light/70 font-medium text-xs tracking-wider mb-2 hover:text-accent dark:hover:text-accentDark">
@@ -40,6 +40,7 @@ const BlogLayoutThree = ({ blog }) => {
           height={blog.image.height || 300}
           className="w-full h-auto object-contain group-hover:scale-105 transition-transform ease duration-500"
           sizes="(max-width: 640px) 30vw, 20vw"
+          priority={priority}
         />
       </Link>
     </div>

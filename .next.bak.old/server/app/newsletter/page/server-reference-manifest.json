@@ -1,0 +1,20 @@
+{
+  "node": {
+    "400c39e532597a836b01eeb0a478b23afde7b64bc3": {
+      "workers": {
+        "app/newsletter/page": {
+          "moduleId": 19203,
+          "async": false,
+          "exportedName": "subscribeToNewsletter",
+          "filename": "src/lib/beehiiv.js"
+        }
+      },
+      "layer": {
+        "app/newsletter/page": "action-browser"
+      },
+      "exportedName": "subscribeToNewsletter",
+      "filename": "src/lib/beehiiv.js"
+    }
+  },
+  "edge": {}
+}

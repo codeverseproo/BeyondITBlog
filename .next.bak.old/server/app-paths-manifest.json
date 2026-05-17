@@ -1,0 +1,19 @@
+{
+  "/(about)/about/page": "app/(about)/about/page.js",
+  "/(about)/contactus/page": "app/(about)/contactus/page.js",
+  "/(about)/disclaimer/page": "app/(about)/disclaimer/page.js",
+  "/(about)/privacy-policy/page": "app/(about)/privacy-policy/page.js",
+  "/(about)/terms/page": "app/(about)/terms/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/newsletter-stats/route": "app/api/newsletter-stats/route.js",
+  "/api/newsletter/route": "app/api/newsletter/route.js",
+  "/apple-icon.png/route": "app/apple-icon.png/route.js",
+  "/blogs/[slug]/page": "app/blogs/[slug]/page.js",
+  "/categories/[slug]/page": "app/categories/[slug]/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/icon.png/route": "app/icon.png/route.js",
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/newsletter/page": "app/newsletter/page.js",
+  "/page": "app/page.js"
+}

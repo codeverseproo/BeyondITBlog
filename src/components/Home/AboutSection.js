@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 const AboutSection = () => {
   return (
-    <section className="w-full max-w-[1200px] mx-auto py-20 px-4 sm:px-6 lg:px-8">
-      <div className="relative w-full rounded-[2.5rem] bg-gradient-to-br from-dark/5 to-transparent dark:from-light/5 dark:to-transparent border border-dark/10 dark:border-light/10 p-8 md:p-12 overflow-hidden flex flex-col md:flex-row items-center gap-10 md:gap-16">
+    <section className="w-full max-w-[1200px] mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full rounded-[2rem] bg-gradient-to-br from-dark/5 to-transparent dark:from-light/5 dark:to-transparent border border-dark/10 dark:border-light/10 p-6 md:p-10 overflow-hidden flex flex-col md:flex-row items-center gap-8 md:gap-12">
         {/* Soft decor */}
         <div className="absolute top-0 right-0 w-[50%] h-[100%] bg-accent/5 dark:bg-accentDark/10 blur-[100px] pointer-events-none"></div>
 

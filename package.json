@@ -57,10 +57,11 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
-    "@next/bundle-analyzer": "^16.1.6",
+    "@next/bundle-analyzer": "^16.2.6",
     "babel-plugin-react-compiler": "^1.0.0",
     "cross-env": "^10.1.0",
     "encoding": "^0.1.13",
+    "partytown": "^0.0.0",
     "velite": "^0.2.1"
   }
 }

@@ -2,16 +2,13 @@ import { blogs } from "@/.velite/generated";
 import { sortBlogs } from "@/src/utils";
 
 import ModernHero from "../components/Home/ModernHero";
-import SocialProof from "../components/Home/SocialProof";
-import AboutSection from "../components/Home/AboutSection";
-import KeyFeatures from "../components/Home/KeyFeatures";
+import NewsletterStats from "../components/Home/NewsletterStats";
 import LeadMagnet from "../components/Home/LeadMagnet";
-
 import FeaturedPosts from "../components/Home/FeaturedPosts";
-import RecentPosts from "../components/Home/RecentPosts";
+import LatestWriting from '../components/Home/LatestWriting';
+import Testimonials from '../components/Home/Testimonials';
+import NewsletterValueProp from '../components/Home/NewsletterValueProp';
 import CategoryPosts from '../components/Home/CategoryPosts';
-import Category from '../components/Blog/Category';
-import { slug } from 'github-slugger';
 
 export const metadata = {
   alternates: {
@@ -21,67 +18,62 @@ export const metadata = {
 
 export default function Home() {
   const sortedBlogs = sortBlogs(blogs);
-  const excludedUrls = sortedBlogs.slice(0, 10).map(blog => blog.url);
-
-  // Extract all unique categories/tags
-  const allCategories = Array.from(
-    new Set(sortedBlogs.flatMap((blog) => blog.tags))
-  );
 
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-300">
+      {/* 1. Hero: Value prop + email capture */}
       <ModernHero />
-      
-      <SocialProof />
-      
-      <AboutSection />
-      
-      <KeyFeatures />
-      
-      {/* Content Section based on existing layout */}
-      <section id="latest-content" className="w-full max-w-[1200px] mx-auto mt-16 px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-dark dark:text-light tracking-tight font-mr">
-            The <span className="text-primary dark:text-accent">Signal</span>
+
+      <NewsletterStats />
+
+      {/* 2. Featured Content: Show best posts immediately */}
+      <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div className="w-full flex items-center justify-between border-b pb-3 border-dark/10 dark:border-light/10 mb-6">
+          <h2 className="font-bold capitalize text-lg md:text-xl text-dark dark:text-light">
+            Featured
           </h2>
-          <p className="mt-4 text-dark/70 dark:text-light/70 font-in text-lg max-w-2xl mx-auto">
-            Deep technical clarity on AI, systems, and performance optimization.
+        </div>
+        <FeaturedPosts blogs={blogs} />
+      </section>
+
+      {/* 3. Social Proof: What readers say */}
+      <div className="content-visibility-auto">
+        <Testimonials />
+      </div>
+
+      {/* 4. Newsletter Value Prop: Why subscribe */}
+      <div className="content-visibility-auto">
+        <NewsletterValueProp />
+      </div>
+
+      {/* 5. Content Feed: Latest Writing + Categories */}
+      <section id="latest-content" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 content-visibility-auto">
+        <div className="text-center mb-8">
+          <p className="text-xs font-semibold tracking-widest uppercase text-primary dark:text-accentDark mb-2">
+            The Archive
           </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-dark dark:text-light tracking-tight font-mr">
+            Explore
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-16">
-          {/* Left Column: Feeds */}
-          <div className="col-span-1 lg:col-span-8 flex flex-col space-y-16">
-            <FeaturedPosts blogs={blogs} />
-            <RecentPosts blogs={blogs} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-12">
+          {/* Left Column: Latest Writing + Tech Categories */}
+          <div className="col-span-1 lg:col-span-8 flex flex-col space-y-8">
+            <LatestWriting blogs={blogs} />
 
-            <CategoryPosts blogs={blogs} tag="technology" title="Technology Posts" limit={3} exclude={excludedUrls} />
-            <CategoryPosts blogs={blogs} tag="dsa" title="Learn DSA" limit={3} exclude={excludedUrls} />
-            <CategoryPosts blogs={blogs} tag="Productivity" title="Productivity Posts" limit={3} exclude={excludedUrls} />
+            {/* Tech Category Sections */}
+            <CategoryPosts blogs={blogs} tag="AI" title="AI & Agents" limit={3} />
+            <CategoryPosts blogs={blogs} tag="Frontend" title="Frontend Engineering" limit={3} />
+            <CategoryPosts blogs={blogs} tag="Systems" title="Systems & Architecture" limit={3} />
+            <CategoryPosts blogs={blogs} tag="Engineering" title="Engineering Deep Dives" limit={3} />
           </div>
 
           {/* Right Column: Discover Sidebar */}
           <aside className="hidden lg:block lg:col-span-4 relative">
-            <div className="sticky top-24 flex flex-col w-full bg-dark/5 dark:bg-light/5 p-8 rounded-3xl border border-dark/10 dark:border-light/10 shadow-premium">
-              <div className="w-full pb-4 border-b border-dark/10 dark:border-light/10 mb-6">
-                <h3 className="font-bold text-xl text-dark dark:text-light">Discover more of what matters</h3>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                {allCategories.map((cat, index) => (
-                  <Category
-                    key={index}
-                    link={`/categories/${slug(cat)}`}
-                    name={cat}
-                    className="!m-0 !py-2 !px-4 bg-light dark:bg-dark border border-dark/10 dark:border-light/10 hover:border-accent dark:hover:border-accentDark hover:text-accent transition-all text-sm rounded-full shadow-sm"
-                  />
-                ))}
-              </div>
-
-              <div className="mt-8 border-b border-dark/10 dark:border-light/10 w-full" />
-
-              {/* Optional Sidebar Ad Space */}
-              <div className="mt-8 w-full flex justify-center text-sm text-dark/40 dark:text-light/40">
+            <div className="sticky top-24 flex flex-col w-full gap-6">
+              {/* Sidebar Ad Space */}
+              <div className="w-full flex justify-center text-sm text-dark/40 dark:text-light/40 py-6 bg-dark/5 dark:bg-light/5 rounded-3xl border border-dark/10 dark:border-light/10">
                 <p>Advertisement</p>
               </div>
             </div>
@@ -89,7 +81,10 @@ export default function Home() {
         </div>
       </section>
 
-      <LeadMagnet />
+      {/* 6. Final CTA */}
+      <div id="newsletter" className="w-full content-visibility-auto">
+        <LeadMagnet />
+      </div>
 
     </main>
   );

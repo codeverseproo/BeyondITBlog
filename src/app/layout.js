@@ -9,6 +9,8 @@ import Script from "next/script";
 import { Partytown } from '@qwik.dev/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
+import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
+import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,6 +79,12 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagservices.com" />
 
+        {/* CWV: Preconnect to image CDN and API */}
+        <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://ucarecdn.com" />
+        <link rel="preconnect" href="https://api.beehiiv.com" />
+        <link rel="dns-prefetch" href="https://api.beehiiv.com" />
+
         <Partytown
           forward={['dataLayer.push', 'gtag']}
           lib="/~partytown/"
@@ -137,6 +145,14 @@ export default function RootLayout({ children }) {
           `}
         </Script>
         {children}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+        >
+          Skip to content
+        </a>
+        <SubscribePopup />
+        <SessionReadCounter />
         <Footer />
       </body>
     </html>

@@ -1,4 +1,5 @@
 import * as runtime from 'react/jsx-runtime'
+import React from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import InArticleAd from '../ads/InArticleAd'
@@ -11,9 +12,23 @@ const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBrack
 const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'), { ssr: false })
 import Blockquote from '../MDX/Blockquote'
 
+import CopyCodeButton from './CopyCodeButton'
+
+const PreWithCopy = ({ children, ...props }) => {
+  return (
+    <div className="relative group">
+      <pre {...props}>
+        {children}
+      </pre>
+      <CopyCodeButton />
+    </div>
+  )
+}
+
 const sharedComponents = {
   blockquote: Blockquote,
   h1: (props) => <h2 {...props} />,
+  pre: PreWithCopy,
 
   Image: (props) => (
     <div className="flex justify-center">

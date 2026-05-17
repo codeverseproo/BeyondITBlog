@@ -1,7 +1,7 @@
 import { blogs as allBlogs } from "@/.velite/generated";
 import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
 import Categories from "@/src/components/Blog/Categories";
-import { slug } from "github-slugger";
+import { slug } from "@/src/utils/slug";
 import { sortBlogs } from "@/src/utils";
 
 export async function generateStaticParams() {
@@ -60,7 +60,7 @@ export default async function CategoryPage({ params }) {
 
       <div className="flex flex-col w-full mt-10">
         {sortedBlogs.map((blog, index) => (
-          <BlogLayoutThree key={index} blog={blog} />
+          <BlogLayoutThree key={index} blog={blog} priority={index < 3} />
         ))}
       </div>
     </article>

@@ -1,0 +1,20 @@
+{
+  "node": {
+    "401cac569548394927a49917370b20ac11a9911496": {
+      "workers": {
+        "app/newsletter/page": {
+          "moduleId": "[project]/.next-internal/server/app/newsletter/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/lib/beehiiv.js [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "subscribeToNewsletter",
+          "filename": "src/lib/beehiiv.js"
+        }
+      },
+      "layer": {
+        "app/newsletter/page": "action-browser"
+      },
+      "exportedName": "subscribeToNewsletter",
+      "filename": "src/lib/beehiiv.js"
+    }
+  },
+  "edge": {}
+}
