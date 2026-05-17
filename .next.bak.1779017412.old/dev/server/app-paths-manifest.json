@@ -1,0 +1,7 @@
+{
+  "/api/newsletter-stats/route": "app/api/newsletter-stats/route.js",
+  "/blogs/[slug]/page": "app/blogs/[slug]/page.js",
+  "/categories/[slug]/page": "app/categories/[slug]/page.js",
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/page": "app/page.js"
+}

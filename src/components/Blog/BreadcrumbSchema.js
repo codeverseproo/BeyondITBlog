@@ -1,7 +1,7 @@
 
 import React from 'react';
 import siteMetadata from '@/src/utils/siteMetaData';
-import { slug } from 'github-slugger';
+import { slug } from '@/src/utils/slug';
 
 const BreadcrumbSchema = ({ blog }) => {
     const jsonLd = {

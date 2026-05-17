@@ -1,0 +1,19 @@
+{
+  "/(about)/about/page": "/about",
+  "/(about)/contactus/page": "/contactus",
+  "/(about)/disclaimer/page": "/disclaimer",
+  "/(about)/privacy-policy/page": "/privacy-policy",
+  "/(about)/terms/page": "/terms",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/newsletter-stats/route": "/api/newsletter-stats",
+  "/api/newsletter/route": "/api/newsletter",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/blogs/[slug]/page": "/blogs/[slug]",
+  "/categories/[slug]/page": "/categories/[slug]",
+  "/favicon.ico/route": "/favicon.ico",
+  "/icon.png/route": "/icon.png",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/newsletter/page": "/newsletter",
+  "/page": "/"
+}

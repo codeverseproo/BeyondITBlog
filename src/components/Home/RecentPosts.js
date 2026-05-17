@@ -7,10 +7,10 @@ const RecentPosts = ({ blogs }) => {
   const sortedBlogs = sortBlogs(blogs);
 
   return (
-    <section className="w-full mt-16 sm:mt-24 px-4 sm:px-0 flex flex-col">
+    <section className="w-full px-4 sm:px-0 flex flex-col">
 
-      <div className="w-full flex items-center justify-between border-b pb-4 border-dark/10 dark:border-light/10 mb-8">
-        <h2 className="font-bold capitalize text-xl md:text-2xl text-dark dark:text-light">
+      <div className="w-full flex items-center justify-between border-b pb-3 border-dark/10 dark:border-light/10 mb-6">
+        <h2 className="font-bold capitalize text-lg md:text-xl text-dark dark:text-light">
           Recent Posts
         </h2>
         <Link
@@ -24,7 +24,7 @@ const RecentPosts = ({ blogs }) => {
       <div className="flex flex-col w-full">
         {sortedBlogs.slice(3, 15).map((blog, index) => {
           return (
-            <BlogLayoutThree key={index} blog={blog} />
+            <BlogLayoutThree key={index} blog={blog} priority={index < 3} />
           );
         })}
       </div>

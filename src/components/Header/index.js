@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Logo from "./Logo";
+import SearchWrapper from "../Blog/SearchWrapper";
 import {
   DribbbleIcon,
   GithubIcon,
@@ -23,6 +24,9 @@ const NavLinks = ({ mode, setMode }) => (
     </Link>
     <Link href="/categories/all" className="text-dark dark:text-light hover:underline text-lg">
       Blogs
+    </Link>
+    <Link href="/newsletter" className="text-dark dark:text-light hover:underline text-lg">
+      Newsletter
     </Link>
     <Link href="/contactus" className="text-dark dark:text-light hover:underline text-lg">
       Contact Us
@@ -159,14 +163,20 @@ const Header = () => {
       </nav>
 
       {/* Desktop Navigation */}
-      <nav className="hidden sm:flex gap-x-6 px-8 py-3 border border-dark dark:border-light rounded-full bg-light/80 dark:bg-dark/80 backdrop-blur-sm fixed top-6 right-1/2 translate-x-1/2 z-40">
+      <nav className="hidden lg:flex gap-x-6 px-8 py-3 border border-border rounded-full bg-light/80 dark:bg-dark/80 backdrop-blur-sm fixed top-6 right-1/2 translate-x-1/2 z-40">
         <NavLinks mode={mode} setMode={setMode} />
       </nav>
 
-      {/* Social Icons (Desktop Only) */}
-      <div className="hidden sm:flex items-center space-x-4 ml-4">
+      {/* Social Icons + Search (Desktop Only) */}
+      <div className="hidden lg:flex items-center gap-x-4 ml-4">
+        <SearchWrapper />
         <SocialIcons />
+      </div>
 
+      {/* Mobile: Search + Social Icons */}
+      <div className="flex sm:hidden items-center gap-x-3">
+        <SearchWrapper />
+        <SocialIcons />
       </div>
 
 

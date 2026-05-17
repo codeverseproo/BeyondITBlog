@@ -21,6 +21,18 @@ function PreconnectLinks() {
                 href: "https://securepubads.g.doubleclick.net",
                 crossOrigin: "anonymous",
             },
+            {
+                rel: "dns-prefetch",
+                href: "https://pagead2.googlesyndication.com",
+            },
+            {
+                rel: "dns-prefetch",
+                href: "https://www.googletagmanager.com",
+            },
+            {
+                rel: "dns-prefetch",
+                href: "https://www.google-analytics.com",
+            },
         ];
 
         links.forEach(({ rel, href, crossOrigin }) => {

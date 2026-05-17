@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
 import React from "react";
-import { slug } from "github-slugger";
+import { slug } from "@/src/utils/slug";
 
 const BlogDetails = ({ blog, slug: blogSlug }) => {
   return (
