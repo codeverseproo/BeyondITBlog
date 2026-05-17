@@ -3,6 +3,7 @@ import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
 import Categories from "@/src/components/Blog/Categories";
 import { slug } from "@/src/utils/slug";
 import { sortBlogs } from "@/src/utils";
+import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
 export async function generateStaticParams() {
   const categories = new Set();
@@ -48,7 +49,9 @@ export default async function CategoryPage({ params }) {
   const sortedBlogs = sortBlogs(blogs);
 
   return (
-    <article className="mt-12 flex flex-col w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 text-dark dark:text-light">
+    <>
+      <FirstPartyData tags={[currentSlug]} slug={currentSlug} />
+      <article className="mt-12 flex flex-col w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 text-dark dark:text-light">
       <div className="flex flex-col items-center justify-center mb-10 text-center">
         <h1 className="mt-6 font-bold text-3xl md:text-4xl lg:text-5xl capitalize">
           {currentSlug}
@@ -64,6 +67,7 @@ export default async function CategoryPage({ params }) {
         ))}
       </div>
     </article>
+    </>
   );
 }
 

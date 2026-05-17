@@ -18,6 +18,7 @@ import TableOfContents from "@/src/components/Blog/TableOfContents";
 import { BookmarkButton } from "@/src/components/Blog/Bookmarks";
 import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
 import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
+import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
 
 export async function generateStaticParams() {
@@ -168,6 +169,7 @@ export default async function BlogPage({ params }) {
   return (
     <>
       <GoogleAdProvider />
+      <FirstPartyData tags={blog.tags} slug={slug} />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
       <ReadingProgressBar />
