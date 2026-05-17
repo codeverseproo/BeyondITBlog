@@ -22,7 +22,7 @@ export default function Home() {
 
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-300">
-      <FirstPartyData tags={[]} slug="home" />
+      <FirstPartyData tags={[]} slug="home" iabCategory="599" />
       {/* 1. Hero: Value prop + email capture */}
       <ModernHero />
 

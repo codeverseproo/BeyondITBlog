@@ -20,6 +20,32 @@ import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
 import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
+const IAB_TAXONOMY = {
+  ai: "684",
+  agents: "684",
+  "machine learning": "684",
+  llm: "684",
+  frontend: "484",
+  react: "484",
+  nextjs: "484",
+  vite: "484",
+  css: "484",
+  systems: "678",
+  architecture: "678",
+  backend: "678",
+  devops: "678",
+  cloud: "678",
+  engineering: "685",
+  "software engineering": "685",
+  performance: "685",
+  testing: "685",
+};
+
+function getIABCategory(tags) {
+  if (!tags || tags.length === 0) return "599";
+  const first = tags[0].toLowerCase();
+  return IAB_TAXONOMY[first] || "599";
+}
 
 export async function generateStaticParams() {
   return blogs.map((blog) => ({ slug: blog.slug }));
@@ -169,7 +195,7 @@ export default async function BlogPage({ params }) {
   return (
     <>
       <GoogleAdProvider />
-      <FirstPartyData tags={blog.tags} slug={slug} />
+      <FirstPartyData tags={blog.tags} slug={slug} iabCategory={getIABCategory(blog.tags)} />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
       <ReadingProgressBar />
