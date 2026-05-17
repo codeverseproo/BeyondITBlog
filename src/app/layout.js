@@ -9,7 +9,6 @@ import Script from "next/script";
 import { Partytown } from '@qwik.dev/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
-import SubscribePopup from "@/src/components/Subscription/SubscribePopup";
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 
 const inter = Inter({
@@ -151,7 +150,6 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <SubscribePopup />
         <SessionReadCounter />
         <Footer />
       </body>
