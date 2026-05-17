@@ -10,7 +10,6 @@ import Testimonials from '../components/Home/Testimonials';
 import NewsletterValueProp from '../components/Home/NewsletterValueProp';
 import CategoryPosts from '../components/Home/CategoryPosts';
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
-import SidebarAd from "@/src/components/ads/SidebarAd";
 
 export const metadata = {
   alternates: {
@@ -75,7 +74,10 @@ export default function Home() {
           {/* Right Column: Discover Sidebar */}
           <aside className="hidden lg:block lg:col-span-4 relative">
             <div className="sticky top-24 flex flex-col w-full gap-6">
-              <SidebarAd />
+              {/* Sidebar Ad Space */}
+              <div className="w-full flex justify-center text-sm text-dark/40 dark:text-light/40 py-6 bg-dark/5 dark:bg-light/5 rounded-3xl border border-dark/10 dark:border-light/10">
+                <p>Advertisement</p>
+              </div>
             </div>
           </aside>
         </div>
