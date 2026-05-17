@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 
 export default function HeaderAd() {
   const adRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   
   useEffect(() => {
+    setMounted(true);
     const mql = window.matchMedia("(max-width: 767px)");
     setIsMobile(mql.matches);
     const handleResize = (e) => setIsMobile(e.matches);
@@ -14,7 +16,7 @@ export default function HeaderAd() {
   }, []);
 
   useEffect(() => {
-    if (isMobile === null) return;
+    if (!mounted) return;
     
     let adSlot;
     const slotId = isMobile ? "div-gpt-ad-1778226017617-0" : "div-gpt-ad-1778226067806-0";
@@ -52,10 +54,10 @@ export default function HeaderAd() {
         });
       }
     };
-  }, [isMobile]);
+  }, [mounted, isMobile]);
 
-  if (isMobile === null) {
-      return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
+if (!mounted) {
+    return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
   }
 
   const slotId = isMobile ? "div-gpt-ad-1778226017617-0" : "div-gpt-ad-1778226067806-0";

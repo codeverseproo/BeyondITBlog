@@ -3,7 +3,7 @@ import RenderMdx from "@/src/components/Blog/RenderMdx";
 import Tag from "@/src/components/Elements/Tag";
 import siteMetadata from "@/src/utils/siteMetaData";
 import { blogs } from '@/.velite/generated';
-import { slug as slugify } from "github-slugger";
+import { slug as slugify } from "@/src/utils/slug";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
@@ -11,6 +11,13 @@ import HeaderAd from "@/src/components/ads/HeaderAd";
 import InArticleAd from "@/src/components/ads/InArticleAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
+import RelatedPosts from "@/src/components/Blog/RelatedPosts";
+import ScrollToTop from "@/src/components/Blog/ScrollToTop";
+import ReadingProgressBar from "@/src/components/Blog/ReadingProgressBar";
+import TableOfContents from "@/src/components/Blog/TableOfContents";
+import { BookmarkButton } from "@/src/components/Blog/Bookmarks";
+import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
+import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
 
 
 export async function generateStaticParams() {
@@ -132,11 +139,18 @@ function InlineTOC({ toc }) {
 
 
 
+const calcReadTime = (text) => {
+  const words = text ? text.trim().split(/\s+/).length : 0;
+  return Math.max(1, Math.ceil(words / 200));
+};
+
 export default async function BlogPage({ params }) {
   const { slug } = await params;
   const blog = blogs.find((blog) => blog.slug === slug);
 
   if (!blog) notFound();
+
+  const readTime = blog.content ? calcReadTime(blog.content.join ? blog.content.join(' ') : String(blog.content)) : 5;
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
@@ -145,20 +159,24 @@ export default async function BlogPage({ params }) {
       : blog.image;
   }
 
-  /* 
-     JSON-LD is now handled by ArticleSchema component 
-  */
+  const tocHeadings = blog.toc?.map((item) => ({
+    id: item.url?.replace('#', '') || item.url,
+    text: item.title,
+    level: 2,
+  })) || [];
 
   return (
     <>
       <GoogleAdProvider />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
+      <ReadingProgressBar />
 
       {/* 2-Column Desktop Grid */}
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-20 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-16">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-20 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-16">
 
         {/* Main Article Content (Left Column on Desktop) */}
+        <TrackReadsWrapper slug={slug}>
         <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-dark dark:text-light">
           {/* Zero-Click / AI Agent Summary Section */}
           <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
@@ -168,11 +186,20 @@ export default async function BlogPage({ params }) {
 
           {/* Medium Style Header Flow */}
           <header className="flex flex-col items-start w-full mb-8">
-            <Tag
-              name={blog.tags[0]}
-              link={`/categories/${slugify(blog.tags[0])}`}
-              className="uppercase text-dark/60 dark:text-light/60 font-medium text-sm tracking-widest mb-4 hover:text-dark dark:hover:text-light transition-colors"
-            />
+            <Breadcrumbs items={[{ label: 'Blogs', href: '/blogs' }, { label: blog.title }]} />
+            <div className="flex items-center justify-between w-full mt-2">
+              <Tag
+                name={blog.tags[0]}
+                link={`/categories/${slugify(blog.tags[0])}`}
+                className="uppercase text-dark/60 dark:text-light/60 font-medium text-sm tracking-widest hover:text-dark dark:hover:text-light transition-colors"
+              />
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-muted-foreground font-in">
+                  {readTime} min read
+                </span>
+                <BookmarkButton slug={slug} title={blog.title} />
+              </div>
+            </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[42px] font-bold tracking-tight text-dark dark:text-light mb-6 leading-[1.2]">
               {blog.title}
             </h1>
@@ -214,37 +241,29 @@ export default async function BlogPage({ params }) {
 
           {/* Medium-style Footer Elements */}
           <hr className="my-10 w-full border-dark/10 dark:border-light/10" />
+
+          <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
         </article>
+      </TrackReadsWrapper>
 
         {/* Right Sidebar (Desktop ONLY) */}
         <aside className="hidden lg:block lg:col-span-4 relative">
-          <div className="sticky top-24 flex flex-col items-start w-full">
+          <div className="sticky top-24 self-start flex flex-col items-start w-full">
 
             {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
               <InArticleAd index="sidebar" />
             </div>
 
-            {/* Table of Contents Box (Collapsible & Scrollable) */}
-            <details
-              className="w-full border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-6 mb-12 shadow-sm"
-              open
-            >
-              <summary className="text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:ring-accentDark/50 rounded-sm mb-4">
-                In this article
-              </summary>
-              <ul className="font-in text-sm space-y-2 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
-                {blog.toc.map((item) => (
-                  <TableOfContentsItem key={item.url} item={item} level={2} />
-                ))}
-              </ul>
-            </details>
+            {/* Sticky TOC with Active Heading Tracking */}
+            <TableOfContents headings={tocHeadings} />
           </div>
         </aside>
 
         {/* Mobile/Tablet Ad slot 3 (Fallback) has been removed per request (only show on large display) */}
       </div>
 
+      <ScrollToTop />
     </>
   );
 }
