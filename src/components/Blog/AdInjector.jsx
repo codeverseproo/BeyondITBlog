@@ -1,55 +1,63 @@
 "use client";
-import React, { useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import InArticleAd from "../ads/InArticleAd";
 
 export default function AdInjector({ children }) {
   const contentRef = useRef(null);
+  const [adTargets, setAdTargets] = useState([]);
 
   useEffect(() => {
     if (!contentRef.current) return;
 
-    const paragraphs = contentRef.current.querySelectorAll("p");
-    if (paragraphs.length < 6) return;
+    // Use requestAnimationFrame to let React finish rendering the DOM children first
+    const frame = requestAnimationFrame(() => {
+      const paragraphs = Array.from(contentRef.current.querySelectorAll("p"));
+      if (paragraphs.length < 6) return;
 
-    const timer = setTimeout(() => {
       const interval = 6;
-      const injectionPoints = [];
+      const targets = [];
 
-      for (let i = interval; i < paragraphs.length; i += interval) {
-        injectionPoints.push(paragraphs[i]);
-      }
-
-      injectionPoints.slice(0, 2).forEach((paragraph, index) => {
+      for (let i = interval - 1; i < paragraphs.length; i += interval) {
+        if (targets.length >= 2) break; // Limit to 2 injected ads
+        
+        const paragraph = paragraphs[i];
+        
+        // Skip if already has an ad container
         if (paragraph.nextElementSibling?.classList.contains("injected-ad")) {
-          return;
+          continue;
         }
 
         const adContainer = document.createElement("div");
         adContainer.className = "injected-ad my-8";
-        adContainer.setAttribute("data-ad-index", String(index));
         adContainer.style.minHeight = "250px";
 
+        // Insert immediately into DOM so layout holds space
         paragraph.parentNode.insertBefore(adContainer, paragraph.nextSibling);
+        targets.push(adContainer);
+      }
 
-        const root = createRoot(adContainer);
-        contentRef.current.roots = contentRef.current.roots || [];
-        contentRef.current.roots.push(root);
-        
-        root.render(<InArticleAd index={index} className={index > 1 ? "my-8" : ""} />);
-      });
-    }, 2000);
+      setAdTargets(targets);
+    });
 
     return () => {
-      clearTimeout(timer);
-      if (contentRef.current && contentRef.current.roots) {
-        contentRef.current.roots.forEach(root => {
-          setTimeout(() => root.unmount(), 0);
-        });
-        contentRef.current.roots = [];
-      }
+      cancelAnimationFrame(frame);
+      setAdTargets(targets => {
+        targets.forEach(t => t.remove());
+        return [];
+      });
     };
   }, [children]);
 
-  return <div ref={contentRef}>{children}</div>;
+  return (
+    <div ref={contentRef}>
+      {children}
+      {adTargets.map((target, index) => 
+        createPortal(
+          <InArticleAd index={index} className={index > 1 ? "my-8" : ""} />, 
+          target
+        )
+      )}
+    </div>
+  );
 }

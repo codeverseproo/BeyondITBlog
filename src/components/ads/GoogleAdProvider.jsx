@@ -26,29 +26,6 @@ export default function GoogleAdProvider() {
               else if (ua.indexOf('android') !== -1) os = 'android';
               googletag.pubads().setTargeting('os', os);
 
-              // Device & Screen Quality
-              var sw = window.screen.width;
-              var sh = window.screen.height;
-              var dpr = window.devicePixelRatio || 1;
-              var deviceTier = 'standard';
-              if (sw >= 1920 && dpr >= 2) deviceTier = 'workstation';
-              else if (sw >= 1440 && dpr >= 2) deviceTier = 'high_end';
-              googletag.pubads().setTargeting('device_tier', deviceTier);
-
-              var screenQuality = dpr >= 2.5 ? 'retina' : dpr >= 2 ? 'high' : dpr >= 1.5 ? 'medium' : 'low';
-              googletag.pubads().setTargeting('screen_quality', screenQuality);
-
-              // Viewport bucket
-              var vw = window.innerWidth;
-              var vh = window.innerHeight;
-              var viewportBucket = vw >= 1280 ? 'desktop_large' : vw >= 1024 ? 'desktop' : vw >= 768 ? 'tablet' : 'mobile';
-              googletag.pubads().setTargeting('viewport', viewportBucket);
-
-              // Connection quality
-              var conn = navigator.connection;
-              var connectionTier = 'standard';
-              if (conn && conn.effectiveType === '4g' && !conn.saveData) connectionTier = 'premium';
-              googletag.pubads().setTargeting('connection', connectionTier);
 
               // Time context (B2B advertisers pay premiums during business hours)
               var now = new Date();
@@ -78,6 +55,7 @@ export default function GoogleAdProvider() {
 
               googletag.pubads().enableSingleRequest();
               googletag.pubads().collapseEmptyDivs();
+              googletag.pubads().disableInitialLoad();
               googletag.enableServices();
             });
           `
