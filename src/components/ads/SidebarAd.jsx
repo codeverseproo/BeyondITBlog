@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export default function SidebarAd() {
   const adRef = useRef(null);
   const [mounted, setMounted] = useState(false);
+  const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
 
   useEffect(() => {
     setMounted(true);
@@ -13,13 +14,11 @@ export default function SidebarAd() {
     if (!mounted) return;
 
     let adSlot;
-    const slotId = "div-gpt-ad-1778226131432-0-sidebar";
+    const slotId = `div-gpt-ad-1778226131432-0-sidebar-${uniqueId}`;
     const adUnitPath = "/22883051288/ca-pub-1469539638475845-tag/Sidebar";
     const sizes = [[300, 600], [300, 250], [160, 600]];
 
-    if (typeof window !== "undefined" && adRef.current && !adRef.current.hasAttribute("data-ad-loaded")) {
-      adRef.current.setAttribute("data-ad-loaded", "true");
-
+    if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
       window.googletag.cmd.push(() => {
         const existingSlots = window.googletag.pubads().getSlots();
@@ -46,7 +45,7 @@ export default function SidebarAd() {
         });
       }
     };
-  }, [mounted]);
+  }, [mounted, uniqueId]);
 
   if (!mounted) {
     return (
@@ -57,7 +56,7 @@ export default function SidebarAd() {
     );
   }
 
-  const slotId = "div-gpt-ad-1778226131432-0-sidebar";
+  const slotId = `div-gpt-ad-1778226131432-0-sidebar-${uniqueId}`;
 
   return (
     <div

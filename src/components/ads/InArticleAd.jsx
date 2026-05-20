@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export default function InArticleAd({ index = 0, className = "" }) {
   const adRef = useRef(null);
   const [isMobile, setIsMobile] = useState(null);
+  const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
   
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 767px)");
@@ -18,15 +19,13 @@ export default function InArticleAd({ index = 0, className = "" }) {
     
     let adSlot;
     const baseSlotId = isMobile ? "div-gpt-ad-1778226176953-0" : "div-gpt-ad-1778226131432-0";
-    const slotId = `${baseSlotId}-${index}`;
+    const slotId = `${baseSlotId}-${index}-${uniqueId}`;
     const adUnitPath = isMobile 
       ? "/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile" 
       : "/22883051288/ca-pub-1469539638475845-tag/In-Article";
     const sizes = isMobile ? ['fluid', [300, 250]] : [[300, 250], 'fluid', [336, 280]];
 
-    if (typeof window !== "undefined" && adRef.current && !adRef.current.hasAttribute('data-ad-loaded')) {
-      adRef.current.setAttribute('data-ad-loaded', 'true');
-      
+    if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
       window.googletag.cmd.push(() => {
         const existingSlots = window.googletag.pubads().getSlots();
@@ -53,14 +52,14 @@ export default function InArticleAd({ index = 0, className = "" }) {
         });
       }
     };
-  }, [isMobile, index]);
+  }, [isMobile, index, uniqueId]);
 
   if (isMobile === null) {
       return <div className={`w-full flex justify-center text-center overflow-hidden min-h-[250px] ${className}`} aria-hidden={true}></div>;
   }
 
   const baseSlotId = isMobile ? "div-gpt-ad-1778226176953-0" : "div-gpt-ad-1778226131432-0";
-  const slotId = `${baseSlotId}-${index}`;
+  const slotId = `${baseSlotId}-${index}-${uniqueId}`;
 
   return (
     <div className={`w-full flex justify-center text-center overflow-hidden min-h-[250px] ${className}`} aria-hidden={true}>
