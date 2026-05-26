@@ -45,6 +45,7 @@ export default function GoogleAdProvider() {
 
               // Apply targeting configuration using setConfig
               googletag.setConfig({
+                singleRequest: true,
                 targeting: {
                   os: os,
                   hour_bucket: hourBucket,
@@ -56,7 +57,6 @@ export default function GoogleAdProvider() {
                 }
               });
 
-              googletag.pubads().enableSingleRequest();
               googletag.pubads().collapseEmptyDivs();
               googletag.pubads().disableInitialLoad();
               googletag.enableServices();

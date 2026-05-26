@@ -9,7 +9,7 @@ const Footer = () => {
 
   const footerLinks = {
     content: [
-      { name: "Blogs", href: "/blogs" },
+      { name: "Blogs", href: "/" },
       { name: "Categories", href: "/categories" },
       { name: "About", href: "/about" },
       { name: "Contact", href: "/contactus" },
