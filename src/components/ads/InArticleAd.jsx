@@ -40,7 +40,9 @@ export default function InArticleAd({ index = 0, className = "" }) {
         if (adSlot) {
           adSlot.addService(window.googletag.pubads());
           window.googletag.display(slotId);
-          window.googletag.pubads().refresh([adSlot]);
+          if (window.__tcfConsentReady) {
+            window.googletag.pubads().refresh([adSlot]);
+          }
         }
       });
     }
