@@ -41,7 +41,9 @@ export default function HeaderAd() {
         if (adSlot) {
           adSlot.addService(window.googletag.pubads());
           window.googletag.display(slotId);
-          window.googletag.pubads().refresh([adSlot]);
+          if (window.__tcfConsentReady) {
+            window.googletag.pubads().refresh([adSlot]);
+          }
         }
       });
     }
