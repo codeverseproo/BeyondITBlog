@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Script from "next/script";
 import useInteraction from "./Hooks/useInteraction";
 
 const Analytics = () => {
@@ -21,13 +22,13 @@ const Analytics = () => {
 
     return (
         <>
-            <script
-                type="text/partytown"
-                async
+            <Script
+                strategy="afterInteractive"
                 src="https://www.googletagmanager.com/gtag/js?id=G-9BPTLL3W8K"
             />
-            <script
-                type="text/partytown"
+            <Script
+                id="gtag-init"
+                strategy="afterInteractive"
                 dangerouslySetInnerHTML={{
                     __html: `
                         window.dataLayer = window.dataLayer || [];
