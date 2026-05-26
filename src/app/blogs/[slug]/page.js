@@ -214,7 +214,7 @@ export default async function BlogPage({ params }) {
 
           {/* Medium Style Header Flow */}
           <header className="flex flex-col items-start w-full mb-8">
-            <Breadcrumbs items={[{ label: 'Blogs', href: '/blogs' }, { label: blog.title }]} />
+            <Breadcrumbs items={[{ label: 'Blogs', href: '/' }, { label: blog.title }]} />
             <div className="flex items-center justify-between w-full mt-2">
               <Tag
                 name={blog.tags[0]}
