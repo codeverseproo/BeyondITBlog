@@ -6,7 +6,6 @@ import { blogs } from '@/.velite/generated';
 import { slug as slugify } from "@/src/utils/slug";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
 import HeaderAd from "@/src/components/ads/HeaderAd";
 import InArticleAd from "@/src/components/ads/InArticleAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
@@ -194,7 +193,6 @@ export default async function BlogPage({ params }) {
 
   return (
     <>
-      <GoogleAdProvider />
       <FirstPartyData tags={blog.tags} slug={slug} iabCategory={getIABCategory(blog.tags)} />
       <ArticleSchema blog={blog} imageList={imageList} />
       <BreadcrumbSchema blog={blog} />
