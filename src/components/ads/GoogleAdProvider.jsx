@@ -25,7 +25,7 @@ export default function GoogleAdProvider() {
               
               googletag.cmd.push(function() {
                 try {
-                  // Target variables
+                  // Targeting variables
                   var ua = navigator.userAgent.toLowerCase();
                   var os = 'unknown';
                   if (ua.indexOf('mac') !== -1) os = 'mac';
@@ -60,9 +60,9 @@ export default function GoogleAdProvider() {
                   googletag.pubads().setTargeting('section', section);
                   googletag.pubads().setTargeting('reader_tier', 'premium');
 
-                  // Configuration
+                  // Configuration - MATCH AD MANAGER PATTERN
                   googletag.pubads().collapseEmptyDivs(true);
-                  googletag.pubads().disableInitialLoad();
+                  googletag.pubads().enableSingleRequest();  // REQUIRED for ad fetching
                   
                   // Viewability tracking
                   googletag.pubads().addEventListener('impressionViewable', function(event) {
@@ -90,7 +90,7 @@ export default function GoogleAdProvider() {
                   });
 
                   googletag.enableServices();
-                  console.log('[GoogleAdProvider] GPT initialized successfully');
+                  console.log('[GoogleAdProvider] GPT initialized with enableSingleRequest');
                   
                 } catch (err) {
                   console.error('[GoogleAdProvider] Initialization error:', err);
@@ -98,15 +98,13 @@ export default function GoogleAdProvider() {
               });
             }
 
-            // Wait for the IAB TCF consent signal to be ready, then trigger the ads
+            // Wait for the IAB TCF consent signal
             window.__tcfapi = window.__tcfapi || function() {};
             
             window.__tcfapi('addEventListener', 2, function(tcData, success) {
               if (success && (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete')) {
                 window.__tcfConsentReady = true;
-                googletag.cmd.push(function() {
-                  googletag.pubads().refresh();
-                });
+                console.log('[GoogleAdProvider] TCF consent ready');
               }
             });
           `

@@ -59,49 +59,50 @@ export default function InArticleAd({ index = 0, className = "" }) {
     if (adBlockerDetected) return;
     
     let adSlot;
-    // More unique slot IDs to prevent collisions
     const slotId = isMobile 
       ? `div-gpt-ad-article-m-${index}-${uniqueId}` 
       : `div-gpt-ad-article-d-${index}-${uniqueId}`;
     const adUnitPath = isMobile 
       ? "/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile" 
       : "/22883051288/ca-pub-1469539638475845-tag/In-Article";
-    const sizes = isMobile ? ['fluid', [300, 250]] : [[300, 250], 'fluid', [336, 280]];
+    const sizes = isMobile ? [[300, 250], 'fluid'] : ['fluid', [336, 280], [300, 250]];
 
     if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
       
       window.googletag.cmd.push(() => {
-        // Check for existing slot
-        const existingSlots = window.googletag.pubads().getSlots();
-        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+        try {
+          // Check for existing slot
+          const existingSlots = window.googletag.pubads().getSlots();
+          const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
 
-        if (existingSlot) {
+          if (existingSlot) {
             window.googletag.destroySlots([existingSlot]);
-        }
-
-        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
-        
-        if (adSlot) {
-          adSlot.addService(window.googletag.pubads());
-          
-          // Viewability tracking
-          window.googletag.pubads().addEventListener('impressionViewable', function(event) {
-            if (event.slot === adSlot && window.gtag) {
-              window.gtag('event', 'ad_viewable', {
-                'event_category': 'ads',
-                'event_label': `in_article_${index}`
-              });
-            }
-          });
-          
-          window.googletag.display(slotId);
-          
-          if (window.__tcfConsentReady) {
-            window.googletag.pubads().refresh([adSlot]);
           }
+
+          // Define slot
+          adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
           
-          console.log('[InArticleAd] Ad loaded:', slotId);
+          if (adSlot) {
+            adSlot.addService(window.googletag.pubads());
+            
+            // Viewability tracking
+            window.googletag.pubads().addEventListener('impressionViewable', function(event) {
+              if (event.slot === adSlot && window.gtag) {
+                window.gtag('event', 'ad_viewable', {
+                  'event_category': 'ads',
+                  'event_label': `in_article_${index}`
+                });
+              }
+            });
+            
+            // DISPLAY - This triggers the ad fetch
+            window.googletag.display(slotId);
+            
+            console.log('[InArticleAd] Ad slot defined and displayed:', slotId);
+          }
+        } catch (err) {
+          console.error('[InArticleAd] Error:', err);
         }
       });
     }
@@ -109,7 +110,11 @@ export default function InArticleAd({ index = 0, className = "" }) {
     return () => {
       if (typeof window !== "undefined" && window.googletag && adSlot) {
         window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([adSlot]);
+          try {
+            window.googletag.destroySlots([adSlot]);
+          } catch (e) {
+            console.error('[InArticleAd] Cleanup error:', e);
+          }
         });
       }
     };
