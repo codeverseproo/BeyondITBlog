@@ -1,78 +1,71 @@
 "use client";
-import { useEffect, useRef, useCallback } from "react";
-
-// Global counter for unique IDs
-let headerAdCounter = 0;
+import { useEffect, useRef, useState } from "react";
 
 export default function HeaderAd() {
-  const containerRef = useRef(null);
-  const slotRef = useRef(null);
-  const slotIdRef = useRef(`gpt-header-${++headerAdCounter}`);
+  const adRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(null);
+  const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
   
-  const loadAd = useCallback(() => {
-    if (typeof window === "undefined") return;
-    
-    const slotId = slotIdRef.current;
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const unitPath = isMobile
-      ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" 
-      : "/22883051288/ca-pub-1469539638475845-tag/Header";
-    const sizes = isMobile ? [[320, 100], [320, 50]] : [[970, 250], [970, 90], [728, 90]];
-    
-    window.googletag = window.googletag || { cmd: [] };
-    
-    window.googletag.cmd.push(function() {
-      try {
-        // Check if div exists
-        const div = document.getElementById(slotId);
-        if (!div) {
-          console.error('[HeaderAd] Div not found:', slotId);
-          return;
-        }
-        
-        // Destroy existing slot
-        if (slotRef.current) {
-          window.googletag.destroySlots([slotRef.current]);
-          slotRef.current = null;
-        }
-        
-        // Define slot
-        const slot = window.googletag.defineSlot(unitPath, sizes, slotId);
-        if (!slot) {
-          console.error('[HeaderAd] defineSlot failed');
-          return;
-        }
-        
-        slotRef.current = slot;
-        slot.addService(window.googletag.pubads());
-        
-        // Display
-        window.googletag.display(slotId);
-        console.log('[HeaderAd] Displayed:', slotId);
-        
-      } catch (e) {
-        console.error('[HeaderAd] Error:', e);
-      }
-    });
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mql.matches);
+    const handleResize = (e) => setIsMobile(e.matches);
+    mql.addEventListener("change", handleResize);
+    return () => mql.removeEventListener("change", handleResize);
   }, []);
 
   useEffect(() => {
-    // Small delay to ensure DOM is ready
-    const timer = setTimeout(loadAd, 100);
+    if (isMobile === null) return;
     
+    let adSlot;
+    const baseSlotId = isMobile ? "div-gpt-ad-header-m" : "div-gpt-ad-header-d";
+    const slotId = `${baseSlotId}-${uniqueId}`;
+    const adUnitPath = isMobile 
+      ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" 
+      : "/22883051288/ca-pub-1469539638475845-tag/Header";
+    const sizes = isMobile ? [[320, 100], [320, 50]] : [[970, 250], [970, 90], [728, 90]];
+
+    if (typeof window !== "undefined" && adRef.current) {
+      window.googletag = window.googletag || { cmd: [] };
+      window.googletag.cmd.push(() => {
+        const existingSlots = window.googletag.pubads().getSlots();
+        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+
+        if (existingSlot) {
+            window.googletag.destroySlots([existingSlot]);
+        }
+
+        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
+        
+        if (adSlot) {
+          adSlot.addService(window.googletag.pubads());
+          window.googletag.display(slotId);
+          window.googletag.pubads().refresh([adSlot]);
+        }
+      });
+    }
+
     return () => {
-      clearTimeout(timer);
-      if (slotRef.current && window.googletag) {
+      if (typeof window !== "undefined" && window.googletag && adSlot) {
         window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([slotRef.current]);
+          window.googletag.destroySlots([adSlot]);
         });
       }
     };
-  }, [loadAd]);
+  }, [isMobile, uniqueId]);
+
+  if (isMobile === null) {
+      return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
+  }
+
+  const baseSlotId = isMobile ? "div-gpt-ad-header-m" : "div-gpt-ad-header-d";
+  const slotId = `${baseSlotId}-${uniqueId}`;
+  const minW = isMobile ? "320px" : "728px";
+  const minH = isMobile ? "50px" : "90px";
 
   return (
-    <div ref={containerRef} className="w-full flex justify-center my-4">
-      <div id={slotIdRef.current} style={{ minWidth: 728, minHeight: 90 }} />
+    <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}>
+      <div key={isMobile ? 'mobile' : 'desktop'} id={slotId} ref={adRef} style={{ minWidth: minW, minHeight: minH }}></div>
     </div>
   );
 }
