@@ -23,7 +23,7 @@ export default function InArticleAd({ index = 0, className = "" }) {
     const adUnitPath = isMobile 
       ? "/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile" 
       : "/22883051288/ca-pub-1469539638475845-tag/In-Article";
-    const sizes = isMobile ? [['fluid', [300, 250]]] : [['fluid', [336, 280], [300, 250]]];
+    const sizes = isMobile ? ['fluid', [300, 250]] : ['fluid', [336, 280], [300, 250]];
 
     if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
