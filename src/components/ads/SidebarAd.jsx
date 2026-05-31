@@ -13,7 +13,7 @@ export default function SidebarAd() {
     setMounted(true);
   }, []);
 
-  // Lazy loading for sidebar (below fold on desktop)
+  // Lazy loading for sidebar
   useEffect(() => {
     if (!containerRef.current) return;
     
@@ -62,34 +62,38 @@ export default function SidebarAd() {
     if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
       window.googletag.cmd.push(() => {
-        const existingSlots = window.googletag.pubads().getSlots();
-        const existingSlot = existingSlots.find((s) => s.getSlotElementId() === slotId);
+        try {
+          // Check for existing slot
+          const existingSlots = window.googletag.pubads().getSlots();
+          const existingSlot = existingSlots.find((s) => s.getSlotElementId() === slotId);
 
-        if (existingSlot) {
-          window.googletag.destroySlots([existingSlot]);
-        }
-
-        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
-
-        if (adSlot) {
-          adSlot.addService(window.googletag.pubads());
-          
-          // Viewability tracking
-          window.googletag.pubads().addEventListener('impressionViewable', function(event) {
-            if (event.slot === adSlot && window.gtag) {
-              window.gtag('event', 'ad_viewable', {
-                'event_category': 'ads',
-                'event_label': 'sidebar'
-              });
-            }
-          });
-          
-          window.googletag.display(slotId);
-          if (window.__tcfConsentReady) {
-            window.googletag.pubads().refresh([adSlot]);
+          if (existingSlot) {
+            window.googletag.destroySlots([existingSlot]);
           }
-          
-          console.log('[SidebarAd] Ad loaded:', slotId);
+
+          // Define slot
+          adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
+
+          if (adSlot) {
+            adSlot.addService(window.googletag.pubads());
+            
+            // Viewability tracking
+            window.googletag.pubads().addEventListener('impressionViewable', function(event) {
+              if (event.slot === adSlot && window.gtag) {
+                window.gtag('event', 'ad_viewable', {
+                  'event_category': 'ads',
+                  'event_label': 'sidebar'
+                });
+              }
+            });
+            
+            // DISPLAY - This triggers the ad fetch
+            window.googletag.display(slotId);
+            
+            console.log('[SidebarAd] Ad slot defined and displayed:', slotId);
+          }
+        } catch (err) {
+          console.error('[SidebarAd] Error:', err);
         }
       });
     }
@@ -97,7 +101,11 @@ export default function SidebarAd() {
     return () => {
       if (typeof window !== "undefined" && window.googletag && adSlot) {
         window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([adSlot]);
+          try {
+            window.googletag.destroySlots([adSlot]);
+          } catch (e) {
+            console.error('[SidebarAd] Cleanup error:', e);
+          }
         });
       }
     };

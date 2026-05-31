@@ -70,36 +70,38 @@ export default function HeaderAd() {
       window.googletag = window.googletag || { cmd: [] };
       
       window.googletag.cmd.push(() => {
-        // Check for existing slot with same ID
-        const existingSlots = window.googletag.pubads().getSlots();
-        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+        try {
+          // Check for existing slot
+          const existingSlots = window.googletag.pubads().getSlots();
+          const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
 
-        if (existingSlot) {
+          if (existingSlot) {
             window.googletag.destroySlots([existingSlot]);
-        }
-
-        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
-        
-        if (adSlot) {
-          adSlot.addService(window.googletag.pubads());
-          
-          // Add viewability tracking
-          window.googletag.pubads().addEventListener('impressionViewable', function(event) {
-            if (event.slot === adSlot && window.gtag) {
-              window.gtag('event', 'ad_viewable', {
-                'event_category': 'ads',
-                'event_label': adUnitPath
-              });
-            }
-          });
-          
-          window.googletag.display(slotId);
-          
-          if (window.__tcfConsentReady) {
-            window.googletag.pubads().refresh([adSlot]);
           }
+
+          // Define slot
+          adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
           
-          console.log('[HeaderAd] Ad loaded:', slotId);
+          if (adSlot) {
+            adSlot.addService(window.googletag.pubads());
+            
+            // Viewability tracking
+            window.googletag.pubads().addEventListener('impressionViewable', function(event) {
+              if (event.slot === adSlot && window.gtag) {
+                window.gtag('event', 'ad_viewable', {
+                  'event_category': 'ads',
+                  'event_label': adUnitPath
+                });
+              }
+            });
+            
+            // DISPLAY - This triggers the ad fetch with enableSingleRequest
+            window.googletag.display(slotId);
+            
+            console.log('[HeaderAd] Ad slot defined and displayed:', slotId);
+          }
+        } catch (err) {
+          console.error('[HeaderAd] Error:', err);
         }
       });
     }
@@ -107,7 +109,11 @@ export default function HeaderAd() {
     return () => {
       if (typeof window !== "undefined" && window.googletag && adSlot) {
         window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([adSlot]);
+          try {
+            window.googletag.destroySlots([adSlot]);
+          } catch (e) {
+            console.error('[HeaderAd] Cleanup error:', e);
+          }
         });
       }
     };
