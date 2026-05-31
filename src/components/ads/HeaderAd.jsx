@@ -3,8 +3,11 @@ import { useEffect, useRef, useState } from "react";
 
 export default function HeaderAd() {
   const adRef = useRef(null);
+  const containerRef = useRef(null);
   const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [adBlockerDetected, setAdBlockerDetected] = useState(false);
   const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
   
   useEffect(() => {
@@ -16,11 +19,48 @@ export default function HeaderAd() {
     return () => mql.removeEventListener("change", handleResize);
   }, []);
 
+  // Lazy loading with IntersectionObserver
   useEffect(() => {
-    if (!mounted) return;
+    if (!containerRef.current) return;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: "50px" }
+    );
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Check for ad blocker
+  useEffect(() => {
+    const checkAdBlocker = async () => {
+      try {
+        await fetch("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", {
+          method: "HEAD",
+          mode: "no-cors",
+        });
+        setAdBlockerDetected(false);
+      } catch (e) {
+        setAdBlockerDetected(true);
+      }
+    };
+    checkAdBlocker();
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || !isVisible) return;
+    if (adBlockerDetected) return;
     
     let adSlot;
-    const slotId = isMobile ? `div-gpt-ad-1778226017617-0-${uniqueId}` : `div-gpt-ad-1778226067806-0-${uniqueId}`;
+    const slotId = isMobile ? `div-gpt-ad-header-m-${uniqueId}` : `div-gpt-ad-header-d-${uniqueId}`;
     const adUnitPath = isMobile 
       ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" 
       : "/22883051288/ca-pub-1469539638475845-tag/Header";
@@ -28,7 +68,9 @@ export default function HeaderAd() {
 
     if (typeof window !== "undefined" && adRef.current) {
       window.googletag = window.googletag || { cmd: [] };
+      
       window.googletag.cmd.push(() => {
+        // Check for existing slot with same ID
         const existingSlots = window.googletag.pubads().getSlots();
         const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
 
@@ -40,10 +82,24 @@ export default function HeaderAd() {
         
         if (adSlot) {
           adSlot.addService(window.googletag.pubads());
+          
+          // Add viewability tracking
+          window.googletag.pubads().addEventListener('impressionViewable', function(event) {
+            if (event.slot === adSlot && window.gtag) {
+              window.gtag('event', 'ad_viewable', {
+                'event_category': 'ads',
+                'event_label': adUnitPath
+              });
+            }
+          });
+          
           window.googletag.display(slotId);
+          
           if (window.__tcfConsentReady) {
             window.googletag.pubads().refresh([adSlot]);
           }
+          
+          console.log('[HeaderAd] Ad loaded:', slotId);
         }
       });
     }
@@ -55,18 +111,32 @@ export default function HeaderAd() {
         });
       }
     };
-  }, [mounted, isMobile, uniqueId]);
+  }, [mounted, isMobile, uniqueId, isVisible, adBlockerDetected]);
 
-  if (!mounted) {
-    return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
+  // Ad blocker fallback
+  if (adBlockerDetected) {
+    return (
+      <div 
+        ref={containerRef}
+        className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px] items-center"
+      >
+        <div className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-4 py-2 rounded">
+          Support our content
+        </div>
+      </div>
+    );
   }
 
-  const slotId = isMobile ? `div-gpt-ad-1778226017617-0-${uniqueId}` : `div-gpt-ad-1778226067806-0-${uniqueId}`;
+  if (!mounted) {
+    return <div ref={containerRef} className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
+  }
+
+  const slotId = isMobile ? `div-gpt-ad-header-m-${uniqueId}` : `div-gpt-ad-header-d-${uniqueId}`;
   const minW = isMobile ? "320px" : "728px";
   const minH = isMobile ? "50px" : "90px";
 
   return (
-    <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}>
+    <div ref={containerRef} className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}>
       <div key={isMobile ? 'mobile' : 'desktop'} id={slotId} ref={adRef} style={{ minWidth: minW, minHeight: minH }}></div>
     </div>
   );

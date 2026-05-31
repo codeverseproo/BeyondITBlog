@@ -10,6 +10,7 @@ import { Partytown } from '@qwik.dev/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
+import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -106,6 +107,7 @@ export default function RootLayout({ children }) {
         )}
       >
         <Header />
+        <GoogleAdProvider />
         <WebMCP />
         <Script id="schema-org-graph" type="application/ld+json">
           {`
