@@ -8,6 +8,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
 import InArticleAd from "@/src/components/ads/InArticleAd";
+import SidebarAd from "@/src/components/ads/SidebarAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
 import RelatedPosts from "@/src/components/Blog/RelatedPosts";
@@ -278,7 +279,7 @@ export default async function BlogPage({ params }) {
 
             {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
-              <InArticleAd index="sidebar" />
+              <SidebarAd />
             </div>
 
             {/* Sticky TOC with Active Heading Tracking */}
