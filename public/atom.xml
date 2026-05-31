@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-05-31T09:03:31.641Z</updated>
+    <updated>2026-05-31T09:05:38.709Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -96,6 +96,18 @@
         <content type="html"><![CDATA[Discover the strategic disconnection blueprint top performers aren't telling you. Implement the 70/30 Digital Detox & unlock peak productivity & peace of mind today.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[The Complete Guide to Modern IT Professional Skills in 2026]]></title>
+        <id>https://beyondit.blog/blogs/complete-guide-modern-it-professional-skills-2026</id>
+        <link href="https://beyondit.blog/blogs/complete-guide-modern-it-professional-skills-2026"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-06-15T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master the essential IT skills every professional needs in 2026. From cloud computing to cybersecurity, DevOps to data analytics — your complete roadmap to success.]]></summary>
+        <content type="html"><![CDATA[Master the essential IT skills every professional needs in 2026. From cloud computing to cybersecurity, DevOps to data analytics — your complete roadmap to success.]]></content>
+        <author>
+            <name>beyondit.blog</name>
         </author>
     </entry>
     <entry>
