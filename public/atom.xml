@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://beyondit.blog</id>
     <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
-    <updated>2026-05-31T09:17:31.643Z</updated>
+    <updated>2026-05-31T09:26:51.475Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>Hiteshsingh Solanki</name>
@@ -219,6 +219,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Cloud Computing Fundamentals: AWS vs Azure vs GCP]]></title>
+        <id>https://beyondit.blog/blogs/cloud-computing-fundamentals-aws-azure-gcp</id>
+        <link href="https://beyondit.blog/blogs/cloud-computing-fundamentals-aws-azure-gcp"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-07-20T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Compare AWS, Azure, and GCP in 2026. Learn cloud fundamentals, pricing models, and which platform fits your organization's needs best.]]></summary>
+        <content type="html"><![CDATA[Compare AWS, Azure, and GCP in 2026. Learn cloud fundamentals, pricing models, and which platform fits your organization's needs best.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Why I Replaced Traditional Frontends with MCP Servers : 20x Faster Development]]></title>
         <id>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</id>
         <link href="https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"/>
@@ -315,6 +327,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[DevOps Best Practices: CI/CD Pipelines & IaC]]></title>
+        <id>https://beyondit.blog/blogs/devops-cicd-pipelines-infrastructure-code</id>
+        <link href="https://beyondit.blog/blogs/devops-cicd-pipelines-infrastructure-code"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-08-25T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master modern DevOps with CI/CD pipelines, Infrastructure as Code, and automation best practices. Build faster, more reliable systems in 2026.]]></summary>
+        <content type="html"><![CDATA[Master modern DevOps with CI/CD pipelines, Infrastructure as Code, and automation best practices. Build faster, more reliable systems in 2026.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Nextjs 14 Server Actions The Real-World Guide Nobody Talks About]]></title>
         <id>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</id>
         <link href="https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide"/>
@@ -372,6 +396,18 @@
         <content type="html"><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Cybersecurity Essentials for IT Professionals]]></title>
+        <id>https://beyondit.blog/blogs/cybersecurity-essentials-it-professionals</id>
+        <link href="https://beyondit.blog/blogs/cybersecurity-essentials-it-professionals"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-09-30T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Essential cybersecurity knowledge for IT professionals in 2026. Learn threat modeling, incident response, and security best practices.]]></summary>
+        <content type="html"><![CDATA[Essential cybersecurity knowledge for IT professionals in 2026. Learn threat modeling, incident response, and security best practices.]]></content>
+        <author>
+            <name>beyondit.blog</name>
         </author>
     </entry>
     <entry>
@@ -495,6 +531,18 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[IT Project Management: Agile, Scrum & Modern Methods]]></title>
+        <id>https://beyondit.blog/blogs/it-project-management-agile-scrum-methods</id>
+        <link href="https://beyondit.blog/blogs/it-project-management-agile-scrum-methods"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-11-05T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master modern IT project management with Agile, Scrum, and hybrid approaches. Learn practical frameworks for delivering successful technology projects.]]></summary>
+        <content type="html"><![CDATA[Master modern IT project management with Agile, Scrum, and hybrid approaches. Learn practical frameworks for delivering successful technology projects.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[The 5-Millisecond React 19 Fibre Deadlock Inside Next.js Server Actions That Froze 30% of Production UIs]]></title>
         <id>https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions</id>
         <link href="https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions"/>
@@ -552,6 +600,66 @@
         <content type="html"><![CDATA[$8.8 trillion in demand. $4.15 billion in supply. That 2,000x gap just claimed its first named casualty — and it went dark on March 24, 2026. Run kubectl get ingress -A right now and find out if your cluster is next.]]></content>
         <author>
             <name>Hiteshsingh Solanki</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Data Analytics Fundamentals for IT Decision Makers]]></title>
+        <id>https://beyondit.blog/blogs/data-analytics-fundamentals-it-decision-makers</id>
+        <link href="https://beyondit.blog/blogs/data-analytics-fundamentals-it-decision-makers"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2024-12-10T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Learn data analytics fundamentals for IT professionals. From SQL and visualization to cloud data platforms—make better decisions with data.]]></summary>
+        <content type="html"><![CDATA[Learn data analytics fundamentals for IT professionals. From SQL and visualization to cloud data platforms—make better decisions with data.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Network Security: Firewalls, VPNs & Zero Trust]]></title>
+        <id>https://beyondit.blog/blogs/network-security-firewalls-vpns-zero-trust</id>
+        <link href="https://beyondit.blog/blogs/network-security-firewalls-vpns-zero-trust"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-01-15T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Comprehensive guide to network security including firewalls, VPNs, Zero Trust architecture, and modern network protection strategies.]]></summary>
+        <content type="html"><![CDATA[Comprehensive guide to network security including firewalls, VPNs, Zero Trust architecture, and modern network protection strategies.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[API Development and Management Best Practices]]></title>
+        <id>https://beyondit.blog/blogs/api-development-management-best-practices</id>
+        <link href="https://beyondit.blog/blogs/api-development-management-best-practices"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-02-05T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master API development with REST, GraphQL, and best practices. Learn design patterns, security, documentation, and API management strategies.]]></summary>
+        <content type="html"><![CDATA[Master API development with REST, GraphQL, and best practices. Learn design patterns, security, documentation, and API management strategies.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Technical Documentation: Writing for Devs & Stakeholders]]></title>
+        <id>https://beyondit.blog/blogs/technical-documentation-developers-stakeholders</id>
+        <link href="https://beyondit.blog/blogs/technical-documentation-developers-stakeholders"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-02-25T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Master technical documentation for developers and stakeholders. Learn best practices, tools, and strategies for clear, effective technical writing.]]></summary>
+        <content type="html"><![CDATA[Master technical documentation for developers and stakeholders. Learn best practices, tools, and strategies for clear, effective technical writing.]]></content>
+        <author>
+            <name>beyondit.blog</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[IT Career Development: Skills, Certs & Growth Paths]]></title>
+        <id>https://beyondit.blog/blogs/it-career-development-skills-certifications</id>
+        <link href="https://beyondit.blog/blogs/it-career-development-skills-certifications"/>
+        <link rel="enclosure" href="https://beyondit.blog/blogs/banner-f0764ec7.jpg" type="image/jpg"/>
+        <updated>2025-03-15T04:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Strategic guide to IT career development in 2026. Learn skill development, certification strategies, and growth paths for every career stage.]]></summary>
+        <content type="html"><![CDATA[Strategic guide to IT career development in 2026. Learn skill development, certification strategies, and growth paths for every career stage.]]></content>
+        <author>
+            <name>beyondit.blog</name>
         </author>
     </entry>
     <entry>
