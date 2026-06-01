@@ -4,6 +4,7 @@ import MDXContent from './MdxContent'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 import AdInjector from './AdInjector';
+import NewsletterInjector from './NewsletterInjector';
 
 
 const mdxComponents = {
@@ -44,9 +45,11 @@ const RenderMdx = ({ blog }) => {
     first-letter:mr-2
     first-letter:float-left'>
 
-      <AdInjector>
-        <MDXContent code={blog.body} components={mdxComponents} />
-      </AdInjector>
+      <NewsletterInjector>
+        <AdInjector>
+          <MDXContent code={blog.body} components={mdxComponents} />
+        </AdInjector>
+      </NewsletterInjector>
 
     </div>
   )
