@@ -76,9 +76,9 @@ This document provides data in markdown table format suitable for conversion to 
 | Initial targeting delay | 500 | ms | First targeting application |
 | Ad injection delay | 150 | ms | After content detected |
 | Observer fallback | 1500 | ms | MutationObserver timeout |
-| First refresh | 30000 | ms | Time-based refresh #1 |
-| Second refresh | 60000 | ms | Time-based refresh #2 |
-| Third refresh | 120000 | ms | Time-based refresh #3 |
+| First refresh | 60000 | ms | Time-based refresh #1 (60s total) |
+| Second refresh | 60000 | ms | Time-based refresh #2 (120s total) |
+| Subsequent refreshes | 90000 | ms | Recurring refresh every 90s thereafter |
 | Lazy load rootMargin Header | 50 | px | Load when 50px from viewport |
 | Lazy load rootMargin Article | 100 | px | Load when 100px from viewport |
 | Lazy load rootMargin Sidebar | 200 | px | Load when 200px from viewport |

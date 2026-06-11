@@ -130,25 +130,25 @@ default                     → "morning"
 ### Scroll Depth Tracking
 | Depth % | Fired | Parameter Set | Action |
 |---------|-------|---------------|--------|
-| 50% | Once per page | `scroll_depth` = "50" | setTargeting + refresh |
-| 90% | Once per page | `scroll_depth` = "100" | setTargeting + refresh |
+| 50% | Once per page | `scroll_depth` = "50" | setTargeting (no refresh) |
+| 90% | Once per page | `scroll_depth` = "100" | setTargeting (no refresh) |
 
 ### Time-On-Page Tracking
 | Time | Timer | Parameter Set | Reader Tier | Action |
 |------|-------|---------------|-------------|--------|
-| 30s | setTimeout(30000) | `time_on_page` = "30s" | - | setTargeting + refresh |
 | 60s | setTimeout(60000) | `time_on_page` = "60s" | - | setTargeting + refresh |
-| 120s | setTimeout(120000) | `time_on_page` = "120s" | "engaged" | setTargeting + refresh |
+| 120s | setTimeout(60000) | `time_on_page` = "120s" | "engaged" | setTargeting + refresh |
+| 210s+ | setTimeout(90000) | `time_on_page` = "{N}s" | "engaged" | setTargeting + refresh (every 90s) |
 
 ### Refresh Trigger Summary
 | Trigger | Debounced | Effect |
 |---------|-----------|--------|
 | Initial load (500ms delay) | No | First targeting application |
-| Scroll 50% | Yes (once) | Update targeting + refresh |
-| Scroll 90% | Yes (once) | Update targeting + refresh |
-| 30s timer | Yes (once) | Update targeting + refresh |
-| 60s timer | Yes (once) | Update targeting + refresh |
-| 120s timer | Yes (once) | Update targeting + tier upgrade + refresh |
+| Scroll 50% | Yes (once) | Update targeting only |
+| Scroll 90% | Yes (once) | Update targeting only |
+| 60s timer (1st refresh) | Yes (once) | Update targeting + refresh |
+| 120s timer (2nd refresh) | Yes (once) | Update targeting + tier upgrade + refresh |
+| Every +90s thereafter | Yes | Update targeting + refresh |
 
 ---
 
@@ -544,7 +544,6 @@ default                     → "morning"
 | Variable | Type | Purpose |
 |----------|------|---------|
 | `scrollFired` | RefObject | {half: bool, full: bool} |
-| `timeFired` | RefObject | {t30: bool, t60: bool, t120: bool} |
 | `targetingApplied` | RefObject | Avoid duplicate targeting |
 
 #### GoogleAdProvider.jsx (Window Globals)
