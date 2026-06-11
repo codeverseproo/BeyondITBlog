@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 
 export default function FirstPartyData({ tags = [], slug = "", iabCategory = "599" }) {
   const scrollFired = useRef({ half: false, full: false });
-  const timeFired = useRef({ t30: false, t60: false, t120: false });
   const targetingApplied = useRef(false);
 
   useEffect(() => {
@@ -65,7 +64,7 @@ export default function FirstPartyData({ tags = [], slug = "", iabCategory = "59
       refreshAds("initial");
     }, 500);
 
-    // Scroll depth tracking
+    // Scroll depth tracking (updates targeting only, no refresh)
     const onScroll = () => {
       const doc = document.documentElement;
       const scrollTop = doc.scrollTop || document.body.scrollTop;
@@ -78,55 +77,51 @@ export default function FirstPartyData({ tags = [], slug = "", iabCategory = "59
         window.googletag?.cmd?.push?.(() => {
           window.googletag.pubads().setTargeting("scroll_depth", "50");
         });
-        refreshAds("scroll_50");
       }
       if (!scrollFired.current.full && pct >= 90) {
         scrollFired.current.full = true;
         window.googletag?.cmd?.push?.(() => {
           window.googletag.pubads().setTargeting("scroll_depth", "100");
         });
-        refreshAds("scroll_100");
       }
     };
 
-    // Time on page buckets
-    const timers = [];
-    timers.push(setTimeout(() => {
-      if (!timeFired.current.t30) {
-        timeFired.current.t30 = true;
-        window.googletag?.cmd?.push?.(() => {
-          window.googletag.pubads().setTargeting("time_on_page", "30s");
-        });
-        refreshAds("time_30s");
+    // Time-based refresh scheduler
+    // First refresh: 60s, Second refresh: 60s (+60s), subsequent refreshes: 90s (+90s, +90s, ...)
+    let nextTimerId;
+    let refreshCount = 0;
+    let totalTimeSec = 0;
+
+    const scheduleNextRefresh = () => {
+      let intervalSec = 90;
+      if (refreshCount === 0 || refreshCount === 1) {
+        intervalSec = 60;
       }
-    }, 30000));
-    
-    timers.push(setTimeout(() => {
-      if (!timeFired.current.t60) {
-        timeFired.current.t60 = true;
+
+      nextTimerId = setTimeout(() => {
+        refreshCount++;
+        totalTimeSec += intervalSec;
+
         window.googletag?.cmd?.push?.(() => {
-          window.googletag.pubads().setTargeting("time_on_page", "60s");
+          const pubads = window.googletag.pubads();
+          pubads.setTargeting("time_on_page", `${totalTimeSec}s`);
+          if (totalTimeSec >= 120) {
+            pubads.setTargeting("reader_tier", "engaged");
+          }
         });
-        refreshAds("time_60s");
-      }
-    }, 60000));
-    
-    timers.push(setTimeout(() => {
-      if (!timeFired.current.t120) {
-        timeFired.current.t120 = true;
-        window.googletag?.cmd?.push?.(() => {
-          window.googletag.pubads().setTargeting("time_on_page", "120s");
-          window.googletag.pubads().setTargeting("reader_tier", "engaged");
-        });
-        refreshAds("time_120s");
-      }
-    }, 120000));
+
+        refreshAds(`time_${totalTimeSec}s`);
+        scheduleNextRefresh();
+      }, intervalSec * 1000);
+    };
+
+    scheduleNextRefresh();
 
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      timers.forEach(clearTimeout);
+      clearTimeout(nextTimerId);
       clearTimeout(initTimer);
     };
   }, [tags, slug, iabCategory]);
