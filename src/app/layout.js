@@ -10,7 +10,7 @@ import { Partytown } from '@qwik.dev/partytown/react';
 import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
-import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
+import AdPlusProvider from "@/src/components/ads/AdPlusProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -78,6 +78,8 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagservices.com" />
+        <link rel="dns-prefetch" href="https://cdn.ad.plus" />
+        <link rel="preconnect" href="https://cdn.ad.plus" crossOrigin="anonymous" />
 
         {/* CWV: Preconnect to image CDN and API */}
         <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
@@ -107,7 +109,7 @@ export default function RootLayout({ children }) {
         )}
       >
         <Header />
-        <GoogleAdProvider />
+        <AdPlusProvider />
         <WebMCP />
         <Script id="schema-org-graph" type="application/ld+json">
           {`

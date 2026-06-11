@@ -9,8 +9,7 @@ import LatestWriting from '../components/Home/LatestWriting';
 import Testimonials from '../components/Home/Testimonials';
 import NewsletterValueProp from '../components/Home/NewsletterValueProp';
 import CategoryPosts from '../components/Home/CategoryPosts';
-import FirstPartyData from "@/src/components/ads/FirstPartyData";
-import SidebarAd from "@/src/components/ads/SidebarAd";
+
 
 export const metadata = {
   alternates: {
@@ -23,7 +22,7 @@ export default function Home() {
 
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-300">
-      <FirstPartyData tags={[]} slug="home" iabCategory="599" />
+
       {/* 1. Hero: Value prop + email capture */}
       <ModernHero />
 
@@ -75,8 +74,6 @@ export default function Home() {
           {/* Right Column: Discover Sidebar */}
           <aside className="hidden lg:block lg:col-span-4 relative">
             <div className="sticky top-24 flex flex-col w-full gap-6">
-              {/* Sidebar Ad */}
-              <SidebarAd />
             </div>
           </aside>
         </div>
