@@ -40,21 +40,16 @@ export default function FirstPartyData({ tags = [], slug = "", iabCategory = "59
           pubads.setTargeting("reader_tier", "standard");
           
           targetingApplied.current = true;
-          
-          console.log("[FirstPartyData] Targeting applied:", {
-            category: tags?.[0],
-            tags: tags?.slice(0, 3),
-            section,
-            iab_category: iabCategory,
-            content_id: slug
-          });
+
+          // REMOVED: console.log was exposing targeting data in browser console
+          // Analytics should use server-side tracking or proper logging library
         }
 
         // Refresh all slots
         const slots = pubads.getSlots();
         if (slots.length > 0) {
           pubads.refresh(slots);
-          console.log(`[FirstPartyData] Ads refreshed: ${trigger}`);
+          // REMOVED: console.log for production security
         }
       });
     };
