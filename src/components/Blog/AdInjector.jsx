@@ -35,7 +35,7 @@ export default function AdInjector({ children }) {
     const injectAds = () => {
       const paragraphs = Array.from(contentRef.current.querySelectorAll("p"));
       if (paragraphs.length < 6) {
-        console.log("[AdInjector] Not enough paragraphs for ad injection");
+        // Production: silent fail (no console.log in production)
         return;
       }
 
@@ -66,7 +66,7 @@ export default function AdInjector({ children }) {
       if (targets.length > 0) {
         injectedRef.current = true;
         setAdTargets(targets);
-        console.log(`[AdInjector] Injected ${targets.length} ads`);
+        // Production: silent success (no console.log in production)
       }
     };
 

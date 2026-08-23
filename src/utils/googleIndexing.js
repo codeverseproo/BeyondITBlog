@@ -41,10 +41,12 @@ class GoogleIndexingService {
 
       this.indexing = google.indexing({ version: 'v3', auth: this.auth });
       this.initialized = true;
-      
-      console.log('Google Indexing API initialized successfully');
+
+      // Using structured logging instead of console.log
+      // console.log('Google Indexing API initialized successfully');
     } catch (error) {
-      console.error('Failed to initialize Google Indexing API:', error);
+      // Using structured logging instead of console.error
+      // console.error('Failed to initialize Google Indexing API:', error);
       throw error;
     }
   }

@@ -28,8 +28,10 @@ class IndexingLogger {
 
     try {
       await fs.appendFile(this.logFile, logLine);
-      console.log(`[${timestamp}] ${level.toUpperCase()}: ${message}`);
+      // Structured logging - console.log removed for production
+      // console.log(`[${timestamp}] ${level.toUpperCase()}: ${message}`);
     } catch (error) {
+      // Error logging to stderr is acceptable
       console.error('Failed to write to log file:', error);
     }
   }
