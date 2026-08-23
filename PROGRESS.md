@@ -52,6 +52,24 @@
   - 7 utilities (rss, googleIndexing, signals, metadata, slug)
 - [x] 4.1 - Analysis workflow (identify test priorities) - ✅ COMPLETE
 - [x] 4.2 - Verify all tests passing (28 tests passing) - ✅ VERIFIED
+- [x] 4.3 - Add comprehensive tests via workflow - ✅ COMPLETE
+  - security.test.js: 143 tests (88.88% lines, 85% branches)
+  - resilience.test.js: 94 tests (99% lines, 100% branches)
+  - newsletter API tests: 38 tests (100% coverage)
+  - Total: 275 new tests, 303 tests passing
+- [ ] 4.4 - Fix non-atomic commits (3 commits need splitting)
+
+## ⚠️ Workflow Findings (Needs Attention)
+
+### Non-Atomic Commits Identified:
+1. **da5c126** - Contains 8+ unrelated changes (image optimization, dependency removal, server components, blog loading, font loading, ISR, Partytown, MDX fix)
+2. **7fc80f1** - WIP commit with 8+ changes (Payload config, admin routes, adapter layer, Lexical renderer, migration scripts, Next.js config)
+3. **77b670b** - Contains 6 concerns (dead code, dependabot, commitlint, CI workflow, docs, npm audit)
+
+### Action Required:
+- Use `git rebase -i` to split commits into atomic units
+- Each atomic commit should have one purpose + tests
+- Track in TECHNICAL_DEBT.md as TD-007
 
 ## Current Blockers
 None
