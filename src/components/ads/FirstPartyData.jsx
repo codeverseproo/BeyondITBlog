@@ -1,0 +1,125 @@
+"use client";
+import { useEffect, useRef } from "react";
+
+export default function FirstPartyData({ tags = [], slug = "", iabCategory = "599" }) {
+  const scrollFired = useRef({ half: false, full: false });
+  const targetingApplied = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.googletag || !window.googletag.pubads) return;
+
+    const refreshAds = (trigger = "unknown") => {
+      window.googletag.cmd.push(() => {
+        const pubads = window.googletag.pubads();
+        
+        // Apply first-party targeting only once per page
+        if (!targetingApplied.current) {
+          // Clear any existing targeting first
+          pubads.clearTargeting();
+          
+          // Set contextual targeting based on content
+          if (tags && tags.length > 0) {
+            pubads.setTargeting("category", tags[0]);
+            pubads.setTargeting("tags", tags.slice(0, 5));
+          }
+          
+          if (slug) {
+            pubads.setTargeting("content_id", slug);
+          }
+          
+          if (iabCategory) {
+            pubads.setTargeting("iab_category", iabCategory);
+          }
+          
+          // Page section
+          const section = slug === "home" ? "home" : "blog";
+          pubads.setTargeting("section", section);
+          
+          // Reader engagement (will be updated)
+          pubads.setTargeting("reader_tier", "standard");
+          
+          targetingApplied.current = true;
+
+          // REMOVED: console.log was exposing targeting data in browser console
+          // Analytics should use server-side tracking or proper logging library
+        }
+
+        // Refresh all slots
+        const slots = pubads.getSlots();
+        if (slots.length > 0) {
+          pubads.refresh(slots);
+          // REMOVED: console.log for production security
+        }
+      });
+    };
+
+    // Initial targeting application
+    const initTimer = setTimeout(() => {
+      refreshAds("initial");
+    }, 500);
+
+    // Scroll depth tracking (updates targeting only, no refresh)
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      if (scrollHeight <= 0) return;
+      const pct = (scrollTop / scrollHeight) * 100;
+
+      if (!scrollFired.current.half && pct >= 50) {
+        scrollFired.current.half = true;
+        window.googletag?.cmd?.push?.(() => {
+          window.googletag.pubads().setTargeting("scroll_depth", "50");
+        });
+      }
+      if (!scrollFired.current.full && pct >= 90) {
+        scrollFired.current.full = true;
+        window.googletag?.cmd?.push?.(() => {
+          window.googletag.pubads().setTargeting("scroll_depth", "100");
+        });
+      }
+    };
+
+    // Time-based refresh scheduler
+    // First refresh: 60s, Second refresh: 60s (+60s), subsequent refreshes: 90s (+90s, +90s, ...)
+    let nextTimerId;
+    let refreshCount = 0;
+    let totalTimeSec = 0;
+
+    const scheduleNextRefresh = () => {
+      let intervalSec = 90;
+      if (refreshCount === 0 || refreshCount === 1) {
+        intervalSec = 60;
+      }
+
+      nextTimerId = setTimeout(() => {
+        refreshCount++;
+        totalTimeSec += intervalSec;
+
+        window.googletag?.cmd?.push?.(() => {
+          const pubads = window.googletag.pubads();
+          pubads.setTargeting("time_on_page", `${totalTimeSec}s`);
+          if (totalTimeSec >= 120) {
+            pubads.setTargeting("reader_tier", "engaged");
+          }
+        });
+
+        refreshAds(`time_${totalTimeSec}s`);
+        scheduleNextRefresh();
+      }, intervalSec * 1000);
+    };
+
+    scheduleNextRefresh();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(nextTimerId);
+      clearTimeout(initTimer);
+    };
+  }, [tags, slug, iabCategory]);
+
+  return null;
+}

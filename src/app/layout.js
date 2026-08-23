@@ -1,11 +1,16 @@
 import "./globals.css";
 import { cx } from "@/src/utils";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
+import Link from "next/link";
 import Script from "next/script";
-import PreconnectLinks from "@/src/components/PreconnectLinks";
+import { Partytown } from '@qwik.dev/partytown/react';
+import Analytics from '@/src/components/Analytics';
+import WebMCP from '@/src/components/SEO/WebMCP';
+import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
+import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,17 +18,23 @@ const inter = Inter({
   variable: "--font-in",
 });
 
-const manrope = Manrope({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mr",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
     template: `%s | ${siteMetadata.title}`,
-    default: siteMetadata.title, // a default is required when creating a template
+    default: siteMetadata.title,
   },
   description: siteMetadata.description,
   openGraph: {
@@ -38,10 +49,10 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -56,93 +67,94 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={cx(
-          inter.variable,
-          manrope.variable,
-          "font-mr bg-light dark:bg-dark"
-        )}
-      >
-        <PreconnectLinks />
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
+        <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
-        {/* Google Publisher Tag (GPT) - Load ONCE */}
-        <Script
-          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
-          strategy="beforeInteractive"
-          crossOrigin="anonymous"
+
+        <link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net" />
+        <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://www.googletagservices.com" />
+
+        {/* CWV: Preconnect to image CDN and API */}
+        <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://ucarecdn.com" />
+        <link rel="preconnect" href="https://api.beehiiv.com" />
+        <link rel="dns-prefetch" href="https://api.beehiiv.com" />
+
+        <Partytown
+          forward={['dataLayer.push', 'gtag']}
+          lib="/~partytown/"
         />
-
-        {/* GPT Initialization - All Out-of-Page Ads */}
-        <Script
-          id="gpt-init"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.googletag = window.googletag || { cmd: [] };
-              
-              googletag.cmd.push(function() {
-                // Interstitial (best performing)
-                var interstitialSlot = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Interstitial',
-                  googletag.enums.OutOfPageFormat.INTERSTITIAL
-                );
-                if (interstitialSlot) interstitialSlot.addService(googletag.pubads());
-                
-                // Premium Anchor (best performing)
-                var anchorSlot = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Anchor',
-                  googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
-                );
-                if (anchorSlot) anchorSlot.addService(googletag.pubads());
-                
-                // Side Rails (desktop)
-                var leftRail = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Side-Anchor',
-                  googletag.enums.OutOfPageFormat.LEFT_SIDE_RAIL
-                );
-                if (leftRail) leftRail.addService(googletag.pubads());
-                
-                var rightRail = googletag.defineOutOfPageSlot(
-                  '/21849154601,22883051288/Ad.Plus-Side-Anchor',
-                  googletag.enums.OutOfPageFormat.RIGHT_SIDE_RAIL
-                );
-                if (rightRail) rightRail.addService(googletag.pubads());
-                
-                // Enable services ONCE
-                googletag.pubads().enableSingleRequest();
-                googletag.pubads().collapseEmptyDivs();
-                googletag.enableServices();
-                
-                // Display all
-                if (interstitialSlot) googletag.display(interstitialSlot);
-                if (anchorSlot) googletag.display(anchorSlot);
-                if (leftRail) googletag.display(leftRail);
-                if (rightRail) googletag.display(rightRail);
-                
-                // Refresh anchor and rails every 30s
-                setInterval(function() {
-                  var slots = [anchorSlot, leftRail, rightRail].filter(Boolean);
-                  if (slots.length > 0) googletag.pubads().refresh(slots);
-                }, 30000);
-              });
-            `,
-          }}
-        />
-
-
 
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }`}
+              document.documentElement.classList.add('dark')
+            } else {
+              document.documentElement.classList.remove('dark')
+            }`}
         </Script>
+      </head>
+      <body
+        className={cx(
+          inter.variable,
+          spaceGrotesk.variable,
+          jetbrainsMono.variable,
+          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
+        )}
+      >
         <Header />
+        <GoogleAdProvider />
+        <WebMCP />
+        <Script id="schema-org-graph" type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "${siteMetadata.siteUrl}/#organization",
+                  "name": "${siteMetadata.title}",
+                  "url": "${siteMetadata.siteUrl}",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}${siteMetadata.siteLogo}"
+                  },
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)},
+                  "foundingDate": "${siteMetadata.foundingDate}",
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
+                  "contactPoint": ${JSON.stringify(siteMetadata.contactPoint).replace("@", "\\u0040")}
+                },
+                {
+                  "@type": "Person",
+                  "@id": "${siteMetadata.siteUrl}/#person",
+                  "name": "${siteMetadata.author}",
+                  "url": "${siteMetadata.authorUrl}",
+                  "image": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}/profile-img.png"
+                  },
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
+                  "jobTitle": "Software Engineer & Content Creator",
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)}
+                }
+              ]
+            }
+          `}
+        </Script>
         {children}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+        >
+          Skip to content
+        </a>
+        <SessionReadCounter />
         <Footer />
       </body>
-    </html >
+    </html>
   );
 }

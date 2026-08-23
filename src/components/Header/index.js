@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Logo from "./Logo";
+import SearchWrapper from "../Blog/SearchWrapper";
 import {
   DribbbleIcon,
   GithubIcon,
@@ -24,6 +25,9 @@ const NavLinks = ({ mode, setMode }) => (
     <Link href="/categories/all" className="text-dark dark:text-light hover:underline text-lg">
       Blogs
     </Link>
+    <Link href="/newsletter" className="text-dark dark:text-light hover:underline text-lg">
+      Newsletter
+    </Link>
     <Link href="/contactus" className="text-dark dark:text-light hover:underline text-lg">
       Contact Us
     </Link>
@@ -35,8 +39,8 @@ const NavLinks = ({ mode, setMode }) => (
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
       className={cx(
-        "w-8 h-8 flex items-center justify-center rounded-full p-1 mt-2",
-        mode === "light" ? "bg-dark text-light" : "bg-light text-dark"
+        "w-8 h-8 flex items-center justify-center rounded-full p-1 transition-colors duration-200",
+        mode === "light" ? "bg-dark text-light hover:bg-dark/80" : "bg-light text-dark hover:bg-light/80"
       )}
       aria-label="theme-switcher"
     >
@@ -79,15 +83,6 @@ const SocialIcons = () => (
     >
       <GithubIcon className="hover:scale-125 transition-transform duration-200 dark:fill-light" />
     </a>
-    <a
-      href={siteMetadata.dribbble}
-      className="w-7 h-7"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Dribbble"
-    >
-      <DribbbleIcon className="hover:scale-125 transition-transform duration-200" />
-    </a>
   </>
 );
 
@@ -115,7 +110,6 @@ const Header = () => {
     <header className="w-full px-5 sm:px-10 py-4 flex items-center justify-between z-[9999] relative bg-transparent bg-grid-pattern-light dark:bg-grid-pattern-dark bg-grid-size">
       {/* Meta & Ads */}
       <meta name="robots" content="max-image-preview:large" />
-      <meta name="google-adsense-account" content="ca-pub-7639947557992763" />
 
       {/* Logo */}
       <Logo />
@@ -160,27 +154,33 @@ const Header = () => {
         )}
       >
         <div className="flex flex-col items-center space-y-8">
-            <NavLinks mode={mode} setMode={setMode} />
+          <NavLinks mode={mode} setMode={setMode} />
         </div>
-        
+
         <div className="flex items-center space-x-8 mt-12">
-            <SocialIcons />
+          <SocialIcons />
         </div>
       </nav>
 
       {/* Desktop Navigation */}
-      <nav className="hidden sm:flex gap-x-6 px-8 py-3 border border-dark dark:border-light rounded-full bg-light/80 dark:bg-dark/80 backdrop-blur-sm fixed top-6 right-1/2 translate-x-1/2 z-40">
+      <nav className="hidden lg:flex gap-x-6 px-8 py-3 border border-border rounded-full bg-light/80 dark:bg-dark/80 backdrop-blur-sm fixed top-6 right-1/2 translate-x-1/2 z-40">
         <NavLinks mode={mode} setMode={setMode} />
       </nav>
 
-      {/* Social Icons (Desktop Only) */}
-      <div className="hidden sm:flex items-center space-x-4 ml-4">
+      {/* Social Icons + Search (Desktop Only) */}
+      <div className="hidden lg:flex items-center gap-x-4 ml-4">
+        <SearchWrapper />
         <SocialIcons />
-      
       </div>
-    
-   
- 
+
+      {/* Mobile: Search + Social Icons */}
+      <div className="flex sm:hidden items-center gap-x-3">
+        <SearchWrapper />
+        <SocialIcons />
+      </div>
+
+
+
     </header>
   );
 };

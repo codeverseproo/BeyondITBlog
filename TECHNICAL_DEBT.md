@@ -1,0 +1,162 @@
+# Technical Debt Tracker - BeyondITBlog
+
+## Debt Budget Policy
+
+**Debt Budget:** 20% of sprint capacity is allocated for technical debt remediation.
+
+This means approximately 1 day per 5-day sprint should be dedicated to paying down technical debt items.
+
+---
+
+## Debt Items Summary
+
+| ID | Description | Impact | Effort | Priority | Status | Created Date |
+|----|-------------|--------|--------|----------|--------|--------------|
+| TD-001 | Missing tests for ad components | High - Ads are revenue critical, untested code risks production issues | 4h | P1 | Open | 2026-08-23 |
+| TD-002 | No structured logging | Medium - Debugging and monitoring difficult in production | 2h | P2 | Open | 2026-08-23 |
+| TD-003 | No resilience patterns | Medium - Application vulnerable to transient failures | 3h | P2 | Open | 2026-08-23 |
+| TD-004 | Web3Forms API key in client code | High - Security exposure, key could be scraped and abused | 1h | P1 | Open | 2026-08-23 |
+| TD-005 | No rate limiting | Medium - Vulnerable to abuse and DoS attacks | 2h | P2 | Open | 2026-08-23 |
+| TD-006 | No health check endpoints | Medium - Cannot monitor application health in production | 1h | P2 | Open | 2026-08-23 |
+
+---
+
+## Detailed Debt Items
+
+### TD-001: Missing tests for ad components
+
+- **Priority:** P1
+- **Effort:** 4h
+- **Impact:** High - Ads are revenue critical. Untested code risks production issues that could directly impact revenue streams.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:** 
+  - Add unit tests for ad rendering logic
+  - Add integration tests for ad placement components
+  - Test responsive behavior and visibility tracking
+
+---
+
+### TD-002: No structured logging
+
+- **Priority:** P2
+- **Effort:** 2h
+- **Impact:** Medium - Debugging and monitoring difficult in production. Incidents take longer to resolve.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:**
+  - Implement structured JSON logging format
+  - Add correlation IDs for request tracing
+  - Define log levels and usage guidelines
+
+---
+
+### TD-003: No resilience patterns
+
+- **Priority:** P2
+- **Effort:** 3h
+- **Impact:** Medium - Application vulnerable to transient failures from external services, network issues, or resource exhaustion.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:**
+  - Add retry logic with exponential backoff for external API calls
+  - Implement circuit breaker pattern for critical external dependencies
+  - Add timeout configurations for all async operations
+
+---
+
+### TD-004: Web3Forms API key in client code
+
+- **Priority:** P1
+- **Effort:** 1h
+- **Impact:** High - Security exposure. API key exposed in client bundle could be scraped and abused, potentially leading to quota exhaustion or spam.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:**
+  - Move API key to server environment variables
+  - Create server-side API route to proxy form submissions
+  - Remove key from client bundle
+
+---
+
+### TD-005: No rate limiting
+
+- **Priority:** P2
+- **Effort:** 2h
+- **Impact:** Medium - Vulnerable to abuse and DoS attacks. No protection against automated form submission or API abuse.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:**
+  - Implement rate limiting on form submission endpoints
+  - Add IP-based throttling
+  - Consider CAPTCHA for suspicious traffic patterns
+
+---
+
+### TD-006: No health check endpoints
+
+- **Priority:** P2
+- **Effort:** 1h
+- **Impact:** Medium - Cannot monitor application health in production. Deployments and scaling events lack visibility.
+- **Status:** Open
+- **Created:** 2026-08-23
+- **Remediation Plan:**
+  - Add `/api/health` endpoint for basic health checks
+  - Add `/api/health/ready` for readiness probes
+  - Include dependency health status (database, external APIs)
+
+---
+
+## Payment History
+
+| Date | Items Paid | Effort Spent | Notes |
+|------|------------|--------------|-------|
+| _No payments recorded yet_ | - | - | - |
+
+---
+
+## Metrics
+
+- **Total Debt Items:** 6
+- **Open Items:** 6
+- **Total Estimated Effort:** 13 hours
+- **P1 Items:** 2 (5h effort)
+- **P2 Items:** 4 (8h effort)
+
+---
+
+## Payment Schedule
+
+- **Last Payment Date:** None (new debt tracker)
+- **Next Scheduled Payment:** To be defined in sprint planning
+
+---
+
+## Guidelines
+
+### Priority Definitions
+
+- **P1 (Critical):** Must be addressed in current or next sprint. Security vulnerabilities, revenue-impacting issues, or blocking bugs.
+- **P2 (High):** Should be addressed within 2-3 sprints. Quality issues that could escalate if unresolved.
+- **P3 (Medium):** Should be addressed within quarter. Code quality improvements and maintainability issues.
+
+### Status Definitions
+
+- **Open:** Debt item identified but work not started
+- **In Progress:** Currently being addressed
+- **Blocked:** Cannot proceed due to dependency
+- **Resolved:** Debt paid and verified
+
+### Adding New Debt Items
+
+When adding new technical debt items:
+
+1. Use next available TD-XXX identifier
+2. Set priority based on impact analysis
+3. Estimate effort in hours
+4. Include remediation plan
+5. Update summary table and metrics
+
+---
+
+_Last updated: 2026-08-23_

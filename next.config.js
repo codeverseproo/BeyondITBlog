@@ -1,18 +1,116 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+  enabled: process.env.ANALYZE === 'true',
+})
+
+const withPWA = require("@ducanh2912/next-pwa").default({
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+  register: true,
+  skipWaiting: true,
+  cacheOnFrontEndNav: true,
+  aggressiveFrontEndNavCaching: true,
+  reloadOnOnline: false,
+  swcMinify: true,
+  workboxOptions: {
+    disableDevLogs: true,
+  },
+});
+
+const nextConfig = {
   async redirects() {
     return [
       {
         source: '/blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower',       // Old article URL
         destination: '/',          // New URL or relevant page
         permanent: true,                       // This sets a 308 (permanent) redirect, SEO-safe
-      },
+      }
       // Add more redirects as needed
     ]
   },
   // othor next config here...
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? true : false,
+  },
+  experimental: {
+    optimizePackageImports: ['date-fns', 'lucide-react', 'framer-motion', 'github-slugger'],
+  },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 86400, // CWV: Cache optimized images for 24 hours
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '3jnky0vh98.ucarecd.net',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ucarecd.net',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ucarecdn.com',
+        pathname: '/**',
+      },
+    ],
+  },
+  async headers() {
+    return [
+      {
+        source: '/:all*(svg|jpg|png|webp|avif)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          }
+        ],
+      },
+      {
+        source: '/:all*(woff2|ttf)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          }
+        ]
+      },
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on'
+          },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload'
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval' data: blob:; style-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; connect-src *; frame-src *; worker-src * blob: data:;"
+          }
+        ],
+      },
+      {
+        source: '/~partytown/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ];
   },
   // Add empty turbopack config to silence Next.js 16 warning
   // Webpack config is still needed for Velite plugin
@@ -37,3 +135,5 @@ class VeliteWebpackPlugin {
     })
   }
 }
+
+module.exports = withBundleAnalyzer(withPWA(nextConfig));

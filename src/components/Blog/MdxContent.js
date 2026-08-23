@@ -1,30 +1,58 @@
 import * as runtime from 'react/jsx-runtime'
+import React from 'react'
 import Image from 'next/image'
-import AdSlot from '../../components/ads/adplus/AdSlot'
+import dynamic from 'next/dynamic'
+import InArticleAd from '../ads/InArticleAd'
 
-import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
-import CurrentTaxSavingsCalculator from '../algoviz/finance/CurrentTaxSavingsCalculator';
-import TaxBracketAnalysisTool from '../algoviz/finance/TaxBracketAnalysisTool';
-import RetirementContributionPlanner from '../algoviz/finance/RetirementContributionPlanner';
+import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
+import JsonLd from './JsonLd'
+
+const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'), { ssr: false })
+const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'), { ssr: false })
+const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'), { ssr: false })
+import Blockquote from '../MDX/Blockquote'
+
+import CopyCodeButton from './CopyCodeButton'
+
+const PreWithCopy = ({ children, ...props }) => {
+  return (
+    <div className="relative group">
+      <pre {...props}>
+        {children}
+      </pre>
+      <CopyCodeButton />
+    </div>
+  )
+}
 
 const sharedComponents = {
+  blockquote: Blockquote,
+  h1: (props) => <h2 {...props} />,
+  pre: PreWithCopy,
+
   Image: (props) => (
     <div className="flex justify-center">
-      <Image {...props} />
+      <Image {...props} sizes={props.sizes || '100vw'} />
     </div>
   ),
   img: (props) => (
     <span className="flex justify-center my-6" style={{ display: 'flex' }}>
-      <img {...props} className="rounded-lg shadow-md max-w-full h-auto" />
+      <img
+        {...props}
+        loading={props.loading || 'lazy'}
+        decoding="async"
+        className="rounded-lg shadow-md max-w-full h-auto"
+      />
     </span>
   ),
-  AdSlot: AdSlot,
+  AdSlot: InArticleAd,
   SubscriptionComponent: () => null,
+  JsonLd,
 
-  ChapterNavigation: ChapterNavigation,
-  CurrentTaxSavingsCalculator: CurrentTaxSavingsCalculator,
-  TaxBracketAnalysisTool: TaxBracketAnalysisTool,
-  RetirementContributionPlanner: RetirementContributionPlanner
+  ChapterNavigation,
+  CurrentTaxSavingsCalculator,
+  TaxBracketAnalysisTool,
+  RetirementContributionPlanner,
 }
 
 const useMDXComponent = (code) => {

@@ -1,0 +1,75 @@
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /apple-icon.png
+├ ● /blogs/[slug]
+│ ├ /blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted
+│ ├ /blogs/what-if-recursion-isnt-about-the-stack-but-the-now
+│ ├ /blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort
+│ └ [+36 more paths]
+├ ● /categories/[slug]
+│ ├ /categories/productivity
+│ ├ /categories/technology
+│ ├ /categories/life-lesson
+│ └ [+21 more paths]
+├ ○ /contactus
+├ ○ /disclaimer
+├ ○ /icon.png
+├ ○ /manifest.webmanifest
+├ ○ /privacy-policy
+└ ○ /terms
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/antigravity/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+
+✅ RSS and Atom feeds successfully written to public/
+
+> developer-blog-starter-code@0.1.0 postbuild
+> next-sitemap
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/antigravity/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+

@@ -1,8 +1,9 @@
 import { blogs as allBlogs } from "@/.velite/generated";
 import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
 import Categories from "@/src/components/Blog/Categories";
-import { slug } from "github-slugger";
+import { slug } from "@/src/utils/slug";
 import { sortBlogs } from "@/src/utils";
+import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
 export async function generateStaticParams() {
   const categories = new Set();
@@ -20,6 +21,9 @@ export async function generateMetadata({ params }) {
   return {
     title: `${slugParam.replaceAll("-", " ")} Blogs`,
     description: `Explore blogs about ${slugParam}`,
+    alternates: {
+      canonical: `/categories/${slugParam}`,
+    },
   };
 }
 
@@ -45,24 +49,25 @@ export default async function CategoryPage({ params }) {
   const sortedBlogs = sortBlogs(blogs);
 
   return (
-    <article className="mt-12 flex flex-col text-dark dark:text-light">
-      <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
-        <h1 className="mt-6 font-semibold text-2xl md:text-4xl lg:text-5xl">
-          #{currentSlug}
+    <>
+      <FirstPartyData tags={[currentSlug]} slug={currentSlug} />
+      <article className="mt-12 flex flex-col w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 text-dark dark:text-light">
+      <div className="flex flex-col items-center justify-center mb-10 text-center">
+        <h1 className="mt-6 font-bold text-3xl md:text-4xl lg:text-5xl capitalize">
+          {currentSlug}
         </h1>
-        <span className="mt-2">Discover more categories and expand your knowledge!</span>
+        <span className="mt-4 text-dark/60 dark:text-light/60 font-medium">Discover stories and insights on {currentSlug}.</span>
       </div>
 
       <Categories categories={allCategories} currentSlug={currentSlug} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 mt-10 px-5 sm:px-10 md:px-24 sxl:px-32">
+      <div className="flex flex-col w-full mt-10">
         {sortedBlogs.map((blog, index) => (
-          <article key={index} className="col-span-1 row-span-1 relative">
-            <BlogLayoutThree blog={blog} />
-          </article>
+          <BlogLayoutThree key={index} blog={blog} priority={index < 3} />
         ))}
       </div>
     </article>
+    </>
   );
 }
 
