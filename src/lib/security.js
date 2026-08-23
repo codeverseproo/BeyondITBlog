@@ -86,6 +86,50 @@ export const commonSchemas = {
 };
 
 // ============================================================================
+// 1.5. INPUT VALIDATION HELPER
+// ============================================================================
+
+/**
+ * Validate input against a Zod schema, throwing ValidationError on failure
+ * @param {z.ZodSchema} schema - Zod schema to validate against
+ * @param {unknown} input - Input data to validate
+ * @returns {z.infer<typeof schema>} Validated data
+ * @throws {ValidationError} If validation fails
+ */
+export function validateInput(schema, input) {
+  const result = schema.safeParse(input);
+  if (!result.success) {
+    const error = new Error('Validation failed');
+    error.name = 'ValidationError';
+    error.issues = result.error.issues;
+    throw error;
+  }
+  return result.data;
+}
+
+/**
+ * Sanitization schemas for common forms
+ */
+export const sanitizationSchemas = {
+  contactForm: z.object({
+    name: z.string()
+      .min(1, 'Name is required')
+      .max(100, 'Name too long')
+      .regex(/^[a-zA-Z\s'-]+$/, 'Name contains invalid characters'),
+
+    email: z.string()
+      .email('Invalid email address')
+      .max(255, 'Email too long'),
+
+    message: z.string()
+      .min(10, 'Message must be at least 10 characters')
+      .max(5000, 'Message exceeds maximum length'),
+
+    botcheck: z.string().max(0).optional(), // Honeypot field - should be empty
+  }),
+};
+
+// ============================================================================
 // 2. RATE LIMITING CONFIGURATION (In-Memory)
 // ============================================================================
 
@@ -201,6 +245,9 @@ export const rateLimiters = {
 
   // Password reset (very strict)
   passwordReset: new RateLimiter({ windowMs: 3600000, maxRequests: 3 }), // 1 hour, 3 attempts
+
+  // Form submissions (anti-spam)
+  formSubmission: new RateLimiter({ windowMs: 900000, maxRequests: 10 }), // 15 min, 10 submissions
 
   // Content creation
   contentCreation: new RateLimiter({ windowMs: 60000, maxRequests: 20 }),
@@ -686,6 +733,8 @@ export const secretsChecker = SecretsRotationChecker.createDefault();
 export default {
   createValidator,
   commonSchemas,
+  validateInput,
+  sanitizationSchemas,
   RateLimiter,
   rateLimiters,
   cspConfig,
