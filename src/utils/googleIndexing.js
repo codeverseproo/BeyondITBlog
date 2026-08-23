@@ -13,7 +13,7 @@ class GoogleIndexingService {
     if (this.initialized) return;
 
     try {
-        console.log(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL)
+      // REMOVED: console.log was exposing GOOGLE_SERVICE_ACCOUNT_EMAIL (security issue)
       // Method 1: Using individual environment variables
       if (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL && process.env.GOOGLE_PRIVATE_KEY) {
         this.auth = new google.auth.GoogleAuth({
