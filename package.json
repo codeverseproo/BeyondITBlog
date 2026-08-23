@@ -19,7 +19,10 @@
     "lint": "next lint",
     "content": "velite --clean",
     "perf:lhci": "lhci autorun --config=./lighthouserc.json",
-    "analyze": "node scripts/analyze-perf.mjs"
+    "analyze": "node scripts/analyze-perf.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",
@@ -58,10 +61,14 @@
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
     "@next/bundle-analyzer": "^16.2.6",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "cross-env": "^10.1.0",
     "encoding": "^0.1.13",
+    "jsdom": "^29.1.1",
     "partytown": "^0.0.0",
-    "velite": "^0.2.1"
+    "velite": "^0.2.1",
+    "vitest": "^4.1.11"
   }
 }
