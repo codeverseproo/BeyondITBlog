@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-08-26T16:20:10.131Z",
+  "missions": [
+    {
+      "id": "session:f4eaa967-2aaf-47d5-8f1e-452a36d3e334:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-08-26T16:13:27.632Z",
+      "updatedAt": "2026-08-26T16:20:10.131Z",
+      "status": "done",
+      "workerCount": 1,
+      "taskCounts": {
+        "total": 1,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 0,
+        "completed": 1,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "phase0-baseline-agent:aphase0",
+          "role": "phase0-baseline-agent",
+          "ownership": "aphase0-baseline-agent-638cca6cf6d75c52",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-08-26T16:20:10.131Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:aphase0-baseline-agent-638cca6cf6d75c52:2026-08-26T16:13:27.632Z",
+          "at": "2026-08-26T16:13:27.632Z",
+          "kind": "update",
+          "agent": "phase0-baseline-agent:aphase0",
+          "detail": "started phase0-baseline-agent:aphase0",
+          "sourceKey": "session-start:aphase0-baseline-agent-638cca6cf6d75c52"
+        },
+        {
+          "id": "session-stop:aphase0-env-audit-935e03513e0d760f:2026-08-26T16:15:42.591Z",
+          "at": "2026-08-26T16:15:42.591Z",
+          "kind": "completion",
+          "agent": "phase0-baseline-agent:aphase0",
+          "detail": "completed",
+          "sourceKey": "session-stop:aphase0-env-audit-935e03513e0d760f"
+        },
+        {
+          "id": "session-stop:aphase0-revenue-audit-b50433d1c8706e99:2026-08-26T16:16:55.711Z",
+          "at": "2026-08-26T16:16:55.711Z",
+          "kind": "completion",
+          "agent": "phase0-baseline-agent:aphase0",
+          "detail": "completed",
+          "sourceKey": "session-stop:aphase0-revenue-audit-b50433d1c8706e99"
+        },
+        {
+          "id": "session-stop:aphase0-baseline-agent-638cca6cf6d75c52:2026-08-26T16:20:10.131Z",
+          "at": "2026-08-26T16:20:10.131Z",
+          "kind": "completion",
+          "agent": "phase0-baseline-agent:aphase0",
+          "detail": "completed",
+          "sourceKey": "session-stop:aphase0-baseline-agent-638cca6cf6d75c52"
+        }
+      ]
+    }
+  ]
+}
