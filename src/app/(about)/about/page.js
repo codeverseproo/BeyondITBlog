@@ -27,7 +27,7 @@ export default function About() {
           Ready to Transform Your Relationship with Tech and Work?
         </h2>
         <p className="text-center text-base md:text-lg mt-4 max-w-3xl">
-          Join the Beyond IT community and get practical insights on technology, productivity, and purpose delivered straight to your inbox. It's time to go beyond idle.
+          Join the Beyond IT community and get practical insights on technology, productivity, and purpose delivered straight to your inbox. It&apos;s time to go beyond idle.
         </p>
         {/* Call to Action Button */}
       

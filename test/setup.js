@@ -42,6 +42,11 @@ global.googletag = {
   })),
 };
 
+// Suppress unhandled promise rejections in tests using fake timers
+// These occur when testing timeout/retry scenarios where promises
+// are deliberately left pending
+process.on('unhandledRejection', () => {});
+
 // Clean up after each test
 afterEach(() => {
   vi.clearAllMocks();

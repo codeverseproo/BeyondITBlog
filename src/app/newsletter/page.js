@@ -194,7 +194,7 @@ export default function NewsletterPage() {
             ))}
           </div>
           <blockquote className="text-lg sm:text-xl text-dark dark:text-light font-medium italic mb-4 leading-relaxed">
-            "The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture."
+            &quot;The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture.&quot;
           </blockquote>
           <p className="text-sm text-muted-foreground dark:text-gray-400 mb-10">
             — Senior Engineer at a Fortune 500 company
