@@ -16,7 +16,7 @@
     "postbuild": "next-sitemap",
     "start": "next start",
     "partytown": "partytown copylib public/~partytown",
-    "lint": "next lint",
+    "lint": "eslint src --max-warnings=50",
     "content": "velite --clean",
     "perf:lhci": "lhci autorun --config=./lighthouserc.json",
     "analyze": "node scripts/analyze-perf.mjs"
