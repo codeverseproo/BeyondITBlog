@@ -27,7 +27,7 @@ jobs:
       - name: Validate commits
         if: github.event_name == 'push'
         run: |
-          npx commitlint --from HEAD~${{github.event.before}} --to HEAD --verbose
+          npx commitlint --from ${{ github.event.before }} --to HEAD --verbose
 
       - name: Validate PR commits
         if: github.event_name == 'pull_request'
