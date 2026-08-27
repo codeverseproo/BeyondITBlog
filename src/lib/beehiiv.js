@@ -47,7 +47,7 @@ export async function subscribeToNewsletter(email) {
     }
 
     return { success: false, error: "Something went wrong. Please try again." };
-  } catch (err) {
+  } catch {
     return { success: false, error: "Network error. Please try again." };
   }
 }
@@ -83,7 +83,7 @@ export async function getPublicationStats() {
     }
 
     return { success: false, error: data.message || "Failed to fetch stats." };
-  } catch (err) {
+  } catch {
     return { success: false, error: "Network error. Please try again." };
   }
 }

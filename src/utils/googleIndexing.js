@@ -13,6 +13,7 @@ class GoogleIndexingService {
     if (this.initialized) return;
 
     try {
+        // eslint-disable-next-line no-console
         console.log(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL)
       // Method 1: Using individual environment variables
       if (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL && process.env.GOOGLE_PRIVATE_KEY) {
@@ -41,9 +42,11 @@ class GoogleIndexingService {
 
       this.indexing = google.indexing({ version: 'v3', auth: this.auth });
       this.initialized = true;
-      
+
+      // eslint-disable-next-line no-console
       console.log('Google Indexing API initialized successfully');
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Failed to initialize Google Indexing API:', error);
       throw error;
     }
@@ -134,6 +137,7 @@ class GoogleIndexingService {
         url: url
       };
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error(`Failed to get status for ${url}:`, error);
       return {
         success: false,

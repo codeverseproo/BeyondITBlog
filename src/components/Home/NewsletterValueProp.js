@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { useNewsletter } from "@/src/hooks/useNewsletter";
-import Link from "next/link";
 
 const benefits = [
   {

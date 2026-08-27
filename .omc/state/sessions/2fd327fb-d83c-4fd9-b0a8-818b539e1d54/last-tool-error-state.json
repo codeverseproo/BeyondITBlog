@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"rtk lint -- src 2>&1\",\"timeout\":300000,\"description\":\"Run final lint check\"}",
+  "error": "Exit code 1\n\nnpm error could not determine executable to run\nnpm error A complete log of this run can be found in: /Users/codeversepro/.npm/_logs/2026-08-27T11_32_26_272Z-debug-0.log",
+  "timestamp": "2026-08-27T11:32:28.315Z",
+  "retry_count": 1
+}

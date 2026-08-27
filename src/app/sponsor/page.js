@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import siteMetadata from '@/src/utils/siteMetaData';
 
 export const metadata = {
@@ -43,12 +42,6 @@ const benefits = [
       </svg>
     ),
   },
-];
-
-const pastSponsors = [
-  { name: 'Vercel', desc: 'Next.js deployment deep-dive', tier: 'Gold' },
-  { name: 'Supabase', desc: 'Backend architecture post', tier: 'Silver' },
-  { name: 'Cloudflare', desc: 'Edge computing series', tier: 'Gold' },
 ];
 
 const tiers = [

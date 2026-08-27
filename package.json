@@ -69,8 +69,9 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "cross-env": "^10.1.0",
     "encoding": "^0.1.13",
-    "jsdom": "^30.0.1",
+    "jsdom": "^25.0.1",
     "partytown": "^0.0.0",
+    "undici": "^6.21.0",
     "velite": "^0.2.1",
     "vitest": "^4.1.11"
   }

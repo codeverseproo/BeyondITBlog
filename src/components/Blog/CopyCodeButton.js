@@ -17,7 +17,7 @@ export default function CopyCodeButton() {
       await navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
+    } catch {
       const textArea = document.createElement("textarea");
       textArea.value = code;
       textArea.style.position = "fixed";
@@ -29,7 +29,7 @@ export default function CopyCodeButton() {
         document.execCommand("copy");
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
-      } catch (e) {
+      } catch {
         // ignore
       }
       document.body.removeChild(textArea);

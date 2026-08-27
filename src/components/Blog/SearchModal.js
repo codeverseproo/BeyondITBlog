@@ -11,8 +11,6 @@ const SearchModal = ({ posts = [], onClose }) => {
   const inputRef = useRef(null);
   const router = useRouter();
 
-  const isOpen = true;
-
   const search = useCallback(
     (q) => {
       if (!q.trim()) {

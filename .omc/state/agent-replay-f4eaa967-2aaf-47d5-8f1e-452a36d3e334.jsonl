@@ -1,0 +1,63 @@
+{"t":0,"agent":"ac03cf1","agent_type":"workflow-subagent","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"ae7dfa0","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ae7dfa0","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":142065}
+{"t":0,"agent":"a74ee5b","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a74ee5b","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":112919}
+{"t":0,"agent":"a61a3f5","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a61a3f5","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":280986}
+{"t":0,"agent":"a1f069d","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a1f069d","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":146469}
+{"t":0,"agent":"a0122f3","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a0122f3","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":180619}
+{"t":0,"agent":"a50b0f4","agent_type":"workflow-subagent","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a1ed35c","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a1ed35c","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":144913}
+{"t":0,"agent":"acb2779","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"acb2779","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":707754}
+{"t":0,"agent":"a5e47d4","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"afc6463","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"afc6463","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":118357}
+{"t":0,"agent":"a2c49cf","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ab926bb","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":10712}
+{"t":0,"agent":"a2c49cf","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":178112}
+{"t":0,"agent":"ac592a6","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ac592a6","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":329380}
+{"t":0,"agent":"a4802ed","agent_type":"workflow-subagent","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a7d9635","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a7d9635","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":498429}
+{"t":0,"agent":"a4a6ac6","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a4a6ac6","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":154375}
+{"t":0,"agent":"aeb79e7","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aeb79e7","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":119469}
+{"t":0,"agent":"a59c18c","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a59c18c","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":397332}
+{"t":0,"agent":"a453551","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a453551","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":456234}
+{"t":0,"agent":"a174775","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a174775","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":461297}
+{"t":0,"agent":"a2f53e7","agent_type":"workflow-subagent","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a7c10f0","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a7c10f0","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":645675}
+{"t":0,"agent":"ae57e02","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ae57e02","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":338118}
+{"t":0,"agent":"a03321c","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a03321c","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":140222}
+{"t":0,"agent":"a3bb887","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a3bb887","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":128582}
+{"t":0,"agent":"aaa3eaa","agent_type":"workflow-subagent","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a9036ad","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a6957e6","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aa81ca7","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ae7646b","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aaa8ebe","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ad5d304","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a7c4ae2","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"adf18f5","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a260c61","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a260c61","agent_type":"workflow-subagent","event":"agent_stop","success":true,"duration_ms":274429}
+{"t":0,"agent":"a83e00c","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a3bc962","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a3d6153","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a0eab28","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a0302ce","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a2bcce4","agent_type":"workflow-subagent","event":"agent_start","parent_mode":"none"}

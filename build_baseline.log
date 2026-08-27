@@ -1,0 +1,115 @@
+
+> developer-blog-starter-code@0.1.0 prebuild
+> velite
+
+[32m[VELITE][0m building... 
+[32m[VELITE][0m build finished in 36854.23ms
+
+> developer-blog-starter-code@0.1.0 build
+> npm run partytown && next build && next-sitemap && node scripts/generate-rss.mjs
+
+
+> developer-blog-starter-code@0.1.0 partytown
+> partytown copylib public/~partytown
+
+Partytown lib copied to: /Users/codeversepro/Documents/web/BeyondITBlog/public/~partytown
+▲ Next.js 16.3.2 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.js took 1123ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 3ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/198) ...
+  Generating static pages using 11 workers (49/198) 
+  Generating static pages using 11 workers (98/198) 
+  Generating static pages using 11 workers (148/198) 
+✓ Generating static pages using 11 workers (198/198) in 4.6s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/newsletter
+├ ƒ /api/newsletter-stats
+├ ○ /apple-icon.png
+├   /blogs/[slug]
+│ ├ ● /blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted
+│ ├ ● /blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort
+│ ├ ● /blogs/what-if-recursion-isnt-about-the-stack-but-the-now
+│ └ ● [+158 more paths]
+├   /categories/[slug]
+│ ├ ● /categories/productivity
+│ ├ ● /categories/dsa
+│ ├ ● /categories/life
+│ └ ● [+16 more paths]
+├ ○ /contactus
+├ ○ /disclaimer
+├ ○ /icon.png
+├ ○ /manifest.webmanifest
+├ ○ /newsletter
+├ ○ /pricing
+├ ○ /privacy-policy
+├ ○ /sponsor
+├ ○ /terms
+└ ○ /tools
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/web/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+
+✅ RSS and Atom feeds successfully written to public/
+
+> developer-blog-starter-code@0.1.0 postbuild
+> next-sitemap
+
+✨ [next-sitemap] Loading next-sitemap config: file:///Users/codeversepro/Documents/web/BeyondITBlog/next-sitemap.config.js
+✅ [next-sitemap] Generation completed
+┌───────────────┬────────┐
+│ (index)       │ Values │
+├───────────────┼────────┤
+│ indexSitemaps │ 1      │
+│ sitemaps      │ 1      │
+└───────────────┴────────┘
+-----------------------------------------------------
+ SITEMAP INDICES 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap.xml
+
+
+-----------------------------------------------------
+ SITEMAPS 
+-----------------------------------------------------
+
+   ○ https://beyondit.blog/sitemap-0.xml
+
+

@@ -1,5 +1,4 @@
 import { blogs } from "@/.velite/generated";
-import { sortBlogs } from "@/src/utils";
 
 import ModernHero from "../components/Home/ModernHero";
 import NewsletterStats from "../components/Home/NewsletterStats";
@@ -19,8 +18,6 @@ export const metadata = {
 };
 
 export default function Home() {
-  const sortedBlogs = sortBlogs(blogs);
-
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-300">
       <FirstPartyData tags={[]} slug="home" iabCategory="599" />

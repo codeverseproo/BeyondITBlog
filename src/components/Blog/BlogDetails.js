@@ -3,7 +3,7 @@ import Link from "next/link";
 import React from "react";
 import { slug } from "@/src/utils/slug";
 
-const BlogDetails = ({ blog, slug: blogSlug }) => {
+const BlogDetails = ({ blog, slug: _blogSlug }) => {
   return (
     <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm sm:text-base text-dark/60 dark:text-light/60 font-medium">
       <time className="">

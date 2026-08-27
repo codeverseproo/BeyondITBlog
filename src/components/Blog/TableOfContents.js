@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
 
 const TOCItem = ({ id, text, active, level }) => (
   <a

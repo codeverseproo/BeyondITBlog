@@ -1,0 +1,412 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1787828024621,
+  "projectRoot": "/Users/codeversepro/Documents/web/BeyondITBlog",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "jsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.1.3",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.0.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.0.0",
+        "category": "frontend"
+      },
+      {
+        "name": "vitest",
+        "version": "4.1.11",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "velite --watch & npm run partytown & next dev",
+      "prebuild": "velite",
+      "build": "npm run partytown && next build && next-sitemap && node scripts/generate-rss.mjs",
+      "postbuild": "next-sitemap",
+      "start": "next start",
+      "partytown": "partytown copylib public/~partytown",
+      "lint": "eslint src --max-warnings=50",
+      "content": "velite --clean",
+      "perf:lhci": "lhci autorun --config=./lighthouserc.json",
+      "analyze": "node scripts/analyze-perf.mjs",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "test:coverage": "vitest run --coverage"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "public",
+      "scripts",
+      "src",
+      "test"
+    ],
+    "gitBranches": {
+      "defaultBranch": "master",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "content": {
+      "path": "content",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1787828024594,
+      "keyFiles": []
+    },
+    "coverage": {
+      "path": "coverage",
+      "purpose": null,
+      "fileCount": 9,
+      "lastAccessed": 1787828024595,
+      "keyFiles": [
+        "base.css",
+        "block-navigation.js",
+        "favicon.png",
+        "index.html",
+        "lcov.info"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1787828024599,
+      "keyFiles": []
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 27,
+      "lastAccessed": 1787828024599,
+      "keyFiles": [
+        "46f93a078ac95eea2546.txt",
+        "ads.txt",
+        "android-chrome-192x192.png",
+        "android-chrome-512x512.png",
+        "animation_llqd7ey4.lottie"
+      ]
+    },
+    "reado-ghost": {
+      "path": "reado-ghost",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1787828024600,
+      "keyFiles": [
+        "package.json"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 4,
+      "lastAccessed": 1787828024600,
+      "keyFiles": [
+        "analyze-perf.mjs",
+        "generate-rss.js",
+        "generate-rss.mjs",
+        "submit-to-indexing.mjs"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 1,
+      "lastAccessed": 1787828024600,
+      "keyFiles": []
+    },
+    "test": {
+      "path": "test",
+      "purpose": "Test files",
+      "fileCount": 4,
+      "lastAccessed": 1787828024601,
+      "keyFiles": [
+        "config.test.js",
+        "content-smoke.test.jsx",
+        "newsletter-smoke.test.jsx",
+        "setup.js"
+      ]
+    },
+    "coverage/app": {
+      "path": "coverage/app",
+      "purpose": "Application code",
+      "fileCount": 2,
+      "lastAccessed": 1787828024602,
+      "keyFiles": [
+        "index.html",
+        "manifest.js.html"
+      ]
+    },
+    "coverage/components": {
+      "path": "coverage/components",
+      "purpose": "UI components",
+      "fileCount": 3,
+      "lastAccessed": 1787828024602,
+      "keyFiles": [
+        "Analytics.jsx.html",
+        "PreconnectLinks.js.html",
+        "index.html"
+      ]
+    },
+    "coverage/lib": {
+      "path": "coverage/lib",
+      "purpose": "Library code",
+      "fileCount": 3,
+      "lastAccessed": 1787828024603,
+      "keyFiles": [
+        "beehiiv.js.html",
+        "index.html",
+        "rate-limit.js.html"
+      ]
+    },
+    "reado-ghost/bin": {
+      "path": "reado-ghost/bin",
+      "purpose": "Executable scripts",
+      "fileCount": 5,
+      "lastAccessed": 1787828024603,
+      "keyFiles": [
+        "aws-s3.sh",
+        "cloudinary.sh",
+        "create-config"
+      ]
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 8,
+      "lastAccessed": 1787828024604,
+      "keyFiles": [
+        "apple-icon.png",
+        "favicon.ico",
+        "globals.css"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 4,
+      "lastAccessed": 1787828024604,
+      "keyFiles": [
+        "Analytics.jsx",
+        "Icons.js",
+        "PreconnectLinks.js"
+      ]
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 2,
+      "lastAccessed": 1787828024605,
+      "keyFiles": [
+        "beehiiv.js",
+        "rate-limit.js"
+      ]
+    },
+    "src/utils": {
+      "path": "src/utils",
+      "purpose": "Utility functions",
+      "fileCount": 7,
+      "lastAccessed": 1787828024605,
+      "keyFiles": [
+        "SignalManager.js",
+        "generate-rss.js",
+        "googleIndexing.js"
+      ]
+    },
+    "test/components": {
+      "path": "test/components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1787828024606,
+      "keyFiles": []
+    },
+    "test/lib": {
+      "path": "test/lib",
+      "purpose": "Library code",
+      "fileCount": 2,
+      "lastAccessed": 1787828024606,
+      "keyFiles": [
+        "env.test.js",
+        "rate-limit.test.js"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/app/(about)/about/page.js",
+      "accessCount": 3,
+      "lastAccessed": 1787829851447,
+      "type": "file"
+    },
+    {
+      "path": "src/app/sponsor/page.js",
+      "accessCount": 3,
+      "lastAccessed": 1787829939402,
+      "type": "file"
+    },
+    {
+      "path": "src/app/tools/page.js",
+      "accessCount": 3,
+      "lastAccessed": 1787829942394,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 2,
+      "lastAccessed": 1787828115367,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/SignalManager.js",
+      "accessCount": 2,
+      "lastAccessed": 1787829860506,
+      "type": "file"
+    },
+    {
+      "path": "src/app/newsletter/page.js",
+      "accessCount": 2,
+      "lastAccessed": 1787829881383,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1787828102095,
+      "type": "file"
+    },
+    {
+      "path": "next.config.js",
+      "accessCount": 1,
+      "lastAccessed": 1787828170950,
+      "type": "file"
+    },
+    {
+      "path": "test/lib/env.test.js",
+      "accessCount": 1,
+      "lastAccessed": 1787828206089,
+      "type": "file"
+    },
+    {
+      "path": "test/components/CMP/CookieConsent.test.jsx",
+      "accessCount": 1,
+      "lastAccessed": 1787828206141,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/newsletter/route.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829807238,
+      "type": "file"
+    },
+    {
+      "path": "src/app/blogs/[slug]/page.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829810697,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/beehiiv.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829856484,
+      "type": "file"
+    },
+    {
+      "path": "src/app/layout.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829862144,
+      "type": "file"
+    },
+    {
+      "path": "src/app/page.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829882907,
+      "type": "file"
+    },
+    {
+      "path": "src/components/PreconnectLinks.js",
+      "accessCount": 1,
+      "lastAccessed": 1787829943854,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/BlogDetails.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830021304,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/BlogLayoutOne.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830023357,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/Bookmarks.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830024960,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/CopyCodeButton.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830026539,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/SearchModal.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830030600,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Blog/RelatedPosts.js",
+      "accessCount": 1,
+      "lastAccessed": 1787830030663,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

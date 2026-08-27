@@ -59,7 +59,7 @@ export async function POST(request) {
       { success: true, message: "Successfully subscribed to The Signal!", data },
       { status: 200 }
     );
-  } catch (err) {
+  } catch {
     return Response.json(
       { success: false, error: "Internal server error" },
       { status: 500 }

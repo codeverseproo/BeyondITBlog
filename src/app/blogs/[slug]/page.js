@@ -7,7 +7,6 @@ import { slug as slugify } from "@/src/utils/slug";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
-import InArticleAd from "@/src/components/ads/InArticleAd";
 import SidebarAd from "@/src/components/ads/SidebarAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";

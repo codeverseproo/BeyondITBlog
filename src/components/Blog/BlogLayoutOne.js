@@ -1,5 +1,4 @@
 import React from "react";
-import Tag from "../Elements/Tag";
 import Link from "next/link";
 import Image from "next/image";
 import { slug } from "@/src/utils/slug";

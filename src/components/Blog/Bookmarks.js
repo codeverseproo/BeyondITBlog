@@ -26,8 +26,6 @@ const Bookmarks = () => {
     localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(updated));
   };
 
-  const hasBookmark = (slug) => bookmarks.some((b) => b.slug === slug);
-
   return (
     <div>
       {bookmarks.length > 0 && (

@@ -16,7 +16,7 @@
  * - Injects signals into googletag.pubads().setTargeting().
  */
 
-export const initializeSignals = (pageTags = [], pageCategory = "general") => {
+export const initializeSignals = (_pageTags = [], _pageCategory = "general") => {
     // Intentionally left disabled to prevent invalid traffic penalties.
     // We were previously injecting contextual, device, and behavioral
     // data directly into our GPT tags, which likely triggered ad filter responses.

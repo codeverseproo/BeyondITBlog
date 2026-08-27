@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React from "react";
 import { blogs } from "@/.velite/generated";
 import Image from "next/image";
 import Link from "next/link";
-import { slug as slugify } from "@/src/utils/slug";
 
 function getRelatedPosts(currentSlug, currentTags, count = 3) {
   if (!currentTags || currentTags.length === 0) return [];

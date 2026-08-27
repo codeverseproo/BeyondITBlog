@@ -3,7 +3,6 @@ import Link from "next/link";
 import Logo from "./Logo";
 import SearchWrapper from "../Blog/SearchWrapper";
 import {
-  DribbbleIcon,
   GithubIcon,
   LinkedinIcon,
   MoonIcon,

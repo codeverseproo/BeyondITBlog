@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips &amp; insights.</description>
-        <lastBuildDate>Thu, 11 Jun 2026 16:52:15 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 27 Aug 2026 11:33:40 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -114,15 +114,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-37d551b4.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
-            <link>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</link>
-            <guid>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</guid>
-            <pubDate>Sun, 25 May 2025 09:30:00 GMT</pubDate>
-            <description><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></description>
-            <content:encoded><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-e286050b.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Einstein's 7 Rules for a Better Life: Unleashing Your Inner Genius]]></title>
             <link>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</link>
             <guid>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</guid>
@@ -130,6 +121,15 @@
             <description><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></description>
             <content:encoded><![CDATA[The most celebrated genius in human history didn't just revolutionize physics, but taught many valuable lessons about living a better life.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-d8a1badb.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Chronos-Kairos Matrix - Unlock 5X Your Productivity : Why Working in the "Right Moment" Delivers More]]></title>
+            <link>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</link>
+            <guid>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</guid>
+            <pubDate>Sun, 25 May 2025 09:30:00 GMT</pubDate>
+            <description><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></description>
+            <content:encoded><![CDATA[Discover the Chronos-Kairos Productivity Matrix that elite performers use to achieve 500% more output in less time. Learn the science-backed MOMENT method to transform your relationship with time and enter flow state on demand.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-e286050b.jpg"/>
         </item>
         <item>
             <title><![CDATA[The Anti-Productivity Manifesto: How 20% "Wasted" Time Creates Breakthrough Value]]></title>
@@ -312,6 +312,15 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
+            <title><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
+            <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
+            <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
+            <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
+            <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-093ac598.jpg"/>
+        </item>
+        <item>
             <title><![CDATA[Tailwind CSS v4 Migration: Fixing "@apply", "Unknown Utility Class", and Oxide Build Errors]]></title>
             <link>https://beyondit.blog/blogs/tailwind-v4-migration-guide</link>
             <guid>https://beyondit.blog/blogs/tailwind-v4-migration-guide</guid>
@@ -339,13 +348,13 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-98838406.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)]]></title>
-            <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
-            <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
-            <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
-            <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
-            <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-093ac598.jpg"/>
+            <title><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
+            <link>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</link>
+            <guid>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</guid>
+            <pubDate>Mon, 02 Mar 2026 05:28:35 GMT</pubDate>
+            <description><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></description>
+            <content:encoded><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-650315f7.jpg"/>
         </item>
         <item>
             <title><![CDATA[Next.js 16.2 Gave My AI Eyes—After $40 of Debugging Blind]]></title>
@@ -355,15 +364,6 @@
             <description><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></description>
             <content:encoded><![CDATA[Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-525a0840.jpg"/>
-        </item>
-        <item>
-            <title><![CDATA[Next.js 16 vs TanStack Start (2026): Performance, Memory Leaks & Migration Guide]]></title>
-            <link>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</link>
-            <guid>https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison</guid>
-            <pubDate>Mon, 02 Mar 2026 05:28:35 GMT</pubDate>
-            <description><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></description>
-            <content:encoded><![CDATA[We benchmarked Next.js 16 vs TanStack Start across dev speed, memory leaks, infrastructure cost, and real production risk. Here’s what changed our architecture decision.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-650315f7.jpg"/>
         </item>
         <item>
             <title><![CDATA[7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)]]></title>
@@ -600,6 +600,15 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
+            <title><![CDATA[The Future of Software Engineering: 2030 Outlook]]></title>
+            <link>https://beyondit.blog/blogs/future-of-software-engineering-2030</link>
+            <guid>https://beyondit.blog/blogs/future-of-software-engineering-2030</guid>
+            <pubDate>Fri, 27 Jun 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into The Future of Software Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into The Future of Software Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
             <title><![CDATA[AI Agent Backpressure: How We Fixed Our Code Review Bottleneck]]></title>
             <link>https://beyondit.blog/blogs/ai-agent-backpressure-guide</link>
             <guid>https://beyondit.blog/blogs/ai-agent-backpressure-guide</guid>
@@ -609,13 +618,13 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-21c8282d.jpg"/>
         </item>
         <item>
-            <title><![CDATA[The Future of Software Engineering: 2030 Outlook]]></title>
-            <link>https://beyondit.blog/blogs/future-of-software-engineering-2030</link>
-            <guid>https://beyondit.blog/blogs/future-of-software-engineering-2030</guid>
-            <pubDate>Fri, 27 Jun 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into The Future of Software Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into The Future of Software Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+            <title><![CDATA[The Guardrail Gap: When Your Defensive AI Refuses to Help]]></title>
+            <link>https://beyondit.blog/blogs/ai-security-guardrail-vulnerability</link>
+            <guid>https://beyondit.blog/blogs/ai-security-guardrail-vulnerability</guid>
+            <pubDate>Fri, 24 Jul 2026 04:30:00 GMT</pubDate>
+            <description><![CDATA[AI safety tools creating security blind spots? Learn the Guardrail Gap—a framework revealing how defensive AI blocks defenders, not attackers. Based on Hugging Face incident analysis and verified industry data.]]></description>
+            <content:encoded><![CDATA[AI safety tools creating security blind spots? Learn the Guardrail Gap—a framework revealing how defensive AI blocks defenders, not attackers. Based on Hugging Face incident analysis and verified industry data.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-4eef16c6.jpg"/>
         </item>
         <item>
             <title><![CDATA[Open Source LLM Deployment: From Local Testing to Production]]></title>
@@ -672,21 +681,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Fine-Tuning LLMs for Your Custom Domain]]></title>
-            <link>https://beyondit.blog/blogs/fine-tuning-llms-custom-domain</link>
-            <guid>https://beyondit.blog/blogs/fine-tuning-llms-custom-domain</guid>
-            <pubDate>Thu, 13 Mar 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Fine-Tuning LLMs for Your Custom Domain. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Fine-Tuning LLMs for Your Custom Domain. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Vector Databases & Embeddings in Production]]></title>
             <link>https://beyondit.blog/blogs/vector-databases-embeddings-production</link>
             <guid>https://beyondit.blog/blogs/vector-databases-embeddings-production</guid>
             <pubDate>Wed, 12 Mar 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Vector Databases & Embeddings in Production. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Vector Databases & Embeddings in Production. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Fine-Tuning LLMs for Your Custom Domain]]></title>
+            <link>https://beyondit.blog/blogs/fine-tuning-llms-custom-domain</link>
+            <guid>https://beyondit.blog/blogs/fine-tuning-llms-custom-domain</guid>
+            <pubDate>Thu, 13 Mar 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Fine-Tuning LLMs for Your Custom Domain. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Fine-Tuning LLMs for Your Custom Domain. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
@@ -870,15 +879,6 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
-            <link>https://beyondit.blog/blogs/estate-planning-strategies-2025</link>
-            <guid>https://beyondit.blog/blogs/estate-planning-strategies-2025</guid>
-            <pubDate>Sat, 05 Apr 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></description>
-            <content:encoded><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-aecdd95d.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Frontend Testing Strategies: E2E to Unit]]></title>
             <link>https://beyondit.blog/blogs/frontend-testing-strategies-e2e-unit</link>
             <guid>https://beyondit.blog/blogs/frontend-testing-strategies-e2e-unit</guid>
@@ -886,6 +886,15 @@
             <description><![CDATA[Deep dive into Frontend Testing Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Frontend Testing Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Estate Planning in 2025 – Roth IRA, Trusts, and Life Insurance for U.S. Millionaires]]></title>
+            <link>https://beyondit.blog/blogs/estate-planning-strategies-2025</link>
+            <guid>https://beyondit.blog/blogs/estate-planning-strategies-2025</guid>
+            <pubDate>Sat, 05 Apr 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></description>
+            <content:encoded><![CDATA[Learn how U.S. high-income earners can use Roth IRAs, trusts, and life insurance to create a powerful estate plan in 2025. Discover tax strategies to maximize inheritance and protect family wealth.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-aecdd95d.jpg"/>
         </item>
         <item>
             <title><![CDATA[E-Commerce Wealth in 2025 – Building a Tax-Efficient Online Business Empire]]></title>
@@ -1032,21 +1041,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Outbox Pattern: Reliable Messaging in Distributed Systems]]></title>
-            <link>https://beyondit.blog/blogs/outbox-pattern-reliable-messaging</link>
-            <guid>https://beyondit.blog/blogs/outbox-pattern-reliable-messaging</guid>
-            <pubDate>Tue, 22 Apr 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Circuit Breaker Pattern: Building Resilient Systems]]></title>
             <link>https://beyondit.blog/blogs/circuit-breaker-pattern-resilience</link>
             <guid>https://beyondit.blog/blogs/circuit-breaker-pattern-resilience</guid>
             <pubDate>Mon, 21 Apr 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Circuit Breaker Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Circuit Breaker Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Outbox Pattern: Reliable Messaging in Distributed Systems]]></title>
+            <link>https://beyondit.blog/blogs/outbox-pattern-reliable-messaging</link>
+            <guid>https://beyondit.blog/blogs/outbox-pattern-reliable-messaging</guid>
+            <pubDate>Tue, 22 Apr 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
@@ -1176,21 +1185,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Blue-Green and Canary Deployment Strategies]]></title>
-            <link>https://beyondit.blog/blogs/blue-green-canary-deployments</link>
-            <guid>https://beyondit.blog/blogs/blue-green-canary-deployments</guid>
-            <pubDate>Wed, 14 May 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Blue-Green and Canary Deployment Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Blue-Green and Canary Deployment Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Platform Engineering: Boosting Team Productivity]]></title>
             <link>https://beyondit.blog/blogs/platform-engineering-team-productivity</link>
             <guid>https://beyondit.blog/blogs/platform-engineering-team-productivity</guid>
             <pubDate>Thu, 15 May 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Platform Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Platform Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Blue-Green and Canary Deployment Strategies]]></title>
+            <link>https://beyondit.blog/blogs/blue-green-canary-deployments</link>
+            <guid>https://beyondit.blog/blogs/blue-green-canary-deployments</guid>
+            <pubDate>Wed, 14 May 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Blue-Green and Canary Deployment Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Blue-Green and Canary Deployment Strategies. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
@@ -1266,21 +1275,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Zero Trust Architecture: Implementation Guide]]></title>
-            <link>https://beyondit.blog/blogs/zero-trust-architecture-implementation</link>
-            <guid>https://beyondit.blog/blogs/zero-trust-architecture-implementation</guid>
-            <pubDate>Sat, 24 May 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Zero Trust Architecture. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Zero Trust Architecture. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Encryption: Data at Rest and in Transit]]></title>
             <link>https://beyondit.blog/blogs/encryption-data-rest-transit</link>
             <guid>https://beyondit.blog/blogs/encryption-data-rest-transit</guid>
             <pubDate>Sun, 25 May 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Encryption. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Encryption. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Zero Trust Architecture: Implementation Guide]]></title>
+            <link>https://beyondit.blog/blogs/zero-trust-architecture-implementation</link>
+            <guid>https://beyondit.blog/blogs/zero-trust-architecture-implementation</guid>
+            <pubDate>Sat, 24 May 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Zero Trust Architecture. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Zero Trust Architecture. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
@@ -1302,21 +1311,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Penetration Testing: A DIY Guide for Teams]]></title>
-            <link>https://beyondit.blog/blogs/penetration-testing-diy-guide</link>
-            <guid>https://beyondit.blog/blogs/penetration-testing-diy-guide</guid>
-            <pubDate>Wed, 28 May 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Penetration Testing. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Penetration Testing. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Security Compliance: SOC 2, GDPR, and Beyond]]></title>
             <link>https://beyondit.blog/blogs/security-compliance-soc2-gdpr</link>
             <guid>https://beyondit.blog/blogs/security-compliance-soc2-gdpr</guid>
             <pubDate>Thu, 29 May 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Security Compliance. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Security Compliance. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Penetration Testing: A DIY Guide for Teams]]></title>
+            <link>https://beyondit.blog/blogs/penetration-testing-diy-guide</link>
+            <guid>https://beyondit.blog/blogs/penetration-testing-diy-guide</guid>
+            <pubDate>Wed, 28 May 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Penetration Testing. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Penetration Testing. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
@@ -1428,21 +1437,21 @@
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>
-            <title><![CDATA[Data Mesh: Domain-Oriented Architecture]]></title>
-            <link>https://beyondit.blog/blogs/data-mesh-architecture-domain</link>
-            <guid>https://beyondit.blog/blogs/data-mesh-architecture-domain</guid>
-            <pubDate>Sat, 14 Jun 2025 04:30:00 GMT</pubDate>
-            <description><![CDATA[Deep dive into Data Mesh. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
-            <content:encoded><![CDATA[Deep dive into Data Mesh. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
-            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
-        </item>
-        <item>
             <title><![CDATA[Analytics Engineering: The Evolution of the Data Team]]></title>
             <link>https://beyondit.blog/blogs/analytics-engineering-evolution</link>
             <guid>https://beyondit.blog/blogs/analytics-engineering-evolution</guid>
             <pubDate>Sun, 15 Jun 2025 04:30:00 GMT</pubDate>
             <description><![CDATA[Deep dive into Analytics Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
             <content:encoded><![CDATA[Deep dive into Analytics Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
+            <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Data Mesh: Domain-Oriented Architecture]]></title>
+            <link>https://beyondit.blog/blogs/data-mesh-architecture-domain</link>
+            <guid>https://beyondit.blog/blogs/data-mesh-architecture-domain</guid>
+            <pubDate>Sat, 14 Jun 2025 04:30:00 GMT</pubDate>
+            <description><![CDATA[Deep dive into Data Mesh. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></description>
+            <content:encoded><![CDATA[Deep dive into Data Mesh. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.]]></content:encoded>
             <enclosure length="0" type="image/png" url="https://beyondit.blog/blogs/banner-f0764ec7.jpg"/>
         </item>
         <item>

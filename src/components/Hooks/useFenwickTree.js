@@ -1,5 +1,5 @@
 // /hooks/useFenwickTree.js
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 export function useFenwickTree(arr, maxSize) {
   const [tree, setTree] = useState([]);

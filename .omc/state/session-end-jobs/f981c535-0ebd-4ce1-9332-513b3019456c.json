@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "jobId": "2eaeeb18-7728-4475-840c-8b69c3a782cc",
+  "sessionId": "f981c535-0ebd-4ce1-9332-513b3019456c",
+  "scopeKey": "2c6cc9d79c37bc8fe3bb36a56847b365bce0699d22c8c46dbde9257d22319063",
+  "revision": 1,
+  "createdAt": "2026-08-27T11:09:38.500Z",
+  "updatedAt": "2026-08-27T11:09:38.555Z",
+  "producerGraceExpiresAt": "2026-08-27T11:10:08.501Z",
+  "bestEffortDeadlineAt": "2026-08-27T11:10:59.501Z",
+  "producers": {
+    "core": {
+      "state": "prepared",
+      "intentKey": "898005723cb8de7f5bb4bef793fc6b6a4bbe8ed2f94f0b18d0bef723d211898c",
+      "payloadDigest": "898005723cb8de7f5bb4bef793fc6b6a4bbe8ed2f94f0b18d0bef723d211898c"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-08-27T11:09:38.555Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "7c2aeaf16386c81ba9901870cc7b5226efd7b355c3b59bd5c38e7d05274c3aae",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "109459bb0b2c13176cf5afe1646d45c2909f291bfa94e1dcb23ed513e111d110",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-08-27T11:09:38.555Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "e84a58699763d04eea2bdc7ccefe65224029a965446faaa0cd2c693d72b8b86a",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "1301044d77070918b15f4c5f21ae60759b3aa1cb8e0661f09ed64045d558f9f0",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "79bfeb98a8867855ecc5e432327675916bc41ca7ee9ab206f26adad0c751d138",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "d1c481e25b39d4551e3e88181014cc192bb497b420994d01b10330b1c2b3c7cf",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "10f52272d1a5badcc2fca893d5b3f7d926352bc6db7ec2c24514268f079adda0",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "42a85f5d08b7416e0df83d7bf1f1ff3f8df5b3eb7ff7eee8dd928313b174a01d",
+      "payload": {
+        "transcriptPath": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+        "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+        "reason": "other",
+        "input": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "transcript_path": "/Users/codeversepro/.claude/projects/-Users-codeversepro-Documents-web-BeyondITBlog/f981c535-0ebd-4ce1-9332-513b3019456c.jsonl",
+          "cwd": "/Users/codeversepro/Documents/web/BeyondITBlog",
+          "prompt_id": "c11d2f68-5b85-4b61-b4f6-65b3e2024e3a",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "metrics": {
+          "session_id": "f981c535-0ebd-4ce1-9332-513b3019456c",
+          "started_at": "2026-08-26T16:33:00Z",
+          "ended_at": "2026-08-27T11:09:38.494Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": [
+            "ralplan"
+          ],
+          "duration_ms": 66998494
+        },
+        "initialTeamNames": [],
+        "openClawEnabled": false,
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    }
+  },
+  "owner": null,
+  "phase": "collecting"
+}

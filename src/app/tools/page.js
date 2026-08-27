@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 export const metadata = {
   title: 'Tools I Use',
   description: 'The tools, services, and resources I use daily as a developer — and recommend to the BeyondIT community.',
@@ -103,8 +101,6 @@ const tools = [
     tier: 'Free Tier',
   },
 ];
-
-const categories = [...new Set(tools.map((t) => t.category))];
 
 export default function ToolsPage() {
   return (

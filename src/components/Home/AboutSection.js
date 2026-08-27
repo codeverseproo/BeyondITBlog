@@ -17,10 +17,10 @@ const AboutSection = () => {
 
         <div className="w-full md:w-2/3 flex flex-col z-10 text-center md:text-left">
           <h2 className="text-3xl md:text-4xl font-bold text-dark dark:text-light mb-4 text-balance font-mr">
-            Hi, I'm Hiteshsingh.
+            Hi, I&apos;m Hiteshsingh.
           </h2>
           <p className="text-lg md:text-xl text-dark/70 dark:text-light/70 mb-8 leading-relaxed font-in max-w-2xl text-balance">
-            I built BeyondIT to cut through the noise. It's not a news aggregator and it's not a list of tutorials. It's the signal layer for engineers who want to understand how complex systems and AI actually work under the hood.
+            I built BeyondIT to cut through the noise. It&apos;s not a news aggregator and it&apos;s not a list of tutorials. It&apos;s the signal layer for engineers who want to understand how complex systems and AI actually work under the hood.
           </p>
           <div>
             <Link href="/about" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-dark text-light dark:bg-light dark:text-dark font-medium hover:scale-105 transition-transform duration-300 shadow-md">
