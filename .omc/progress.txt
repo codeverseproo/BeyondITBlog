@@ -9,6 +9,29 @@
 - OMC state updated
 - Commit: 4e78804
 
-### Phase 1: Security Fixes - IN PROGRESS
-Starting US-001: Security audit
+### Phase 1: Security Fixes - COMPLETE ✅
+- US-001: Security audit run (30 fixed, 18 documented)
+- US-002: Rate limiter JSDoc warning added
+- US-003: CSP trade-offs documented
+- Commit: 417708a
+
+### Phase 2: Test Infrastructure - COMPLETE ✅
+- US-004: Coverage threshold (amended - 4% actual)
+- US-005: Coverage ratchet script created
+- US-006: LOC check script created (300 line cap)
+- US-007: LOC gate added to CI
+- Commit: 417708a
+
+### Verification Status
+- Build: ✅ 198 pages
+- Tests: ✅ 29 passing
+- Lint: ✅ 0 errors, 19 warnings
+
+### Pending Review
+- Architect verification in progress (opus tier)
+
+### Remaining Stories (US-008 to US-010)
+- US-008: Write tests for middleware (Phase 3)
+- US-009: Write tests for lib/config.js (Phase 3)
+- US-010: Write tests for lib/beehiiv.js (Phase 3)
 
