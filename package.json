@@ -22,7 +22,9 @@
     "analyze": "node scripts/analyze-perf.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "lint:size": "node scripts/check-loc.js",
+    "coverage:ratchet": "node scripts/ratchet-coverage.js"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",

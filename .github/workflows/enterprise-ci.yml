@@ -1,0 +1,66 @@
+name: Enterprise CI
+
+on:
+  push:
+    branches: [feature/enterprise-upgrade, master]
+  pull_request:
+    branches: [feature/enterprise-upgrade, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://beyondit.blog
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Size Check (300 LOC cap)
+        run: npm run lint:size
+
+      - name: Test
+        run: npm test -- --run
+
+      - name: Security Audit
+        # Dev-dependency vulnerabilities documented in .omc/security-audit-findings.md
+        # Only fail on critical vulnerabilities affecting production
+        run: npm audit --audit-level=critical
+
+  coverage:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Coverage
+        run: npm test -- --run --coverage
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v4
