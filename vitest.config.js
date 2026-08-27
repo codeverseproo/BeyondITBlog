@@ -9,7 +9,7 @@ export default defineConfig({
     include: ['test/**/*.test.{js,jsx}'],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'lcov', 'html'],
+      reporter: ['text', 'lcov', 'html', 'json-summary'],
       all: true, // CRITICAL: Measure ALL files
       include: ['src/**/*.{js,jsx}'],
       exclude: [
@@ -21,12 +21,11 @@ export default defineConfig({
         'content/**',
       ],
       thresholds: {
-        // Phase 2: Baseline thresholds (smoke tests only)
-        // Phase 3+ will increase to 20%+
-        lines: 1,
-        functions: 0,
-        branches: 0,
-        statements: 1,
+        // Updated 2026-08-27 by ratchet-coverage.js
+        lines: 2,
+        functions: 1,
+        branches: 1,
+        statements: 2,
       },
     },
   },

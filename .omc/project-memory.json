@@ -276,6 +276,18 @@
   },
   "hotPaths": [
     {
+      "path": "package.json",
+      "accessCount": 7,
+      "lastAccessed": 1787831440431,
+      "type": "file"
+    },
+    {
+      "path": "vitest.config.js",
+      "accessCount": 5,
+      "lastAccessed": 1787831257856,
+      "type": "file"
+    },
+    {
       "path": "src/app/(about)/about/page.js",
       "accessCount": 3,
       "lastAccessed": 1787829851447,
@@ -300,9 +312,9 @@
       "type": "file"
     },
     {
-      "path": "package.json",
-      "accessCount": 2,
-      "lastAccessed": 1787828115367,
+      "path": "src/lib/rate-limit.js",
+      "accessCount": 3,
+      "lastAccessed": 1787831140125,
       "type": "file"
     },
     {
@@ -366,15 +378,15 @@
       "type": "file"
     },
     {
-      "path": "README.md",
-      "accessCount": 1,
-      "lastAccessed": 1787828102095,
+      "path": "next.config.js",
+      "accessCount": 2,
+      "lastAccessed": 1787831119766,
       "type": "file"
     },
     {
-      "path": "next.config.js",
+      "path": "README.md",
       "accessCount": 1,
-      "lastAccessed": 1787828170950,
+      "lastAccessed": 1787828102095,
       "type": "file"
     },
     {
@@ -435,6 +447,12 @@
       "path": "src/components/Home/NewsletterValueProp.js",
       "accessCount": 1,
       "lastAccessed": 1787830131125,
+      "type": "file"
+    },
+    {
+      "path": "scripts/check-loc.js",
+      "accessCount": 1,
+      "lastAccessed": 1787831152424,
       "type": "file"
     }
   ],

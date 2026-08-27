@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Size Check (300 LOC cap)
+        run: npm run lint:size
+
       - name: Test
         run: npm test -- --run
 

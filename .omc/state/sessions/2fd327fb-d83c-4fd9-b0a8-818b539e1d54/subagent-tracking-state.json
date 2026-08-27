@@ -61,10 +61,41 @@
       "synthetic": true,
       "telemetry_status": "unmatched_stop",
       "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a4e685b49e92677a7",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-08-27T11:44:33.665Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-08-27T11:52:31.199Z",
+      "duration_ms": 477534
+    },
+    {
+      "agent_id": "acccbdb29ffe9ff47",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-08-27T11:46:03.476Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-08-27T11:46:03.476Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "afafc9862efb9a255",
+      "agent_type": "oh-my-claudecode:executor",
+      "started_at": "2026-08-27T11:46:31.249Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-08-27T11:46:31.249Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
     }
   ],
-  "total_spawned": 1,
-  "total_completed": 6,
+  "total_spawned": 2,
+  "total_completed": 10,
   "total_failed": 0,
-  "last_updated": "2026-08-27T11:35:14.391Z"
+  "last_updated": "2026-08-27T11:52:31.201Z"
 }

@@ -1,6 +1,36 @@
 /**
  * In-memory rate limiter for API protection
- * Production: Replace with Redis-backed solution for multi-instance deployments
+ *
+ * @warning SERVERLESS INCOMPATIBLE - This implementation uses an in-memory Map
+ * which is NOT suitable for serverless platforms (Vercel, AWS Lambda, Netlify Functions, etc.).
+ *
+ * Issues in serverless environments:
+ * - Each function instance has its own isolated Map, so rate limits are per-instance,
+ *   not global. A user could exceed the intended rate limit by hitting different instances.
+ * - Function instances are ephemeral - rate limit state is lost on cold starts and scale-downs.
+ * - No state sharing between instances means coordinated rate limiting is impossible.
+ *
+ * For serverless deployments, replace with a Redis-backed solution:
+ * - @upstash/ratelimit (recommended for Vercel/Edge) - works with Upstash Redis
+ * - Redis-compatible rate limiter using your existing Redis instance
+ *
+ * @example Serverless replacement with @upstash/ratelimit
+ * ```javascript
+ * import { Ratelimit } from "@upstash/ratelimit";
+ * import { Redis } from "@upstash/redis";
+ *
+ * const redis = new Redis({ url: process.env.UPSTASH_URL, token: process.env.UPSTASH_TOKEN });
+ * const limiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(100, "1m") });
+ * ```
+ *
+ * @todo Replace with Redis-backed rate limiting (@upstash/ratelimit) for production serverless
+ */
+
+/**
+ * In-memory request store.
+ * @type {Map<string, number[]>}
+ * @private
+ * @note Each module instance has its own Map - rate limits are per-instance only.
  */
 
 const requests = new Map();

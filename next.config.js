@@ -96,6 +96,26 @@ const nextConfig = {
             value: 'max-age=63072000; includeSubDomains; preload'
           },
           {
+            // SECURITY TRADE-OFF: Permissive CSP for third-party script compatibility
+            // The 'unsafe-inline' and 'unsafe-eval' directives are required for:
+            // - GPT/AdSense scripts that inject inline styles and scripts
+            // - Third-party analytics that use eval() for template compilation
+            // - Legacy integrations without nonce or hash-based CSP support
+            //
+            // RISK: XSS protection is significantly weakened. Malicious scripts can:
+            // - Execute arbitrary code inline
+            // - Use eval() to bypass other CSP restrictions
+            // - Load resources from any origin (wildcard 'src *')
+            //
+            // NON-GOAL (per design doc): The enterprise refactor accepts this trade-off
+            // to preserve ad revenue and third-party integrations. See:
+            // docs/superpowers/specs/2026-08-26-enterprise-refactor-design.md §4.5
+            //
+            // FUTURE MITIGATION (not in current scope):
+            // 1. Generate nonces for first-party scripts, move inline scripts to files
+            // 2. Deploy CSP-Report-Only header alongside to monitor violations
+            // 3. Work with ad providers on nonce/hash-based integrations
+            // 4. Separate CSP policies: strict for first-party routes, permissive for ad-bearing pages
             key: 'Content-Security-Policy',
             value: "default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval' data: blob:; style-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; connect-src *; frame-src *; worker-src * blob: data:;"
           }
