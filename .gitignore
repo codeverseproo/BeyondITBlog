@@ -50,3 +50,32 @@ next-env.d.ts
 
 # partytown
 /public/~partytown
+.env.local
+.env*
+
+# ====================================
+# Payload CMS (added for CMS rebuild)
+# ====================================
+
+# Payload generated files
+.payload/
+payload-generated-types.ts
+generated-*.ts
+generated-schema.graphql
+
+# Payload media (local development)
+media/
+!media/uploads/.gitkeep
+
+# Migration artifacts
+migration-report-*.json
+migration-errors-*.log
+migration-log-*.txt
+
+# Test artifacts
+test-results/
+coverage/
+.nyc_output/
+
+# Supabase
+.supabase/
