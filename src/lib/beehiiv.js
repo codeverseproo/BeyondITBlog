@@ -65,6 +65,7 @@ export async function getPublicationStats() {
         headers: {
           Authorization: `Bearer ${BEEHIIV_API_KEY}`,
         },
+        next: { revalidate: 3600 },
       }
     );
 

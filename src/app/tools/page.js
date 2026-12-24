@@ -3,6 +3,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Tools I Use',
   description: 'The tools, services, and resources I use daily as a developer — and recommend to the BeyondIT community.',
+  alternates: {
+    canonical: '/tools',
+  },
 };
 
 const tools = [
@@ -141,7 +144,7 @@ export default function ToolsPage() {
           >
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="font-semibold group-hover:text-primary transition-colors">{tool.name}</h3>
+                <h2 className="font-semibold group-hover:text-primary transition-colors">{tool.name}</h2>
                 <span className="text-xs text-muted-foreground uppercase tracking-wider">{tool.category}</span>
               </div>
               <span className={`text-xs px-2 py-1 rounded-full font-medium ${

@@ -21,12 +21,8 @@ const ReadingProgressBar = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[100] h-[3px] bg-primary transition-all duration-100 ease-linear"
+      className="fixed top-0 left-0 z-[100] h-[3px] bg-primary transition-all duration-100 ease-linear pointer-events-none"
       style={{ width: `${progress}%` }}
-      role="progressbar"
-      aria-valuenow={Math.round(progress)}
-      aria-valuemin={0}
-      aria-valuemax={100}
     />
   );
 };

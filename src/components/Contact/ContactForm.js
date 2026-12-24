@@ -30,17 +30,15 @@ export default function ContactForm() {
       
       if (response.ok && json.success) {
         setSubmitStatus('✅ Form submitted successfully!')
+        event.currentTarget.reset()
       } else {
-        console.error('Web3Forms error:', json)
         setSubmitStatus(json.message || '❌ Submission failed. Please try again.')
       }
     } catch (error) {
-      console.error('Network error:', error)
       setSubmitStatus(`❌ Something went wrong. Email me directly at ${siteMetadata.email}`)
     } finally {
-      event.currentTarget.reset()
       setIsSubmitting(false)
-      setTimeout(() => setSubmitStatus(''), 3000)
+      setTimeout(() => setSubmitStatus(''), 4000)
     }
   }
 

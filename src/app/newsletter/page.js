@@ -1,11 +1,13 @@
 import siteMetadata from "@/src/utils/siteMetaData";
-import { blogs } from "@/.velite/generated";
 import NewsletterForm from "@/src/components/Newsletter/NewsletterForm";
 
 export const metadata = {
   title: "The BeyondIT Newsletter — Deep Technical Signals for Builders",
   description:
     "Join 10,000+ senior developers and AI engineers getting weekly deep-dives on systems architecture, AI agents, and web performance. No fluff. Pure signal.",
+  alternates: {
+    canonical: "/newsletter",
+  },
   openGraph: {
     title: "The BeyondIT Newsletter",
     description:
@@ -88,7 +90,7 @@ const benefits = [
 
 export default function NewsletterPage() {
   return (
-    <div className="w-full">
+    <main id="main-content" className="w-full">
       {/* Hero */}
       <section className="w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20">
         <div className="max-w-3xl mx-auto text-center">
@@ -131,9 +133,9 @@ export default function NewsletterPage() {
                 <div className="w-10 h-10 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark flex items-center justify-center mb-4">
                   {b.icon}
                 </div>
-                <h3 className="text-base font-semibold text-dark dark:text-light mb-2">
+                <h2 className="text-base font-semibold text-dark dark:text-light mb-2">
                   {b.title}
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground dark:text-gray-400 leading-relaxed">
                   {b.desc}
                 </p>
@@ -194,9 +196,9 @@ export default function NewsletterPage() {
             ))}
           </div>
           <blockquote className="text-lg sm:text-xl text-dark dark:text-light font-medium italic mb-4 leading-relaxed">
-            "The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture."
+            &ldquo;The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture.&rdquo;
           </blockquote>
-          <p className="text-sm text-muted-foreground dark:text-gray-400 mb-10">
+          <p className="text-sm text-muted-foreground mb-10">
             — Senior Engineer at a Fortune 500 company
           </p>
 
@@ -208,6 +210,6 @@ export default function NewsletterPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

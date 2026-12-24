@@ -1,6 +1,5 @@
 "use client";
-import { useState } from "react";
-import { subscribeToNewsletter } from "@/src/lib/beehiiv";
+import { useNewsletter } from "@/src/hooks/useNewsletter";
 
 export default function NewsletterForm({
   variant = "default",
@@ -8,29 +7,16 @@ export default function NewsletterForm({
   placeholder = "Enter your email",
   buttonText = "Subscribe",
   successText = "You are in. Check your inbox.",
+  utmMedium = "newsletter_form",
 }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
-  const [message, setMessage] = useState("");
+  const { email, setEmail, status, message, subscribe } = useNewsletter();
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-
-    setStatus("loading");
-    setMessage("");
-
-    const result = await subscribeToNewsletter(email);
-
-    if (result.success) {
-      setStatus("success");
-      setMessage(successText);
-      setEmail("");
-      if (onSuccess) onSuccess();
-    } else {
-      setStatus("error");
-      setMessage(result.error || "Something went wrong.");
-    }
+    await subscribe(e, {
+      utm_source: "beyondit.blog",
+      utm_medium: utmMedium,
+    });
+    if (onSuccess) onSuccess();
   };
 
   const isInline = variant === "inline";
@@ -44,10 +30,10 @@ export default function NewsletterForm({
           isInline ? "w-full" : ""
         }`}
       >
-        <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
-        <span className="text-sm font-medium">{message}</span>
+        <span className="text-sm font-medium">{message || successText}</span>
       </div>
     );
   }
@@ -60,21 +46,20 @@ export default function NewsletterForm({
       } ${isCard ? "flex flex-col gap-4 w-full" : "flex flex-col gap-3 w-full"}`}
       noValidate
     >
-      <div className={`relative ${isInline ? "flex-grow" : isHero ? "flex-grow" : "w-full"}`}>
+      <div className={`relative ${isInline || isHero ? "flex-grow" : "w-full"}`}>
         <input
           type="email"
+          aria-label="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={placeholder}
           disabled={status === "loading"}
           required
-          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
+          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-muted-foreground border border-border focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
             isInline
               ? "px-4 py-3 text-sm rounded-lg"
               : isHero
               ? "px-5 py-4 text-base rounded-full"
-              : isCard
-              ? "px-5 py-4 text-base rounded-xl"
               : "px-5 py-4 text-base rounded-xl"
           } ${status === "error" ? "border-red-500 focus:ring-red-500" : ""}`}
         />
@@ -87,37 +72,23 @@ export default function NewsletterForm({
           isInline
             ? "px-6 py-3 rounded-lg text-sm whitespace-nowrap shadow-sm"
             : isHero
-            ? "px-8 py-4 rounded-full text-base shadow-premium hover:scale-105"
-            : isCard
-            ? "px-5 py-4 rounded-xl text-lg w-full shadow-md"
+            ? "px-8 py-4 rounded-full text-base shadow-premium"
             : "px-5 py-4 rounded-xl text-lg w-full shadow-md"
         }`}
       >
-        {status === "loading" ? (
-          <>
-            <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-            </svg>
-            <span>Joining...</span>
-          </>
-        ) : (
-          buttonText
-        )}
+        {status === "loading" ? "Joining..." : buttonText}
       </button>
 
-      {status === "error" && (
+      {status === "error" ? (
         <p
+          role="alert"
           className={`text-red-600 dark:text-red-400 text-sm flex items-center gap-1 ${
             isInline || isHero ? "absolute -bottom-7 left-0" : "mt-2"
           }`}
         >
-          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
           {message}
         </p>
-      )}
+      ) : null}
     </form>
   );
 }

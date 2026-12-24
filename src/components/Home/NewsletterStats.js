@@ -3,83 +3,65 @@ import { useEffect, useState } from "react";
 
 export default function NewsletterStats() {
   const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchStats = async () => {
-    try {
-      const res = await fetch("/api/newsletter-stats", { cache: "no-store" });
-      const data = await res.json();
-      if (data.success) {
-        setStats(data.stats);
-      }
-    } catch {
-      // silent fail
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
-    fetchStats();
-    const interval = setInterval(fetchStats, 30000);
-    return () => clearInterval(interval);
+    let cancelled = false;
+    fetch("/api/newsletter-stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.success && data.stats) {
+          setStats(data.stats);
+        }
+      })
+      .catch(() => {
+        // Fallback gracefully to static label
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  if (loading) {
-    return (
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2">
-        <div className="flex items-center justify-center gap-2 text-dark/40 dark:text-light/40">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-medium tracking-wide">Connecting...</span>
-        </div>
-      </div>
-    );
-  }
-
   const formatNumber = (num) => {
-    if (!num && num !== 0) return "—";
-    if (num >= 1000) return (num / 1000).toFixed(1) + "k";
+    if (!num && num !== 0) return null;
+    if (num >= 1000) return `${(num / 1000).toFixed(1)}k`;
     return num.toString();
   };
 
-  const hasSubscribers = stats?.totalSubscribers !== undefined && stats?.totalSubscribers !== null;
-  const hasActive = stats?.activeSubscribers !== undefined && stats?.activeSubscribers !== null;
+  const totalText = formatNumber(stats?.totalSubscribers);
+  const activeText = formatNumber(stats?.activeSubscribers);
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2 min-h-[44px] flex items-center justify-center">
       <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
-        {/* Newsletter name with live pulse */}
         <div className="flex items-center gap-2.5">
-          <div className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-          </div>
-          <span className="text-sm font-semibold text-dark/70 dark:text-light/70 tracking-tight">
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" aria-hidden="true" />
+          <span className="text-sm font-semibold text-dark/80 dark:text-light/80 tracking-tight">
             {stats?.name || "BeyondIT Newsletter"}
           </span>
         </div>
 
-        {hasSubscribers && (
-          <div className="flex items-center gap-2 bg-dark/[0.04] dark:bg-light/[0.04] px-4 py-2 rounded-full border border-dark/[0.06] dark:border-light/[0.06]">
-            <span className="text-xs font-medium text-dark/40 dark:text-light/40 uppercase tracking-wider">
+        {totalText ? (
+          <div className="flex items-center gap-2 bg-dark/[0.04] dark:bg-light/[0.06] px-4 py-1.5 rounded-full border border-border">
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Subscribers
             </span>
             <span className="text-sm font-bold text-dark dark:text-light font-mr">
-              {formatNumber(stats.totalSubscribers)}
+              {totalText}
             </span>
           </div>
-        )}
+        ) : null}
 
-        {hasActive && (
-          <div className="flex items-center gap-2 bg-dark/[0.04] dark:bg-light/[0.04] px-4 py-2 rounded-full border border-dark/[0.06] dark:border-light/[0.06]">
-            <span className="text-xs font-medium text-dark/40 dark:text-light/40 uppercase tracking-wider">
+        {activeText ? (
+          <div className="flex items-center gap-2 bg-dark/[0.04] dark:bg-light/[0.06] px-4 py-1.5 rounded-full border border-border">
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Active
             </span>
             <span className="text-sm font-bold text-dark dark:text-light font-mr">
-              {formatNumber(stats.activeSubscribers)}
+              {activeText}
             </span>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

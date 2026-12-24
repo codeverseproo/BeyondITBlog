@@ -5,7 +5,7 @@ const features = [
   {
     title: "In-Depth Tutorials",
     description: "Step-by-step guides building real-world applications using modern frameworks.",
-    tag: "technology",
+    tag: "ai-and-agents",
     icon: "💻",
     color: "from-blue-500/20 to-blue-500/5",
     border: "border-blue-500/20",
@@ -33,7 +33,7 @@ const KeyFeatures = () => {
     <section className="w-full max-w-[1200px] mx-auto py-10 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark dark:text-light inline-block relative">
-          What You'll Discover
+          What You&apos;ll Discover
           <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-accent rounded-full"></span>
         </h2>
       </div>

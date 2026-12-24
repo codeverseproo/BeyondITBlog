@@ -3,6 +3,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Pricing',
   description: 'Join The Signal — a premium newsletter for senior developers and engineering leaders.',
+  alternates: {
+    canonical: '/pricing',
+  },
 };
 
 const tiers = [
@@ -120,7 +123,7 @@ export default function PricingPage() {
       </div>
 
       <div className="text-center p-8 rounded-2xl border border-border bg-muted/20">
-        <h3 className="text-xl font-bold mb-2">Need a custom plan?</h3>
+        <h2 className="text-xl font-bold mb-2">Need a custom plan?</h2>
         <p className="text-muted-foreground mb-6">
           We offer custom sponsorships, team workshops, and consulting. Reach out and let us build something for you.
         </p>

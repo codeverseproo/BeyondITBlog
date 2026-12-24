@@ -1,61 +1,46 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
+import { adsConfig } from "@/src/config/ads.config";
+import { mountGptSlot } from "@/src/utils/gptQueue";
 
 export default function SidebarAd() {
   const adRef = useRef(null);
-  const [mounted, setMounted] = useState(false);
-  const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
+  const reactId = useId().replace(/:/g, "-");
+  const cfg = adsConfig.slots.sidebar;
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (!adsConfig.enabled || !cfg.enabled || !adRef.current) return;
 
-  useEffect(() => {
-    if (!mounted) return;
-    
-    let adSlot;
-    const slotId = `div-gpt-ad-sidebar-${uniqueId}`;
-    const adUnitPath = "/22883051288/ca-pub-1469539638475845-tag/Sidebar";
-    const sizes = [[300, 250], [300, 600], [160, 600]];
+    const slotId = `div-gpt-ad-sidebar-${reactId}`;
+    adRef.current.id = slotId;
 
-    if (typeof window !== "undefined" && adRef.current) {
-      window.googletag = window.googletag || { cmd: [] };
-      window.googletag.cmd.push(() => {
-        const existingSlots = window.googletag.pubads().getSlots();
-        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+    return mountGptSlot({
+      slotId,
+      adUnitPath: cfg.adUnitPath,
+      sizes: cfg.sizes,
+      element: adRef.current,
+    });
+  }, [cfg, reactId]);
 
-        if (existingSlot) {
-            window.googletag.destroySlots([existingSlot]);
-        }
-
-        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
-        
-        if (adSlot) {
-          adSlot.addService(window.googletag.pubads());
-          window.googletag.display(slotId);
-          window.googletag.pubads().refresh([adSlot]);
-        }
-      });
-    }
-
-    return () => {
-      if (typeof window !== "undefined" && window.googletag && adSlot) {
-        window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([adSlot]);
-        });
-      }
-    };
-  }, [mounted, uniqueId]);
-
-  if (!mounted) {
-      return <div className="w-full flex justify-center text-center overflow-hidden min-h-[250px]" aria-hidden={true}></div>;
+  if (!adsConfig.enabled || !cfg.enabled) {
+    return null;
   }
 
-  const slotId = `div-gpt-ad-sidebar-${uniqueId}`;
-
   return (
-    <div className="w-full flex justify-center text-center overflow-hidden min-h-[250px]" aria-hidden={true}>
-      <div id={slotId} ref={adRef} style={{ minWidth: "300px", minHeight: "250px" }}></div>
-    </div>
+    <aside
+      aria-label="Advertisement"
+      className="w-full flex flex-col items-center justify-center overflow-hidden"
+    >
+      {cfg.label ? (
+        <span className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1 select-none">
+          {cfg.label}
+        </span>
+      ) : null}
+      <div
+        ref={adRef}
+        className="w-full flex items-center justify-center"
+        style={{ minWidth: "300px", minHeight: `${cfg.reservedMinHeightPx}px` }}
+      />
+    </aside>
   );
 }

@@ -2,15 +2,16 @@ import React from "react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
-import Analytics from "@/src/components/Analytics";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
     content: [
-      { name: "Blogs", href: "/" },
-      { name: "Categories", href: "/categories" },
+      { name: "All Blogs", href: "/categories/all" },
+      { name: "Newsletter", href: "/newsletter" },
+      { name: "Tools", href: "/tools" },
+      { name: "Sponsor", href: "/sponsor" },
       { name: "About", href: "/about" },
       { name: "Contact", href: "/contactus" },
     ],
@@ -22,24 +23,25 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full bg-dark dark:bg-accentDark/90 text-light dark:text-dark mt-20">
-      {/* Main Footer */}
+    <footer
+      id="footer-useful-links"
+      className="w-full bg-dark text-light border-t border-light/10 mt-20"
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          {/* Brand Column */}
           <div className="md:col-span-5">
             <Link href="/" className="inline-block">
-              <h2 className="text-2xl font-bold font-mr tracking-tight">
-                Beyond<span className="text-primary">IT</span>
-              </h2>
+              <span className="text-2xl font-bold font-mr tracking-tight text-light">
+                Beyond<span className="text-accentDark">IT</span>
+              </span>
             </Link>
-            <p className="mt-4 text-light/60 dark:text-dark/60 text-sm leading-relaxed max-w-sm">
+            <p className="mt-4 text-light/75 text-sm leading-relaxed max-w-sm">
               Deep technical clarity on AI, systems, and performance optimization. Built for senior engineers who ship.
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a
                 href={siteMetadata.linkedin}
-                className="w-9 h-9 rounded-full bg-light/10 dark:bg-dark/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
+                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
                 aria-label="LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -48,7 +50,7 @@ const Footer = () => {
               </a>
               <a
                 href={siteMetadata.twitter}
-                className="w-9 h-9 rounded-full bg-light/10 dark:bg-dark/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
+                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
                 aria-label="Twitter"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -57,27 +59,26 @@ const Footer = () => {
               </a>
               <a
                 href={siteMetadata.github}
-                className="w-9 h-9 rounded-full bg-light/10 dark:bg-dark/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
+                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
                 aria-label="GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <GithubIcon className="w-4 h-4 fill-light dark:fill-dark" />
+                <GithubIcon className="w-4 h-4 fill-light" />
               </a>
             </div>
           </div>
 
-          {/* Content Links */}
           <div className="md:col-span-3 md:col-start-7">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-light/40 dark:text-dark/40 mb-4">
-              Content
-            </h3>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-light/70 mb-4">
+              Explore
+            </h2>
             <ul className="space-y-3">
               {footerLinks.content.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-light/70 dark:text-dark/70 hover:text-primary dark:hover:text-primary transition-colors duration-200 text-sm"
+                    className="text-light/85 hover:text-accentDark transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -86,17 +87,16 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Legal Links */}
           <div className="md:col-span-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-light/40 dark:text-dark/40 mb-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-light/70 mb-4">
               Legal
-            </h3>
+            </h2>
             <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-light/70 dark:text-dark/70 hover:text-primary dark:hover:text-primary transition-colors duration-200 text-sm"
+                    className="text-light/85 hover:text-accentDark transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -107,26 +107,22 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-light/10 dark:border-dark/10">
+      <div className="border-t border-light/10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-light/40 dark:text-dark/40 text-sm">
+          <p className="text-light/70 text-sm">
             &copy; {currentYear} BeyondIT. All rights reserved.
           </p>
-          <p className="text-light/40 dark:text-dark/40 text-sm">
+          <p className="text-light/70 text-sm">
             Built with precision by{" "}
-            <a
-              href="https://beyondit.blog"
-              className="hover:text-primary transition-colors duration-200"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/about"
+              className="text-light hover:text-accentDark transition-colors duration-200 underline-offset-4 hover:underline"
             >
-              BeyondIT
-            </a>
+              Hiteshsingh Solanki
+            </Link>
           </p>
         </div>
       </div>
-      <Analytics />
     </footer>
   );
 };

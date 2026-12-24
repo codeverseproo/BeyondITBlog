@@ -36,8 +36,8 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [] }) => {
       </div>
 
       <div className="flex flex-col w-full">
-        {sortedBlogs.map((blog, index) => (
-          <BlogLayoutThree key={index} blog={blog} priority={index < 3} />
+        {sortedBlogs.map((blog) => (
+          <BlogLayoutThree key={blog.slug} blog={blog} priority={false} />
         ))}
       </div>
     </section>

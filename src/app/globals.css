@@ -2,8 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --background: #ffffff;
+  --foreground: #0b0f14;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --border: rgba(11, 15, 20, 0.12);
+}
+
+.dark {
+  --background: #0b0f14;
+  --foreground: #ffffff;
+  --muted: #121821;
+  --muted-foreground: #9ca3af;
+  --border: rgba(255, 255, 255, 0.14);
 }
 
 h1>a>.icon.icon-link:before,
@@ -25,8 +37,6 @@ code {
 code>[data-line]::before {
   counter-increment: line;
   content: counter(line);
-
-  /* Other styling */
   display: inline-block;
   width: 1rem;
   margin-right: 2rem;
@@ -57,7 +67,6 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
   border-radius: 2px;
 }
 
-
 [data-rehype-pretty-code-fragment] {
   position: relative;
 }
@@ -81,30 +90,22 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
   color: #747474;
 }
 
-
-
 .glass-card {
   background: rgba(0, 0, 0, 0.4);
-  /* Slightly more transparent for 'premium' feel */
   padding: 0.3rem 0.9rem;
   border-radius: 0.5rem;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  /* Smoother shadow */
   backdrop-filter: blur(12px);
-  /* Stronger blur for Apple frost effect */
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   line-height: 1.1;
   letter-spacing: 0.05em;
-  /* Tighter tracking looks more modern */
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  /* Apple Ease */
   opacity: 1;
   display: inline-block;
   background-clip: padding-box;
   will-change: transform, opacity;
-  /* Hardware acceleration hint */
 }
 
 .transition-premium {
@@ -125,13 +126,10 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
 .content-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1000px;
-  /* Approximation for footer/comments to prevent scrollbar jumping */
 }
 
-/* Lovable UI/UX - Native Feel */
 ::selection {
   background: #007AFF;
-  /* Apple System Blue */
   color: white;
 }
 
@@ -154,13 +152,11 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
   background-color: #555;
 }
 
-/* Tactile Active State for Buttons/Links */
 a:active,
 button:active {
   transform: scale(0.98);
 }
 
-/* CWV: Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -172,7 +168,6 @@ button:active {
   }
 }
 
-/* CWV: Content visibility for below-fold sections */
 .content-visibility-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 500px;

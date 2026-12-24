@@ -6,12 +6,12 @@ const Blockquote = ({ children }) => {
     React.Children.forEach(children, (child) => {
         if (typeof child === 'string') {
             textContent += child;
-        } else if (child.props && child.props.children) {
+        } else if (child?.props?.children) {
             // Handle nested elements like <p> or <strong>
             if (Array.isArray(child.props.children)) {
                 child.props.children.forEach(c => {
                     if (typeof c === 'string') textContent += c;
-                    else if (c.props && c.props.children) textContent += c.props.children; // deeper nesting if needed
+                    else if (typeof c?.props?.children === 'string') textContent += c.props.children;
                 });
             } else if (typeof child.props.children === 'string') {
                 textContent += child.props.children;

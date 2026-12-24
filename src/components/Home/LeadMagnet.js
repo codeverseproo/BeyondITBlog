@@ -45,11 +45,12 @@ const LeadMagnet = () => {
             >
               <input
                 type="email"
+                aria-label="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 disabled={isLoading}
-                className={`w-full px-4 py-3.5 rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border-none focus:ring-2 focus:ring-accent outline-none font-in disabled:opacity-50 ${
+                className={`w-full px-4 py-3.5 rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-muted-foreground border-none focus:ring-2 focus:ring-accent outline-none font-in disabled:opacity-50 ${
                   isError ? "ring-2 ring-red-500" : ""
                 }`}
                 required

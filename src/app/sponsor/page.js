@@ -4,6 +4,9 @@ import siteMetadata from '@/src/utils/siteMetaData';
 export const metadata = {
   title: 'Sponsor',
   description: 'Partner with BeyondIT for sponsored deep-dives that reach senior developers and engineering leaders.',
+  alternates: {
+    canonical: '/sponsor',
+  },
 };
 
 const benefits = [
@@ -123,7 +126,7 @@ export default function SponsorPage() {
           <div key={b.title} className="flex gap-4 p-6 rounded-xl border border-border bg-muted/20">
             <div className="text-primary flex-shrink-0 mt-1">{b.icon}</div>
             <div>
-              <h3 className="font-semibold mb-2">{b.title}</h3>
+              <h2 className="font-semibold mb-2">{b.title}</h2>
               <p className="text-sm text-muted-foreground">{b.desc}</p>
             </div>
           </div>
@@ -178,7 +181,7 @@ export default function SponsorPage() {
 
       {/* CTA */}
       <div className="text-center p-8 rounded-2xl border border-border bg-muted/20">
-        <h3 className="text-xl font-bold mb-2">Not sure which tier fits?</h3>
+        <h2 className="text-xl font-bold mb-2">Not sure which tier fits?</h2>
         <p className="text-muted-foreground mb-6">
           Reach out and we will design a custom sponsorship package around your goals.
         </p>

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { blogs } from '@/.velite/generated';
+import { getPublishedBlogs } from '@/src/utils';
 
 const PrevNextNav = ({ slug }) => {
-  const sorted = [...blogs].sort((a, b) => new Date(a.publishedAt) - new Date(b.publishedAt));
+  const sorted = [...getPublishedBlogs(blogs)].sort((a, b) => new Date(a.publishedAt) - new Date(b.publishedAt));
   const idx = sorted.findIndex((b) => b.slug === slug);
 
   if (idx === -1) return null;

@@ -101,10 +101,11 @@ const NewsletterValueProp = () => {
               >
                 <input
                   type="email"
+                  aria-label="Email address"
                   placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-dark/5 dark:bg-light/5 text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary font-in text-sm disabled:opacity-60"
+                  className="w-full px-4 py-3 rounded-xl bg-dark/5 dark:bg-light/5 text-dark dark:text-light placeholder:text-muted-foreground border border-border focus:outline-none focus:ring-2 focus:ring-primary font-in text-sm disabled:opacity-60"
                   required
                   disabled={isLoading}
                 />
@@ -126,7 +127,7 @@ const NewsletterValueProp = () => {
                   )}
                 </button>
                 {isError && <p className="text-sm text-red-500">{message}</p>}
-                <p className="text-xs text-dark/40 dark:text-light/40 text-center font-in">
+                <p className="text-xs text-muted-foreground text-center font-in">
                   Join 10,000+ developers. No spam. Unsubscribe anytime.
                 </p>
               </form>

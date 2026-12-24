@@ -1,16 +1,25 @@
 # BeyondIT Blog
 
-BeyondIT is a blog dedicated to helping developers and knowledge workers fuel their focus, find their purpose, and go beyond idle. We cover topics like:
-- Web Development (React, Next.js, Tailwind CSS)
-- Productivity & Workflow Optimization
-- Algorithms & Data Structures
-- Career Growth & Purpose
+> Deep technical clarity on AI agents, backend systems, architecture, security, and web performance — written by Hiteshsingh Solanki for engineers who ship production code.
 
-## Site Structure
-- /: Home page with featured and recent posts
-- /blogs: All blog posts
-- /categories: Post categories (Technology, DSA, Productivity)
-- /about: About the mission and author
+## Canonical URLs
+- Home: https://beyondit.blog/
+- All Articles: https://beyondit.blog/categories/all
+- Newsletter (The Signal): https://beyondit.blog/newsletter
+- Developer Tools: https://beyondit.blog/tools
+- About & Author: https://beyondit.blog/about
+- RSS Feed: https://beyondit.blog/rss.xml
+- Atom Feed: https://beyondit.blog/atom.xml
+- Sitemap: https://beyondit.blog/sitemap.xml
 
-## Content
-Our content is written for intermediate to advanced developers. We focus on practical guides, deep dives into modern tech stacks, and philosophical takes on work-life balance.
+## Core Topic Hubs
+- AI & Agents: https://beyondit.blog/categories/ai-and-agents
+- Backend Systems: https://beyondit.blog/categories/backend-systems
+- Software Architecture: https://beyondit.blog/categories/architecture
+- Security: https://beyondit.blog/categories/security
+- Web Development: https://beyondit.blog/categories/web-dev
+- Software Engineering: https://beyondit.blog/categories/software-engineering
+- Cloud & DevOps: https://beyondit.blog/categories/cloud-and-devops
+- Career Growth: https://beyondit.blog/categories/career-growth
+- Productivity: https://beyondit.blog/categories/productivity
+- Data Structures & Algorithms: https://beyondit.blog/categories/dsa

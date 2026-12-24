@@ -2,12 +2,13 @@ import BlogDetails from "@/src/components/Blog/BlogDetails";
 import RenderMdx from "@/src/components/Blog/RenderMdx";
 import Tag from "@/src/components/Elements/Tag";
 import siteMetadata from "@/src/utils/siteMetaData";
-import { blogs } from '@/.velite/generated';
+import { blogs } from "@/.velite/generated";
+import { getPublishedBlogs } from "@/src/utils";
 import { slug as slugify } from "@/src/utils/slug";
+import { getIABCategory } from "@/src/config/ads.config";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
-import InArticleAd from "@/src/components/ads/InArticleAd";
 import SidebarAd from "@/src/components/ads/SidebarAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
@@ -20,57 +21,36 @@ import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
 import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
-const IAB_TAXONOMY = {
-  ai: "684",
-  agents: "684",
-  "machine learning": "684",
-  llm: "684",
-  frontend: "484",
-  react: "484",
-  nextjs: "484",
-  vite: "484",
-  css: "484",
-  systems: "678",
-  architecture: "678",
-  backend: "678",
-  devops: "678",
-  cloud: "678",
-  engineering: "685",
-  "software engineering": "685",
-  performance: "685",
-  testing: "685",
-};
-
-function getIABCategory(tags) {
-  if (!tags || tags.length === 0) return "599";
-  const first = tags[0].toLowerCase();
-  return IAB_TAXONOMY[first] || "599";
-}
-
 export async function generateStaticParams() {
-  return blogs.map((blog) => ({ slug: blog.slug }));
+  return getPublishedBlogs(blogs).map((blog) => ({ slug: blog.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const blog = blogs.find((blog) => blog.slug === slug);
-  if (!blog) return;
+  const blog = getPublishedBlogs(blogs).find((b) => b.slug === slug);
+  if (!blog) {
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
   const modifiedAt = new Date(blog.updatedAt || blog.publishedAt).toISOString();
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
-    imageList = typeof blog.image.src === "string"
-      ? [siteMetadata.siteUrl + blog.image.src]
-      : blog.image;
+    imageList =
+      typeof blog.image.src === "string"
+        ? [siteMetadata.siteUrl + blog.image.src]
+        : blog.image;
   }
 
   const ogImages = imageList.map((img) => ({
     url: img.includes("http") ? img : siteMetadata.siteUrl + img,
   }));
 
-  const authors = blog?.author ? [blog.author] : siteMetadata.author;
+  const authors = blog?.author ? [blog.author] : [siteMetadata.author];
 
   return {
     title: blog.title,
@@ -85,7 +65,7 @@ export async function generateMetadata({ params }) {
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
       images: ogImages,
-      authors: authors.length > 0 ? authors : [siteMetadata.author],
+      authors,
     },
     twitter: {
       card: "summary_large_image",
@@ -101,15 +81,15 @@ export async function generateMetadata({ params }) {
 
 function TableOfContentsItem({ item, level = 2 }) {
   const containerStyles = {
-    2: "pl-0 pt-4 border-t border-muted dark:border-light/20",
-    3: "pl-4 sm:pl-6 border-l-2 border-muted dark:border-light/10 ml-1",
+    2: "pl-0 pt-4 border-t border-border",
+    3: "pl-4 sm:pl-6 border-l-2 border-border ml-1",
     4: "pl-8 sm:pl-10 ml-1",
   };
 
   const textStyles = {
-    2: "text-base font-semibold text-foreground dark:text-light",
-    3: "text-sm font-medium text-muted-foreground dark:text-gray-300",
-    4: "text-sm font-normal text-muted-foreground/80 dark:text-gray-400",
+    2: "text-base font-semibold text-foreground",
+    3: "text-sm font-medium text-muted-foreground",
+    4: "text-sm font-normal text-muted-foreground",
   };
 
   const bulletMap = {
@@ -117,11 +97,12 @@ function TableOfContentsItem({ item, level = 2 }) {
     4: "○",
   };
 
-  const Bullet = level >= 3 ? (
-    <span className="mr-2 text-xs leading-5 text-muted-foreground dark:text-gray-400">
-      {bulletMap[level]}
-    </span>
-  ) : null;
+  const Bullet =
+    level >= 3 ? (
+      <span className="mr-2 text-xs leading-5 text-muted-foreground" aria-hidden="true">
+        {bulletMap[level]}
+      </span>
+    ) : null;
 
   return (
     <li className="py-1">
@@ -135,13 +116,13 @@ function TableOfContentsItem({ item, level = 2 }) {
         </span>
       </a>
 
-      {item.items?.length > 0 && (
-        <ul className={`mt-${level === 3 ? "2" : "1"} space-y-1`}>
+      {item.items?.length > 0 ? (
+        <ul className="mt-1 space-y-1">
           {item.items.map((subItem) => (
             <TableOfContentsItem key={subItem.url} item={subItem} level={level + 1} />
           ))}
         </ul>
-      )}
+      ) : null}
     </li>
   );
 }
@@ -150,8 +131,8 @@ function InlineTOC({ toc }) {
   if (!toc || toc.length === 0) return null;
 
   return (
-    <details className="w-full max-w-2xl mx-auto border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-4 mb-8 overflow-hidden">
-      <summary className="text-base sm:text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:ring-accentDark/50 rounded-sm">
+    <details className="w-full max-w-2xl mx-auto border border-border bg-muted/40 text-foreground rounded-xl p-4 mb-8 overflow-hidden">
+      <summary className="text-base sm:text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary rounded-sm">
         In this article
       </summary>
       <ul className="mt-4 font-in text-sm sm:text-base">
@@ -163,34 +144,30 @@ function InlineTOC({ toc }) {
   );
 }
 
-
-
-
-const calcReadTime = (text) => {
-  const words = text ? text.trim().split(/\s+/).length : 0;
-  return Math.max(1, Math.ceil(words / 200));
-};
-
 export default async function BlogPage({ params }) {
   const { slug } = await params;
-  const blog = blogs.find((blog) => blog.slug === slug);
+  const blog = getPublishedBlogs(blogs).find((b) => b.slug === slug);
 
   if (!blog) notFound();
 
-  const readTime = blog.content ? calcReadTime(blog.content.join ? blog.content.join(' ') : String(blog.content)) : 5;
+  const readTimeText = blog.readingTime?.text || "5 min read";
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
-    imageList = typeof blog.image.src === "string"
-      ? [siteMetadata.siteUrl + blog.image.src]
-      : blog.image;
+    imageList =
+      typeof blog.image.src === "string"
+        ? [siteMetadata.siteUrl + blog.image.src]
+        : blog.image;
   }
 
-  const tocHeadings = blog.toc?.map((item) => ({
-    id: item.url?.replace('#', '') || item.url,
-    text: item.title,
-    level: 2,
-  })) || [];
+  const tocHeadings =
+    blog.toc?.map((item) => ({
+      id: item.url?.replace("#", "") || item.url,
+      text: item.title,
+      level: 2,
+    })) || [];
+
+  const primaryTag = blog.tags?.[0] || "Engineering";
 
   return (
     <>
@@ -199,96 +176,102 @@ export default async function BlogPage({ params }) {
       <BreadcrumbSchema blog={blog} />
       <ReadingProgressBar />
 
-      {/* 2-Column Desktop Grid */}
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-20 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-16">
+      <main
+        id="main-content"
+        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-20 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-16"
+      >
+        <div className="col-span-1 lg:col-span-8">
+          <TrackReadsWrapper slug={slug}>
+            <article className="flex flex-col items-center lg:items-start text-dark dark:text-light">
+              <header className="flex flex-col items-start w-full mb-6">
+                <Breadcrumbs
+                  items={[
+                    { label: "Blogs", href: "/categories/all" },
+                    { label: primaryTag, href: `/categories/${slugify(primaryTag)}` },
+                    { label: blog.title },
+                  ]}
+                />
+                <div className="flex items-center justify-between w-full mt-2">
+                  <Tag
+                    name={primaryTag}
+                    link={`/categories/${slugify(primaryTag)}`}
+                    className="uppercase text-dark/70 dark:text-light/70 font-medium text-sm tracking-widest hover:text-dark dark:hover:text-light transition-colors"
+                  />
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-muted-foreground font-in">
+                      {readTimeText}
+                    </span>
+                    <BookmarkButton slug={slug} title={blog.title} />
+                  </div>
+                </div>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[42px] font-bold tracking-tight text-dark dark:text-light mt-3 mb-5 leading-[1.2] font-mr">
+                  {blog.title}
+                </h1>
+                <div className="w-full border-y border-border py-4">
+                  <BlogDetails blog={blog} slug={slug} />
+                </div>
+              </header>
 
-        {/* Main Article Content (Left Column on Desktop) */}
-        <TrackReadsWrapper slug={slug}>
-        <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-dark dark:text-light">
-          {/* Zero-Click / AI Agent Summary Section */}
-          <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
-            <h2>Article Summary</h2>
-            <p>{blog.description}</p>
-          </section>
-
-          {/* Medium Style Header Flow */}
-          <header className="flex flex-col items-start w-full mb-8">
-            <Breadcrumbs items={[{ label: 'Blogs', href: '/' }, { label: blog.title }]} />
-            <div className="flex items-center justify-between w-full mt-2">
-              <Tag
-                name={blog.tags[0]}
-                link={`/categories/${slugify(blog.tags[0])}`}
-                className="uppercase text-dark/60 dark:text-light/60 font-medium text-sm tracking-widest hover:text-dark dark:hover:text-light transition-colors"
-              />
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-muted-foreground font-in">
-                  {readTime} min read
-                </span>
-                <BookmarkButton slug={slug} title={blog.title} />
+              {/* Hero Image above top ad for optimal LCP */}
+              <div className="relative w-full rounded-2xl overflow-hidden mb-6 flex items-center justify-center bg-muted">
+                <Image
+                  src={blog.image.src}
+                  placeholder="blur"
+                  blurDataURL={blog.image.blurDataURL}
+                  alt={blog.title}
+                  width={blog.image.width || 1200}
+                  height={blog.image.height || 630}
+                  className="w-full h-auto object-contain"
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 800px"
+                />
               </div>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[42px] font-bold tracking-tight text-dark dark:text-light mb-6 leading-[1.2]">
-              {blog.title}
-            </h1>
-            <div className="w-full border-b border-y border-dark/10 dark:border-light/10 py-4 mb-8">
-              <BlogDetails blog={blog} slug={slug} />
-            </div>
-          </header>
 
-          {/* Render Ad slot 1 Below Title but Above Featured Image */}
-          <div className="w-full flex justify-center lg:justify-start mb-8">
-            <HeaderAd />
-          </div>
+              {/* Visible TL;DR Summary for Readers & Speakable/AEO */}
+              {blog.description ? (
+                <section
+                  id="article-summary"
+                  aria-label="Article summary"
+                  className="w-full rounded-xl border border-border bg-muted/50 px-5 py-4 mb-6 text-sm sm:text-base text-foreground/90 leading-relaxed"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary dark:text-accentDark mb-1">
+                    TL;DR
+                  </p>
+                  <p>{blog.description}</p>
+                </section>
+              ) : null}
 
-          {/* Standardized Hero Image (Uncropped) */}
-          <div className="relative w-full rounded-2xl overflow-hidden mb-12 flex items-center justify-center bg-dark/5 dark:bg-light/5">
-            <Image
-              src={blog.image.src}
-              placeholder="blur"
-              blurDataURL={blog.image.blurDataURL}
-              alt={blog.title}
-              width={blog.image.width || 1200}
-              height={blog.image.height || 600}
-              className="w-full h-auto object-contain"
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 100vw, 800px"
-            />
-          </div>
+              {/* Top Banner Ad placed below Hero Image so LCP is unblocked */}
+              <div className="w-full flex justify-center lg:justify-start mb-6">
+                <HeaderAd />
+              </div>
 
-          {/* Inline TOC for Mobile/Tablet ONLY */}
-          <div className="block lg:hidden w-full">
-            <InlineTOC toc={blog.toc} />
-          </div>
+              <div className="block lg:hidden w-full">
+                <InlineTOC toc={blog.toc} />
+              </div>
 
-          {/* MDX Content */}
-          <div className="w-full prose prose-lg md:prose-xl leading-relaxed text-dark/80 dark:text-light/80 mt-8">
-            <RenderMdx blog={blog} />
-          </div>
+              <div className="w-full mt-4">
+                <RenderMdx blog={blog} />
+              </div>
 
-          {/* Medium-style Footer Elements */}
-          <hr className="my-10 w-full border-dark/10 dark:border-light/10" />
+              <hr className="my-10 w-full border-border" />
 
-          <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
-        </article>
-      </TrackReadsWrapper>
+              <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
+            </article>
+          </TrackReadsWrapper>
+        </div>
 
-        {/* Right Sidebar (Desktop ONLY) */}
         <aside className="hidden lg:block lg:col-span-4 relative">
           <div className="sticky top-24 self-start flex flex-col items-start w-full">
-
-            {/* Premium Sidebar Ad (Above TOC) */}
             <div className="w-full flex justify-center mb-8 min-h-[250px]">
               <SidebarAd />
             </div>
 
-            {/* Sticky TOC with Active Heading Tracking */}
             <TableOfContents headings={tocHeadings} />
           </div>
         </aside>
-
-        {/* Mobile/Tablet Ad slot 3 (Fallback) has been removed per request (only show on large display) */}
-      </div>
+      </main>
 
       <ScrollToTop />
     </>
