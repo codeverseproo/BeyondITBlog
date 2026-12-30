@@ -1,30 +1,19 @@
-import { sortBlogs } from "@/src/utils";
-import Link from "next/link";
 import React from "react";
-import BlogLayoutThree from "../Blog/BlogLayoutThree";
+import EssayCard from "./EssayCard";
+import SectionHeader from "./SectionHeader";
 
+// Latest Essays grid (spec 03 §3.4 H3): the essays passed in are already
+// the published list minus the lead, newest first. Renders up to 6 in a
+// 2-column grid, numbered 01–06 in reading order.
 const LatestWriting = ({ blogs }) => {
-  const sortedBlogs = sortBlogs(blogs);
-  // Show only 3 latest posts, not 12
-  const latest = sortedBlogs.slice(3, 6);
-
+  const latest = (blogs || []).slice(0, 6);
+  if (latest.length === 0) return null;
   return (
-    <section className="w-full px-4 sm:px-0 flex flex-col">
-      <div className="w-full flex items-center justify-between border-b pb-3 border-dark/10 dark:border-light/10 mb-6">
-        <h2 className="font-bold capitalize text-lg md:text-xl text-dark dark:text-light">
-          Latest Writing
-        </h2>
-        <Link
-          href="/categories/all"
-          className="font-medium text-dark/50 dark:text-light/50 hover:text-dark dark:hover:text-light transition-colors text-sm"
-        >
-          See All
-        </Link>
-      </div>
-
-      <div className="flex flex-col w-full">
-        {latest.map((blog, index) => (
-          <BlogLayoutThree key={index} blog={blog} priority={false} />
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10" aria-label="Latest essays">
+      <SectionHeader index="01" title="Latest Essays" href="/categories/all" linkLabel="See all essays" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {latest.map((blog, i) => (
+          <EssayCard key={blog.slug} blog={blog} index={i} />
         ))}
       </div>
     </section>

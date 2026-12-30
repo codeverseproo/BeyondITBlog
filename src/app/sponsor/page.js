@@ -5,7 +5,7 @@ export const metadata = {
   title: 'Sponsor',
   description: 'Partner with BeyondIT for sponsored deep-dives that reach senior developers and engineering leaders.',
   alternates: {
-    canonical: '/sponsor',
+    canonical: "/sponsor",
   },
 };
 
@@ -63,7 +63,7 @@ const tiers = [
       '3,000–5,000 word technical post',
       'Working code examples with your product',
       'Placement on relevant category pages',
-      'Social promotion to newsletter (10,000+)',
+      'Social promotion to newsletter',
       'Social promotion on X/LinkedIn',
       'Permanent archive on site',
       'Analytics report after 30 days',
@@ -108,9 +108,9 @@ export default function SponsorPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-16">
-        <span className="inline-block px-4 py-1 text-xs font-medium uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-4">
+        <p className="text-sm font-medium text-primary mb-4">
           Partnership
-        </span>
+        </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
           Sponsor a Deep-Dive
         </h1>
@@ -126,7 +126,7 @@ export default function SponsorPage() {
           <div key={b.title} className="flex gap-4 p-6 rounded-xl border border-border bg-muted/20">
             <div className="text-primary flex-shrink-0 mt-1">{b.icon}</div>
             <div>
-              <h2 className="font-semibold mb-2">{b.title}</h2>
+              <h3 className="font-semibold mb-2">{b.title}</h3>
               <p className="text-sm text-muted-foreground">{b.desc}</p>
             </div>
           </div>
@@ -140,14 +140,14 @@ export default function SponsorPage() {
           {tiers.map((t) => (
             <div
               key={t.name}
-              className={`flex flex-col p-6 rounded-xl border ${
+              className={`flex flex-col p-6 rounded-lg border ${
                 t.highlight
-                  ? 'border-primary/50 bg-primary/5 shadow-lg'
+                  ? 'border-primary/50 bg-primary/5'
                   : 'border-border bg-muted/10'
               }`}
             >
               {t.highlight && (
-                <span className="inline-block px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-3 self-start">
+                <span className="text-sm font-medium text-primary mb-3 self-start">
                   Most Popular
                 </span>
               )}
@@ -180,8 +180,8 @@ export default function SponsorPage() {
       </div>
 
       {/* CTA */}
-      <div className="text-center p-8 rounded-2xl border border-border bg-muted/20">
-        <h2 className="text-xl font-bold mb-2">Not sure which tier fits?</h2>
+      <div className="text-center p-8 rounded-lg border border-border bg-muted/20">
+        <h3 className="text-xl font-bold mb-2">Not sure which tier fits?</h3>
         <p className="text-muted-foreground mb-6">
           Reach out and we will design a custom sponsorship package around your goals.
         </p>

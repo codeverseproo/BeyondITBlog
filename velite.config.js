@@ -16,6 +16,7 @@ const codeOptions = {
 /**
  * Deterministically inject <SubscriptionComponent /> and <AdSlot /> into the MDX AST
  * at build time so there is zero post-hydration DOM mutation and zero CLS.
+ * (working-adx; the components are provided by MdxContent.)
  */
 function remarkInjectSlots() {
   return (tree) => {
@@ -105,25 +106,42 @@ function remarkInjectSlots() {
   }
 }
 
+// Define the blog schema
 const blog = s
   .object({
     title: s.string(),
     publishedAt: s.isodate(),
     updatedAt: s.isodate(),
     description: s.string(),
+    // "In short" answer block (AEO/GEO, Phase 3): a 40-60-word direct
+    // answer, separate from `description`. `description` stays the meta
+    // description (140-160 chars, ~25 words) and cannot also be a
+    // 40-60-word answer, so the two jobs are split. Optional: the
+    // article template falls back to `description` when absent.
+    inShort: s.string().optional(),
     image: s.image(),
     isPublished: s.boolean().default(true),
     author: s.string(),
     tags: s.array(s.string()),
+    // Homepage slots (spec 03): lead pinning + framework panel (H4).
+    // All optional; a lead without framework fields simply omits H4.
+    featured: s.boolean().default(false),
+    framework: s.string().optional(),
+    frameworkShort: s.string().optional(),
+    frameworkSteps: s.array(s.string()).optional(),
+    frameworkResult: s.string().optional(),
+    toolkitRepo: s.string().optional(),
+    faq: s.array(s.object({ question: s.string(), answer: s.string() })).optional(),
     body: s.mdx(),
     toc: s.toc(),
     slug: s.string(),
   })
-  .transform((data) => {
+  .transform(data => {
     return {
       ...data,
       url: `/blogs/${data.slug}`,
       readingTime: readingTime(data.body),
+    //   toc: headings,
       image: {
         ...data.image,
         src: data.image.src.replace("/static", "/blogs"),
@@ -145,14 +163,21 @@ export default defineConfig({
     assets: 'public/blogs',
     clean: true,
   },
+  // Add MDX plugins
   mdx: {
     remarkPlugins: [remarkGfm, remarkInjectSlots],
     rehypePlugins: [
       rehypeSlug,
       [rehypeAutolinkHeadings, { behavior: "append" }],
-      [rehypePrettyCode, codeOptions],
-    ],
+      [rehypePrettyCode, codeOptions]
+    ]
   },
+  // Merge (working-adx): fail the build on duplicate slugs (prebuild
+  // check-slugs also guards this). The search-index emission that used
+  // to live here was REMOVED: scripts/generate-search-index.mjs in
+  // prebuild is now the single writer of public/search-index.json
+  // (same shape: {slug, title, description, tags} for published posts).
+  // Two writers overwrote each other and could drift silently.
   complete(data) {
     const allBlogs = data?.blogs || []
     const seenSlugs = new Set()
@@ -168,18 +193,5 @@ export default defineConfig({
     if (duplicates.length > 0) {
       throw new Error(`Duplicate blog slugs detected: ${duplicates.join(', ')}`)
     }
-
-    // Emit lightweight search index (~25KB) instead of bundling full blogs.json in client JS
-    const searchIndex = allBlogs
-      .filter((post) => post.isPublished !== false)
-      .map((post) => ({
-        slug: post.slug,
-        title: post.title,
-        description: post.description,
-        tags: post.tags,
-      }))
-
-    const outPath = path.join(process.cwd(), 'public', 'search-index.json')
-    fs.writeFileSync(outPath, JSON.stringify(searchIndex))
   },
 })

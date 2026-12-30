@@ -1,41 +1,59 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # Credentials & local secrets
 beyondit-462606-99f12530487a.json
 /beyondit-462606-99f12530487a.json
 beyondit-462606-99f12530487a.json/
+
 .indexing-cache.json
 
-# Dependencies
+# dependencies
 /node_modules
 /.pnp
 .pnp.js
 
-# Testing
+# testing
 /coverage
 
-# Next.js & Velite build outputs / backups
+# next.js
 /.next/
 /.next.bak*
 /out/
-/build
-.velite
-.velite.bak*
 
-# Misc
+# production
+/build
+
+# misc
 .DS_Store
 *.pem
 
-# Debug
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Local env files
+# local env files
 .env*.local
 .env
 
-# Vercel
+# vercel
 .vercel
 
-# TypeScript
+# typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# velite
+.velite
+.velite.bak*
+
+# generated SEO files (App Router generates robots/sitemap dynamically;
+# next-sitemap output, if ever re-enabled, is also generated)
+# NOTE: merged build uses App Router src/app/sitemap.js + robots.js —
+# next-sitemap is not used. These entries only cover stale generated files.
+/public/robots.txt
+/public/sitemap.xml
+/public/sitemap-0.xml
+
+# partytown (removed in the revamp; no script used text/partytown)
+/public/~partytown

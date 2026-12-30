@@ -4,7 +4,7 @@ export const metadata = {
   title: 'Tools I Use',
   description: 'The tools, services, and resources I use daily as a developer — and recommend to the BeyondIT community.',
   alternates: {
-    canonical: '/tools',
+    canonical: "/tools",
   },
 };
 
@@ -113,9 +113,9 @@ export default function ToolsPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
-        <span className="inline-block px-4 py-1 text-xs font-medium uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-4">
+        <p className="text-sm font-medium text-primary mb-4">
           Resources
-        </span>
+        </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
           Tools I Use
         </h1>
@@ -144,13 +144,13 @@ export default function ToolsPage() {
           >
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h2 className="font-semibold group-hover:text-primary transition-colors">{tool.name}</h2>
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">{tool.category}</span>
+                <h3 className="font-semibold group-hover:text-primary transition-colors">{tool.name}</h3>
+                <span className="text-xs text-muted-foreground">{tool.category}</span>
               </div>
-              <span className={`text-xs px-2 py-1 rounded-full font-medium ${
+              <span className={`text-xs font-medium ${
                 tool.tier === 'Free' || tool.tier === 'Free Tier'
-                  ? 'bg-green-500/10 text-green-600 dark:text-green-400'
-                  : 'bg-primary/10 text-primary'
+                  ? 'text-green-600 dark:text-green-400'
+                  : 'text-primary'
               }`}>
                 {tool.tier}
               </span>

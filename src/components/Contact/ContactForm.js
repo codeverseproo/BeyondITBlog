@@ -14,31 +14,29 @@ export default function ContactForm() {
 
     const formData = new FormData(event.currentTarget)
     const data = Object.fromEntries(formData)
-    data.access_key = 'b01fe3f3-e23b-4516-af8d-fd1cf759a6c0'
-    data.subject    = 'New Contact Form Submission - BeyondIT Blog'
-    data.from_name  = 'BeyondIT Contact Form'
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit/', {
+      // Use secure server-side API route (API key is server-side)
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        redirect: 'follow',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
 
       const json = await response.json()
-      
+
       if (response.ok && json.success) {
         setSubmitStatus('✅ Form submitted successfully!')
-        event.currentTarget.reset()
       } else {
         setSubmitStatus(json.message || '❌ Submission failed. Please try again.')
       }
     } catch (error) {
+      console.error('Network error:', error)
       setSubmitStatus(`❌ Something went wrong. Email me directly at ${siteMetadata.email}`)
     } finally {
+      event.currentTarget.reset()
       setIsSubmitting(false)
-      setTimeout(() => setSubmitStatus(''), 4000)
+      setTimeout(() => setSubmitStatus(''), 3000)
     }
   }
 

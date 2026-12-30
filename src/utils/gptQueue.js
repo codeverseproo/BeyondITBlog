@@ -83,17 +83,26 @@ export function mountGptSlot({ slotId, adUnitPath, sizes, sizeMappingBuilder, el
   let visibilityObserver = null;
 
   if ("IntersectionObserver" in window) {
-    visibilityObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = state.slots.get(slotId);
-        if (!entry) return;
-        for (const obsEntry of entries) {
-          entry.inViewport = obsEntry.isIntersecting && obsEntry.intersectionRatio >= 0.5;
-        }
-      },
-      { threshold: [0, 0.5] }
-    );
-    visibilityObserver.observe(element);
+    // Merge fix: constructing the observer can throw in environments
+    // where IntersectionObserver exists but is not constructible
+    // (non-constructible polyfills/mocks). The slot entry defaults to
+    // inViewport: true, so falling back to no observer still loads the
+    // ad — refresh gating just loses viewport updates for this slot.
+    try {
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = state.slots.get(slotId);
+          if (!entry) return;
+          for (const obsEntry of entries) {
+            entry.inViewport = obsEntry.isIntersecting && obsEntry.intersectionRatio >= 0.5;
+          }
+        },
+        { threshold: [0, 0.5] }
+      );
+      visibilityObserver.observe(element);
+    } catch {
+      visibilityObserver = null;
+    }
   }
 
   window.googletag = window.googletag || { cmd: [] };

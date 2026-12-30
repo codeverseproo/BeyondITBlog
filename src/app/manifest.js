@@ -1,13 +1,13 @@
 export default function manifest() {
   return {
-    name: 'BeyondIT | Fuel Your Focus, Find Your Purpose',
+    name: 'BeyondIT | Fuel Your Focus, Find Purpose & Go Beyond',
     short_name: 'BeyondIT Blog',
-    description:
-      'Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips & insights.',
+    description: 'Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.',
     start_url: '/',
     display: 'standalone',
+    // Cobalt Volt theme colour (revamp palette); dark ink splash background.
     background_color: '#0B0F14',
-    theme_color: '#4F46E5',
+    theme_color: '#2438FF',
     icons: [
       {
         src: '/favicon-16x16.png',

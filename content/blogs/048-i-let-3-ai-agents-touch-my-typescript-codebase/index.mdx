@@ -1,6 +1,7 @@
 ---
-title: "I Let 3 AI Agents Touch My TypeScript Codebase. grep 'as unknown as' Was Horrifying."
+title: "3 AI Agents vs My TypeScript: The Type-Debt Audit"
 description: "Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it."
+inShort: Claude Code, Cursor, and GitHub Copilot were benchmarked on five strict-mode TypeScript tasks, and all three injected type debt by default through casts that unit tests never caught. The fix is configuration, not vigilance, with strict rules and gates for each agent so the type checker, not the test suite, decides whether AI-written code is safe to merge.
 image: banner.jpg
 publishedAt: 2026-03-31T12:00:00+05:30
 updatedAt: 2026-03-31T12:00:00+05:30
@@ -8,8 +9,9 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: i-let-3-ai-agents-touch-my-typescript-codebase
 tags:
-  - AI & Agents
+  - ai-and-agents
 ---
+
 > **94% of compilation errors in LLM-generated code are type-check failures — not logic bugs, not runtime crashes. Type failures. Every one catchable before the PR.**
 
 I benchmarked Claude Code, Cursor, and GitHub Copilot on 5 strict-mode TypeScript tasks. The judge was one command. Run it before you read another word:

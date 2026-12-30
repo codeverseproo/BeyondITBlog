@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GPT Ad Test</title>
+    <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+    <script>
+        window.googletag = window.googletag || { cmd: [] };
+        
+        googletag.cmd.push(function() {
+            console.log('GPT loaded successfully!');
+            console.log('GPT version:', googletag.getVersion());
+            
+            // Test interstitial
+            var interstitialSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Interstitial',
+                googletag.enums.OutOfPageFormat.INTERSTITIAL
+            );
+            
+            if (interstitialSlot) {
+                console.log('Interstitial slot created:', interstitialSlot);
+                interstitialSlot.addService(googletag.pubads());
+            } else {
+                console.error('Failed to create interstitial slot');
+            }
+            
+            // Test anchor
+            var anchorSlot = googletag.defineOutOfPageSlot(
+                '/21849154601,22883051288/Ad.Plus-Anchor',
+                googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+            );
+            
+            if (anchorSlot) {
+                console.log('Anchor slot created:', anchorSlot);
+                anchorSlot.addService(googletag.pubads());
+            } else {
+                console.error('Failed to create anchor slot');
+            }
+            
+            // Listen for slot render events
+            googletag.pubads().addEventListener('slotRenderEnded', function(event) {
+                console.log('Slot rendered:', {
+                    slot: event.slot.getSlotElementId(),
+                    isEmpty: event.isEmpty,
+                    size: event.size,
+                    advertiserId: event.advertiserId
+                });
+            });
+            
+            googletag.pubads().addEventListener('impressionViewable', function(event) {
+                console.log('Impression viewable:', event.slot.getSlotElementId());
+            });
+            
+            googletag.pubads().enableSingleRequest();
+            googletag.pubads().collapseEmptyDivs();
+            googletag.enableServices();
+            
+            console.log('Services enabled');
+            
+            if (interstitialSlot) {
+                googletag.display(interstitialSlot);
+                console.log('Interstitial display called');
+            }
+            
+            if (anchorSlot) {
+                googletag.display(anchorSlot);
+                console.log('Anchor display called');
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>GPT Ad Test Page</h1>
+    <p>Check the console for GPT debugging information.</p>
+    <p>If ads are configured correctly, you should see:</p>
+    <ul>
+        <li>An interstitial ad (full-screen overlay)</li>
+        <li>An anchor ad (sticky at bottom)</li>
+    </ul>
+    
+    <div style="height: 2000px; padding: 20px;">
+        <h2>Scroll down to test anchor ad</h2>
+        <p>The anchor ad should stick to the bottom of the viewport.</p>
+    </div>
+</body>
+</html>

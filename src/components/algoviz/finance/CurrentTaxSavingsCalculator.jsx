@@ -88,7 +88,7 @@ export default function CurrentTaxSavingsCalculator() {
   );
 
   return (
-    <div id="tax-savings-calculator" className="w-full max-w-4xl mx-auto p-4 sm:p-6 font-sans bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div id="tax-savings-calculator" className="w-full max-w-4xl mx-auto p-4 sm:p-6 font-sans bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">401(k) Contribution Tax Savings</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Adjust the sliders to see your potential annual tax savings.</p>

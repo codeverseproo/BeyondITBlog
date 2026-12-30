@@ -33,6 +33,8 @@ export function useThemeSwitch() {
     return window.matchMedia(preferDarkQuery).matches ? "dark" : "light";
   };
 
+  // Decided default is light; the effect below applies the stored /
+  // system preference on mount.
   const [mode, setModeState] = useState("light");
 
   useEffect(() => {

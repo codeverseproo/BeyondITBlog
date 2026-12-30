@@ -4,9 +4,9 @@ import profileCharacter from "../../../public/character.png"
 
 const AboutCoverSection = () => {
   return (
-    <section className='w-full md:h-[75vh] border-b-2 border-solid border-dark dark:border-light flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
-      <div className='w-full md:w-1/2 h-full border-r-2 border-solid border-dark dark:border-light flex justify-center'>
-        <Image src={profileCharacter} alt="Hiteshsingh Solanki — BeyondIT"
+    <section className='w-full md:h-[75vh] border-b border-border flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
+      <div className='w-full md:w-1/2 h-full md:border-r border-border flex justify-center'>
+        <Image src={profileCharacter} alt="Illustration of HiteshSingh Solanki, author of BeyondIT"
           className='w-4/5  xs:w-3/4 md:w-full h-full object-contain object-center'
           priority
           sizes="(max-width: 768px) 100vw,(max-width: 1180px) 50vw, 50vw"
@@ -14,11 +14,11 @@ const AboutCoverSection = () => {
       </div>
 
       <div className='w-full md:w-1/2 flex flex-col text-left items-start justify-center px-5 xs:p-10 pb-10 lg:px-16'>
-        <h1 className='font-bold capitalize text-4xl xs:text-5xl sxl:text-6xl  text-center lg:text-left'>
-          Our Journey to a Life Beyond Idle
+        <h1 className='font-mr font-semibold text-[clamp(36px,5vw,56px)] leading-[1.08] tracking-[-0.015em] text-center lg:text-left'>
+          Our Journey Beyond IT
         </h1>
-        <p className='font-medium capitalize mt-4 text-base'>
-          We started Beyond IT because we understand the struggle to balance technology, productivity, and the search for purpose in a busy world. We believe these elements are deeply connected to living a truly meaningful life. Our mission is to help you intentionally harness technology, moving beyond feeling idle. Through Beyond IT, we share practical insights and strategies to empower you on your journey to a more productive and purposeful existence.
+        <p className='mt-5 text-lg leading-relaxed text-dark/70 dark:text-light/70'>
+          BeyondIT exists because senior engineers need signal, not noise. We write long, evidence-led essays on AI agents, systems architecture, and web performance — with working code, a named framework, and a toolkit you can run the same day.
         </p>
       </div>
     </section>

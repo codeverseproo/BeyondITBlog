@@ -14,3 +14,10 @@ npm run dev     # Velite watch + Next.js dev
 npm run lint    # ESLint v9 check (0 errors)
 npm run build   # Velite + Next.js production build + RSS/Atom
 ```
+
+## Revamp (Dec 2026, master — Phases 1–4)
+- Cobalt Volt design system (`#2438FF` + `#D8FF3E`, Newsreader + Archivo, light default with dark/light toggle).
+- Homepage rebuilt as slots: LeadStory (newest/featured signature essay) + FrameworkPanel + Latest Essays + Start Here + pillars + newsletter panel. No subscriber count anywhere on the site.
+- Article pages: AuthorBox, ShareButtons, Prev/Next, FAQ slot, visible "In short" answer block, real H2/H3/H4 TOC levels, drafts hidden via `getPublishedBlogs`.
+- SEO/AEO: rewritten titles/descriptions + 40–60-word `inShort` per post, `public/llms.txt` + `llms-full.txt` (generated in prebuild by `scripts/generate-llms.mjs`), slim `public/search-index.json`.
+- Security & hygiene: CSP + rate limiting, GA4 un-gated, dead code deleted, slug/canonical audit (canonicals unchanged).

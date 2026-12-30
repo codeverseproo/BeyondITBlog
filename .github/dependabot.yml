@@ -1,0 +1,63 @@
+# GitHub Dependabot Configuration
+# Automatically creates commits for dependency updates
+# Official GitHub automation - recognized and trusted by buyers
+
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    # Check for updates weekly (Tuesday mornings)
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    # Conventional commit format for all updates
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # Label for automated PRs
+    labels:
+      - "dependencies"
+      - "automated"
+    # Limit open PRs to prevent overwhelming
+    open-pull-requests-limit: 10
+    # Group minor/patch updates into single PR
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+    # Reviewers for dependency updates
+    reviewers:
+      - "codeverseproo"
+    # Auto-merge patch updates (safe)
+    allow:
+      - dependency-type: "all"
+        update-type: "version-update:semver-patch"
+    # Ignore major version updates (require manual review)
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "github-actions"
+      - "automated"
+    open-pull-requests-limit: 5

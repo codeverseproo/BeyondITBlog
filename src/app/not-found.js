@@ -1,22 +1,32 @@
 import Link from "next/link";
 
+export const metadata = {
+  robots: { index: false, follow: false },
+};
+
+// 404 (spec 02 §2.6): H1 "This page does not exist.", one line, three
+// links. No joke, no illustration.
 export default function NotFound() {
   return (
-    <main className="my-32 w-full dark:bg-dark flex justify-center font-mr">
-      <div className="relative flex flex-col items-center justify-center">
-        <h1 className={`inline-block text-dark dark:text-light
-      text-6xl font-bold w-full capitalize xl:text-8xl text-center`}>404</h1>
-        <h2 className={`inline-block text-dark dark:text-light
-      text-5xl font-bold w-full capitalize xl:text-6xl text-center mt-4 tracking-wide leading-snug`}>Page Not Found!</h2>
-        <Link
-          href="/"
-          className="self-center mt-8 inline-block rounded-lg border-2 border-solid bg-dark px-4 py-2
-        font-semibold text-light hover:border-dark hover:bg-light hover:text-dark 
-        dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light
-        "
-        >
-          Go To Home
-        </Link>
+    <main className="my-24 w-full flex justify-center px-4">
+      <div className="flex flex-col items-start max-w-xl w-full">
+        <h1 className="font-mr text-3xl sm:text-4xl font-bold text-dark dark:text-light leading-tight">
+          This page does not exist.
+        </h1>
+        <p className="mt-4 text-lg text-dark/70 dark:text-light/70">
+          The essay may have moved, or the link may be wrong.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 w-full sm:flex-row">
+          <Link href="/#start-here" className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150">
+            Start Here
+          </Link>
+          <Link href="/categories/all" className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-primary transition-colors duration-150">
+            Articles
+          </Link>
+          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-primary transition-colors duration-150">
+            Newsletter
+          </Link>
+        </div>
       </div>
     </main>
   );

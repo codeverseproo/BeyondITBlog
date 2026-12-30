@@ -2,127 +2,106 @@ import React from "react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "../Icons";
 import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
+import Analytics from "@/src/components/Analytics";
 
+// Footer (spec 02 §2.6, 03 H10): 4 columns, quiet. No newsletter form
+// here — the form belongs in the hero and the newsletter panel only.
+// Same ink background in both themes (the old footer turned cyan in dark).
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = {
-    content: [
-      { name: "All Blogs", href: "/categories/all" },
-      { name: "Newsletter", href: "/newsletter" },
-      { name: "Tools", href: "/tools" },
-      { name: "Sponsor", href: "/sponsor" },
-      { name: "About", href: "/about" },
-      { name: "Contact", href: "/contactus" },
-    ],
-    legal: [
-      { name: "Privacy Policy", href: "/privacy-policy" },
-      { name: "Terms & Conditions", href: "/terms" },
-      { name: "Disclaimer", href: "/disclaimer" },
-    ],
-  };
+  const columns = [
+    {
+      heading: "Pillars",
+      links: [
+        { name: "AI Agents", href: "/categories/ai-and-agents" },
+        { name: "Architecture", href: "/categories/architecture" },
+        { name: "Web Dev", href: "/categories/web-dev" },
+      ],
+    },
+    {
+      heading: "Essays",
+      links: [
+        { name: "All essays", href: "/categories/all" },
+        { name: "Start Here", href: "/#start-here" },
+        { name: "Newsletter", href: "/newsletter" },
+      ],
+    },
+    {
+      heading: "About",
+      links: [
+        { name: "About", href: "/about" },
+        { name: "Contact", href: "/contactus" },
+        { name: "Sponsor", href: "/sponsor" },
+      ],
+    },
+    {
+      heading: "Connect",
+      links: [
+        { name: "RSS", href: "/rss.xml" },
+        { name: "GitHub", href: siteMetadata.github },
+        { name: "LinkedIn", href: siteMetadata.linkedin },
+      ],
+    },
+  ];
 
   return (
-    <footer
-      id="footer-useful-links"
-      className="w-full bg-dark text-light border-t border-light/10 mt-20"
-    >
+    <footer id="footer-useful-links" className="w-full bg-[#12151A] text-[#EDEFF5] mt-20 border-t-2 border-cobalt">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <Link href="/" className="inline-block">
-              <span className="text-2xl font-bold font-mr tracking-tight text-light">
-                Beyond<span className="text-accentDark">IT</span>
+              <span className="font-mr text-2xl font-bold tracking-tight">
+                Beyond<span className="text-[#5B6CFF]">IT</span>
               </span>
             </Link>
-            <p className="mt-4 text-light/75 text-sm leading-relaxed max-w-sm">
+            <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-sm">
               Deep technical clarity on AI, systems, and performance optimization. Built for senior engineers who ship.
             </p>
             <div className="flex items-center gap-4 mt-6">
-              <a
-                href={siteMetadata.linkedin}
-                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={siteMetadata.linkedin} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <LinkedinIcon className="w-4 h-4" />
               </a>
-              <a
-                href={siteMetadata.twitter}
-                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
-                aria-label="Twitter"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={siteMetadata.twitter} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
                 <TwitterIcon className="w-4 h-4" />
               </a>
-              <a
-                href={siteMetadata.github}
-                className="w-9 h-9 rounded-full bg-light/10 flex items-center justify-center hover:bg-primary transition-colors duration-200"
-                aria-label="GitHub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <GithubIcon className="w-4 h-4 fill-light" />
+              <a href={siteMetadata.github} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <GithubIcon className="w-4 h-4 fill-white" />
               </a>
             </div>
           </div>
 
-          <div className="md:col-span-3 md:col-start-7">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-light/70 mb-4">
-              Explore
-            </h2>
-            <ul className="space-y-3">
-              {footerLinks.content.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-light/85 hover:text-accentDark transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-light/70 mb-4">
-              Legal
-            </h2>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-light/85 hover:text-accentDark transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <div key={col.heading} className="md:col-span-2">
+              <h3 className="text-sm font-semibold text-white/40 mb-4">{col.heading}</h3>
+              <ul className="space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-white/70 hover:text-white transition-colors duration-150 text-sm">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="border-t border-light/10">
+      <div className="border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-light/70 text-sm">
-            &copy; {currentYear} BeyondIT. All rights reserved.
-          </p>
-          <p className="text-light/70 text-sm">
-            Built with precision by{" "}
-            <Link
-              href="/about"
-              className="text-light hover:text-accentDark transition-colors duration-200 underline-offset-4 hover:underline"
-            >
-              Hiteshsingh Solanki
-            </Link>
-          </p>
+          <p className="text-white/40 text-sm">© {currentYear} BeyondIT. Built with Next.js 16.</p>
+          <div className="flex items-center gap-6 text-sm">
+            <Link href="/rss.xml" className="text-white/60 hover:text-white transition-colors">RSS</Link>
+            <Link href="/privacy-policy" className="text-white/60 hover:text-white transition-colors">Privacy</Link>
+            <Link href="/terms" className="text-white/60 hover:text-white transition-colors">Terms</Link>
+            {/* Merge fix: working-adx footer linked Disclaimer; the revamp
+                footer dropped it, leaving /disclaimer unlinked. */}
+            <Link href="/disclaimer" className="text-white/60 hover:text-white transition-colors">Disclaimer</Link>
+          </div>
         </div>
       </div>
+      <Analytics />
     </footer>
   );
 };

@@ -1,15 +1,17 @@
 ---
-title: "Outbox Pattern: Reliable Messaging in Distributed Systems"
-description: "Distributed systems fail in predictable ways. The teams that survive are the ones that anticipate them. This isn't theoretical—it's the result of."
+title: "The Outbox Pattern for Reliable Messaging"
+description: "The outbox pattern makes messaging reliable when a database write and a message publish must both succeed. How it works, and the pitfalls to avoid."
+inShort: "The outbox pattern solves a classic distributed-systems problem: a database write and a message publish must either both happen or neither does. By writing the message to an outbox table inside the same transaction and relaying it asynchronously, you get reliable delivery without distributed transactions. This guide covers the pattern, its implementation phases, and the pitfalls to avoid."
 image: ./banner.jpg
 publishedAt: 2025-04-22T10:00:00+05:30
 updatedAt: 2025-04-22T10:00:00+05:30
-author: Hiteshsingh Solanki
+author: beyondit.blog
 isPublished: true
 slug: outbox-pattern-reliable-messaging
 tags:
-  - Backend Systems
+  - backend-systems
 ---
+
 {/*  Ad slot 1  */}
 
 > **Distributed systems fail in predictable ways. The teams that survive are the ones that anticipate them.**

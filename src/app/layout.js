@@ -1,38 +1,51 @@
 import "./globals.css";
 import { cx } from "@/src/utils";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
-import Analytics from "@/src/components/Analytics";
+import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
-import { adsConfig } from "@/src/config/ads.config";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-in",
-});
-
-const spaceGrotesk = Space_Grotesk({
+// Cobalt Volt type: Newsreader for display/H1 (font-mr), Archivo for
+// UI + body (font-in), JetBrains Mono for code. Self-hosted via next/font.
+// Phase 4: weights trimmed to what the design actually uses —
+// Newsreader 500/600/700 normal only, Archivo 400/500/600/700,
+// Mono 400/500. Italic Newsreader was measured at +116 KB of woff2
+// and is used nowhere (the volt marker word is upright, MDX
+// blockquotes render as the Blockquote component, not <blockquote>),
+// so it is not loaded.
+const newsreader = Newsreader({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mr",
+  weight: ["500", "600", "700"],
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-in",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mono",
+  weight: ["400", "500"],
 });
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    template: `%s | ${siteMetadata.title}`,
-    default: siteMetadata.title,
+    // Short suffix: the old template appended the full 52-char site
+    // tagline, pushing every article title to ~109 chars in SERPs.
+    // "%s | BeyondIT" keeps the brand and fits far more titles.
+    template: "%s | BeyondIT",
+    default: "BeyondIT",
   },
   description: siteMetadata.description,
   openGraph: {
@@ -59,101 +72,98 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteMetadata.title,
-    description: siteMetadata.description,
     images: [siteMetadata.socialBanner],
   },
 };
 
 export default function RootLayout({ children }) {
-  const schemaGraph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${siteMetadata.siteUrl}/#website`,
-        url: siteMetadata.siteUrl,
-        name: siteMetadata.headerTitle,
-        description: siteMetadata.description,
-        publisher: { "@id": `${siteMetadata.siteUrl}/#organization` },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${siteMetadata.siteUrl}/#organization`,
-        name: siteMetadata.title,
-        url: siteMetadata.siteUrl,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
-          width: 400,
-          height: 400,
-        },
-        sameAs: siteMetadata.sameAs,
-        foundingDate: siteMetadata.foundingDate,
-        knowsAbout: siteMetadata.knowsAbout || [],
-        contactPoint: siteMetadata.contactPoint,
-      },
-      {
-        "@type": "Person",
-        "@id": `${siteMetadata.siteUrl}/#person`,
-        name: siteMetadata.author,
-        url: siteMetadata.authorUrl,
-        image: {
-          "@type": "ImageObject",
-          url: `${siteMetadata.siteUrl}/profile-img.png`,
-        },
-        knowsAbout: siteMetadata.knowsAbout || [],
-        jobTitle: "Software Engineer & Content Creator",
-        sameAs: siteMetadata.sameAs,
-      },
-    ],
-  };
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
-        {adsConfig.enabled ? (
-          <>
-            <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />
-            <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-            <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
-          </>
-        ) : null}
 
+        {/* Phase 4: only the image CDN is preconnected on first paint.
+            Ad domains (doubleclick / googlesyndication / googletagservices)
+            and the Beehiiv API used to preconnect here too — GPT loads
+            afterInteractive and the newsletter API only on submit, so
+            those preconnects cost first-paint time for nothing. */}
+        <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://ucarecdn.com" />
+
+        {/* Reveal-on-scroll must not hide content when JS is off. */}
+        <noscript>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>
+        </noscript>
+
+        {/* working-adx: same theme logic as the revamp, wrapped in
+            try/catch so privacy-mode localStorage errors cannot break
+            first paint. */}
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`}
         </Script>
       </head>
       <body
         className={cx(
-          inter.variable,
-          spaceGrotesk.variable,
+          newsreader.variable,
+          archivo.variable,
           jetbrainsMono.variable,
-          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white min-h-screen flex flex-col"
+          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
         )}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10001] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
         >
           Skip to content
         </a>
-
         <Header />
         <GoogleAdProvider />
-        <script
-          id="schema-org-graph"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
-        />
-
-        <div className="flex-1 w-full">{children}</div>
-
+        <WebMCP />
+        <Script id="schema-org-graph" type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "${siteMetadata.siteUrl}/#organization",
+                  "name": "${siteMetadata.title}",
+                  "url": "${siteMetadata.siteUrl}",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}${siteMetadata.siteLogo}"
+                  },
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)},
+                  "foundingDate": "${siteMetadata.foundingDate}",
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
+                  "contactPoint": ${JSON.stringify(siteMetadata.contactPoint).replace("@", "\\u0040")}
+                },
+                {
+                  "@type": "Person",
+                  "@id": "${siteMetadata.siteUrl}/#person",
+                  "name": "${siteMetadata.author}",
+                  "url": "${siteMetadata.authorUrl}",
+                  "image": {
+                    "@type": "ImageObject",
+                    "url": "${siteMetadata.siteUrl}/profile-img.png"
+                  },
+                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
+                  "jobTitle": "Software Engineer & Content Creator",
+                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)}
+                }
+              ]
+            }
+          `}
+        </Script>
+        {/* Merge fix: the skip link above targets #main-content, but no
+            element carried that id on most pages (only a few static pages
+            had it on their own <main>). A <div> wrapper gives every page
+            a valid target without nesting <main> elements. */}
+        <div id="main-content">{children}</div>
         <SessionReadCounter />
         <Footer />
-        <Analytics />
       </body>
     </html>
   );

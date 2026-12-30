@@ -12,8 +12,7 @@ export const metadata = {
 
 export default function Contact() {
   return (
-    <main
-      id="main-content"
+    <section
       className="w-full min-h-screen flex flex-col lg:flex-row items-center justify-center 
       bg-light dark:bg-dark text-dark dark:text-light 
       py-16 px-6 lg:px-20 space-y-12 lg:space-y-0 lg:space-x-12 transition-colors duration-300"
@@ -55,7 +54,7 @@ export default function Contact() {
 
           {/* Contact Form */}
           <a
-            href="#form"
+            href="https://beyondit.blog/contactus"
             className="flex items-center space-x-3 p-4 
               bg-lightSecondary dark:bg-darkSecondary rounded-lg 
               hover:opacity-90 transition-colors duration-200"
@@ -118,6 +117,6 @@ export default function Contact() {
           <ContactForm />
         </div>
       </div>
-    </main>
+    </section>
   );
 }
