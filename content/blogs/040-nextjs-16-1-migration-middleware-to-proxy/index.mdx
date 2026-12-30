@@ -1,6 +1,7 @@
 ---
-title: "Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)"
+title: "Next.js 16.1: Migrating middleware.ts to proxy.ts"
 description: "A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary."
+inShort: Next.js 16.1 renames middleware.ts to proxy.ts, and the rename is really a boundary, because proxy.ts is a network gatekeeper for redirects, rewrites, and headers, not a backend server. This guide covers the codemod migration, where authentication logic should live now, how to fix auth loops, and the breaking changes to watch for.
 image: banner.jpg
 publishedAt: 2026-02-18 09:00:00
 updatedAt: 2026-02-18 09:00:00
@@ -8,53 +9,8 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: nextjs-16-1-migration-middleware-to-proxy
 tags:
-  - Architecture
+  - architecture
 ---
-
-
-<JsonLd
-  data={{
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "Next.js 16.1 Migration: Refactoring middleware.ts to proxy.ts (Without Breaking Auth)",
-      "description": "A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.",
-      "proficiencyLevel": "Intermediate",
-      "articleSection": "Web Development",
-      "keywords": "Next.js 16.1, middleware.ts, proxy.ts, migration, React Server Components",
-      "datePublished": "2026-02-18T09:00:00Z",
-      "author": {
-        "@type": "Organization",
-        "name": "BeyondIT"
-      }
-    }}
-/>
-
-<JsonLd
-  data={{
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://beyondit.blog"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blogs",
-          "item": "https://beyondit.blog/blogs"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Next.js 16.1 Migration",
-          "item": "https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy"
-        }
-      ]
-    }}
-/>
 
 <AdSlot baseLabel="inarticle" slotNumber={1} isAboveFold={true} />
 
@@ -112,7 +68,6 @@ export const config = {
 };
 ```
 
-
 You can automate this step by running the official [Vercel codemod script](https://github.com/vercel/next.js/tree/canary/packages/next-codemod):
 ```bash
 npx @next/codemod@canary middleware-to-proxy
@@ -127,8 +82,6 @@ This is the #1 pain point on GitHub and Reddit right now. If you previously perf
 The Next.js 16.1 philosophy is the **"Thin Proxy"** pattern:
 1.  **In `proxy.ts`:** Check for the *existence* of a session cookie. If missing, redirect to login. Do not verify the token's cryptographic signature or query the DB here if it's expensive.
 2.  **In Server Components:** Perform the secure, authoritative validation of the user's session and permissions.
-
-
 
 <Image 
   src="https://3jnky0vh98.ucarecd.net/2944894d-82c4-4b05-b1f5-f9f3606cde2f/-/preview/1000x981/" 
@@ -164,7 +117,6 @@ export async function proxy(request: NextRequest) {
 }
 ```
 
-
 <AdSlot baseLabel="inarticle" slotNumber={3} />
 
 ### Library-Specific Survival Guide
@@ -191,7 +143,6 @@ export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 }
 ```
-
 
 #### Clerk
 Rename `middleware.ts` to `proxy.ts`. The `clerkMiddleware()` helper remains the standard entry point and fully supports the new naming convention. It handles the "thin proxy" logic for you by default.

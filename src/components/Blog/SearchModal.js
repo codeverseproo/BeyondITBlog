@@ -11,7 +11,12 @@ const SearchModal = ({ posts = [], onClose }) => {
   const inputRef = useRef(null);
   const router = useRouter();
 
-  const isOpen = true;
+  // Debounced search: the input only sets the query; this effect runs
+  // the (cheap, local) filter 150 ms after typing stops.
+  useEffect(() => {
+    const t = setTimeout(() => search(query), 150);
+    return () => clearTimeout(t);
+  }, [query, search]);
 
   const search = useCallback(
     (q) => {
@@ -79,7 +84,7 @@ const SearchModal = ({ posts = [], onClose }) => {
       aria-modal="true"
       aria-label="Search"
     >
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => onClose?.()} aria-hidden="true" />
       <div className="relative w-full max-w-xl mx-4 bg-background border border-border rounded-xl shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground flex-shrink-0">
@@ -91,7 +96,7 @@ const SearchModal = ({ posts = [], onClose }) => {
             type="text"
             placeholder="Search posts, topics, tags..."
             value={query}
-            onChange={(e) => { setQuery(e.target.value); search(e.target.value); }}
+            onChange={(e) => { setQuery(e.target.value); }}
             onKeyDown={handleKeyDown}
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             aria-label="Search query"
@@ -107,7 +112,7 @@ const SearchModal = ({ posts = [], onClose }) => {
               <li key={post.slug} role="option" aria-selected={i === selected}>
                 <Link
                   href={`/blogs/${post.slug}`}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => onClose?.()}
                   className={`flex flex-col px-4 py-3 mx-2 rounded-lg transition-colors ${
                     i === selected ? 'bg-primary/10 text-primary' : 'hover:bg-muted/50'
                   }`}

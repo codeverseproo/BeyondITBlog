@@ -19,9 +19,6 @@ const DIRECTORIES = ['src', 'scripts'];
 // Legacy files exceeding cap - document as tech debt for future refactoring
 const EXCLUSIONS = [
   'src/lib/security.js',     // Security module - comprehensive validation
-  'src/lib/config.js',        // Config module - environment variables
-  'src/lib/observability.js', // Observability - logging & metrics
-  'src/lib/resilience.js',    // Resilience - circuit breaker & retry
 ];
 
 function getAllFiles(dir, files = []) {

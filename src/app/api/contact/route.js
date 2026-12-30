@@ -8,12 +8,10 @@ import { rateLimiters } from '@/src/lib/security';
  */
 export async function POST(request) {
   try {
-    // Apply rate limiting (100 requests per 15 minutes per IP)
-    const clientIP = request.headers.get('x-forwarded-for') ||
-                     request.headers.get('x-real-ip') ||
-                     'unknown';
-
-    const rateLimitResult = await rateLimiters.formSubmission.check(clientIP);
+    // Rate limiting (10 submissions / 15 min per IP). Pass the request
+    // itself — the limiter keys on x-forwarded-for. Passing a bare string
+    // used to make every visitor share the 'anonymous' bucket.
+    const rateLimitResult = rateLimiters.formSubmission.check(request);
     if (!rateLimitResult.allowed) {
       return NextResponse.json(
         {

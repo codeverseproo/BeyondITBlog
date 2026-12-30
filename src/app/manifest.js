@@ -2,7 +2,7 @@ export default function manifest() {
     return {
       name: 'BeyondIt | Fuel Your Focus, Find Your Purpose',
       short_name: 'BeyondIT Blog',
-      description: 'Go Beyond Idle with Beyond IT blog. Explore tech, productivity, and purpose to live a more meaningful life. Find practical tips & insights.',
+      description: 'Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.',
       start_url: '/',
       display: 'standalone',
     //   background_color: '#fff',
@@ -24,7 +24,7 @@ export default function manifest() {
           type: 'image/png',
         },
             {
-          src: '/android-chrome-512x512',
+          src: '/android-chrome-512x512.png',
           sizes: '512x512',
           type: 'image/png',
         },

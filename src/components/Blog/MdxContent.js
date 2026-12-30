@@ -41,7 +41,7 @@ const sharedComponents = {
         {...props}
         loading={props.loading || 'lazy'}
         decoding="async"
-        className="rounded-lg shadow-md max-w-full h-auto"
+        className="rounded-lg border border-border bg-muted max-w-full h-auto"
       />
     </span>
   ),

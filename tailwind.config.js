@@ -1,4 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+// Cobalt Volt — the sole global palette (decided 2026-12-27).
+// Cobalt #2438FF = links, active nav, primary button, focus ring.
+// Volt #D8FF3E = ONE emphasis per view only, never body text.
+// Porcelain #FAF8F3 / ink #12151A = reading surfaces (light default).
+// Dark: paper #0C0F1A, ink #EDEFF5, cobalt lightened to #5B6CFF for text.
 module.exports = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,49 +14,57 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        dark: "#0B0F14", 
-        light: "#FFFFFF", 
-        surfaceDark: "#121821",
-        surfaceLight: "#F3F4F6",
-        primary: "#4F46E5", 
-        primaryDark: "#6366F1", 
-        accent: "#06B6D4", 
-        accentDark: "#22D3EE", 
-        muted: "#6B7280", 
-        mutedDark: "#9CA3AF", 
+        // Cobalt Volt tokens
+        cobalt: "#2438FF",
+        cobaltDark: "#1A2BD1",
+        cobaltTint: "#E8EBFF",
+        volt: "#D8FF3E",
+        voltInk: "#1A2A00",
+        paper: "#FAF8F3",
+        ink: "#12151A",
+        // Legacy token names, re-pointed at Cobalt Volt so existing
+        // components change colour without a class-by-class rewrite.
+        dark: "#0C0F1A",
+        light: "#FAF8F3",
+        surfaceDark: "#131728",
+        surfaceLight: "#FFFFFF",
+        primaryDark: "#1A2BD1",
+        accentDark: "#5B6CFF",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        mutedDark: "#A6ADC4",
+        // shadcn-style tokens actually used across src/ (bg-background,
+        // text-foreground, text-muted-foreground, border-border, bg-muted,
+        // bg-card, ...). Values come from CSS variables in globals.css so
+        // they resolve correctly in both light and dark mode.
+        background: "rgb(var(--background) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        "card-foreground": "rgb(var(--card-foreground) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        input: "rgb(var(--border) / <alpha-value>)",
+        ring: "#2438FF",
+        "muted-foreground": "rgb(var(--muted-foreground) / <alpha-value>)",
+        primary: { DEFAULT: "#2438FF", foreground: "#FFFFFF" },
+        secondary: "rgb(var(--muted) / <alpha-value>)",
+        "secondary-foreground": "rgb(var(--foreground) / <alpha-value>)",
+        accent: { DEFAULT: "#2438FF", foreground: "#FFFFFF" },
+        popover: "rgb(var(--card) / <alpha-value>)",
+        "popover-foreground": "rgb(var(--card-foreground) / <alpha-value>)",
       },
       fontFamily: {
+        // font-mr = Newsreader (display / H1 / card titles), font-in = Archivo (UI + body).
         mr: ["var(--font-mr)"],
         in: ["var(--font-in)"],
         mono: ["var(--font-mono)"]
       },
       boxShadow: {
-        'premium': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)', // Deep, diffuse shadow
-      },
-      animation: {
-        roll: "roll 24s linear infinite",
-        slideInUp: "slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards", // Smooth Apple-ease
-        fadeIn: "fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards",
-      },
-      keyframes: {
-        roll: {
-          "0%": { transform: "translateX(100%)" },
-          "100%": { transform: "translateX(-100%)" }
-        },
-        fadeIn: {
-          "0%": { opacity: 0 },
-          "100%": { opacity: 1 },
-        },
-        slideInUp: {
-          '0%': { transform: 'translateY(10px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
+        // Cards are separated by a 1px border, not elevation (spec 02).
+        // Maximum shadow anywhere on the site.
+        card: '0 1px 2px rgba(0,0,0,0.06)',
       },
       screens: {
         sxl: "1180px",
-        // @media (min-width: 1180px){...}
         xs: "480px"
-        // @media (min-width: 480px){...}
       }
     },
   },

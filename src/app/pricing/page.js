@@ -15,7 +15,7 @@ const tiers = [
       'All public blog posts',
       'Newsletter every 2 weeks',
       'RSS feed access',
-      'Join 10,000+ developers',
+      'Join senior engineers who ship production code.',
     ],
     cta: 'Start Free',
     ctaHref: '/newsletter',
@@ -62,9 +62,9 @@ export default function PricingPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-16">
-        <span className="inline-block px-4 py-1 text-xs font-medium uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-4">
+        <p className="text-sm font-medium text-primary mb-4">
           Pricing
-        </span>
+        </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
           Join The Signal
         </h1>
@@ -78,14 +78,14 @@ export default function PricingPage() {
         {tiers.map((t) => (
           <div
             key={t.name}
-            className={`flex flex-col p-8 rounded-2xl border ${
+            className={`flex flex-col p-8 rounded-lg border ${
               t.highlight
-                ? 'border-primary/50 bg-primary/5 shadow-lg'
+                ? 'border-primary/50 bg-primary/5'
                 : 'border-border bg-muted/10'
             }`}
           >
             {t.highlight && (
-              <span className="inline-block px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-4 self-start">
+              <span className="text-sm font-medium text-primary mb-4 self-start">
                 Recommended
               </span>
             )}
@@ -119,7 +119,7 @@ export default function PricingPage() {
         ))}
       </div>
 
-      <div className="text-center p-8 rounded-2xl border border-border bg-muted/20">
+      <div className="text-center p-8 rounded-lg border border-border bg-muted/20">
         <h3 className="text-xl font-bold mb-2">Need a custom plan?</h3>
         <p className="text-muted-foreground mb-6">
           We offer custom sponsorships, team workshops, and consulting. Reach out and let us build something for you.

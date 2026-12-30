@@ -8,7 +8,6 @@ const originalEnv = { ...process.env };
 
 describe('beehiiv newsletter integration', () => {
   let subscribeToNewsletter;
-  let getPublicationStats;
 
   beforeEach(async () => {
     vi.resetAllMocks();
@@ -21,7 +20,6 @@ describe('beehiiv newsletter integration', () => {
     vi.resetModules();
     const module = await import('../../src/lib/beehiiv.js');
     subscribeToNewsletter = module.subscribeToNewsletter;
-    getPublicationStats = module.getPublicationStats;
   });
 
   afterEach(() => {
@@ -85,45 +83,6 @@ describe('beehiiv newsletter integration', () => {
       const result = await subscribeToNewsletter('test@example.com');
       expect(result.success).toBe(false);
       expect(result.error).toContain('Rate limited');
-    });
-  });
-
-  describe('getPublicationStats', () => {
-    it('returns stats on successful fetch', async () => {
-      global.fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          data: {
-            name: 'Test Publication',
-            total_subscribers: 100,
-            active_subscribers: 90,
-            created_at: '2023-01-01',
-          },
-        }),
-      });
-
-      const result = await getPublicationStats();
-      expect(result.success).toBe(true);
-      expect(result.stats.name).toBe('Test Publication');
-      expect(result.stats.totalSubscribers).toBe(100);
-    });
-
-    it('handles failed fetch', async () => {
-      global.fetch.mockResolvedValueOnce({
-        ok: false,
-        json: async () => ({ message: 'Unauthorized' }),
-      });
-
-      const result = await getPublicationStats();
-      expect(result.success).toBe(false);
-    });
-
-    it('handles network errors', async () => {
-      global.fetch.mockRejectedValueOnce(new Error('Network failed'));
-
-      const result = await getPublicationStats();
-      expect(result.success).toBe(false);
-      expect(result.error).toContain('Network error');
     });
   });
 });

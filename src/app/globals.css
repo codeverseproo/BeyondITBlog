@@ -1,4 +1,60 @@
 @tailwind base;
+
+/* Cobalt Volt tokens (spec 02-design-system.md §2.3). Light is the default.
+   Contrast (light): ink on paper 15.9:1, ink-muted 7.0:1, ink-faint 4.8:1,
+   cobalt text 5.0:1, white on cobalt 5.9:1. Dark cobalt for text is #5B6CFF. */
+:root {
+  --paper: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-muted: #F1EEE7;
+  --ink: #12151A;
+  --ink-muted: #4B5563;
+  --ink-faint: #6B7280;
+  --line: #E5E2DA;
+  --line-strong: #D1D5DB;
+  --cobalt: #2438FF;
+  --cobalt-dark: #1A2BD1;
+  --cobalt-tint: #E8EBFF;
+  --volt: #D8FF3E;
+  --volt-ink: #1A2A00;
+  --warn: #92400E;
+  --warn-bg: #FEF3C7;
+  --danger: #991B1B;
+  --ok: #166534;
+  --code-bg: #12151A;
+  --code-ink: #EDEFF5;
+  --background: 250 248 243;
+  --foreground: 18 21 26;
+  --card: 255 255 255;
+  --card-foreground: 18 21 26;
+  --muted: 241 238 231;
+  --muted-foreground: 75 85 99;
+  --border: 229 226 218;
+}
+.dark {
+  --paper: #0C0F1A;
+  --surface: #131728;
+  --surface-muted: #1B2138;
+  --ink: #EDEFF5;
+  --ink-muted: #A6ADC4;
+  --ink-faint: #8A91A8;
+  --line: #262E4A;
+  --line-strong: #3A4368;
+  --cobalt: #5B6CFF;
+  --cobalt-dark: #2438FF;
+  --cobalt-tint: #1B2350;
+  --warn: #FCD34D;
+  --warn-bg: #3A2E0A;
+  --danger: #FCA5A5;
+  --ok: #86EFAC;
+  --background: 12 15 26;
+  --foreground: 237 239 245;
+  --card: 19 23 40;
+  --card-foreground: 237 239 245;
+  --muted: 27 33 56;
+  --muted-foreground: 166 173 196;
+  --border: 38 46 74;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -48,7 +104,7 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
   padding-left: 0;
   padding-right: 4px;
   border-radius: 2px;
-  border-left: 2px solid #7B00D3;
+  border-left: 2px solid #2438FF;
 }
 
 [data-highlighted-chars] {
@@ -65,7 +121,7 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
 [data-rehype-pretty-code-title] {
   position: absolute;
   right: 0;
-  background-color: #7B00D3;
+  background-color: #2438FF;
   color: #fff;
   padding: 4px 8px;
   font-size: 1rem;
@@ -83,54 +139,15 @@ code[data-line-numbers-max-digits='3']>[data-line]::before {
 
 
 
-.glass-card {
-  background: rgba(0, 0, 0, 0.4);
-  /* Slightly more transparent for 'premium' feel */
-  padding: 0.3rem 0.9rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  /* Smoother shadow */
-  backdrop-filter: blur(12px);
-  /* Stronger blur for Apple frost effect */
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  line-height: 1.1;
-  letter-spacing: 0.05em;
-  /* Tighter tracking looks more modern */
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  /* Apple Ease */
-  opacity: 1;
-  display: inline-block;
-  background-clip: padding-box;
-  will-change: transform, opacity;
-  /* Hardware acceleration hint */
-}
-
-.transition-premium {
-  transition-property: transform, opacity, box-shadow, background-color;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 500ms;
-}
-
-.hover-lift {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-}
-
 .content-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1000px;
   /* Approximation for footer/comments to prevent scrollbar jumping */
 }
 
-/* Lovable UI/UX - Native Feel */
+/* Cobalt Volt: no decorative glass, no lift-on-hover. */
 ::selection {
-  background: #007AFF;
+  background: #2438FF;
   /* Apple System Blue */
   color: white;
 }
@@ -176,4 +193,206 @@ button:active {
 .content-visibility-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 500px;
+}
+
+/* ---- Phase 4: editorial motion + reading typography ---- */
+
+/* Underline sweep: the link text gains a cobalt underline that sweeps
+   in from the left on hover/focus. Transform/background-size only —
+   no layout shift. */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 200ms ease;
+  padding-bottom: 2px;
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* Title sweep: same treatment for card / row titles, cobalt underline. */
+.title-sweep {
+  background-image: linear-gradient(var(--cobalt), var(--cobalt));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 250ms ease;
+  padding-bottom: 2px;
+}
+.group:hover .title-sweep,
+.title-sweep:hover {
+  background-size: 100% 2px;
+}
+
+/* Reveal on scroll (below-fold sections only — never the hero or the
+   lead, which are the LCP elements). JS adds .is-visible via
+   IntersectionObserver; reduced-motion and no-JS both render visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms ease, transform 500ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Visible focus everywhere (WCAG 2.2 AA). */
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Article prose: the reading experience. 18px / 1.75, ~65ch measure,
+   Newsreader section headings, ruled tables, dark code blocks. These
+   override @tailwindcss/typography defaults without touching MDX. */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--cobalt);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-bullets: var(--ink-muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--cobalt);
+  --tw-prose-captions: var(--ink-muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: #e5e7eb;
+  --tw-prose-pre-bg: #12151a;
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+  --tw-prose-invert-body: var(--ink);
+  --tw-prose-invert-headings: var(--ink);
+  --tw-prose-invert-links: #8fa0ff;
+  --tw-prose-invert-bold: var(--ink);
+  --tw-prose-invert-counters: var(--ink-muted);
+  --tw-prose-invert-bullets: var(--ink-muted);
+  --tw-prose-invert-hr: var(--line);
+  --tw-prose-invert-quotes: var(--ink);
+  --tw-prose-invert-quote-borders: #5b6cff;
+  --tw-prose-invert-captions: var(--ink-muted);
+  --tw-prose-invert-code: var(--ink);
+  --tw-prose-invert-pre-code: #e5e7eb;
+  --tw-prose-invert-pre-bg: #12151a;
+  --tw-prose-invert-th-borders: var(--line-strong);
+  --tw-prose-invert-td-borders: var(--line);
+}
+.prose h2 {
+  font-family: var(--font-mr);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 5.5rem;
+}
+.prose h3 {
+  font-family: var(--font-mr);
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 5.5rem;
+}
+.prose p {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.prose li {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose table {
+  font-size: 1rem;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  /* Tables scroll horizontally inside their own box on mobile instead
+     of breaking the 390px viewport (spec A5). */
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.prose thead th {
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 600;
+  background: var(--surface-muted);
+  padding: 0.75rem 1rem;
+}
+.prose tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: top;
+}
+.prose pre {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.prose code {
+  font-size: 0.9em;
+}
+.prose figure {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.prose figure img {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.prose figcaption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: left;
+  margin-top: 0.75rem;
+}
+.prose blockquote {
+  font-family: var(--font-mr);
+  font-size: 1.375rem;
+  line-height: 1.5;
+  /* Upright, not italic: no italic Newsreader is loaded (measured
+     +116 KB for a face nothing uses), and a synthesised oblique
+     would look worse than the upright serif. */
+  border-left-width: 3px;
+}
+.prose hr {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  border-top-width: 1px;
+}
+@media (max-width: 640px) {
+  .prose h2 {
+    font-size: 1.5rem;
+  }
+  .prose h3 {
+    font-size: 1.25rem;
+  }
+  .prose p,
+  .prose li {
+    font-size: 1.0625rem;
+  }
 }

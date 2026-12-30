@@ -1,40 +1,52 @@
 import "./globals.css";
 import { cx } from "@/src/utils";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import Link from "next/link";
 import Script from "next/script";
-import { Partytown } from '@qwik.dev/partytown/react';
-import Analytics from '@/src/components/Analytics';
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-in",
-});
-
-const spaceGrotesk = Space_Grotesk({
+// Cobalt Volt type: Newsreader for display/H1 (font-mr), Archivo for
+// UI + body (font-in), JetBrains Mono for code. Self-hosted via next/font.
+// Phase 4: weights trimmed to what the design actually uses —
+// Newsreader 500/600/700 normal only, Archivo 400/500/600/700,
+// Mono 400/500. Italic Newsreader was measured at +116 KB of woff2
+// and is used nowhere (the volt marker word is upright, MDX
+// blockquotes render as the Blockquote component, not <blockquote>),
+// so it is not loaded.
+const newsreader = Newsreader({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mr",
+  weight: ["500", "600", "700"],
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-in",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mono",
+  weight: ["400", "500"],
 });
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    template: `%s | ${siteMetadata.title}`,
-    default: siteMetadata.title,
+    // Short suffix: the old template appended the full 52-char site
+    // tagline, pushing every article title to ~109 chars in SERPs.
+    // "%s | BeyondIT" keeps the brand and fits far more titles.
+    template: "%s | BeyondIT",
+    default: "BeyondIT",
   },
   description: siteMetadata.description,
   openGraph: {
@@ -73,22 +85,18 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
 
-        <link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net" />
-        <link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://tpc.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://www.googletagservices.com" />
-
-        {/* CWV: Preconnect to image CDN and API */}
+        {/* Phase 4: only the image CDN is preconnected on first paint.
+            Ad domains (doubleclick / googlesyndication / googletagservices)
+            and the Beehiiv API used to preconnect here too — GPT loads
+            afterInteractive and the newsletter API only on submit, so
+            those preconnects cost first-paint time for nothing. */}
         <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://ucarecdn.com" />
-        <link rel="preconnect" href="https://api.beehiiv.com" />
-        <link rel="dns-prefetch" href="https://api.beehiiv.com" />
 
-        <Partytown
-          forward={['dataLayer.push', 'gtag']}
-          lib="/~partytown/"
-        />
+        {/* Reveal-on-scroll must not hide content when JS is off. */}
+        <noscript>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>
+        </noscript>
 
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -100,8 +108,8 @@ export default function RootLayout({ children }) {
       </head>
       <body
         className={cx(
-          inter.variable,
-          spaceGrotesk.variable,
+          newsreader.variable,
+          archivo.variable,
           jetbrainsMono.variable,
           "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
         )}

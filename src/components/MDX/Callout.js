@@ -1,37 +1,36 @@
 import React from 'react';
 
+// Callout (spec 02 §2.6): label in capitals, no emoji, no icon that
+// replaces the word. Cobalt = NOTE, amber = CAUTION, red = WARNING.
 const Callout = ({ type = 'default', title, children }) => {
     const styles = {
         default: {
-            box: 'bg-gray-50 dark:bg-gray-800 border-gray-500',
-            title: 'text-gray-800 dark:text-gray-200',
-            body: 'text-gray-700 dark:text-gray-300 marker:text-gray-500',
-            icon: '💡'
+            box: 'bg-cobalt-tint dark:bg-cobalt-tint border-cobalt',
+            title: 'text-dark dark:text-light',
+            body: 'text-dark dark:text-light',
+            label: 'NOTE',
         },
         warning: {
-            box: 'bg-amber-50 dark:bg-amber-900/20 border-amber-500',
-            title: 'text-amber-800 dark:text-amber-200',
-            body: 'text-gray-800 dark:text-gray-200 marker:text-amber-500',
-            icon: '⚡'
+            box: 'bg-[#FEF3C7] dark:bg-[#3A2E0A] border-amber-500',
+            title: 'text-[#92400E] dark:text-[#FCD34D]',
+            body: 'text-[#92400E] dark:text-[#FCD34D]',
+            label: 'CAUTION',
         },
         error: {
-            box: 'bg-rose-50 dark:bg-rose-900/10 border-rose-500',
-            title: 'text-rose-700 dark:text-rose-300',
-            body: 'text-rose-800 dark:text-rose-200 marker:text-rose-500',
-            icon: '🛑'
+            box: 'bg-red-50 dark:bg-red-950/40 border-red-600',
+            title: 'text-[#991B1B] dark:text-[#FCA5A5]',
+            body: 'text-[#991B1B] dark:text-[#FCA5A5]',
+            label: 'WARNING',
         }
     };
 
     const style = styles[type] || styles.default;
 
     return (
-        <div className={`my-8 p-6 border-l-4 rounded-r-lg shadow-sm ${style.box}`}>
-            <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">{style.icon}</span>
-                <h3 className={`m-0 font-bold text-lg uppercase tracking-wide ${style.title}`}>
-                    {title}
-                </h3>
-            </div>
+        <div className={`my-8 p-6 border-l-4 rounded-r-lg ${style.box}`}>
+            <p className={`m-0 font-bold text-sm uppercase tracking-wider mb-2 ${style.title}`}>
+                {title || style.label}
+            </p>
             <div className={`space-y-3 font-medium ${style.body}`}>
                 {children}
             </div>

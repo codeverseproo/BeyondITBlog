@@ -5,12 +5,16 @@ import { slug } from "@/src/utils/slug";
 
 const BlogDetails = ({ blog, slug: blogSlug }) => {
   return (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm sm:text-base text-dark/60 dark:text-light/60 font-medium">
-      <time className="">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base text-dark/60 dark:text-light/60 font-medium">
+      <Link href="/about" className="text-dark dark:text-light font-semibold hover:text-primary transition-colors">
+        HiteshSingh Solanki
+      </Link>
+      <span className="hidden sm:inline-block text-dark/30 dark:text-light/30">•</span>
+      <time>
         {format(parseISO(blog.publishedAt), "MMM d, yyyy")}
       </time>
       <span className="hidden sm:inline-block text-dark/30 dark:text-light/30">•</span>
-      <div className="">{blog.readingTime.text}</div>
+      <div>{blog.readingTime.text}</div>
       <span className="hidden sm:inline-block text-dark/30 dark:text-light/30">•</span>
       <Link href={`/categories/${slug(blog.tags[0])}`} className="hover:underline text-accent dark:text-accentDark">
         {blog.tags[0]}

@@ -1,15 +1,16 @@
 import React from "react";
 
+// Static insight strip (was a marquee — removed per the Cobalt Volt
+// spec: nothing moves unless the reader asked it to move).
 const InsightRoll = ({ insights }) => {
+  if (!insights?.length) return null;
   return (
-    <div className="w-full bg-accent dark:bg-accentDark text-light dark:text-dark whitespace-nowrap overflow-hidden">
-      <div className="animate-roll  w-full py-2 sm:py-3 flex items-center justify-center capitalize font-semibold tracking-wider text-sm sm:text-base">
+    <div className="w-full bg-cobalt text-white">
+      <ul className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-semibold text-sm sm:text-base list-none">
         {insights.map((text, index) => (
-          <div key={index}>
-            {text} <span className="px-4">|</span>{" "}
-          </div>
+          <li key={index}>{text}</li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

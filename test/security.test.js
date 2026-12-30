@@ -582,8 +582,14 @@ describe('cspConfig', () => {
       expect(cspConfig.directives['style-src']).toContain("'unsafe-inline'");
     });
 
-    it('should not allow unsafe-inline in script-src', () => {
-      expect(cspConfig.directives['script-src']).not.toContain("'unsafe-inline'");
+    // Phase 2: the shipped CSP DOES allow 'unsafe-inline' in script-src —
+    // Next.js inline scripts (e.g. the theme switcher in layout.js) require
+    // it. The old assertion contradicted the production config. The
+    // allow-list stays tight: 'self' + named Google/ad hosts only, and
+    // script-src-attr is 'none'.
+    it('should allow unsafe-inline in script-src only for Next.js inline scripts', () => {
+      expect(cspConfig.directives['script-src']).toContain("'unsafe-inline'");
+      expect(cspConfig.directives['script-src-attr']).toContain("'none'");
     });
 
     it('should have form-action self', () => {

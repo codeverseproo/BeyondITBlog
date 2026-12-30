@@ -1,6 +1,7 @@
 ---
-title: "Tailwind CSS v4 Migration: Fixing \"@apply\", \"Unknown Utility Class\", and Oxide Build Errors"
+title: "Tailwind v4 Migration: Fixing @apply Errors"
 description: "A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine."
+inShort: "Tailwind CSS v4 replaces the JavaScript-configured PostCSS plugin with a Rust-powered Oxide engine and CSS-first native cascade layers, which breaks legacy global scoping. This guide fixes the most common failures: the @apply and unknown utility class errors, the @reference and @config bridges, and framework-specific issues across Next.js, Blazor, Vue, and Svelte."
 image: banner.jpg
 publishedAt: 2026-02-19T13:56:45+05:30
 updatedAt: 2026-02-19T13:56:45+05:30
@@ -8,53 +9,8 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: tailwind-v4-migration-guide
 tags:
-  - Web Dev
+  - web-dev
 ---
-
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Tailwind CSS v4 Migration: Fixing \"@apply\", \"Unknown Utility Class\", and Oxide Build Errors",
-    "description": "A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.",
-    "proficiencyLevel": "Intermediate",
-    "articleSection": "Web Development",
-    "keywords": "Tailwind CSS v4, Oxide Engine, Migration, CSS Variables, Build Errors, Unknown Utility Class",
-    "datePublished": "2026-02-19T13:56:45+05:30",
-    "author": {
-      "@type": "Organization",
-      "name": "BeyondIT"
-    }
-  }}
-/>
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://beyondit.blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blogs",
-        "item": "https://beyondit.blog/blogs"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Tailwind CSS v4 Migration",
-        "item": "https://beyondit.blog/blogs/tailwind-v4-migration-guide"
-      }
-    ]
-  }}
-/>
 
 <JsonLd
   data={{

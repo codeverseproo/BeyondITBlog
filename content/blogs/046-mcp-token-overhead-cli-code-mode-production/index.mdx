@@ -1,6 +1,7 @@
 ---
-title: "7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)"
-description: "MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code."
+title: "MCP Token Overhead: The CLI and Code Mode Fix"
+description: "MCP schema overhead can consume most of the context window before work starts. Why teams move to CLI and Code Mode, with production code to do it."
+inShort: MCP tool schemas can consume most of an agent context window before any real work begins, with the MCPGAUGE study showing large token inflation. This article compares raw MCP with CLI and Code Mode architectures, explains why teams are replacing MCP in production, and provides working scripts for token-efficient, deterministic agent workflows.
 image: banner.jpg
 publishedAt: 2026-03-24T12:14:14+05:30
 updatedAt: 2026-03-24T12:14:14+05:30
@@ -8,54 +9,8 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: mcp-token-overhead-cli-code-mode-production
 tags:
-  - AI & Agents
+  - ai-and-agents
 ---
-
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "7 Reasons Top Engineering Teams Are Ditching MCP (Backed by the MCPGAUGE Study)",
-    "description": "MCP's tool schema overhead burns 72% of your context window before work starts. Here's why engineering teams are switching to CLI and Code Mode — with production code.",
-    "proficiencyLevel": "Advanced",
-    "articleSection": "Software Engineering",
-    "keywords": "Model Context Protocol, AI Agents, Developer Tools, MCPGAUGE",
-    "datePublished": "2026-03-24T12:14:14+05:30",
-    "author": {
-      "@type": "Person",
-      "name": "Hiteshsingh Solanki",
-      "url": "https://beyondit.blog/about"
-    }
-  }}
-/>
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://beyondit.blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blogs",
-        "item": "https://beyondit.blog/blogs"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "7 Reasons Top Engineering Teams Are Ditching MCP",
-        "item": "https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production"
-      }
-    ]
-  }}
-/>
 
 Why are top engineering teams quietly ripping MCP out of their production stacks?
 
@@ -72,8 +27,6 @@ And it's costing you more than just money.
 > **CLI / Skills:** The agent executes targeted bash scripts or opinionated Markdown commands. Zero schema overhead, highly deterministic, but requires manual tool wiring.
 >
 > **Code Mode MCP:** The agent writes a one-off orchestration script that executes in a secure sandbox. Combines MCP's standardisation with the token efficiency of CLI — but requires dedicated infrastructure to run and audit.
-
-
 
 ## The Universal AI Adapter That Is Quietly Breaking Production
 

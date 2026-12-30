@@ -1,16 +1,62 @@
 'use client';
 
-import SearchModal from '@/src/components/Blog/SearchModal';
-import { blogs } from '@/.velite/generated';
-import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+import { useState, useEffect, useRef, useCallback } from 'react';
+
+// Phase 1: SearchModal is loaded only when search opens, and the search
+// data comes from the slim public/search-index.json (slug/title/
+// description/tags only, generated at build time) — NOT from importing
+// the whole `@/.velite/generated` corpus (megabytes of MDX bodies) into
+// a client component on every page.
+const SearchModal = dynamic(() => import('@/src/components/Blog/SearchModal'), {
+  ssr: false,
+});
 
 export default function SearchWrapper() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [posts, setPosts] = useState([]);
+  const [indexLoaded, setIndexLoaded] = useState(false);
+  const indexRef = useRef(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const loadIndex = useCallback(async () => {
+    if (indexRef.current) return indexRef.current;
+    try {
+      const res = await fetch('/search-index.json');
+      const data = await res.json();
+      indexRef.current = Array.isArray(data) ? data : [];
+    } catch {
+      indexRef.current = [];
+    }
+    setPosts(indexRef.current);
+    setIndexLoaded(true);
+    return indexRef.current;
+  }, []);
+
+  const openSearch = useCallback(() => {
+    setIsOpen(true);
+    loadIndex();
+  }, [loadIndex]);
+
+  // ⌘K / Ctrl+K opens search from anywhere (previously advertised in the
+  // UI but with no global listener at all).
+  useEffect(() => {
+    const handleKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsOpen((open) => {
+          if (!open) loadIndex();
+          return !open;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [loadIndex]);
 
   if (!mounted) {
     return (
@@ -28,7 +74,7 @@ export default function SearchWrapper() {
   return (
     <>
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={openSearch}
         aria-label="Search posts (Ctrl+K)"
         className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-3 py-1.5 hover:border-primary/40"
       >
@@ -41,7 +87,7 @@ export default function SearchWrapper() {
       </button>
       {isOpen && (
         <SearchModal
-          posts={blogs.map((b) => ({ slug: b.slug, title: b.title, description: b.description, tags: b.tags, category: b.category }))}
+          posts={indexLoaded ? posts : []}
           onClose={() => setIsOpen(false)}
         />
       )}

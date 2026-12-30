@@ -72,7 +72,7 @@ export default function NewsletterForm({
             isInline
               ? "px-4 py-3 text-sm rounded-lg"
               : isHero
-              ? "px-5 py-4 text-base rounded-full"
+              ? "px-5 py-4 text-base rounded-lg"
               : isCard
               ? "px-5 py-4 text-base rounded-xl"
               : "px-5 py-4 text-base rounded-xl"
@@ -87,7 +87,7 @@ export default function NewsletterForm({
           isInline
             ? "px-6 py-3 rounded-lg text-sm whitespace-nowrap shadow-sm"
             : isHero
-            ? "px-8 py-4 rounded-full text-base shadow-premium hover:scale-105"
+            ? "px-8 py-4 rounded-lg text-base shadow-card"
             : isCard
             ? "px-5 py-4 rounded-xl text-lg w-full shadow-md"
             : "px-5 py-4 rounded-xl text-lg w-full shadow-md"

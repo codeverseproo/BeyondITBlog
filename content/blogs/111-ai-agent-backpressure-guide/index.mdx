@@ -1,6 +1,7 @@
 ---
-title: "AI Agent Backpressure: How We Fixed Our Code Review Bottleneck"
-description: "AI coding agents creating review bottlenecks? Learn backpressure—a distributed systems pattern we're using to restore code quality. Based on industry data, observational findings, and 6 months of implementation."
+title: AI Agent Backpressure for Code Review Bottlenecks
+description: "AI coding agents raised PR volume faster than reviewer capacity, so review quality fell. Backpressure: throttling, triage, depth-first review, approval gates."
+inShort: "AI coding agents pushed pull-request volume up far faster than reviewer headcount, so review quality fell and bad merges slipped through. Backpressure, borrowed from distributed systems, adds gates between generation and review: volume throttling, automated triage, depth-first exploratory review and a final approval workflow, restoring quality without hiring more reviewers."
 image: ./banner.jpg
 publishedAt: 2026-06-01T10:00:00+05:30
 updatedAt: 2026-06-01T10:00:00+05:30
@@ -10,51 +11,6 @@ slug: ai-agent-backpressure-guide
 tags:
   - software-engineering
 ---
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "AI Agent Backpressure: How We Fixed Our Code Review Bottleneck",
-    "description": "AI coding agents creating review bottlenecks? Learn backpressure—a distributed systems pattern we're using to restore code quality. Based on industry data, observational findings, and 6 months of implementation.",
-    "proficiencyLevel": "Intermediate",
-    "articleSection": "Software Engineering",
-    "keywords": "AI agent backpressure, LLM code review automation, AI coding quality gates, backpressure framework, code review bottleneck, AI-generated code validation, engineering productivity 2026, automated quality control LLM",
-    "datePublished": "2026-06-01T10:00:00+05:30",
-    "author": {
-      "@type": "Person",
-      "name": "HiteshSingh Solanki",
-      "url": "https://www.linkedin.com/in/codeversepro/"
-    }
-  }}
-/>
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://beyondit.blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blogs",
-        "item": "https://beyondit.blog/blogs"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "AI Agent Backpressure: How We Fixed Our Code Review Bottleneck",
-        "item": "https://beyondit.blog/blogs/ai-agent-backpressure-guide"
-      }
-    ]
-  }}
-/>
 
 <div align="center">
 

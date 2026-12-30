@@ -96,7 +96,7 @@ export default function TaxBracketAnalysisTool() {
 
   const ResultCard = ({ title, accountType, taxCost, effectiveRate, isBetter }) => (
     <motion.div 
-      className={`p-6 rounded-2xl border-2 transition-all duration-300 ${isBetter ? 'bg-green-500/10 border-green-500' : 'bg-slate-200/50 dark:bg-slate-800/50 border-transparent'}`}
+      className={`p-6 rounded-lg border-2 transition-all duration-300 ${isBetter ? 'bg-green-500/10 border-green-500' : 'bg-slate-200/50 dark:bg-slate-800/50 border-transparent'}`}
       animate={{ scale: isBetter ? 1.05 : 1 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
@@ -108,7 +108,7 @@ export default function TaxBracketAnalysisTool() {
   );
 
   return (
-    <div id="tax-analysis-tool" className="w-full max-w-5xl mx-auto p-4 sm:p-6 font-sans bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div id="tax-analysis-tool" className="w-full max-w-5xl mx-auto p-4 sm:p-6 font-sans bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Your Future Tax Bracket Simulator</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Is it better to pay taxes now (Roth) or later (Traditional)?</p>

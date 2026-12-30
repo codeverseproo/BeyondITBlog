@@ -38,21 +38,38 @@ const feed = new Feed({
   },
 });
 
-// Add blog posts to feed
+// Add blog posts to feed — newest first, published only, no duplicates.
+// Velite has no `html` field (only compiled MDX `body`), so content is the
+// description; do not claim full text until a render step exists.
 const seen = new Set();
-blogs.forEach((post) => {
+const published = blogs
+  .filter((post) => post.isPublished !== false)
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+published.forEach((post) => {
   const slug = post.url;
   if (seen.has(slug)) return; // Prevent duplicates
   seen.add(slug);
+
+  // Enclosure: correct MIME for the real file + real byte length when the
+  // file exists (was: length="0" type="image/png" on every .jpg).
+  let image;
+  if (post.image?.src) {
+    const ext = path.extname(post.image.src).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+    const localPath = path.join(__dirname, '../public', post.image.src.replace(/^\//, ''));
+    let length;
+    try { length = fs.statSync(localPath).size; } catch { length = undefined; }
+    image = { url: `${siteMetadata.siteUrl}${post.image.src}`, type: mime, ...(length ? { length } : {}) };
+  }
 
   feed.addItem({
     title: post.title,
     id: `${siteMetadata.siteUrl}${slug}`,
     link: `${siteMetadata.siteUrl}${slug}`,
     description: post.description,
-    content: post.html || post.description,
+    content: post.description,
     date: new Date(post.publishedAt),
-    image: post.image ? { url: `${siteMetadata.siteUrl}${post.image.src}`, type: 'image/png' } : undefined, // Add image for Discover
+    image,
     author: [{ name: post.author || siteMetadata.author }],
   });
 });

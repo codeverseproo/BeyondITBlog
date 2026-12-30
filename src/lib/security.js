@@ -137,13 +137,37 @@ export const sanitizationSchemas = {
  * In-memory rate limiter for production use
  * Note: For distributed systems, replace with Redis-based solution
  */
+// Extract the client IP for rate-limit keying. Never returns an object.
+export function getClientIp(req) {
+  if (!req) return "anonymous";
+  if (typeof req === "string") return req.split(",")[0].trim() || "anonymous";
+  const headers = req.headers;
+  const get = (name) => {
+    if (!headers) return null;
+    if (typeof headers.get === "function") return headers.get(name);
+    return headers[name] || headers[name.toLowerCase()] || null;
+  };
+  const forwarded = get("x-forwarded-for") || get("x-vercel-forwarded-for");
+  if (forwarded) return String(forwarded).split(",")[0].trim() || "anonymous";
+  const realIp = get("x-real-ip");
+  if (realIp) return String(realIp).trim();
+  if (req.ip) return String(req.ip);
+  return "anonymous";
+}
+
 export class RateLimiter {
   constructor(options = {}) {
     this.windowMs = options.windowMs || 60000; // 1 minute default
     this.maxRequests = options.maxRequests || 100;
-    this.keyGenerator = options.keyGenerator || ((req) => req.ip || 'anonymous');
+    // Phase 1: NextRequest has no `.ip` in Next 16, so the old default
+    // keyed EVERY visitor as 'anonymous' (one shared bucket). Key on the
+    // first x-forwarded-for entry (the platform sets it), then x-real-ip,
+    // then req.ip. Accepts a NextRequest, a plain object, or a bare string
+    // (the contact route used to pass a string).
+    this.keyGenerator = options.keyGenerator || getClientIp;
     this.requests = new Map();
     this.cleanupInterval = setInterval(() => this.cleanup(), this.windowMs);
+    if (typeof this.cleanupInterval?.unref === "function") this.cleanupInterval.unref();
   }
 
   /**
@@ -271,38 +295,58 @@ export const cspConfig = {
   directives: {
     'default-src': ["'self'"],
 
+    // Phase 1: this is the ONE CSP for the site (next.config.js no longer
+    // sets one — see next.config.js). It must allow every host the site
+    // actually loads, or analytics/ads break silently.
     'script-src': [
       "'self'",
-      // Add allowed script sources here
-      // "'unsafe-inline'" // Avoid if possible
+      "'unsafe-inline'", // Required by Next.js inline scripts
+      'https://www.googletagmanager.com',
+      'https://www.google-analytics.com',
+      'https://pagead2.googlesyndication.com',
+      'https://securepubads.g.doubleclick.net',
+      'https://*.g.doubleclick.net',
+      'https://tpc.googlesyndication.com',
     ],
 
     'script-src-attr': ["'none'"],
 
     'script-src-elem': [
       "'self'",
+      "'unsafe-inline'",
+      'https://www.googletagmanager.com',
+      'https://www.google-analytics.com',
+      'https://pagead2.googlesyndication.com',
+      'https://securepubads.g.doubleclick.net',
+      'https://*.g.doubleclick.net',
+      'https://tpc.googlesyndication.com',
     ],
 
     'style-src': [
       "'self'",
       "'unsafe-inline'", // Often needed for CSS-in-JS
+      'https://fonts.googleapis.com',
     ],
 
     'img-src': [
       "'self'",
       'data:',
       'blob:',
-      'https:', // Allow HTTPS images
+      'https:', // Allow HTTPS images (ucarecdn, ad creatives)
     ],
 
     'font-src': [
       "'self'",
       'data:',
+      'https://fonts.gstatic.com',
     ],
 
     'connect-src': [
       "'self'",
-      // Add API endpoints here
+      'https://www.google-analytics.com',
+      'https://www.googletagmanager.com',
+      'https://api.beehiiv.com',
+      'https://pagead2.googlesyndication.com',
     ],
 
     'media-src': [
@@ -314,7 +358,12 @@ export const cspConfig = {
 
     'frame-src': [
       "'self'",
+      'https://googleads.g.doubleclick.net',
+      'https://tpc.googlesyndication.com',
+      'https://www.google.com',
     ],
+
+    'worker-src': ["'self'", 'blob:'],
 
     'frame-ancestors': ["'none'"],
 

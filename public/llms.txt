@@ -1,16 +1,59 @@
-# BeyondIT Blog
+# BeyondIT
 
-BeyondIT is a blog dedicated to helping developers and knowledge workers fuel their focus, find their purpose, and go beyond idle. We cover topics like:
-- Web Development (React, Next.js, Tailwind CSS)
-- Productivity & Workflow Optimization
-- Algorithms & Data Structures
-- Career Growth & Purpose
+> Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.
 
-## Site Structure
-- /: Home page with featured and recent posts
-- /blogs: All blog posts
-- /categories: Post categories (Technology, DSA, Productivity)
-- /about: About the mission and author
+## Key pages
 
-## Content
-Our content is written for intermediate to advanced developers. We focus on practical guides, deep dives into modern tech stacks, and philosophical takes on work-life balance.
+- [BeyondIT home](https://beyondit.blog/): Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.
+- [All categories](https://beyondit.blog/categories/all): every essay category on the site.
+- [Newsletter — The Signal](https://beyondit.blog/newsletter): one signature essay every Sunday.
+- [About BeyondIT](https://beyondit.blog/about): the mission and the author.
+
+## Newest essays (20 of 157 published)
+
+- [The Guardrail Gap: When Safety Blocks Defenders](https://beyondit.blog/blogs/ai-security-guardrail-vulnerability): A Hugging Face breach showed the paradox: defensive AI refused to help defenders while open-model attackers faced no limits. The Guardrail Gap explains why.
+- [AI Agent Backpressure for Code Review Bottlenecks](https://beyondit.blog/blogs/ai-agent-backpressure-guide): AI coding agents raised PR volume faster than reviewer capacity, so review quality fell. Backpressure: throttling, triage, depth-first review, approval gates.
+- [Ingress-NGINX Went Dark: The CVE in Your Cluster](https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability): Ingress-NGINX went read-only in March 2026, leaving clusters unpatched. What the funding gap means, how to check for CVE-2025-1974, and what to migrate to.
+- [Why Top Engineering Teams Are Ditching MCP](https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp): Raw MCP forces agents to read JSON tool schemas before working, inflating tokens and degrading reasoning, per the MCPGAUGE benchmark. Why teams switch to CLI.
+- [7 Signs You're in the AI Career Trap: The Exit](https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap): AI writes more of your code every day while your own understanding thins out. Seven warning signs, an employer audit, and a three-step exit.
+- [Why CLAUDE.md Rules Get Ignored (And the Fix)](https://beyondit.blog/blogs/only-claude-md-post-worth-reading-hidden-disclaimer): Anthropic wraps CLAUDE.md in a disclaimer that makes your rules optional. Why Claude ignores them, and the three lifecycle hooks that enforce them instead.
+- [The 5ms React 19 Deadlock Freezing Next.js UIs](https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions): A React 19 fibre dispatcher bug froze production UIs after server actions returned a clean 200. How the deadlock happens, and the two commands that fix it.
+- [Three TypeScript 7.0 Tools That Will Break](https://beyondit.blog/blogs/three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade): TypeScript 7.0 is a native Go compiler, not a library, and three tools in a typical stack silently break. The audit command that finds them before CI does.
+- [3 AI Agents vs My TypeScript: The Type-Debt Audit](https://beyondit.blog/blogs/i-let-3-ai-agents-touch-my-typescript-codebase): Claude Code, Cursor, Copilot — all inject TypeScript type debt by default. Here's the config that stops it — and why your unit tests miss it.
+- [The AI Identity Crisis Facing Software Engineers](https://beyondit.blog/blogs/ai-identity-crisis-software-engineers-2026): 84% of devs use AI. Only 33% trust it. That 51-point gap IS the crisis. Harvard, Anthropic RCT & 2026 data reveal which career path survives.
+- [MCP Token Overhead: The CLI and Code Mode Fix](https://beyondit.blog/blogs/mcp-token-overhead-cli-code-mode-production): MCP schema overhead can consume most of the context window before work starts. Why teams move to CLI and Code Mode, with production code to do it.
+- [Next.js 16.2: Give Your AI Agent Eyes to Debug](https://beyondit.blog/blogs/nextjs-16-2-ai-debugging-agents-md): Next.js 16.2 shipped AGENTS.md, browser log forwarding, and agent-browser. Learn 7 concrete tricks to make your AI agent debug real state instead of guessing.
+- [Next.js 16 vs TanStack Start: A Performance Test](https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison): We benchmarked Next.js 16 against TanStack Start on dev speed, memory, cost, and production risk. What the numbers say about which framework to choose.
+- [Optimize Your Site for AI Agents: AEO Strategies](https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026): Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.
+- [Next.js 16 MCP Security: The Clinejection Fix](https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability): Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.
+- [Tailwind v4 Migration: Fixing @apply Errors](https://beyondit.blog/blogs/tailwind-v4-migration-guide): A complete guide to fixing Tailwind CSS v4 build failures. Resolve @apply errors, unknown utility classes, and legacy config issues with the new Oxide engine.
+- [Next.js 16.1: Migrating middleware.ts to proxy.ts](https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy): A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.
+- [Zerobrew: The 20x Faster Rust Homebrew Client](https://beyondit.blog/blogs/zerobrew-guide): Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.
+- [CDNs Don't Fix Web Vitals: What Netflix Learned](https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals): Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.
+- [Inside Netflix's $1 Billion Algorithm](https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm): Netflix's recommendation system saves over $1 billion a year by cutting churn. How matrix factorization turns viewing history into your next binge, with code.
+
+## Categories
+
+- [backend-systems](https://beyondit.blog/categories/backend-systems): 51 published essays.
+- [web-dev](https://beyondit.blog/categories/web-dev): 29 published essays.
+- [ai-and-agents](https://beyondit.blog/categories/ai-and-agents): 27 published essays.
+- [architecture](https://beyondit.blog/categories/architecture): 25 published essays.
+- [security](https://beyondit.blog/categories/security): 19 published essays.
+- [career](https://beyondit.blog/categories/career): 18 published essays.
+- [software-engineering](https://beyondit.blog/categories/software-engineering): 11 published essays.
+- [productivity](https://beyondit.blog/categories/productivity): 7 published essays.
+- [cloud-computing](https://beyondit.blog/categories/cloud-computing): 6 published essays.
+- [dsa](https://beyondit.blog/categories/dsa): 6 published essays.
+- [typescript](https://beyondit.blog/categories/typescript): 6 published essays.
+- [career-growth](https://beyondit.blog/categories/career-growth): 5 published essays.
+- [devops](https://beyondit.blog/categories/devops): 5 published essays.
+- [cybersecurity](https://beyondit.blog/categories/cybersecurity): 4 published essays.
+- [life](https://beyondit.blog/categories/life): 3 published essays.
+- [web-development](https://beyondit.blog/categories/web-development): 2 published essays.
+- [ai-security](https://beyondit.blog/categories/ai-security): 1 published essay.
+- [data-engineering](https://beyondit.blog/categories/data-engineering): 1 published essay.
+- [machine-learning](https://beyondit.blog/categories/machine-learning): 1 published essay.
+
+## Optional
+
+- [Full content index](https://beyondit.blog/llms-full.txt): every published essay with title, URL, description, and tags, grouped by category.

@@ -5,7 +5,7 @@ import NewsletterForm from "@/src/components/Newsletter/NewsletterForm";
 export const metadata = {
   title: "The BeyondIT Newsletter — Deep Technical Signals for Builders",
   description:
-    "Join 10,000+ senior developers and AI engineers getting weekly deep-dives on systems architecture, AI agents, and web performance. No fluff. Pure signal.",
+    "Senior developers and AI engineers getting weekly deep-dives on systems architecture, AI agents, and web performance. No fluff. Pure signal.",
   openGraph: {
     title: "The BeyondIT Newsletter",
     description:
@@ -92,16 +92,16 @@ export default function NewsletterPage() {
       {/* Hero */}
       <section className="w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark text-sm font-medium mb-6">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-lg bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
             Free weekly newsletter
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark dark:text-light tracking-tight leading-[1.1] mb-6">
             Signal for{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accentDark dark:from-accentDark dark:to-accent">
+            <span className="text-primary">
               Senior Builders
             </span>
           </h1>
@@ -116,7 +116,7 @@ export default function NewsletterPage() {
               placeholder="you@company.com"
             />
             <p className="text-xs text-muted-foreground dark:text-gray-500 mt-3">
-              Join 10,000+ developers. Unsubscribe anytime. No spam, ever.
+              Join senior engineers who ship production code. Unsubscribe anytime. No spam, ever.
             </p>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function NewsletterPage() {
                   <h3 className="text-base font-medium text-dark dark:text-light leading-snug mb-1">
                     {issue.title}
                   </h3>
-                  <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark">
+                  <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark">
                     {issue.tag}
                   </span>
                 </div>

@@ -1,76 +1,107 @@
 "use client";
 import { useNewsletter } from "@/src/hooks/useNewsletter";
+import { format } from "date-fns";
+import Link from "next/link";
 
-const ModernHero = () => {
+// Hero (spec 03 §3.4 H1): kinetic Newsreader display type, volt on ONE
+// word only. Bento layout: the headline + capture on the left, an
+// "Inside this issue" numbered index on the right — the lead essay plus
+// the next two, passed in from the homepage (server). No hero image
+// (the H1 is the LCP element — text, not an image), no gradient blobs,
+// no pill form, no all-caps kicker.
+const ModernHero = ({ issue = [] }) => {
   const { email, setEmail, status, message, subscribe } = useNewsletter();
   const isLoading = status === "loading";
   const isSuccess = status === "success";
   const isError = status === "error";
 
   return (
-    <section className="relative w-full flex flex-col items-center justify-center pt-16 sm:pt-20 pb-8 sm:pb-10 px-4 overflow-hidden">
-      {/* Background gradients for premium feel */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-accent/20 dark:bg-accentDark/20 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-screen animate-fadeIn transition-all duration-1000"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accentDark/10 dark:bg-accent/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen animate-fadeIn transition-all duration-1000 delay-300"></div>
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 border-b border-border">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-7">
+          <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-5">
+            <span className="inline-block w-2 h-2 bg-primary" aria-hidden="true" />
+            Signal for senior builders
+          </p>
+          <h1 className="font-mr font-semibold text-[clamp(44px,6.5vw,76px)] leading-[1.02] tracking-[-0.02em] text-dark dark:text-light">
+            Deep Technical{" "}
+            <em className="not-italic bg-volt text-voltInk px-2 rounded-sm">Clarity.</em>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg sm:text-xl text-dark/70 dark:text-light/70 leading-relaxed">
+            Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code, not tutorial followers.
+          </p>
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center animate-slideInUp">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark/5 dark:bg-light/10 border border-dark/10 dark:border-light/10 text-xs sm:text-sm font-medium mb-4 sm:mb-5 font-in backdrop-blur-md">
-          <span className="flex h-2 w-2 rounded-full bg-accent animate-pulse"></span>
-          Signal for Senior Builders
+          {isSuccess ? (
+            <p className="mt-8 text-base font-medium text-dark dark:text-light border border-border bg-card rounded-lg px-5 py-4 max-w-md" aria-live="polite">
+              {message || "You are in. The next issue arrives on Sunday."}
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => subscribe(e, { utm_source: "beyondit.blog", utm_medium: "hero_inline" })}
+              className="mt-8 w-full max-w-md flex flex-col sm:flex-row gap-2.5"
+            >
+              <label htmlFor="hero-email" className="sr-only">Email address</label>
+              <input
+                id="hero-email"
+                type="email"
+                placeholder="you@company.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-grow min-h-12 px-5 py-3 rounded-lg bg-card text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-border focus:outline-none focus:ring-2 focus:ring-primary text-sm disabled:opacity-60"
+                required
+                disabled={isLoading}
+                aria-describedby={isError ? "hero-email-error" : undefined}
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="min-h-12 px-6 py-3 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              >
+                {isLoading ? "Subscribing…" : "Get The Signal — Sundays"}
+              </button>
+            </form>
+          )}
+          {isError && (
+            <p id="hero-email-error" className="text-sm text-red-600 dark:text-red-400 font-medium mt-4">{message}</p>
+          )}
+
+          <p className="mt-4 text-sm text-dark/50 dark:text-light/50">
+            Join senior engineers who ship production code. Unsubscribe in one click. No spam, ever.
+          </p>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-dark dark:text-light mb-4 sm:mb-5 font-mr leading-[1.1]">
-          Deep Technical <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Clarity</span>
-        </h1>
-
-        <p className="max-w-xl text-base sm:text-lg md:text-xl text-dark/70 dark:text-light/70 mb-6 sm:mb-8 leading-relaxed font-in px-2 sm:px-0">
-          Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code, not tutorial followers.
-        </p>
-
-        {/* Inline Newsletter CTA in Hero */}
-        {isSuccess ? (
-          <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-500/20 text-green-600 dark:text-green-400 border border-green-500/30 font-medium mb-6 text-sm">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-            {message || "You are subscribed!"}
-          </div>
-        ) : (
-          <form
-            onSubmit={(e) => subscribe(e, { utm_source: "beyondit.blog", utm_medium: "hero_inline" })}
-            className="w-full max-w-md flex flex-col sm:flex-row gap-2.5 mb-4"
-          >
-            <input
-              type="email"
-              placeholder="Enter your email for The Signal"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-grow px-5 py-3 rounded-full bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary font-in text-sm disabled:opacity-60"
-              required
-              disabled={isLoading}
-            />
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="px-6 py-3 rounded-full bg-primary text-light font-semibold text-sm hover:bg-primaryDark transition-all duration-300 shadow-md whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
-              {isLoading ? (
-                <>
-                  <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
-                  ...
-                </>
-              ) : (
-                "Join Free"
-              )}
-            </button>
-          </form>
+        {issue.length > 0 && (
+          <nav className="lg:col-span-5 lg:pt-2" aria-label="Inside this issue">
+            <p className="text-sm font-medium text-muted-foreground pb-3 border-b border-border">
+              Inside this issue
+            </p>
+            <ol>
+              {issue.slice(0, 3).map((blog, i) => (
+                <li key={blog.slug} className="border-b border-border">
+                  <Link href={blog.url} prefetch={false} className="group flex items-baseline gap-4 py-4">
+                    <span className="font-mr font-semibold text-lg text-primary shrink-0" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="title-sweep block font-mr font-semibold text-lg sm:text-xl leading-snug text-dark dark:text-light">
+                        {blog.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
+                      </span>
+                    </span>
+                    <span className="ml-auto shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <Link href="/categories/all" className="link-sweep mt-4 inline-block text-sm font-medium text-primary">
+              See all essays →
+            </Link>
+          </nav>
         )}
-        {isError && (
-          <p className="text-sm text-red-500 font-medium mb-4">{message}</p>
-        )}
-
-        <p className="text-xs text-dark/40 dark:text-light/40 font-in">
-          Join 10,000+ developers. Unsubscribe anytime. No spam, ever.
-        </p>
       </div>
     </section>
   );

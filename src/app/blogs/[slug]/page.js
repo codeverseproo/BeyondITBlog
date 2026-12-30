@@ -3,6 +3,7 @@ import RenderMdx from "@/src/components/Blog/RenderMdx";
 import Tag from "@/src/components/Elements/Tag";
 import siteMetadata from "@/src/utils/siteMetaData";
 import { blogs } from '@/.velite/generated';
+import { getPublishedBlogs } from "@/src/utils";
 import { slug as slugify } from "@/src/utils/slug";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,7 +12,11 @@ import InArticleAd from "@/src/components/ads/InArticleAd";
 import SidebarAd from "@/src/components/ads/SidebarAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
+import FAQ from "@/src/components/Blog/FAQ";
 import RelatedPosts from "@/src/components/Blog/RelatedPosts";
+import AuthorBox from "@/src/components/Blog/AuthorBox";
+import ShareButtons from "@/src/components/Blog/ShareButtons";
+import PrevNextNav from "@/src/components/Blog/PrevNextNav";
 import ScrollToTop from "@/src/components/Blog/ScrollToTop";
 import ReadingProgressBar from "@/src/components/Blog/ReadingProgressBar";
 import TableOfContents from "@/src/components/Blog/TableOfContents";
@@ -48,16 +53,22 @@ function getIABCategory(tags) {
 }
 
 export async function generateStaticParams() {
-  return blogs.map((blog) => ({ slug: blog.slug }));
+  return getPublishedBlogs(blogs).map((blog) => ({ slug: blog.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const blog = blogs.find((blog) => blog.slug === slug);
+  const blog = getPublishedBlogs(blogs).find((blog) => blog.slug === slug);
   if (!blog) return;
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
-  const modifiedAt = new Date(blog.updatedAt || blog.publishedAt).toISOString();
+  // Honest dateModified: only a real, different updatedAt counts as a
+  // modification; otherwise dateModified == publishedAt.
+  const modifiedAt = new Date(
+    blog.updatedAt && blog.updatedAt !== blog.publishedAt
+      ? blog.updatedAt
+      : blog.publishedAt
+  ).toISOString();
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
@@ -70,7 +81,9 @@ export async function generateMetadata({ params }) {
     url: img.includes("http") ? img : siteMetadata.siteUrl + img,
   }));
 
-  const authors = blog?.author ? [blog.author] : siteMetadata.author;
+  // OG author is the Person, site-wide. Frontmatter `author` is ignored
+  // here: 110 posts carry the domain string "beyondit.blog" as author.
+  const authors = [siteMetadata.author];
 
   return {
     title: blog.title,
@@ -150,8 +163,8 @@ function InlineTOC({ toc }) {
   if (!toc || toc.length === 0) return null;
 
   return (
-    <details className="w-full max-w-2xl mx-auto border border-dark/10 dark:border-light/10 text-dark dark:text-light rounded content-bg p-4 mb-8 overflow-hidden">
-      <summary className="text-base sm:text-lg font-semibold capitalize cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:ring-accentDark/50 rounded-sm">
+    <details className="w-full max-w-2xl mx-auto border border-border text-dark dark:text-light rounded-lg bg-card p-4 mb-8 overflow-hidden">
+      <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary rounded-sm">
         In this article
       </summary>
       <ul className="mt-4 font-in text-sm sm:text-base">
@@ -173,7 +186,8 @@ const calcReadTime = (text) => {
 
 export default async function BlogPage({ params }) {
   const { slug } = await params;
-  const blog = blogs.find((blog) => blog.slug === slug);
+  // Drafts are not public: a direct URL to an unpublished slug is a 404.
+  const blog = getPublishedBlogs(blogs).find((blog) => blog.slug === slug);
 
   if (!blog) notFound();
 
@@ -186,11 +200,21 @@ export default async function BlogPage({ params }) {
       : blog.image;
   }
 
-  const tocHeadings = blog.toc?.map((item) => ({
-    id: item.url?.replace('#', '') || item.url,
-    text: item.title,
-    level: 2,
-  })) || [];
+  // Velite toc is nested (items carry their own items); flatten it
+  // preserving depth so the sidebar TOC shows real H2/H3/H4 levels
+  // instead of flattening everything to level 2.
+  const flattenToc = (items, level = 2, out = []) => {
+    (items || []).forEach((item) => {
+      out.push({
+        id: item.url?.replace("#", "") || item.url,
+        text: item.title,
+        level,
+      });
+      if (item.items?.length) flattenToc(item.items, Math.min(level + 1, 4), out);
+    });
+    return out;
+  };
+  const tocHeadings = flattenToc(blog.toc);
 
   return (
     <>
@@ -205,20 +229,14 @@ export default async function BlogPage({ params }) {
         {/* Main Article Content (Left Column on Desktop) */}
         <TrackReadsWrapper slug={slug}>
         <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-dark dark:text-light">
-          {/* Zero-Click / AI Agent Summary Section */}
-          <section id="ai-summary" className="sr-only" aria-hidden="true" data-nosnippet="true">
-            <h2>Article Summary</h2>
-            <p>{blog.description}</p>
-          </section>
-
           {/* Medium Style Header Flow */}
           <header className="flex flex-col items-start w-full mb-8">
-            <Breadcrumbs items={[{ label: 'Blogs', href: '/' }, { label: blog.title }]} />
+            <Breadcrumbs items={[{ label: 'Essays', href: '/categories/all' }, { label: blog.title }]} />
             <div className="flex items-center justify-between w-full mt-2">
               <Tag
                 name={blog.tags[0]}
                 link={`/categories/${slugify(blog.tags[0])}`}
-                className="uppercase text-dark/60 dark:text-light/60 font-medium text-sm tracking-widest hover:text-dark dark:hover:text-light transition-colors"
+                className="text-dark/60 dark:text-light/60 font-medium text-sm hover:text-dark dark:hover:text-light transition-colors"
               />
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted-foreground font-in">
@@ -227,21 +245,42 @@ export default async function BlogPage({ params }) {
                 <BookmarkButton slug={slug} title={blog.title} />
               </div>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[42px] font-bold tracking-tight text-dark dark:text-light mb-6 leading-[1.2]">
+            <h1 className="font-mr font-semibold text-[clamp(36px,4.5vw,54px)] leading-[1.08] tracking-[-0.015em] text-dark dark:text-light mt-5 mb-6">
               {blog.title}
             </h1>
-            <div className="w-full border-b border-y border-dark/10 dark:border-light/10 py-4 mb-8">
+            <div className="w-full border-b border-border py-4 mb-2">
               <BlogDetails blog={blog} slug={slug} />
             </div>
+            <AuthorBox variant="compact" />
           </header>
 
-          {/* Render Ad slot 1 Below Title but Above Featured Image */}
-          <div className="w-full flex justify-center lg:justify-start mb-8">
+          {/* Visible "In short" answer block (AEO): the frontmatter
+              `inShort` field (40-60 words), directly under the title/meta
+              and before the body. Falls back to `description` when a post
+              has no `inShort` yet. `description` is the meta description
+              (140-160 chars, ~25 words) and is deliberately NOT used as
+              the answer text — one string cannot be both. Phase 3.
+              id="ai-summary" is the speakable target in ArticleSchema. */}
+          <section id="ai-summary" aria-label="In short" className="w-full rounded-lg px-5 py-5 mb-8 bg-cobalt-tint border-l-4 border-cobalt">
+            <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-cobalt">
+              <span className="inline-block w-2 h-2 bg-cobalt" aria-hidden="true" />
+              In short
+            </p>
+            <p className="text-[19px] leading-relaxed text-ink">
+              {blog.inShort || blog.description}
+            </p>
+          </section>
+
+          {/* Render Ad slot 1 Below Title but Above Featured Image.
+              min-h reserves the slot so a late ad does not shift the
+              hero image down (CLS). */}
+          <div className="w-full flex justify-center lg:justify-start mb-8 min-h-[100px] lg:min-h-[90px]">
             <HeaderAd />
           </div>
 
-          {/* Standardized Hero Image (Uncropped) */}
-          <div className="relative w-full rounded-2xl overflow-hidden mb-12 flex items-center justify-center bg-dark/5 dark:bg-light/5">
+          {/* Standardized Hero Image (Uncropped) — the only priority
+              image on the article route. */}
+          <div className="relative w-full rounded-lg overflow-hidden mb-12 flex items-center justify-center bg-muted border border-border">
             <Image
               src={blog.image.src}
               placeholder="blur"
@@ -261,13 +300,33 @@ export default async function BlogPage({ params }) {
             <InlineTOC toc={blog.toc} />
           </div>
 
-          {/* MDX Content */}
-          <div className="w-full prose prose-lg md:prose-xl leading-relaxed text-dark/80 dark:text-light/80 mt-8">
+          {/* MDX Content — measure capped at ~65ch, 18px/1.75 body.
+              Type scale lives in globals.css (.prose overrides). */}
+          <div className="w-full prose max-w-[65ch] leading-relaxed text-dark/80 dark:text-light/80 mt-8">
             <RenderMdx blog={blog} />
           </div>
 
+          {/* Template FAQ: renders ONLY when the post carries FAQ data
+              (blog.faq). Velite has no `faq` schema field yet, so this
+              renders nothing today — no FAQs are invented. Once the parent
+              adds `faq: s.array(...)` to velite.config.js, posts with
+              frontmatter FAQs will render here with FAQPage schema.
+              The 6 posts with inline FAQPage <JsonLd> in their MDX keep
+              that schema (and their visible markdown FAQ) unchanged. */}
+          {blog.faq && blog.faq.length > 0 && (
+            <FAQ questions={blog.faq} />
+          )}
+
           {/* Medium-style Footer Elements */}
-          <hr className="my-10 w-full border-dark/10 dark:border-light/10" />
+          <hr className="my-10 w-full border-border" />
+
+          <AuthorBox variant="full" />
+
+          <div className="mt-10 w-full">
+            <ShareButtons title={blog.title} url={`${siteMetadata.siteUrl}/blogs/${blog.slug}`} />
+          </div>
+
+          <PrevNextNav slug={slug} />
 
           <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
         </article>

@@ -4,16 +4,20 @@ import Link from "next/link";
 import React from "react";
 import { slug } from "@/src/utils/slug";
 
-const BlogLayoutThree = ({ blog, priority = false }) => {
+// Ruled index row: text on the left, a small thumb on the right.
+// Used in pillar columns and category pages. The image is always lazy
+// — no priority images anywhere except the homepage lead and the
+// article hero. Hover: title gains a cobalt underline sweep.
+const BlogLayoutThree = ({ blog }) => {
   return (
-    <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-5 border-b border-dark/10 dark:border-light/10 w-full transition-colors hover:bg-dark/5 dark:hover:bg-light/5 rounded-xl px-2 sm:px-4">
+    <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-5 border-b border-border w-full first:border-t">
 
       <div className="flex flex-col w-[65%] sm:w-[75%] pr-4 sm:pr-8">
-        <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block uppercase text-dark/70 dark:text-light/70 font-medium text-xs tracking-wider mb-2 hover:text-accent dark:hover:text-accentDark">
+        <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block text-dark/70 dark:text-light/70 font-medium text-xs mb-2 hover:text-primary dark:hover:text-accentDark">
           {blog.tags[0]}
         </Link>
         <Link href={blog.url} prefetch={false} className="inline-block w-full">
-          <h2 className="font-bold text-lg sm:text-2xl text-dark dark:text-light leading-snug tracking-tight">
+          <h2 className="title-sweep font-mr font-semibold text-lg sm:text-2xl text-dark dark:text-light leading-snug tracking-tight">
             {blog.title}
           </h2>
           <p className="hidden sm:inline-block mt-2 text-dark/60 dark:text-light/60 text-base line-clamp-2">
@@ -22,7 +26,7 @@ const BlogLayoutThree = ({ blog, priority = false }) => {
         </Link>
 
         <div className="flex items-center text-dark/50 dark:text-light/50 font-medium text-xs sm:text-sm mt-4">
-          <span className="capitalize">
+          <span>
             {format(new Date(blog.publishedAt), "MMM dd")}
           </span>
           <span className="mx-2">•</span>
@@ -30,7 +34,7 @@ const BlogLayoutThree = ({ blog, priority = false }) => {
         </div>
       </div>
 
-      <Link href={blog.url} prefetch={false} className="w-[30%] sm:w-[20%] rounded overflow-hidden flex-shrink-0 flex items-center justify-center bg-dark/5 dark:bg-light/5">
+      <Link href={blog.url} prefetch={false} className="w-[30%] sm:w-[20%] rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center bg-muted border border-border">
         <Image
           src={blog.image.src}
           placeholder="blur"
@@ -38,9 +42,8 @@ const BlogLayoutThree = ({ blog, priority = false }) => {
           alt={blog.title}
           width={blog.image.width || 400}
           height={blog.image.height || 300}
-          className="w-full h-auto object-contain group-hover:scale-105 transition-transform ease duration-500"
+          className="w-full h-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           sizes="(max-width: 640px) 30vw, 20vw"
-          priority={priority}
         />
       </Link>
     </div>

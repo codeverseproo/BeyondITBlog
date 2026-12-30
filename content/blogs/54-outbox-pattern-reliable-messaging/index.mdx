@@ -1,6 +1,7 @@
 ---
-title: "Outbox Pattern: Reliable Messaging in Distributed Systems"
-description: "Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams."
+title: "The Outbox Pattern for Reliable Messaging"
+description: "The outbox pattern makes messaging reliable when a database write and a message publish must both succeed. How it works, and the pitfalls to avoid."
+inShort: "The outbox pattern solves a classic distributed-systems problem: a database write and a message publish must either both happen or neither does. By writing the message to an outbox table inside the same transaction and relaying it asynchronously, you get reliable delivery without distributed transactions. This guide covers the pattern, its implementation phases, and the pitfalls to avoid."
 image: ./banner.jpg
 publishedAt: 2025-04-22T10:00:00+05:30
 updatedAt: 2025-04-22T10:00:00+05:30
@@ -10,51 +11,6 @@ slug: outbox-pattern-reliable-messaging
 tags:
   - backend-systems
 ---
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Outbox Pattern: Reliable Messaging in Distributed Systems",
-    "description": "Deep dive into Outbox Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.",
-    "proficiencyLevel": "Intermediate",
-    "articleSection": "Backend Systems",
-    "keywords": "backend systems",
-    "datePublished": "2025-12-25T10:00:00+05:30",
-    "author": {
-      "@type": "Person",
-      "name": "beyondit.blog",
-      "url": "https://beyondit.blog/about"
-    }
-  }}
-/>
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://beyondit.blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blogs",
-        "item": "https://beyondit.blog/blogs"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Outbox Pattern: Reliable Messaging in Distributed Systems",
-        "item": "https://beyondit.blog/blogs/outbox-pattern-reliable-messaging"
-      }
-    ]
-  }}
-/>
 
 {/*  Ad slot 1  */}
 

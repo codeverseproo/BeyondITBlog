@@ -1,6 +1,7 @@
 ---
 title: "Saga Pattern: Managing Distributed Transactions"
-description: "Deep dive into Saga Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams."
+description: "The saga pattern keeps transactions consistent without two-phase commit, using compensating actions. How sagas work, when to use them, and where they break."
+inShort: "The saga pattern keeps distributed transactions consistent without two-phase commit: each step has a compensating action that undoes it if a later step fails. This guide covers the fundamentals, a phased implementation from foundation to optimisation, the pitfalls that break sagas, and the deployment and monitoring checks that keep them reliable."
 image: ./banner.jpg
 publishedAt: 2025-04-17T10:00:00+05:30
 updatedAt: 2025-04-17T10:00:00+05:30
@@ -11,51 +12,6 @@ tags:
   - backend-systems
   - architecture
 ---
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Saga Pattern: Managing Distributed Transactions",
-    "description": "Deep dive into Saga Pattern. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.",
-    "proficiencyLevel": "Intermediate",
-    "articleSection": "Backend Systems",
-    "keywords": "backend systems, architecture",
-    "datePublished": "2025-11-05T10:00:00+05:30",
-    "author": {
-      "@type": "Person",
-      "name": "beyondit.blog",
-      "url": "https://beyondit.blog/about"
-    }
-  }}
-/>
-
-<JsonLd
-  data={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://beyondit.blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blogs",
-        "item": "https://beyondit.blog/blogs"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Saga Pattern: Managing Distributed Transactions",
-        "item": "https://beyondit.blog/blogs/saga-pattern-distributed-transactions"
-      }
-    ]
-  }}
-/>
 
 {/*  Ad slot 1  */}
 
