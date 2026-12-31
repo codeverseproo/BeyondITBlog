@@ -42,7 +42,7 @@ export default function Contact() {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-cobalt-text dark:text-cobalt-text transition-colors"
+              className="w-6 h-6 text-accent dark:text-accent transition-colors"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -101,7 +101,7 @@ export default function Contact() {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6 text-purple-600 dark:text-purple-400 transition-colors"
+              className="w-6 h-6 text-foreground transition-colors"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

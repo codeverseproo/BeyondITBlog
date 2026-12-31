@@ -116,7 +116,7 @@ const SearchModal = ({ posts = [], onClose }) => {
                   href={`/blogs/${post.slug}`}
                   onClick={() => onClose?.()}
                   className={`flex items-center gap-3 px-4 py-2.5 mx-2 rounded-md transition-colors ${
-                    i === selected ? 'bg-primary/10 text-cobalt-text' : 'hover:bg-muted/50'
+                    i === selected ? 'bg-accent/10 text-accent' : 'hover:bg-muted/50'
                   }`}
                 >
                   {/* Thumbnail rows (2026 platform spec §4): 48×36 thumb,
@@ -133,7 +133,7 @@ const SearchModal = ({ posts = [], onClose }) => {
                       />
                     </span>
                   ) : (
-                    <span className="block w-12 h-9 shrink-0 rounded-md bg-cobalt" aria-hidden="true" />
+                    <span className="block w-12 h-9 shrink-0 rounded-md bg-accent" aria-hidden="true" />
                   )}
                   <span className="min-w-0">
                     <span className="block text-sm font-medium line-clamp-1">{post.title}</span>

@@ -17,13 +17,13 @@ export default function NotFound() {
           The essay may have moved, or the link may be wrong.
         </p>
         <div className="mt-8 flex flex-col gap-3 w-full sm:flex-row">
-          <Link href="/#start-here" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150">
+          <Link href="/#start-here" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150">
             Start Here
           </Link>
-          <Link href="/categories/all" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-primary transition-colors duration-150">
+          <Link href="/categories/all" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-accent transition-colors duration-150">
             Articles
           </Link>
-          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-primary transition-colors duration-150">
+          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-accent transition-colors duration-150">
             Newsletter
           </Link>
         </div>

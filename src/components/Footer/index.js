@@ -48,26 +48,26 @@ const Footer = () => {
   ];
 
   return (
-    <footer id="footer-useful-links" className="w-full bg-[#12151A] text-[#EDEFF5] border-t-2 border-cobalt">
+    <footer id="footer-useful-links" className="w-full bg-[#1B1A17] text-[#F2EFE9] border-t border-border">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           <div className="md:col-span-4">
             <Link href="/" className="inline-block">
               <span className="font-mr text-2xl font-bold tracking-tight">
-                Beyond<span className="text-[#8FA0FF]">IT</span>
+                BeyondIT
               </span>
             </Link>
             <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-sm">
               Deep technical clarity on AI, systems, and performance optimization. Built for senior engineers who ship.
             </p>
             <div className="flex items-center gap-4 mt-6">
-              <a href={siteMetadata.linkedin} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <a href={siteMetadata.linkedin} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors duration-150" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <LinkedinIcon className="w-4 h-4" />
               </a>
-              <a href={siteMetadata.twitter} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="X (formerly Twitter)" target="_blank" rel="noopener noreferrer">
+              <a href={siteMetadata.twitter} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors duration-150" aria-label="X (formerly Twitter)" target="_blank" rel="noopener noreferrer">
                 <TwitterIcon className="w-4 h-4" />
               </a>
-              <a href={siteMetadata.github} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+              <a href={siteMetadata.github} className="w-11 h-11 rounded-md bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors duration-150" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
                 <GithubIcon className="w-4 h-4 fill-white" />
               </a>
             </div>

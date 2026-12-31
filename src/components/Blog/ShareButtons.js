@@ -40,7 +40,7 @@ const ShareButtons = ({ title, url }) => {
       <button
         type="button"
         onClick={share}
-        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
       >
         Share
       </button>
@@ -48,7 +48,7 @@ const ShareButtons = ({ title, url }) => {
         type="button"
         onClick={copyLink}
         aria-live="polite"
-        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-accent transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
       >
         {copied ? "Copied" : "Copy link"}
       </button>
@@ -56,7 +56,7 @@ const ShareButtons = ({ title, url }) => {
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-accent transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
       >
         LinkedIn
       </a>
@@ -64,7 +64,7 @@ const ShareButtons = ({ title, url }) => {
         href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+        className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md border border-border bg-card text-sm font-semibold text-dark dark:text-light hover:border-accent transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
       >
         X
       </a>

@@ -25,7 +25,7 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
         key={item.href}
         href={item.href}
         onClick={onNavigate}
-        className="text-dark dark:text-light hover:text-cobalt-text dark:hover:text-cobalt-text hover:underline text-base min-h-11 flex items-center"
+        className="text-dark dark:text-light hover:text-accent dark:hover:text-accent hover:underline text-base min-h-11 flex items-center"
       >
         {item.label}
       </Link>
@@ -33,7 +33,7 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
     {/* Theme toggle: text label, 44px minimum (spec 02 §2.3). */}
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
-      className="min-w-11 min-h-11 px-3 flex items-center justify-center rounded-md border border-border bg-card text-sm font-medium text-dark dark:text-light hover:border-primary transition-colors"
+      className="min-w-11 min-h-11 px-3 flex items-center justify-center rounded-md border border-border bg-card text-sm font-medium text-dark dark:text-light hover:border-accent transition-colors"
       aria-label={mode === "light" ? "Switch to dark theme" : "Switch to light theme"}
     >
       {mode === "light" ? "Dark" : "Light"}
@@ -82,7 +82,7 @@ const Header = () => {
           <Link
             href="/newsletter"
             onClick={() => setClick(false)}
-            className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-primary text-white font-semibold text-sm"
+            className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-accent text-on-accent font-semibold text-sm"
           >
             Subscribe
           </Link>
@@ -96,7 +96,7 @@ const Header = () => {
           <SearchWrapper />
           <Link
             href="/newsletter"
-            className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+            className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
           >
             Subscribe
           </Link>

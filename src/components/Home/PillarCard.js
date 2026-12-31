@@ -9,8 +9,8 @@ import CategoryPosts from "./CategoryPosts";
 // blurb, then 3 linked essay rows with 48×36 thumbs. All three columns
 // equal height (h-full flex flex-col, grid items-stretch); the blurb
 // is clamped to one line so the rows start aligned, and the "View all"
-// (The no-banner fallback uses bg-primary, not bg-cobalt: white on the
-// adaptive dark-mode cobalt is 4.17:1, below the 4.5:1 floor.)
+// (The no-banner fallback uses bg-accent, not bg-accent: white on the
+// adaptive dark-mode accent is 4.17:1, below the 4.5:1 floor.)
 // link is pinned to the card bottom.
 const PillarCard = ({ pillar, blogs, leadUrl }) => {
   const newest = (blogs || [])
@@ -33,7 +33,7 @@ const PillarCard = ({ pillar, blogs, leadUrl }) => {
           />
         </Link>
       ) : (
-        <Link href={`/categories/${slug(pillar.tag)}`} prefetch={false} className="block relative aspect-[16/10] overflow-hidden bg-primary px-5 py-4">
+        <Link href={`/categories/${slug(pillar.tag)}`} prefetch={false} className="block relative aspect-[16/10] overflow-hidden bg-accent px-5 py-4">
           <span className="font-mr font-semibold text-xl leading-snug text-white">{pillar.title}</span>
         </Link>
       )}
@@ -51,7 +51,7 @@ const PillarCard = ({ pillar, blogs, leadUrl }) => {
         </div>
         <Link
           href={`/categories/${slug(pillar.tag)}`}
-          className="link-sweep mt-auto pt-4 inline-block self-start text-sm font-medium text-cobalt-text"
+          className="link-sweep mt-auto pt-4 inline-block self-start text-sm font-medium text-accent"
         >
           View all {pillar.title} essays →
         </Link>

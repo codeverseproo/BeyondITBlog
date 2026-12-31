@@ -1,11 +1,11 @@
 import React from 'react';
 
 // Callout (spec 02 §2.6): label in capitals, no emoji, no icon that
-// replaces the word. Cobalt = NOTE, amber = CAUTION, red = WARNING.
+// replaces the word. Accent = NOTE, amber = CAUTION, red = WARNING.
 const Callout = ({ type = 'default', title, children }) => {
     const styles = {
         default: {
-            box: 'bg-cobalt-tint border-cobalt',
+            box: 'bg-accent-tint border-accent',
             title: 'text-dark dark:text-light',
             body: 'text-dark dark:text-light',
             label: 'NOTE',

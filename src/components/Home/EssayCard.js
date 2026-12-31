@@ -12,9 +12,9 @@ import { slug } from "@/src/utils/slug";
 // card in a grid is h-full flex flex-col so rows align: thumbnail,
 // title and summary heights are all fixed, so the pinned meta row
 // lands on the same line across the whole row. If a banner is missing
-// the card renders a solid cobalt title block (bg-primary: static
-// #2438FF, white on it 6.81:1 in both modes — the adaptive bg-cobalt
-// is #5B6CFF in dark mode, 4.17:1 with white text) — never an empty box,
+// the card renders a solid accent title block (bg-accent: static
+// #C7350B, white on it 6.81:1 in both modes — the adaptive bg-accent
+// is #FF6B3D in dark mode, 4.17:1 with white text) — never an empty box,
 // never a broken image.
 const EssayCard = ({ blog }) => {
   const pillar = blog.tags?.[0] || "Essays";
@@ -34,7 +34,7 @@ const EssayCard = ({ blog }) => {
           />
         </Link>
       ) : (
-        <Link href={blog.url} prefetch={false} className="block relative aspect-[16/10] overflow-hidden bg-primary px-5 py-4">
+        <Link href={blog.url} prefetch={false} className="block relative aspect-[16/10] overflow-hidden bg-accent px-5 py-4">
           <span className="font-mr font-semibold text-xl leading-snug text-white line-clamp-3">
             {blog.title}
           </span>
@@ -56,7 +56,7 @@ const EssayCard = ({ blog }) => {
         {/* Meta row, pinned to the card bottom, always in this order:
             tag · date · read time. */}
         <p className="mt-auto pt-4 text-[13px] leading-[1.4] text-muted-foreground">
-          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="font-medium hover:text-cobalt-text">
+          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="font-medium hover:text-accent">
             {pillar}
           </Link>
           {" · "}

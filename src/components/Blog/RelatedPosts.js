@@ -63,7 +63,7 @@ export default function RelatedPosts({ currentSlug, currentTags }) {
   if (related.length === 0) return null;
 
   return (
-    <section className="w-full mt-16 pt-10 border-t-2 border-dark dark:border-light" aria-label="Continue reading">
+    <section className="w-full mt-16 pt-10 border-t border-border" aria-label="Continue reading">
       <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight text-dark dark:text-light mb-6">
         Continue reading
       </h2>

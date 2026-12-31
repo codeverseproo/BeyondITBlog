@@ -16,7 +16,7 @@ const ToolkitTable = ({ blogs }) => {
   if (toolkits.length === 0) return null;
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Toolkits">
-      <div className="border-b-2 border-dark dark:border-light pb-4 mb-6">
+      <div className="border-b border-border pb-4 mb-6">
         <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight text-dark dark:text-light">
           Toolkits
         </h2>
@@ -38,7 +38,7 @@ const ToolkitTable = ({ blogs }) => {
                 <td className="px-4 py-3 text-ink-soft">{b.toolkitWhat || b.frameworkShort || b.description}</td>
                 <td className="px-4 py-3 text-ink-soft whitespace-nowrap">{b.toolkitTests || "—"}</td>
                 <td className="px-4 py-3 whitespace-nowrap">
-                  <a href={b.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-cobalt-text font-semibold text-sm">
+                  <a href={b.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-accent font-semibold text-sm">
                     Get the toolkit
                   </a>
                 </td>

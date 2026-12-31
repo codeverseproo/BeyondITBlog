@@ -56,7 +56,7 @@ export default function ContactForm() {
             type="text"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+            className="w-full px-4 py-3 border border-border bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
             placeholder="Your Name"
           />
         </div>
@@ -72,7 +72,7 @@ export default function ContactForm() {
             type="email"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+            className="w-full px-4 py-3 border border-border bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
             placeholder="your.email@example.com"
           />
         </div>
@@ -88,7 +88,7 @@ export default function ContactForm() {
             rows="6"
             required
             disabled={isSubmitting}
-            className="w-full px-4 py-3 border-2 border-dark dark:border-light bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 resize-none"
+            className="w-full px-4 py-3 border border-border bg-transparent text-dark dark:text-light placeholder:text-dark/70 dark:placeholder:text-light/70 focus:outline-none focus:border-accent dark:focus:border-accentDark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 resize-none"
             placeholder="I'd like to share..."
           />
         </div>
@@ -97,7 +97,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full px-6 py-3 bg-dark dark:bg-light text-light dark:text-dark border-2 border-dark dark:border-light hover:bg-light hover:text-dark dark:hover:bg-dark dark:hover:text-light disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accentDark"
+          className="w-full px-6 py-3 bg-dark dark:bg-light text-light dark:text-dark border border-border hover:bg-light hover:text-dark dark:hover:bg-dark dark:hover:text-light disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accentDark"
         >
           {isSubmitting ? 'Sending Message...' : 'Send Message'}
         </button>

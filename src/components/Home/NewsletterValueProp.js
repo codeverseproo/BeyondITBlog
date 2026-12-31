@@ -17,11 +17,11 @@ const NewsletterValueProp = () => {
 
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Newsletter">
-      <div className="rounded-md bg-[#12151A] dark:bg-[#131728] dark:border dark:border-border text-[#EDEFF5] px-6 py-10 md:py-12 md:px-12">
+      <div className="rounded-md bg-[#1B1A17] dark:bg-[#1B1A17] dark:border dark:border-border text-[#F2EFE9] px-6 py-10 md:py-12 md:px-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="w-full md:w-1/2">
             {/* The wordmark is the brand mark (there is no logo image
-                in the repo). tone="light" renders white with a volt IT,
+                in the repo). tone="light" renders single-colour white,
                 which reads 13:1 on the ink panel. */}
             <div className="mb-5">
               <Logo tone="light" />
@@ -50,14 +50,14 @@ const NewsletterValueProp = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
                   disabled={isLoading}
-                  className={`w-full min-h-12 px-4 py-3.5 rounded-md bg-white text-[#12151A] placeholder:text-[#12151A]/60 border focus:ring-2 focus:ring-volt outline-none disabled:opacity-50 ${isError ? "border-red-500" : "border-transparent"}`}
+                  className={`w-full min-h-12 px-4 py-3.5 rounded-md bg-white text-[#1B1A17] placeholder:text-[#6B655A] border focus:ring-2 focus:ring-accent outline-none disabled:opacity-50 ${isError ? "border-red-500" : "border-transparent"}`}
                   required
                   aria-describedby={isError ? "signal-email-error" : "signal-email-note"}
                 />
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full min-h-12 px-4 py-3.5 rounded-md bg-volt text-voltInk font-bold text-base hover:opacity-90 transition-opacity duration-150 disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#12151A]"
+                  className="w-full min-h-12 px-4 py-3.5 rounded-md bg-accent text-on-accent font-bold text-base hover:opacity-90 transition-opacity duration-150 disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-on-accent focus:ring-offset-2 focus:ring-offset-[#1B1A17]"
                 >
                   {isLoading ? "Subscribing…" : "Get The Signal — Sundays"}
                 </button>

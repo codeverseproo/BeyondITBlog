@@ -10,12 +10,12 @@ import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
 
-// Cobalt Volt type: Newsreader for display/H1 (font-mr), Archivo for
+// Ink & Signal type: Newsreader for display/H1 (font-mr), Archivo for
 // UI + body (font-in), JetBrains Mono for code. Self-hosted via next/font.
 // Phase 4: weights trimmed to what the design actually uses —
 // Newsreader 500/600/700 normal only, Archivo 400/500/600/700,
 // Mono 400/500. Italic Newsreader was measured at +116 KB of woff2
-// and is used nowhere (the volt marker word is upright, MDX
+// and is used nowhere (the wordmark is single-colour, MDX
 // blockquotes render as the Blockquote component, not <blockquote>),
 // so it is not loaded.
 const newsreader = Newsreader({
@@ -110,12 +110,12 @@ export default function RootLayout({ children }) {
           newsreader.variable,
           archivo.variable,
           jetbrainsMono.variable,
-          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
+          "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-accent selection:text-on-accent"
         )}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md focus:text-sm focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-accent focus:text-on-accent focus:rounded-md focus:text-sm focus:font-medium"
         >
           Skip to content
         </a>

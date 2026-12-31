@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import LeadStory from "./LeadStory";
 
-// Hero (2026 platform spec §2.2): one row, no dead space. 12-col grid,
+// Hero (Phase 10 Ink & Signal): one row, no dead space. 12-col grid,
 // items-stretch. Left (8 cols): the lead essay as a feature card
 // (LeadStory, its headline is the page's single H1). Right (4 cols):
-// "Inside this issue" — the next 3 essays as thumbnail rows (64×48
-// thumb, title clamp-2, meta) in a flex flex-col justify-between
-// column so the rows distribute evenly across the left card's height.
+// "The latest" — a dated changelog-style strip: the next 3 essays as
+// thumbnail rows (64×48 thumb, title clamp-2, date + read time) in a
+// flex flex-col justify-between column so the rows distribute evenly
+// across the left card's height.
 // No filler, no empty bottom, no min-h. Below the grid, one stats
 // line (essays · topics · Weekly) — no subscriber count anywhere.
 // The old hero (fixed H1 copy + email capture + text-only numbered
@@ -29,7 +30,7 @@ const IssueRow = ({ blog }) => (
         />
       </span>
     ) : (
-      <span className="block w-16 h-12 shrink-0 rounded-md bg-cobalt" aria-hidden="true" />
+      <span className="block w-16 h-12 shrink-0 rounded-md bg-accent" aria-hidden="true" />
     )}
     <span className="min-w-0">
       <span className="title-sweep block text-[15px] font-semibold leading-snug text-dark dark:text-light line-clamp-2">
@@ -53,15 +54,15 @@ const ModernHero = ({ lead, issue = [], stats }) => {
 
         {nextEssays.length > 0 && (
           <nav className="lg:col-span-4 flex flex-col" aria-label="Inside this issue">
-            <p className="text-sm font-medium text-muted-foreground pb-3 border-b border-border">
-              Inside this issue
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground pb-3 border-b border-border">
+              The latest
             </p>
             <div className="flex-1 flex flex-col justify-between py-2">
               {nextEssays.map((blog) => (
                 <IssueRow key={blog.slug} blog={blog} />
               ))}
             </div>
-            <Link href="/categories/all" className="link-sweep mt-4 inline-block self-start text-sm font-medium text-cobalt-text">
+            <Link href="/categories/all" className="link-sweep mt-4 inline-block self-start text-sm font-medium text-accent">
               See all essays →
             </Link>
           </nav>

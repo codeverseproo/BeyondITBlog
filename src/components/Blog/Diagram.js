@@ -16,7 +16,7 @@
 function DiagramFigure({ title, children }) {
   return (
     <figure className="my-8 rounded-md border border-border bg-card px-4 py-6 sm:px-6" role="group" aria-label={title}>
-      <figcaption className="mb-5 text-center font-mr text-sm font-semibold uppercase tracking-[0.14em] text-cobalt-text">
+      <figcaption className="mb-5 text-center font-mr text-sm font-semibold uppercase tracking-[0.14em] text-accent">
         {title}
       </figcaption>
       {children}
@@ -27,13 +27,13 @@ function DiagramFigure({ title, children }) {
 function DownArrow() {
   return (
     <div className="flex justify-center py-1" aria-hidden="true">
-      <span className="font-mr text-lg font-semibold leading-none text-cobalt-text">↓</span>
+      <span className="font-mr text-lg font-semibold leading-none text-accent">↓</span>
     </div>
   );
 }
 
 // Stacked layers, top = outermost defence. Each layer is a card with a
-// numbered cobalt badge, a title and a detail line.
+// numbered accent badge, a title and a detail line.
 export function LayerDiagram({ title, layers = [] }) {
   return (
     <DiagramFigure title={title}>
@@ -41,9 +41,9 @@ export function LayerDiagram({ title, layers = [] }) {
         {layers.map((layer, i) => (
           <li key={layer.number ?? i}>
             {i > 0 && <DownArrow />}
-            <div className="flex items-start gap-3 rounded-md border border-border border-l-4 border-l-cobalt bg-muted px-4 py-4 sm:px-5">
+            <div className="flex items-start gap-3 rounded-md border border-border border-l-4 border-l-accent bg-muted px-4 py-4 sm:px-5">
               <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary font-mr text-sm font-bold text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent font-mr text-sm font-bold text-white"
                 aria-hidden="true"
               >
                 {layer.number}
@@ -68,7 +68,7 @@ export function LayerDiagram({ title, layers = [] }) {
 
 // A linear pipeline: steps left-to-right on desktop, stacked with
 // down-arrows on mobile. `feedback` is the return loop (drawn as a
-// volt-marked note row); `fail` is the failure path back to the start.
+// accent-marked note row); `fail` is the failure path back to the start.
 export function FlowDiagram({ title, steps = [], feedback, fail }) {
   return (
     <DiagramFigure title={title}>
@@ -76,7 +76,7 @@ export function FlowDiagram({ title, steps = [], feedback, fail }) {
         {steps.map((step, i) => (
           <li key={i} className="flex flex-col items-center sm:flex-row sm:items-center">
             {i > 0 && (
-              <span className="py-1 font-mr text-lg font-semibold leading-none text-cobalt-text sm:px-3 sm:py-0" aria-hidden="true">
+              <span className="py-1 font-mr text-lg font-semibold leading-none text-accent sm:px-3 sm:py-0" aria-hidden="true">
                 <span className="sm:hidden">↓</span>
                 <span className="hidden sm:inline">→</span>
               </span>
@@ -91,13 +91,13 @@ export function FlowDiagram({ title, steps = [], feedback, fail }) {
         <div className="mx-auto mt-5 max-w-xl space-y-2">
           {feedback && (
             <p className="flex items-start gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-ink-soft">
-              <span className="mt-1.5 inline-block h-2 w-2 shrink-0 bg-volt" aria-hidden="true" />
+              <span className="mt-1.5 inline-block h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
               <span><strong className="font-semibold text-dark dark:text-light">Feedback loop.</strong> {feedback}</span>
             </p>
           )}
           {fail && (
             <p className="flex items-start gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm leading-relaxed text-ink-soft">
-              <span className="mt-1.5 inline-block h-2 w-2 shrink-0 bg-volt" aria-hidden="true" />
+              <span className="mt-1.5 inline-block h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
               <span><strong className="font-semibold text-dark dark:text-light">Fail path.</strong> {fail}</span>
             </p>
           )}
@@ -112,11 +112,11 @@ export function FlowDiagram({ title, steps = [], feedback, fail }) {
 export function DuelDiagram({ title, left, right, converge, outcome = [] }) {
   const Column = ({ side }) => (
     <div className="flex-1 rounded-md border border-border bg-muted px-4 py-4 sm:px-5">
-      <p className="font-mr text-sm font-semibold uppercase tracking-[0.08em] text-cobalt-text">{side.title}</p>
+      <p className="font-mr text-sm font-semibold uppercase tracking-[0.08em] text-accent">{side.title}</p>
       <ol className="mt-3 list-none space-y-2">
         {side.steps.map((step, i) => (
           <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-dark dark:text-light sm:text-base">
-            <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 bg-cobalt" aria-hidden="true" />
+            <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
             <span>{step}</span>
           </li>
         ))}
@@ -127,7 +127,7 @@ export function DuelDiagram({ title, left, right, converge, outcome = [] }) {
     <DiagramFigure title={title}>
       <div className="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row sm:gap-4">
         <Column side={left} />
-        <span className="self-center text-center font-mr text-lg font-semibold text-cobalt-text" aria-hidden="true">
+        <span className="self-center text-center font-mr text-lg font-semibold text-accent" aria-hidden="true">
           vs
         </span>
         <Column side={right} />
@@ -145,7 +145,7 @@ export function DuelDiagram({ title, left, right, converge, outcome = [] }) {
           <DownArrow />
           <ul className="mx-auto grid max-w-xl list-none gap-2 sm:grid-cols-2">
             {outcome.map((line, i) => (
-              <li key={i} className="rounded-md border border-border border-l-4 border-l-cobalt bg-card px-4 py-3 text-center font-mr text-sm font-semibold text-dark dark:text-light sm:text-base">
+              <li key={i} className="rounded-md border border-border border-l-4 border-l-accent bg-card px-4 py-3 text-center font-mr text-sm font-semibold text-dark dark:text-light sm:text-base">
                 {line}
               </li>
             ))}

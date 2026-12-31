@@ -8,7 +8,7 @@ import { sortBlogs } from "@/src/utils";
 
 // Thumbnail rows (2026 platform spec §5): 48×36 thumb + title + date,
 // used in pillar cards and hubs. Every row has a thumbnail — a missing
-// banner renders a solid cobalt block, never an empty box. Rows are
+// banner renders a solid accent block, never an empty box. Rows are
 // fixed height (thumb + padding), so columns of rows align.
 const TAG_ALIASES = {
   ai: "ai-and-agents",
@@ -50,7 +50,7 @@ const CategoryPosts = ({ blogs, tag, limit = 3, exclude = [] }) => {
               />
             </span>
           ) : (
-            <span className="block w-12 h-9 shrink-0 rounded-md bg-cobalt" aria-hidden="true" />
+            <span className="block w-12 h-9 shrink-0 rounded-md bg-accent" aria-hidden="true" />
           )}
           <span className="min-w-0">
             <span className="title-sweep block text-sm font-medium leading-snug text-dark dark:text-light line-clamp-2">

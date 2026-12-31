@@ -37,13 +37,13 @@ const AuthorBox = ({ variant = "full" }) => {
           </span>
         </Link>
         <span className="ml-auto flex items-center gap-4">
-          <a href={author.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
+          <a href={author.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
             LinkedIn
           </a>
-          <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
+          <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
             GitHub
           </a>
-          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
+          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
             Follow
           </Link>
         </span>
@@ -79,19 +79,19 @@ const AuthorBox = ({ variant = "full" }) => {
             {author.bio}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href={author.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
+            <a href={author.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
               LinkedIn
             </a>
-            <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
+            <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
               GitHub
             </a>
-            <a href={author.socials.twitter} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
+            <a href={author.socials.twitter} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
               X
             </a>
-            <Link href={author.url} className="link-sweep text-sm font-medium text-cobalt-text">
+            <Link href={author.url} className="link-sweep text-sm font-medium text-accent">
               More about BeyondIT
             </Link>
-            <Link href="/newsletter" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
+            <Link href="/newsletter" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
               Subscribe
             </Link>
           </div>

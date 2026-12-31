@@ -43,7 +43,7 @@ export default function MediaUploadForm() {
         Alt text
         <input name="alt" type="text" placeholder="Describe the image" className="block w-full mt-1 px-3 py-2 text-sm border border-border rounded bg-light dark:bg-dark" />
       </label>
-      <button type="submit" disabled={busy} className="px-5 py-2 bg-primary text-light font-semibold rounded disabled:opacity-50">
+      <button type="submit" disabled={busy} className="px-5 py-2 bg-accent text-on-accent font-semibold rounded disabled:opacity-50">
         {busy ? 'Uploading…' : 'Upload'}
       </button>
       {status ? <p className="text-sm text-muted-foreground sm:w-full" role="status">{status}</p> : null}

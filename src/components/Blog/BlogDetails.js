@@ -11,7 +11,7 @@ const BlogDetails = ({ blog, slug: blogSlug }) => {
   const tag = blog.tags?.[0];
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base text-muted-foreground font-medium">
-      <Link href={author.url} className="text-foreground font-semibold hover:text-cobalt-text transition-colors">
+      <Link href={author.url} className="text-foreground font-semibold hover:text-accent transition-colors">
         {author.name}
       </Link>
       <span className="hidden sm:inline-block text-muted-foreground/50" aria-hidden="true">•</span>
@@ -23,7 +23,7 @@ const BlogDetails = ({ blog, slug: blogSlug }) => {
       {tag && (
         <>
           <span className="hidden sm:inline-block text-muted-foreground/50" aria-hidden="true">•</span>
-          <Link href={`/categories/${slug(tag)}`} className="hover:underline text-cobalt-text">
+          <Link href={`/categories/${slug(tag)}`} className="hover:underline text-accent">
             {tag}
           </Link>
         </>

@@ -46,8 +46,8 @@ export default function CopyCodeButton() {
         transition-all duration-200
         border opacity-0 group-hover:opacity-100 focus:opacity-100
         ${copied
-          ? "bg-green-500/10 border-green-500/30 text-green-600 dark:text-green-400 opacity-100"
-          : "bg-dark/5 dark:bg-light/10 border-dark/10 dark:border-light/10 text-dark/60 dark:text-light/60 hover:bg-dark/10 dark:hover:bg-light/20 hover:text-dark dark:hover:text-light"
+          ? "bg-green-400/10 border-green-400/30 text-green-400 opacity-100"
+          : "bg-white/10 border-white/20 text-white/80 hover:bg-white/20 hover:text-white"
         }
       `}
     >

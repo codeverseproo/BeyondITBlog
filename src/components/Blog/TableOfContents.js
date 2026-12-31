@@ -11,7 +11,7 @@ const TOCItem = ({ id, text, active, level }) => (
         : 'border-l-primary/30 pl-5'
     } ${
       active
-        ? 'text-cobalt-text font-medium border-l-primary'
+        ? 'text-accent font-medium border-l-accent'
         : 'text-muted-foreground/70 hover:text-foreground border-l-primary/40'
     }`}
     onClick={(e) => {

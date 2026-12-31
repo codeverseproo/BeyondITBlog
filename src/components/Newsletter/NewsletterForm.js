@@ -83,7 +83,7 @@ export default function NewsletterForm({
           placeholder={placeholder}
           disabled={status === "loading"}
           required
-          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/60 dark:placeholder:text-light/60 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-cobalt-text disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
+          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-muted-foreground border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
             isInline
               ? "px-4 py-3 text-sm rounded-lg"
               : isHero
@@ -98,14 +98,14 @@ export default function NewsletterForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className={`shrink-0 font-semibold text-light bg-primary hover:bg-primaryDark disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 ${
+        className={`shrink-0 font-semibold text-on-accent bg-accent hover:bg-accent-dark disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 ${
           isInline
             ? "px-6 py-3 rounded-lg text-sm whitespace-nowrap shadow-sm"
             : isHero
             ? "px-8 py-4 rounded-lg text-base shadow-card"
             : isCard
-            ? "px-5 py-4 rounded-xl text-lg w-full shadow-md"
-            : "px-5 py-4 rounded-xl text-lg w-full shadow-md"
+            ? "px-5 py-4 rounded-xl text-lg w-full shadow-card"
+            : "px-5 py-4 rounded-xl text-lg w-full shadow-card"
         }`}
       >
         {status === "loading" ? (

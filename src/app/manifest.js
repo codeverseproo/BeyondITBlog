@@ -5,9 +5,9 @@ export default function manifest() {
     description: 'Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.',
     start_url: '/',
     display: 'standalone',
-    // Cobalt Volt theme colour (revamp palette); dark ink splash background.
-    background_color: '#0B0F14',
-    theme_color: '#2438FF',
+    // Ink & Signal theme colour (revamp palette); dark ink splash background.
+    background_color: '#121110',
+    theme_color: '#C7350B',
     icons: [
       {
         src: '/favicon-16x16.png',

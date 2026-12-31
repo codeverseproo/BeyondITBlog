@@ -8,12 +8,12 @@ const Tag = ({ link = "#", name, ...props }) => {
       href={link}
       prefetch={false}
       className={cx(
-        // Plain text link with a cobalt dot — no chip/badge background.
-        "inline-flex items-center gap-2 text-dark/80 dark:text-light/80 font-medium hover:text-cobalt-text transition-colors duration-150 text-xs sm:text-sm",
+        // Plain text link with a accent dot — no chip/badge background.
+        "inline-flex items-center gap-2 text-dark/80 dark:text-light/80 font-medium hover:text-accent transition-colors duration-150 text-xs sm:text-sm",
         props.className
       )}
     >
-      <span className="inline-block w-1.5 h-1.5 bg-primary" aria-hidden="true" />
+      <span className="inline-block w-1.5 h-1.5 bg-accent" aria-hidden="true" />
       {name}
     </Link>
   );

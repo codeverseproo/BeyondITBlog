@@ -8,8 +8,8 @@ import { slug } from "@/src/utils/slug";
 // lead essay as a feature card — thumbnail 16/9 on top, tag + date +
 // read time, Newsreader headline, 2-line summary, "Read the essay →".
 // This is the ONLY priority image on the homepage. The no-banner
-// fallback uses bg-primary (static #2438FF) for the same reason as
-// EssayCard: white on adaptive bg-cobalt is 4.17:1 in dark mode. `headingLevel`
+// fallback uses bg-accent (static #C7350B) for the same reason as
+// EssayCard: white on adaptive bg-accent is 4.17:1 in dark mode. `headingLevel`
 // "h1" is the homepage hero (the page's single H1); hubs render it
 // as an h2 under the hub title. h-full so it stretches to match the
 // "Inside this issue" column beside it.
@@ -38,7 +38,7 @@ const LeadStory = ({ blog, headingLevel = "h2", size = "standard" }) => {
           />
         </Link>
       ) : (
-        <Link href={blog.url} prefetch={false} className="block relative aspect-[16/9] overflow-hidden bg-primary px-6 py-6">
+        <Link href={blog.url} prefetch={false} className="block relative aspect-[16/9] overflow-hidden bg-accent px-6 py-6">
           <span className="font-mr font-semibold text-2xl leading-snug text-white line-clamp-3">
             {blog.title}
           </span>
@@ -46,7 +46,7 @@ const LeadStory = ({ blog, headingLevel = "h2", size = "standard" }) => {
       )}
       <div className="flex flex-col flex-1 p-6">
         <p className="text-[13px] leading-[1.4] text-muted-foreground mb-3">
-          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="font-medium hover:text-cobalt-text">
+          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="font-medium hover:text-accent">
             {pillar}
           </Link>
           {" · "}
@@ -65,12 +65,12 @@ const LeadStory = ({ blog, headingLevel = "h2", size = "standard" }) => {
         <div className="mt-auto pt-5 flex flex-wrap items-center gap-5">
           <Link
             href={blog.url}
-            className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+            className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
           >
             Read the essay →
           </Link>
           {blog.toolkitRepo && (
-            <a href={blog.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-cobalt-text font-semibold text-sm">
+            <a href={blog.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-accent font-semibold text-sm">
               Get the toolkit
             </a>
           )}

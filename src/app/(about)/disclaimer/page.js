@@ -86,7 +86,7 @@ export default function DisclaimerPage() {
           For questions regarding this disclaimer, please review our{" "}
           <a
             href="https://beyondit.blog/terms"
-            className="text-blue-600 hover:underline"
+            className="text-accent hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -95,7 +95,7 @@ export default function DisclaimerPage() {
           or contact us at{" "}
           <a
             href="mailto:admin@beyondit.blog"
-            className="text-blue-600 hover:underline"
+            className="text-accent hover:underline"
           >
             admin@beyondit.blog
           </a>

@@ -26,11 +26,11 @@ export default function TermsPage() {
         <h2 className="text-2xl font-semibold mt-8 mb-2">1. Introduction</h2>
         <p className="leading-relaxed">
           Welcome to BeyondIT (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;). These Terms &amp; Conditions govern your access to and use of{" "}
-          <Link href="/" className="text-cobalt-text dark:text-cobalt-text hover:underline">
+          <Link href="/" className="text-accent dark:text-accent hover:underline">
             beyondit.blog
           </Link>{" "}
           (&ldquo;Service&rdquo;). By accessing the Service, you agree to these Terms and our{" "}
-          <Link href="/privacy-policy" className="text-cobalt-text dark:text-cobalt-text hover:underline">
+          <Link href="/privacy-policy" className="text-accent dark:text-accent hover:underline">
             Privacy Policy
           </Link>.
         </p>
@@ -47,13 +47,13 @@ export default function TermsPage() {
         <h2 className="text-2xl font-semibold mt-8 mb-2">3. Advertising &amp; Analytics</h2>
         <p className="leading-relaxed">
           We display advertisements through Google Ad Manager / Google Ad Exchange (AdX) and measure aggregate performance using Google Analytics (GA4). For cookie preferences and opt-out links, see our{" "}
-          <Link href="/privacy-policy" className="text-cobalt-text dark:text-cobalt-text hover:underline">
+          <Link href="/privacy-policy" className="text-accent dark:text-accent hover:underline">
             Privacy Policy
           </Link>{" "}
           or{" "}
           <a
             href="https://adssettings.google.com"
-            className="text-cobalt-text dark:text-cobalt-text hover:underline"
+            className="text-accent dark:text-accent hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -81,13 +81,13 @@ export default function TermsPage() {
         <ul className="list-disc ml-6 space-y-1.5">
           <li>
             Email:{" "}
-            <a href={`mailto:${siteMetadata.email}`} className="text-cobalt-text dark:text-cobalt-text hover:underline">
+            <a href={`mailto:${siteMetadata.email}`} className="text-accent dark:text-accent hover:underline">
               {siteMetadata.email}
             </a>
           </li>
           <li>
             Contact Form:{" "}
-            <Link href="/contactus" className="text-cobalt-text dark:text-cobalt-text hover:underline">
+            <Link href="/contactus" className="text-accent dark:text-accent hover:underline">
               beyondit.blog/contactus
             </Link>
           </li>

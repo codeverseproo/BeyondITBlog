@@ -88,7 +88,7 @@ export default async function CategoryPage({ params }) {
           + 3-col thumbnail grid of EssayCards. The "all" index skips
           the lead card and grids every essay, newest first. */}
       <article className="flex flex-col w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
-      <div className="flex flex-col items-start justify-center mb-6 border-b-2 border-dark dark:border-light pb-6">
+      <div className="flex flex-col items-start justify-center mb-6 border-b border-border pb-6">
         <p className="text-sm font-medium text-muted-foreground mb-2">
           {sortedBlogs.length} {sortedBlogs.length === 1 ? "essay" : "essays"}
         </p>

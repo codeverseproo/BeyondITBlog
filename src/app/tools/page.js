@@ -113,7 +113,7 @@ export default function ToolsPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
-        <p className="text-sm font-medium text-cobalt-text mb-4">
+        <p className="text-sm font-medium text-muted-foreground mb-4">
           Resources
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
@@ -140,23 +140,19 @@ export default function ToolsPage() {
             href={`${tool.url}${tool.ref}`}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="group flex flex-col p-6 rounded-xl border border-border hover:border-primary/40 transition-colors bg-muted/10"
+            className="group flex flex-col p-6 rounded-xl border border-border hover:border-accent/40 transition-colors bg-muted/10"
           >
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="font-semibold group-hover:text-cobalt-text transition-colors">{tool.name}</h3>
+                <h3 className="font-semibold group-hover:text-accent transition-colors">{tool.name}</h3>
                 <span className="text-xs text-muted-foreground">{tool.category}</span>
               </div>
-              <span className={`text-xs font-medium ${
-                tool.tier === 'Free' || tool.tier === 'Free Tier'
-                  ? 'text-green-600 dark:text-green-400'
-                  : 'text-cobalt-text'
-              }`}>
+              <span className="text-xs font-medium text-muted-foreground">
                 {tool.tier}
               </span>
             </div>
             <p className="text-sm text-muted-foreground flex-1">{tool.desc}</p>
-            <div className="flex items-center gap-1 mt-4 text-xs text-cobalt-text group-hover:underline">
+            <div className="flex items-center gap-1 mt-4 text-xs text-accent group-hover:underline">
               Visit {tool.name}
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>

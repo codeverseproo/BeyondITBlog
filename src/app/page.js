@@ -6,6 +6,7 @@ import ModernHero from "../components/Home/ModernHero";
 import FrameworkPanel from "../components/Home/FrameworkPanel";
 import LatestWriting from '../components/Home/LatestWriting';
 import StartHere from "../components/Home/StartHere";
+import BestOf from "../components/Home/BestOf";
 import PillarCard from "../components/Home/PillarCard";
 import ToolkitTable from "../components/Home/ToolkitTable";
 import LeadMagnet from "../components/Home/LeadMagnet";
@@ -22,9 +23,10 @@ export const metadata = {
 
 // Homepage = slots (2026 platform spec §2). Publishing = one article
 // file; the build re-generates this page from frontmatter. Nothing here
-// is hand-typed per article. Order: hero (lead feature card + Inside
-// this issue + stats line) → Latest Essays (next 6 after the lead) →
-// Start Here (3 thumbnail cards) → Pillars (3 aligned thumbnail
+// is hand-typed per article. Order: hero (lead feature card + The
+// latest dated strip + stats line) → Latest Essays (next 6 after the
+// lead) → Start Here (3 thumbnail cards + naming line) → Best of
+// (evergreen dated thumbnail rows) → Pillars (3 aligned thumbnail
 // cards) → Framework (omitted if the lead has none) → Toolkits
 // (omitted until a post ships a toolkit) → newsletter panel.
 // No subscriber count anywhere. Below-fold sections reveal on scroll
@@ -60,6 +62,11 @@ export default function Home() {
       {/* Start Here: fixed curation, 3 thumbnail cards */}
       <Reveal>
         <StartHere blogs={sortedBlogs} />
+      </Reveal>
+
+      {/* Best of: evergreen best-of row (dated thumbnail rows) */}
+      <Reveal>
+        <BestOf blogs={sortedBlogs} />
       </Reveal>
 
       {/* Pillars: 3 aligned thumbnail cards with essay rows */}

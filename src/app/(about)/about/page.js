@@ -41,11 +41,17 @@ export default function About() {
           Join the BeyondIT community and get one signature essay every Sunday — practical insights on AI agents, systems architecture, and web performance, delivered straight to your inbox.
         </p>
         {/* Call to Action Button */}
+        <Link
+          href="/newsletter"
+          className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150"
+        >
+          Get The Signal — Sundays
+        </Link>
       
          {/* Optional: Add another link to explore blog posts */}
          {/* <Link
           href="/blog" // Link to your blog index page
-          className="mt-4 text-cobalt-text dark:text-cobalt-text underline underline-offset-2 hover:opacity-90 transition-opacity"
+          className="mt-4 text-accent dark:text-accent underline underline-offset-2 hover:opacity-90 transition-opacity"
         >
           Or Explore Our Latest Articles
         </Link> */}

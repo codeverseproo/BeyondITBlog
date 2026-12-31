@@ -119,7 +119,7 @@ function TableOfContentsItem({ item, level = 2 }) {
     <li className="py-1">
       <a
         href={item.url}
-        className={`flex items-start group transition-all hover:text-cobalt-text ${containerStyles[level] || ""}`}
+        className={`flex items-start group transition-all hover:text-accent ${containerStyles[level] || ""}`}
       >
         {Bullet}
         <span className={`group-hover:underline ${textStyles[level] || ""}`}>
@@ -143,7 +143,7 @@ function InlineTOC({ toc }) {
 
   return (
     <details className="w-full max-w-2xl mx-auto border border-border text-dark dark:text-light rounded-md bg-card p-4 mb-8 overflow-hidden">
-      <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-cobalt-text rounded-sm">
+      <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent rounded-sm">
         In this article
       </summary>
       <ul className="mt-4 font-in text-sm sm:text-base">
@@ -248,9 +248,9 @@ export default async function BlogPage({ params }) {
               (140-160 chars, ~25 words) and is deliberately NOT used as
               the answer text — one string cannot be both. Phase 3.
               id="ai-summary" is the speakable target in ArticleSchema. */}
-          <section id="ai-summary" aria-label="In short" className="w-full rounded-md px-5 py-5 mb-8 bg-cobalt-tint border-l-4 border-cobalt">
-            <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-cobalt-text">
-              <span className="inline-block w-2 h-2 bg-cobalt" aria-hidden="true" />
+          <section id="ai-summary" aria-label="In short" className="w-full rounded-md px-5 py-5 mb-8 bg-accent-tint border-l-4 border-accent">
+            <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-accent">
+              <span className="inline-block w-2 h-2 bg-accent" aria-hidden="true" />
               In short
             </p>
             <p className="text-[19px] leading-relaxed text-ink">
@@ -294,11 +294,12 @@ export default async function BlogPage({ params }) {
             <InlineTOC toc={blog.toc} />
           </div>
 
-          {/* MDX Content — measure capped at ~65ch, 18px/1.75 body.
-              Type scale lives in globals.css (.prose overrides). */}
+          {/* MDX Content — measure capped at 720px, 18px/28px body
+              (Phase 10 reading spec). Type scale lives in globals.css
+              (.prose overrides). */}
           {/* Prose sets its own body colour (ink, 17.2:1). The old
               text-dark/80 wrapper washed the whole body to 80% ink. */}
-          <div className="w-full prose max-w-[65ch] leading-relaxed mt-8">
+          <div className="w-full prose max-w-[720px] leading-relaxed mt-8">
             <RenderMdx blog={blog} />
           </div>
 

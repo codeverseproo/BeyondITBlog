@@ -100,18 +100,15 @@ export default function NewsletterPage() {
           <div className="flex justify-center mb-8">
             <Logo />
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text text-sm font-medium mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-lg bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
+          {/* Phase 10: plain label with an accent dot — the old version
+              was a tinted chip with an animated ping dot. No badges,
+              no decorative motion. */}
+          <div className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground mb-6">
+            <span className="inline-block h-2 w-2 bg-accent" aria-hidden="true" />
             Free weekly newsletter
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark dark:text-light tracking-tight leading-[1.1] mb-6">
-            Signal for{" "}
-            <span className="text-cobalt-text">
-              Senior Builders
-            </span>
+            Signal for Senior Builders
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
             Deep technical essays on systems architecture, AI agents, and web performance.
@@ -123,7 +120,7 @@ export default function NewsletterPage() {
               buttonText="Join the Newsletter"
               placeholder="you@company.com"
             />
-            <p className="text-xs text-muted-foreground dark:text-gray-500 mt-3">
+            <p className="text-xs text-muted-foreground mt-3">
               Join senior engineers who ship production code. Unsubscribe anytime. No spam, ever.
             </p>
           </div>
@@ -131,12 +128,12 @@ export default function NewsletterPage() {
       </section>
 
       {/* Benefits */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 border-y border-dark/10 dark:border-light/10">
+      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 border-y border-border">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {benefits.map((b) => (
               <div key={b.title} className="flex flex-col items-start">
-                <div className="w-10 h-10 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-md bg-muted text-foreground flex items-center justify-center mb-4">
                   {b.icon}
                 </div>
                 <h3 className="text-base font-semibold text-dark dark:text-light mb-2">
@@ -165,16 +162,16 @@ export default function NewsletterPage() {
             {sampleIssues.map((issue, i) => (
               <div
                 key={i}
-                className="flex items-start gap-4 p-4 rounded-xl border border-dark/10 dark:border-light/10 bg-light/50 dark:bg-dark/50 hover:border-accent/30 dark:hover:border-accentDark/30 transition-colors"
+                className="flex items-start gap-4 p-4 rounded-md border border-border bg-card hover:border-accent/40 transition-colors"
               >
-                <span className="text-xs font-mono text-muted-foreground dark:text-gray-500 mt-1 shrink-0 w-16">
+                <span className="text-xs font-mono text-muted-foreground mt-1 shrink-0 w-16">
                   {issue.date}
                 </span>
                 <div className="flex-grow min-w-0">
                   <h3 className="text-base font-medium text-dark dark:text-light leading-snug mb-1">
                     {issue.title}
                   </h3>
-                  <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {issue.tag}
                   </span>
                 </div>
@@ -195,7 +192,7 @@ export default function NewsletterPage() {
                 height="20"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="text-yellow-500"
+                className="text-ink-soft"
               >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>

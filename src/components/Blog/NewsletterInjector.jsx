@@ -98,13 +98,13 @@ export default function NewsletterInjector({ children }) {
       {children}
       {target &&
         createPortal(
-          <div className="w-full bg-cobalt-tint p-8 rounded-md border border-primary/20 dark:border-primary/30 my-8">
+          <div className="w-full bg-accent-tint p-8 rounded-md border border-accent/20 dark:border-accent/30 my-8">
             <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
               {/* The newsletter had no logo — the wordmark is the brand mark. */}
               <div className="mb-5">
                 <Logo />
               </div>
-              <span className="inline-block w-3 h-3 bg-volt mb-4" aria-hidden="true" />
+              <span className="inline-block w-3 h-3 bg-accent mb-4" aria-hidden="true" />
               <h3 className="text-2xl md:text-3xl font-bold text-dark dark:text-light mb-3">
                 Enjoying this article?
               </h3>
