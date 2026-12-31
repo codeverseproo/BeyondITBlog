@@ -21,6 +21,11 @@ const index = blogs
     title: post.title,
     description: post.description,
     tags: post.tags || [],
+    // Search results render as thumbnail rows (2026 platform spec
+    // §4): the banner src and publish date ride in the slim index so
+    // the modal never imports the Velite corpus.
+    image: post.image?.src || null,
+    date: post.publishedAt || null,
   }));
 
 const outputPath = path.join(__dirname, '../public/search-index.json');

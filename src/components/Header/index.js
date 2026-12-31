@@ -2,19 +2,14 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import SearchWrapper from "../Blog/SearchWrapper";
-import {
-  GithubIcon,
-  LinkedinIcon,
-  TwitterIcon,
-} from "../Icons";
-import siteMetadata from "@/src/utils/siteMetaData";
 import { useThemeSwitch } from "../Hooks/useThemeSwitch";
 import { useState, useEffect } from "react";
 import { cx } from "@/src/utils";
 
-// Masthead (spec 02 §2.6, 03 §3.4 H0): sticky, 64px, paper background,
-// 1px bottom border. Nav order follows the spec; every link is a real
-// route — no dead anchors, no /toolkits (no toolkits page exists yet).
+// Masthead (2026 platform spec §2.1): sticky, 64px, paper background,
+// 1px bottom border. Wordmark, nav, ⌘K search, theme toggle,
+// Subscribe button. Social icons live in the footer only — not in
+// the header. Nav order follows the spec; every link is a real route.
 const NAV = [
   { label: "Essays", href: "/categories/all" },
   { label: "AI Agents", href: "/categories/ai-and-agents" },
@@ -38,26 +33,11 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
     {/* Theme toggle: text label, 44px minimum (spec 02 §2.3). */}
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
-      className="min-w-11 min-h-11 px-3 flex items-center justify-center rounded-lg border border-border bg-card text-sm font-medium text-dark dark:text-light hover:border-primary transition-colors"
+      className="min-w-11 min-h-11 px-3 flex items-center justify-center rounded-md border border-border bg-card text-sm font-medium text-dark dark:text-light hover:border-primary transition-colors"
       aria-label={mode === "light" ? "Switch to dark theme" : "Switch to light theme"}
     >
       {mode === "light" ? "Dark" : "Light"}
     </button>
-  </>
-);
-
-// Social icons: 44px hit area (WCAG), icon itself 16px. No scale-on-hover.
-const SocialIcons = () => (
-  <>
-    <a href={siteMetadata.linkedin} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <LinkedinIcon className="w-4 h-4" />
-    </a>
-    <a href={siteMetadata.twitter} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)">
-      <TwitterIcon className="w-4 h-4" />
-    </a>
-    <a href={siteMetadata.github} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <GithubIcon className="w-4 h-4 dark:fill-light" />
-    </a>
   </>
 );
 
@@ -102,13 +82,10 @@ const Header = () => {
           <Link
             href="/newsletter"
             onClick={() => setClick(false)}
-            className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-lg bg-primary text-white font-semibold text-sm"
+            className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-primary text-white font-semibold text-sm"
           >
             Subscribe
           </Link>
-          <div className="flex items-center mt-8">
-            <SocialIcons />
-          </div>
         </nav>
 
         <nav className="hidden lg:flex items-center gap-x-6">
@@ -117,10 +94,9 @@ const Header = () => {
 
         <div className="hidden lg:flex items-center gap-x-4">
           <SearchWrapper />
-          <SocialIcons />
           <Link
             href="/newsletter"
-            className="inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
+            className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
           >
             Subscribe
           </Link>

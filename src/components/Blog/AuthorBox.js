@@ -43,7 +43,7 @@ const AuthorBox = ({ variant = "full" }) => {
           <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-cobalt-text">
             GitHub
           </a>
-          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
+          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
             Follow
           </Link>
         </span>
@@ -54,7 +54,7 @@ const AuthorBox = ({ variant = "full" }) => {
   return (
     <aside
       aria-label="About the author"
-      className="w-full rounded-lg border border-border bg-card p-6 md:p-8"
+      className="w-full rounded-md border border-border bg-card p-6 md:p-8"
     >
       <div className="flex flex-col sm:flex-row sm:items-start gap-5">
         <Link href={author.url} className="shrink-0" aria-label={`About ${author.name}`}>
@@ -91,7 +91,7 @@ const AuthorBox = ({ variant = "full" }) => {
             <Link href={author.url} className="link-sweep text-sm font-medium text-cobalt-text">
               More about BeyondIT
             </Link>
-            <Link href="/newsletter" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
+            <Link href="/newsletter" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors">
               Subscribe
             </Link>
           </div>

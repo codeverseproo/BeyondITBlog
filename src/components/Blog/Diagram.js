@@ -43,7 +43,7 @@ export function LayerDiagram({ title, layers = [] }) {
             {i > 0 && <DownArrow />}
             <div className="flex items-start gap-3 rounded-md border border-border border-l-4 border-l-cobalt bg-muted px-4 py-4 sm:px-5">
               <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-cobalt font-mr text-sm font-bold text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary font-mr text-sm font-bold text-white"
                 aria-hidden="true"
               >
                 {layer.number}

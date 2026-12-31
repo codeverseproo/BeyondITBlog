@@ -1,13 +1,11 @@
 // Server component (deliberately NO "use client"): importing the Velite
 // corpus here is server-only. As a client component it shipped the whole
 // ~7 MB blogs.json (compiled MDX bodies) to every article page.
-// Phase 4: rendered as a numbered ruled index, not a three-card grid —
-// the Latest Essays grid already does cards, and related reading reads
-// better as a list. No thumbnails here either, so no extra image weight.
+// 2026 platform spec §3: Related essays are 3 thumbnail cards (the
+// same EssayCard as the homepage grids), not a numbered ruled index.
 import React from "react";
 import { blogs } from "@/.velite/generated";
-import Link from "next/link";
-import { format } from "date-fns";
+import EssayCard from "@/src/components/Home/EssayCard";
 
 function getRelatedPosts(currentSlug, currentTags, count = 3) {
   if (!currentTags || currentTags.length === 0) return [];
@@ -66,31 +64,14 @@ export default function RelatedPosts({ currentSlug, currentTags }) {
 
   return (
     <section className="w-full mt-16 pt-10 border-t-2 border-dark dark:border-light" aria-label="Continue reading">
-      <h2 className="font-mr font-semibold text-[clamp(24px,3vw,32px)] leading-tight tracking-tight text-dark dark:text-light mb-6">
+      <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight text-dark dark:text-light mb-6">
         Continue reading
       </h2>
-      <ol>
-        {related.map((blog, i) => (
-          <li key={blog.slug} className="border-b border-border first:border-t">
-            <Link href={`/blogs/${blog.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 py-5">
-              <span className="font-mr font-semibold text-lg text-cobalt-text" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0">
-                <span className="title-sweep font-mr font-semibold text-lg sm:text-xl leading-snug text-dark dark:text-light">
-                  {blog.title}
-                </span>
-                <span className="mt-1 block text-sm text-muted-foreground">
-                  {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
-                </span>
-              </span>
-              <span className="text-cobalt-text text-xl transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </li>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
+        {related.map((blog) => (
+          <EssayCard key={blog.slug} blog={blog} />
         ))}
-      </ol>
+      </div>
     </section>
   );
 }

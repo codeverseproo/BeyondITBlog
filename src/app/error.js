@@ -12,7 +12,7 @@ export default function Error({ error, reset }) {
       <button
         type="button"
         onClick={() => reset()}
-        className="mt-6 rounded-lg bg-dark px-4 py-2 text-sm font-semibold text-light dark:bg-light dark:text-dark"
+        className="mt-6 rounded-md bg-dark px-4 py-2 text-sm font-semibold text-light dark:bg-light dark:text-dark"
       >
         Try again
       </button>

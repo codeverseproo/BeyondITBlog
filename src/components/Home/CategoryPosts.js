@@ -1,13 +1,15 @@
 // components/Home/CategoryPosts.js
 import React from "react";
-import BlogLayoutThree from "../Blog/BlogLayoutThree";
-import { slug } from "@/src/utils/slug";
+import Image from "next/image";
+import { format } from "date-fns";
 import Link from "next/link";
+import { slug } from "@/src/utils/slug";
 import { sortBlogs } from "@/src/utils";
 
-// Aliases so a section label never silently matches nothing: the real
-// tag slugs in content/ are ai-and-agents / web-dev / backend-systems /
-// software-engineering. Matching is case-insensitive via slug().
+// Thumbnail rows (2026 platform spec §5): 48×36 thumb + title + date,
+// used in pillar cards and hubs. Every row has a thumbnail — a missing
+// banner renders a solid cobalt block, never an empty box. Rows are
+// fixed height (thumb + padding), so columns of rows align.
 const TAG_ALIASES = {
   ai: "ai-and-agents",
   frontend: "web-dev",
@@ -15,7 +17,7 @@ const TAG_ALIASES = {
   engineering: "software-engineering",
 };
 
-const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [], compact = false }) => {
+const CategoryPosts = ({ blogs, tag, limit = 3, exclude = [] }) => {
   const tagSlug = TAG_ALIASES[slug(tag)] || slug(tag);
 
   const filtered = (blogs || [])
@@ -24,46 +26,44 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [], compact = f
       (blog) =>
         (blog.tags || []).some((t) => slug(t) === tagSlug) &&
         !exclude.includes(blog.url)
-    )
-
+    );
 
   if (filtered.length === 0) return null;
 
-  const sortedBlogs = sortBlogs(filtered).slice(0, limit);;
-
-  const list = (
-    <div className="flex flex-col w-full">
-      {sortedBlogs.map((blog, index) => (
-        <BlogLayoutThree key={index} blog={blog} />
-      ))}
-      <Link
-        href={`/categories/${tagSlug}`}
-        className="link-sweep font-medium text-cobalt-text text-sm mt-5 self-start"
-      >
-        View all {title || tagSlug} essays →
-      </Link>
-    </div>
-  );
-
-  if (compact) return list;
+  const sortedBlogs = sortBlogs(filtered).slice(0, limit);
 
   return (
-    <section className="w-full px-4 sm:px-0 flex flex-col text-dark dark:text-light">
-      <div className="w-full flex items-center justify-between border-b pb-3 border-dark/10 dark:border-light/10 mb-6">
-        <h2 className="font-bold capitalize text-lg md:text-xl text-dark dark:text-light">
-          {title}
-        </h2>
-        <Link
-          href={`/categories/${tagSlug}`}
-          className="font-medium text-dark/60 dark:text-light/60 hover:text-dark dark:hover:text-light transition-colors text-sm"
-        >
-          See All
+    <div className="flex flex-col w-full">
+      {sortedBlogs.map((blog) => (
+        <Link key={blog.slug} href={blog.url} prefetch={false} className="group flex items-center gap-3 py-3 border-b border-border last:border-b-0">
+          {blog.image?.src ? (
+            <span className="relative block w-12 h-9 shrink-0 overflow-hidden rounded-md bg-muted">
+              <Image
+                src={blog.image.src}
+                placeholder="blur"
+                blurDataURL={blog.image.blurDataURL}
+                alt=""
+                width={48}
+                height={36}
+                className="w-full h-full object-cover"
+                sizes="48px"
+              />
+            </span>
+          ) : (
+            <span className="block w-12 h-9 shrink-0 rounded-md bg-cobalt" aria-hidden="true" />
+          )}
+          <span className="min-w-0">
+            <span className="title-sweep block text-sm font-medium leading-snug text-dark dark:text-light line-clamp-2">
+              {blog.title}
+            </span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">
+              {format(new Date(blog.publishedAt), "d MMM yyyy")}
+            </span>
+          </span>
         </Link>
-      </div>
-      {list}
-    </section>
+      ))}
+    </div>
   );
 };
 
 export default CategoryPosts;
-

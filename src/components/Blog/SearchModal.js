@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { format } from 'date-fns';
 
 const SearchModal = ({ posts = [], onClose }) => {
   const [query, setQuery] = useState('');
@@ -85,7 +87,7 @@ const SearchModal = ({ posts = [], onClose }) => {
       aria-label="Search"
     >
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => onClose?.()} aria-hidden="true" />
-      <div className="relative w-full max-w-xl mx-4 bg-background border border-border rounded-xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-xl mx-4 bg-background border border-border rounded-md shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground flex-shrink-0">
             <circle cx="11" cy="11" r="8" />
@@ -113,12 +115,33 @@ const SearchModal = ({ posts = [], onClose }) => {
                 <Link
                   href={`/blogs/${post.slug}`}
                   onClick={() => onClose?.()}
-                  className={`flex flex-col px-4 py-3 mx-2 rounded-lg transition-colors ${
+                  className={`flex items-center gap-3 px-4 py-2.5 mx-2 rounded-md transition-colors ${
                     i === selected ? 'bg-primary/10 text-cobalt-text' : 'hover:bg-muted/50'
                   }`}
                 >
-                  <span className="text-sm font-medium line-clamp-1">{post.title}</span>
-                  <span className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{post.description}</span>
+                  {/* Thumbnail rows (2026 platform spec §4): 48×36 thumb,
+                      title, tag, date. No dead space in the modal. */}
+                  {post.image ? (
+                    <span className="relative block w-12 h-9 shrink-0 overflow-hidden rounded-md bg-muted">
+                      <Image
+                        src={post.image}
+                        alt=""
+                        width={48}
+                        height={36}
+                        className="w-full h-full object-cover"
+                        sizes="48px"
+                      />
+                    </span>
+                  ) : (
+                    <span className="block w-12 h-9 shrink-0 rounded-md bg-cobalt" aria-hidden="true" />
+                  )}
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium line-clamp-1">{post.title}</span>
+                    <span className="block text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                      {(post.tags?.[0] || 'Essays')}
+                      {post.date ? ` · ${format(new Date(post.date), 'd MMM yyyy')}` : ''}
+                    </span>
+                  </span>
                 </Link>
               </li>
             ))}

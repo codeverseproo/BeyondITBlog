@@ -1,5 +1,6 @@
 import { blogs as allBlogs } from "@/.velite/generated";
-import BlogLayoutThree from "@/src/components/Blog/BlogLayoutThree";
+import EssayCard from "@/src/components/Home/EssayCard";
+import LeadStory from "@/src/components/Home/LeadStory";
 import Categories from "@/src/components/Blog/Categories";
 import { slug } from "@/src/utils/slug";
 import { sortBlogs, getPublishedBlogs } from "@/src/utils";
@@ -75,19 +76,26 @@ export default async function CategoryPage({ params }) {
   );
 
   const sortedBlogs = sortBlogs(blogs);
+  const isHub = currentSlug !== "all";
+  const hubLead = isHub ? sortedBlogs[0] : null;
+  const gridBlogs = isHub ? sortedBlogs.slice(1) : sortedBlogs;
 
   return (
     <>
       <FirstPartyData tags={[currentSlug]} slug={currentSlug} />
-      <article className="mt-12 flex flex-col w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 text-dark dark:text-light">
-      <div className="flex flex-col items-start justify-center mb-10 border-b-2 border-dark dark:border-light pb-6">
+      {/* Essays index / hub (2026 platform spec §4): one 1200px
+          container, hub hero (title, blurb, count) + lead feature card
+          + 3-col thumbnail grid of EssayCards. The "all" index skips
+          the lead card and grids every essay, newest first. */}
+      <article className="flex flex-col w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
+      <div className="flex flex-col items-start justify-center mb-6 border-b-2 border-dark dark:border-light pb-6">
         <p className="text-sm font-medium text-muted-foreground mb-2">
           {sortedBlogs.length} {sortedBlogs.length === 1 ? "essay" : "essays"}
         </p>
         <h1 className="font-mr font-semibold text-[clamp(36px,5vw,54px)] leading-[1.08] tracking-[-0.015em]">
           {prettyLabel(currentSlug)}
         </h1>
-        <p className="mt-3 text-lg text-dark/60 dark:text-light/60 max-w-2xl leading-relaxed">
+        <p className="mt-3 text-lg text-ink-soft max-w-2xl leading-relaxed">
           {currentSlug === "all"
             ? "Every BeyondIT essay, newest first."
             : `Essays about ${sentenceLabel(currentSlug)}.`}
@@ -98,9 +106,15 @@ export default async function CategoryPage({ params }) {
 
       <HeaderAd />
 
-      <div className="flex flex-col w-full mt-10">
-        {sortedBlogs.map((blog, index) => (
-          <BlogLayoutThree key={index} blog={blog} />
+      {hubLead && (
+        <div className="w-full mt-8">
+          <LeadStory blog={hubLead} headingLevel="h2" size="standard" />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch w-full mt-8">
+        {gridBlogs.map((blog) => (
+          <EssayCard key={blog.slug} blog={blog} />
         ))}
       </div>
     </article>

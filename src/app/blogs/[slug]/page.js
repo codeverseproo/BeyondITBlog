@@ -17,6 +17,7 @@ import RelatedPosts from "@/src/components/Blog/RelatedPosts";
 import AuthorBox from "@/src/components/Blog/AuthorBox";
 import ShareButtons from "@/src/components/Blog/ShareButtons";
 import PrevNextNav from "@/src/components/Blog/PrevNextNav";
+import LeadMagnet from "@/src/components/Home/LeadMagnet";
 import ScrollToTop from "@/src/components/Blog/ScrollToTop";
 import ReadingProgressBar from "@/src/components/Blog/ReadingProgressBar";
 import TableOfContents from "@/src/components/Blog/TableOfContents";
@@ -141,7 +142,7 @@ function InlineTOC({ toc }) {
   if (!toc || toc.length === 0) return null;
 
   return (
-    <details className="w-full max-w-2xl mx-auto border border-border text-dark dark:text-light rounded-lg bg-card p-4 mb-8 overflow-hidden">
+    <details className="w-full max-w-2xl mx-auto border border-border text-dark dark:text-light rounded-md bg-card p-4 mb-8 overflow-hidden">
       <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-cobalt-text rounded-sm">
         In this article
       </summary>
@@ -247,7 +248,7 @@ export default async function BlogPage({ params }) {
               (140-160 chars, ~25 words) and is deliberately NOT used as
               the answer text — one string cannot be both. Phase 3.
               id="ai-summary" is the speakable target in ArticleSchema. */}
-          <section id="ai-summary" aria-label="In short" className="w-full rounded-lg px-5 py-5 mb-8 bg-cobalt-tint border-l-4 border-cobalt">
+          <section id="ai-summary" aria-label="In short" className="w-full rounded-md px-5 py-5 mb-8 bg-cobalt-tint border-l-4 border-cobalt">
             <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-cobalt-text">
               <span className="inline-block w-2 h-2 bg-cobalt" aria-hidden="true" />
               In short
@@ -265,22 +266,27 @@ export default async function BlogPage({ params }) {
           </div>
 
           {/* Standardized Hero Image (Uncropped) — the only priority
-              image on the article route. */}
+              image on the article route. Banner, 16/9, with caption. */}
           {blog.image?.src ? (
-          <div className="relative w-full rounded-lg overflow-hidden mb-12 flex items-center justify-center bg-muted border border-border">
-            <Image
-              src={blog.image.src}
-              placeholder="blur"
-              blurDataURL={blog.image.blurDataURL}
-              alt={blog.imageAlt || blog.title}
-              width={blog.image.width || 1200}
-              height={blog.image.height || 600}
-              className="w-full h-auto object-contain"
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 100vw, 800px"
-            />
-          </div>
+          <figure className="w-full mb-12">
+            <div className="relative w-full rounded-md overflow-hidden flex items-center justify-center bg-muted border border-border">
+              <Image
+                src={blog.image.src}
+                placeholder="blur"
+                blurDataURL={blog.image.blurDataURL}
+                alt={blog.imageAlt || blog.title}
+                width={blog.image.width || 1200}
+                height={blog.image.height || 600}
+                className="w-full h-auto object-contain"
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 100vw, 800px"
+              />
+            </div>
+            {blog.imageAlt && (
+              <figcaption className="mt-3 text-sm text-muted-foreground">{blog.imageAlt}</figcaption>
+            )}
+          </figure>
           ) : null}
 
           {/* Inline TOC for Mobile/Tablet ONLY */}
@@ -319,6 +325,11 @@ export default async function BlogPage({ params }) {
           <PrevNextNav slug={slug} />
 
           <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
+
+          {/* Newsletter card with wordmark (spec §3). */}
+          <div className="mt-10 w-full">
+            <LeadMagnet />
+          </div>
         </article>
       </TrackReadsWrapper>
 

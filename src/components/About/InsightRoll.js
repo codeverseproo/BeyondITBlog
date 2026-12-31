@@ -5,7 +5,7 @@ import React from "react";
 const InsightRoll = ({ insights }) => {
   if (!insights?.length) return null;
   return (
-    <div className="w-full bg-cobalt text-white">
+    <div className="w-full bg-primary text-white">
       <ul className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-semibold text-sm sm:text-base list-none">
         {insights.map((text, index) => (
           <li key={index}>{text}</li>
