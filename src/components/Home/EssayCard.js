@@ -28,11 +28,11 @@ const EssayCard = ({ blog, index }) => {
       <div className="flex flex-col flex-1 p-5">
         <div className="flex items-baseline gap-3 mb-2">
           {typeof index === "number" && (
-            <span className="font-mr font-semibold text-sm text-primary" aria-hidden="true">
+            <span className="font-mr font-semibold text-sm text-cobalt-text" aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
           )}
-          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-primary">
+          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-cobalt-text">
             <span className="inline-block w-1.5 h-1.5 bg-primary" aria-hidden="true" />
             {pillar}
           </Link>
@@ -42,10 +42,12 @@ const EssayCard = ({ blog, index }) => {
             {blog.title}
           </h3>
         </Link>
-        <p className="mt-2 text-base text-dark/60 dark:text-light/60 line-clamp-2 leading-relaxed">
-          {blog.description}
+        <p className="mt-2 text-base text-ink-soft line-clamp-2 leading-relaxed">
+          {blog.inShort || blog.description}
         </p>
-        <p className="mt-4 text-sm text-muted-foreground">
+        {/* mt-auto pins the meta row to the card bottom so cards in a row
+            are the same height and the meta lines up. */}
+        <p className="mt-auto pt-4 text-sm text-muted-foreground">
           {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
         </p>
       </div>

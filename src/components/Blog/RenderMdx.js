@@ -29,7 +29,7 @@ const RenderMdx = ({ blog }) => {
     first-letter:font-mr
     first-letter:font-semibold
     first-letter:mr-2
-    first-letter:float-left first-letter:leading-[0.85] first-letter:text-primary'>
+    first-letter:float-left first-letter:leading-[0.85] first-letter:text-cobalt-text'>
 
       <NewsletterInjector>
         <AdInjector>

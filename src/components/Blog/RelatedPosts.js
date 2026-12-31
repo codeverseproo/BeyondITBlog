@@ -73,7 +73,7 @@ export default function RelatedPosts({ currentSlug, currentTags }) {
         {related.map((blog, i) => (
           <li key={blog.slug} className="border-b border-border first:border-t">
             <Link href={`/blogs/${blog.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 py-5">
-              <span className="font-mr font-semibold text-lg text-primary" aria-hidden="true">
+              <span className="font-mr font-semibold text-lg text-cobalt-text" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
@@ -84,7 +84,7 @@ export default function RelatedPosts({ currentSlug, currentTags }) {
                   {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
                 </span>
               </span>
-              <span className="text-primary text-xl transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+              <span className="text-cobalt-text text-xl transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
                 →
               </span>
             </Link>

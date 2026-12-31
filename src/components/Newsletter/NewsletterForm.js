@@ -83,7 +83,7 @@ export default function NewsletterForm({
           placeholder={placeholder}
           disabled={status === "loading"}
           required
-          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
+          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-dark/60 dark:placeholder:text-light/60 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-cobalt-text disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
             isInline
               ? "px-4 py-3 text-sm rounded-lg"
               : isHero

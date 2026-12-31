@@ -95,7 +95,7 @@ export default function NewsletterPage() {
       {/* Hero */}
       <section className="w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text text-sm font-medium mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-lg bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -104,7 +104,7 @@ export default function NewsletterPage() {
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark dark:text-light tracking-tight leading-[1.1] mb-6">
             Signal for{" "}
-            <span className="text-primary">
+            <span className="text-cobalt-text">
               Senior Builders
             </span>
           </h1>
@@ -131,7 +131,7 @@ export default function NewsletterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {benefits.map((b) => (
               <div key={b.title} className="flex flex-col items-start">
-                <div className="w-10 h-10 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text flex items-center justify-center mb-4">
                   {b.icon}
                 </div>
                 <h3 className="text-base font-semibold text-dark dark:text-light mb-2">
@@ -169,7 +169,7 @@ export default function NewsletterPage() {
                   <h3 className="text-base font-medium text-dark dark:text-light leading-snug mb-1">
                     {issue.title}
                   </h3>
-                  <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-accent dark:text-accentDark">
+                  <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text">
                     {issue.tag}
                   </span>
                 </div>

@@ -14,8 +14,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Cobalt Volt tokens
+        // Cobalt Volt tokens — Phase 6: cobalt is a FILL colour only
+        // (buttons, panels, markers; white on it is 6.8:1). NEVER use
+        // text-cobalt / text-primary for text: static #2438FF is 2.8:1
+        // on the dark background. Text links use cobalt-text, which is
+        // #2438FF in light mode and #8FA0FF in dark mode (7.9:1).
         cobalt: "#2438FF",
+        "cobalt-text": "rgb(var(--cobalt-text-rgb) / <alpha-value>)",
+        "ink-soft": "rgb(var(--ink-soft-rgb) / <alpha-value>)",
         cobaltDark: "#1A2BD1",
         cobaltTint: "#E8EBFF",
         volt: "#D8FF3E",
@@ -48,7 +54,7 @@ module.exports = {
         "card-foreground": "rgb(var(--card-foreground) / <alpha-value>)",
         border: "rgb(var(--border) / <alpha-value>)",
         input: "rgb(var(--border) / <alpha-value>)",
-        ring: "#2438FF",
+        ring: "rgb(var(--cobalt-text-rgb) / <alpha-value>)",
         "muted-foreground": "rgb(var(--muted-foreground) / <alpha-value>)",
         primary: { DEFAULT: "#2438FF", foreground: "#FFFFFF" },
         secondary: "rgb(var(--muted) / <alpha-value>)",

@@ -3,6 +3,7 @@ title: The tRPC Secret to 100% Type-Safe TypeScript
 description: Type safety dies at the API boundary, where manual sync, codegen or crossed fingers are usual. tRPC infers types from backend procedures, no schemas.
 inShort: TypeScript's type safety collapses at the API boundary, where manual type sync, code generation or crossed fingers are the usual options. tRPC removes the gap by inferring types directly from backend procedures, so the frontend gets autocomplete and compile-time checks on every call with no schemas or generated code, plus built-in validation and batching.
 image: banner.jpg
+imageAlt: "The tRPC Secret to 100% Type-Safe TypeScript"
 publishedAt: 2025-06-12 13:00:00
 updatedAt: 2025-06-12 13:00:00
 author: Hiteshsingh Solanki
@@ -99,7 +100,7 @@ Forget traditional REST routes and controllers, or verbose GraphQL schemas. With
 
 
 
-```
+```typescript
 // server/src/router/user.ts
 import { publicProcedure, router } from '../trpc';
 import { z } from 'zod'; // For robust input validation
@@ -134,7 +135,7 @@ Next, you combine your procedures into a main application router and set up a tR
 
 [This are the code for demonstration perpose, for full code visit github](https://github.com/codeverseproo/Demo-Codes/tree/master/trpc-example)
 
-```
+```typescript
 // server/src/index.ts
 import { createExpressMiddleware } from '@trpc/server/adapters/express';
 import express from 'express';
@@ -162,7 +163,7 @@ This is where the magic truly unfolds. On your client-side, you import the _type
 
 [This are the code for demonstration perpose, for full code visit github](https://github.com/codeverseproo/Demo-Codes/tree/master/trpc-example)
 
-```
+```typescript
 // client/src/index.ts
 import { createTRPCProxyClient, httpBatchLink } from '@trpc/client';
 // Crucially, we only import the *type* from the server.

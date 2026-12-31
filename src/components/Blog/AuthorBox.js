@@ -47,7 +47,7 @@ const AuthorBox = ({ variant = "full" }) => {
               href={siteMetadata.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-sweep text-sm font-medium text-primary"
+              className="link-sweep text-sm font-medium text-cobalt-text"
             >
               LinkedIn
             </a>
@@ -55,11 +55,11 @@ const AuthorBox = ({ variant = "full" }) => {
               href={siteMetadata.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-sweep text-sm font-medium text-primary"
+              className="link-sweep text-sm font-medium text-cobalt-text"
             >
               GitHub
             </a>
-            <Link href="/about" className="link-sweep text-sm font-medium text-primary">
+            <Link href="/about" className="link-sweep text-sm font-medium text-cobalt-text">
               More about BeyondIT
             </Link>
           </div>

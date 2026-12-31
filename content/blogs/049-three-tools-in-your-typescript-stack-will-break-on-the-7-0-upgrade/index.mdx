@@ -3,6 +3,7 @@ title: "Three TypeScript 7.0 Tools That Will Break"
 description: "TypeScript 7.0 is a native Go compiler, not a library, and three tools in a typical stack silently break. The audit command that finds them before CI does."
 inShort: "TypeScript 7.0 is a native Go compiler, not a library, so three tools in a typical stack break: custom AST transformers, the ts-node execution layer, and browser WASM compiler integrations. This post gives the audit command that finds them, the migration sequence, and three guardrails to apply before you cut over."
 image: banner.jpg
+imageAlt: "Three TypeScript 7.0 Tools That Will Break"
 publishedAt: 2026-03-31T13:30:00+05:30
 updatedAt: 2026-03-31T13:30:00+05:30
 author: Hiteshsingh Solanki
@@ -173,7 +174,7 @@ It's not a permanent solution. But your browser playground is stuck on `typescri
 
 ## 3 Guardrails Before You Cut Over
 
-#### Guardrail 1 — Don't go solo on `tsgo` yet
+### Guardrail 1 — Don't go solo on `tsgo` yet
 Don't ship `tsgo` as your sole type checker until you've run it against your full codebase in parallel. The Go compiler passes 99.6% of the official test suite. But the remaining 0.4% is 74 specific edge cases. They're concentrated in complex nested generics, deep conditional types, and exotic module resolution setups. Run `tsc` and `tsgo` side-by-side for at least one sprint before you cut over.
 
 #### Guardrail 2 — `--stableTypeOrdering` is not optional

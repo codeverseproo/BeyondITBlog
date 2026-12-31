@@ -15,11 +15,11 @@ const LeadMagnet = () => {
       <div className="rounded-lg bg-cobalt text-white px-6 py-10 md:py-12 md:px-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="w-full md:w-1/2">
-            <p className="text-sm font-medium text-white/70 mb-2">The Signal</p>
+            <p className="text-sm font-medium text-white/90 mb-2">The Signal</p>
             <h2 className="font-mr font-semibold text-[clamp(28px,3.5vw,36px)] leading-tight tracking-tight mb-3">
               One signature essay every Sunday.
             </h2>
-            <p className="text-base md:text-lg text-white/85 max-w-md">
+            <p className="text-base md:text-lg text-white/90 max-w-md">
               2,000+ words, working code, a named framework, and a toolkit you can run the same day.
             </p>
           </div>
@@ -53,7 +53,7 @@ const LeadMagnet = () => {
                 {isError && (
                   <p id="signal-email-error" className="text-sm text-white font-medium">{message}</p>
                 )}
-                <p id="signal-email-note" className="text-sm text-white/70">
+                <p id="signal-email-note" className="text-sm text-white/90">
                   Join senior engineers who ship production code. Unsubscribe in one click. No spam, ever.
                 </p>
               </form>

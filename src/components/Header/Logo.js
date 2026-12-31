@@ -6,7 +6,7 @@ const Logo = () => {
   return (
     <Link href="/" className="flex items-center text-dark dark:text-light" aria-label="BeyondIT — home">
       <span className="font-mr font-bold text-xl md:text-2xl tracking-tight">
-        Beyond<span className="text-primary">IT</span>
+        Beyond<span className="text-cobalt-text">IT</span>
       </span>
     </Link>
   )

@@ -27,12 +27,12 @@ export default function PrivacyPolicyPage() {
         <p className="leading-relaxed">
           This Privacy Policy describes how BeyondIT (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)
           collects, uses, and safeguards your personal information when you visit or use{" "}
-          <Link href="/" className="text-primary dark:text-accentDark hover:underline">
+          <Link href="/" className="text-cobalt-text dark:text-cobalt-text hover:underline">
             beyondit.blog
           </Link>{" "}
           (&ldquo;Service&rdquo;). By accessing or using our Service, you acknowledge the practices described herein.
           For full terms, please review our{" "}
-          <Link href="/terms" className="text-primary dark:text-accentDark hover:underline">
+          <Link href="/terms" className="text-cobalt-text dark:text-cobalt-text hover:underline">
             Terms &amp; Conditions
           </Link>.
         </p>
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
             <strong>US State Privacy Rights (CCPA / CPRA):</strong> Eligible residents may opt out of personalized advertising via{" "}
             <a
               href="https://adssettings.google.com"
-              className="text-primary dark:text-accentDark hover:underline"
+              className="text-cobalt-text dark:text-cobalt-text hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
             or{" "}
             <a
               href="https://optout.aboutads.info/"
-              className="text-primary dark:text-accentDark hover:underline"
+              className="text-cobalt-text dark:text-cobalt-text hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -114,13 +114,13 @@ export default function PrivacyPolicyPage() {
         <ul className="list-disc ml-6 space-y-1.5">
           <li>
             Email:{" "}
-            <a href={`mailto:${siteMetadata.email}`} className="text-primary dark:text-accentDark hover:underline">
+            <a href={`mailto:${siteMetadata.email}`} className="text-cobalt-text dark:text-cobalt-text hover:underline">
               {siteMetadata.email}
             </a>
           </li>
           <li>
             Contact Form:{" "}
-            <Link href="/contactus" className="text-primary dark:text-accentDark hover:underline">
+            <Link href="/contactus" className="text-cobalt-text dark:text-cobalt-text hover:underline">
               beyondit.blog/contactus
             </Link>
           </li>

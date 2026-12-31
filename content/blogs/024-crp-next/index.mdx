@@ -3,6 +3,7 @@ title: "CRA to Next.js: A Migration Guide for 2025"
 description: Create React App is deprecated. This guide migrates you to the Next.js App Router, with server components, server actions and file routing, plus a template.
 inShort: Create React App is deprecated, and its client-side-only rendering leaves slow loads and weak SEO. Next.js replaces it with server components, automatic code splitting, file-based routing and server actions. This guide walks through the full migration, from auditing your codebase and routing to data fetching, state, auth and post-migration performance.
 image: banner.jpg
+imageAlt: "CRA to Next.js: A Migration Guide for 2025"
 publishedAt: 2025-06-18 13:00:00
 updatedAt: 2025-06-18 13:00:00
 author: Hiteshsingh Solanki
@@ -187,36 +188,36 @@ The first step I take is changing the project's foundation from CRA to Next.js.
 
 1. **Uninstall CRA Scripts and Install Next.js:** I open the terminal in the project root and run these commands. This removes the CRA build system and installs Next.js.
     
-    ```
+```bash
     npm uninstall react-scripts
     npm install next@latest react@latest react-dom@latest
-    ```
+```
     
 2. **Update `package.json` Scripts:** I replace the `scripts` section in **`package.json`** with the standard Next.js commands. This lets me run the development server and create production builds.
     
-    ```
+```json
     "scripts": {
       "dev": "next dev",
       "build": "next build",
       "start": "next start",
       "lint": "next lint"
     }
-    ```
+```
     
 3. **Create Configuration Files:** Next.js uses **`next.config.mjs`** for configuration. It works well with [TypeScript](https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript "null") through **`tsconfig.json`**.
     
     - I create a **`next.config.mjs`** file in my project root. It can be minimal at first.
         
-        ```
+```typescript
         /** @type {import('next').NextConfig} */
         const nextConfig = {};
         
         export default nextConfig;
-        ```
+```
         
     - I create a **`tsconfig.json`** file. If I run `npm run dev`, Next.js will create a basic one for me.
         
-        ```
+```json
         {
           "compilerOptions": {
             "lib": ["dom", "dom.iterable", "esnext"],
@@ -243,7 +244,7 @@ The first step I take is changing the project's foundation from CRA to Next.js.
           "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
           "exclude": ["node_modules"]
         }
-        ```
+```
         
 
 ### Step 2: Establishing the App Router Foundation
@@ -254,7 +255,7 @@ With the new dependencies, I can set up the App Router.
     
 2. **Create the Root Layout:** This file is required. I create **`app/layout.tsx`**. This component wraps every page. It replaces the function of CRA's `public/index.html`.
     
-    ```
+```tsx
     // src/app/layout.tsx
     import type { Metadata } from 'next';
     import './globals.css'; // Your global stylesheet
@@ -275,12 +276,12 @@ With the new dependencies, I can set up the App Router.
         </html>
       );
     }
-    ```
+```
     
     > **Pro Tip: Migrating Context Providers** I learned that if a CRA app used React Context providers, they cannot be in the server-rendered `RootLayout`. They must move to a dedicated Client Component. This is a key pattern for the App Router.
     > 
     > I create a new file **`app/providers.tsx`**:
-```
+```typescript
 // src/app/providers.tsx 
 'use client'; 
 
@@ -313,23 +314,23 @@ This step changes the routing system from a component-based one to Next.js's fil
     
     **Before (React Router):**
     
-    ```
+```tsx
     import { Link } from 'react-router-dom';
     <Link to="/about">About Us</Link>
-    ```
+```
     
     **After (Next.js):**
     
-    ```
+```tsx
     import Link from 'next/link';
     <Link href="/about">About Us</Link>
-    ```
+```
     
 - **Programmatic Navigation:** To navigate with code, I must replace the `useNavigate` hook with **`useRouter`** from `next/navigation`. This hook can only be used in components with the **`'use client'`** directive.
     
     **Before (React Router):**
     
-    ```
+```typescript
     import { useNavigate } from 'react-router-dom';
     
     function MyComponent() {
@@ -338,11 +339,11 @@ This step changes the routing system from a component-based one to Next.js's fil
         navigate('/dashboard');
       };
     }
-    ```
+```
     
     **After (Next.js):**
     
-    ```
+```typescript
     'use client'; // This is now a Client Component
     
     import { useRouter } from 'next/navigation';
@@ -353,7 +354,7 @@ This step changes the routing system from a component-based one to Next.js's fil
         router.push('/dashboard');
       };
     }
-    ```
+```
     
     For server-side redirects, I use the **`redirect`** function from `next/navigation`.
     
@@ -374,7 +375,7 @@ This is the biggest design change I make. I move data-fetching logic from client
 
 **Before: Typical CRA Data Fetching**
 
-```
+```typescript
 // src/components/ProductList.js
 import React, { useState, useEffect } from 'react';
 
@@ -398,7 +399,7 @@ function ProductList() {
 
 **After: My Next.js App Router Data Fetching**
 
-```
+```tsx
 // src/app/products/page.tsx
 
 // This function runs on the server
@@ -429,7 +430,7 @@ The `ProductsPage` is now an `async` function. It fetches data directly on the s
 
 Any component that needs interactivity must be marked as a **Client Component**. If it uses `useState`, `useEffect`, or browser-only APIs like `onClick`, it must be in a file with the **`'use client'`** directive at the top.
 
-```
+```tsx
 // src/components/CounterButton.tsx
 'use client';
 
@@ -456,7 +457,7 @@ A key pattern I follow is to keep Client Components as small as possible. I can 
 
 **Example: My Form with a Server Action and Validation**
 
-```
+```tsx
 // src/app/guestbook/page.tsx
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod'; // A popular validation library
@@ -522,7 +523,7 @@ The best way I have found to handle authentication is with **Next.js Middleware*
 
 **Example: How I Protect a Dashboard with Middleware** I create a **`middleware.ts`** file at the root of my project (or inside `src`).
 
-```
+```typescript
 // src/middleware.ts
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
@@ -586,7 +587,7 @@ The main reason I migrate is often for performance. I can measure these gains my
 
 For a better development experience, I turn on **Turbopack**. It is the Rust-based replacement for Webpack. _**My Action:**_ I run the dev server with the `--turbo` flag.
 
-```
+```bash
 npm run dev -- --turbo
 ```
 
@@ -600,7 +601,7 @@ Codemods are scripts that change code automatically. They save me from a lot of 
 
 **How I Use Them:**
 
-```
+```bash
 npx @next/codemod <transform> <path>
 ```
 

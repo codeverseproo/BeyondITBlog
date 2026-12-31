@@ -9,7 +9,7 @@ const Tag = ({ link = "#", name, ...props }) => {
       prefetch={false}
       className={cx(
         // Plain text link with a cobalt dot — no chip/badge background.
-        "inline-flex items-center gap-2 text-dark/80 dark:text-light/80 font-medium hover:text-primary transition-colors duration-150 text-xs sm:text-sm",
+        "inline-flex items-center gap-2 text-dark/80 dark:text-light/80 font-medium hover:text-cobalt-text transition-colors duration-150 text-xs sm:text-sm",
         props.className
       )}
     >

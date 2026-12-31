@@ -3,6 +3,7 @@ title: "DSA Fundamentals 2: Bits, Bytes, Number Systems"
 description: Binary, hexadecimal, two's complement, IEEE 754 floating point and bitwise operations, a complete practical guide to the number systems computers actually use.
 inShort: "Computers store everything as bits, so understanding number systems is foundational: decimal for humans, binary for hardware, hexadecimal as shorthand. This guide covers positional notation, conversions, two's complement for signed integers, IEEE 754 floating point, and bitwise operations, with worked examples at each step."
 image: banner.jpg
+imageAlt: "DSA Fundamentals 2: Bits, Bytes, Number Systems"
 publishedAt: 2025-03-20T10:00:00+05:30
 updatedAt: 2025-03-20T10:00:00+05:30
 author: Hiteshsingh Solanki
@@ -394,7 +395,7 @@ These operations apply Boolean logic to each pair of bits.
 
 | | | | | |
 |---|---|---|---|---|
-|**p**|**q**|**p & q (AND)**|**p \| q (OR)**|**p ^ q (XOR)**|
+|**p**|**q**|**p & q (AND)**|**p \| q (OR)**|**p ^ q (XOR)**
 |0|0|0|0|0|
 |0|1|0|1|1|
 |1|0|0|1|1|
@@ -525,7 +526,8 @@ Python is a good tool for experimenting with these concepts.
 
 Python also supports all bitwise operators: `&`, `|`, `^`, `~`, `<<`, `>>`.
 
-```
+```python
+
 # --- Conversions ---
 decimal_val = 173
 binary_str = bin(decimal_val) # Result: '0b10101101'

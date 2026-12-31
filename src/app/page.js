@@ -76,7 +76,7 @@ export default function Home() {
             {PILLARS.map((pillar) => (
               <div key={pillar.tag} className="border-t-2 border-dark dark:border-light pt-5">
                 <h3 className="font-mr font-semibold text-2xl tracking-tight text-dark dark:text-light">{pillar.title}</h3>
-                <p className="text-base text-muted-foreground mt-1 mb-5">{pillar.blurb}</p>
+                <p className="text-base text-ink-soft mt-1 mb-5">{pillar.blurb}</p>
                 <CategoryPosts blogs={publishedBlogs} tag={pillar.tag} title="" limit={3} exclude={lead ? [lead.url] : []} compact />
               </div>
             ))}

@@ -3,6 +3,7 @@ title: "API Development and Management Best Practices"
 description: "Master API development with REST, GraphQL, and best practices. Learn design patterns, security, documentation, and API management strategies."
 inShort: APIs are the connective tissue of modern software, and good ones are secure, scalable and developer-friendly by design. This guide covers REST design principles, authentication and authorisation, GraphQL trade-offs, API management and gateways, documentation with OpenAPI, and versioning strategies that keep compatibility as your API evolves.
 image: ./banner.jpg
+imageAlt: "API Development and Management Best Practices"
 publishedAt: 2025-02-05T10:00:00+05:30
 updatedAt: 2025-02-05T10:00:00+05:30
 author: beyondit.blog
@@ -65,14 +66,14 @@ REST (Representational State Transfer) remains the dominant architectural style 
 REST APIs model resources—nouns—not actions:
 
 **Good:**
-```
+```text
 GET /users/123
 POST /orders
 PUT /products/456
 ```
 
 **Avoid:**
-```
+```text
 GET /getUser?id=123
 POST /createOrder
 PUT /updateProduct/456
@@ -117,19 +118,19 @@ Use appropriate HTTP status codes:
 ### URL Design Best Practices
 
 **Plural Nouns:**
-```
+```text
 /users (not /user)
 /orders/123/items (not /order/123/item)
 ```
 
 **Hierarchy:**
-```
+```text
 /users/123/orders
 /orders/456/items/789
 ```
 
 **Filtering, Sorting, Pagination:**
-```
+```text
 GET /products?category=electronics&sort=-price&page=2&limit=20
 ```
 
@@ -234,7 +235,7 @@ Protect APIs from abuse and ensure fair use:
 - Leaky bucket: Smooth out traffic spikes
 
 **Rate Limit Headers:**
-```
+```text
 X-RateLimit-Limit: 1000
 X-RateLimit-Remaining: 999
 X-RateLimit-Reset: 1640995200
@@ -433,7 +434,7 @@ For more on documentation practices: <a href="/blogs/technical-documentation-dev
 ### Versioning Approaches
 
 **URL Path:**
-```
+```text
 /api/v1/users
 /api/v2/users
 ```
@@ -442,16 +443,14 @@ For more on documentation practices: <a href="/blogs/technical-documentation-dev
 - Bookmarks break across versions
 
 **Query Parameter:**
-```
+```text
 /api/users?version=2
 ```
 - Maintains clean URLs
 - Less discoverable
 
 **Header:**
-```
 Accept: application/vnd.api+json;version=2
-```
 - Clean URLs
 - Harder to test in browsers
 - Less developer-friendly

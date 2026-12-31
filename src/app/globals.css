@@ -1,13 +1,29 @@
 @tailwind base;
 
-/* Cobalt Volt tokens (spec 02-design-system.md §2.3). Light is the default.
-   Contrast (light): ink on paper 15.9:1, ink-muted 7.0:1, ink-faint 4.8:1,
-   cobalt text 5.0:1, white on cobalt 5.9:1. Dark cobalt for text is #5B6CFF. */
+/* Cobalt Volt tokens (spec 02-design-system.md §2.3), corrected Phase 6.
+   Measured ratios (WCAG AA: 4.5:1 body, 3:1 large):
+   - ink on paper 17.2:1; ink-soft #2E3440 on paper 11.8:1, on white 12.5:1
+   - cobalt #2438FF on paper 6.4:1, on white 6.8:1, white on cobalt 6.8:1
+   - cobalt-text (links) light #2438FF 6.4:1 / dark #8FA0FF 7.9:1 on dark bg,
+     7.3:1 on dark card, 6.2:1 on dark tint. The old static #2438FF link
+     colour was 2.8:1 on the dark background — unreadable in dark mode,
+     which the site auto-enables from prefers-color-scheme. That was the
+     main readability failure: cobalt is now a FILL colour only (#2438FF,
+     white text 6.8:1); text links use --cobalt-text-rgb, which lightens
+     in dark mode. Never use text-cobalt / text-primary for text in dark
+     mode — use text-cobalt-text.
+   - Faded-text floor: nothing below /60 opacity for text (text-dark/50
+     was 3.4:1, /40 was 2.6:1, placeholders /40 were 2.6:1 — all FAIL).
+   - white/70 on cobalt was 4.0:1 at 14px (FAIL); panels now use white/90
+     (5.8:1). Volt is a highlight marker only, never body text. */
 :root {
   --paper: #FAF8F3;
   --surface: #FFFFFF;
   --surface-muted: #F1EEE7;
   --ink: #12151A;
+  --ink-soft: #2E3440;
+  --ink-soft-rgb: 46 52 64;
+  --cobalt-text-rgb: 36 56 255;
   --ink-muted: #4B5563;
   --ink-faint: #6B7280;
   --line: #E5E2DA;
@@ -36,6 +52,9 @@
   --surface: #131728;
   --surface-muted: #1B2138;
   --ink: #EDEFF5;
+  --ink-soft: #C9CEDB;
+  --ink-soft-rgb: 201 206 219;
+  --cobalt-text-rgb: 143 160 255;
   --ink-muted: #A6ADC4;
   --ink-faint: #8A91A8;
   --line: #262E4A;

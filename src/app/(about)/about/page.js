@@ -37,7 +37,7 @@ export default function About() {
          {/* Optional: Add another link to explore blog posts */}
          {/* <Link
           href="/blog" // Link to your blog index page
-          className="mt-4 text-accent dark:text-accentDark underline underline-offset-2 hover:opacity-90 transition-opacity"
+          className="mt-4 text-cobalt-text dark:text-cobalt-text underline underline-offset-2 hover:opacity-90 transition-opacity"
         >
           Or Explore Our Latest Articles
         </Link> */}

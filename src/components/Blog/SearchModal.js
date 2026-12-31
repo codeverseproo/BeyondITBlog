@@ -114,7 +114,7 @@ const SearchModal = ({ posts = [], onClose }) => {
                   href={`/blogs/${post.slug}`}
                   onClick={() => onClose?.()}
                   className={`flex flex-col px-4 py-3 mx-2 rounded-lg transition-colors ${
-                    i === selected ? 'bg-primary/10 text-primary' : 'hover:bg-muted/50'
+                    i === selected ? 'bg-primary/10 text-cobalt-text' : 'hover:bg-muted/50'
                   }`}
                 >
                   <span className="text-sm font-medium line-clamp-1">{post.title}</span>

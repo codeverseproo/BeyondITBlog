@@ -9,7 +9,7 @@ const SectionHeader = ({ index, title, blurb, href, linkLabel }) => (
     <div className="flex items-baseline justify-between gap-4">
       <h2 className="font-mr font-semibold text-[clamp(24px,3vw,32px)] leading-tight tracking-tight text-dark dark:text-light">
         {index && (
-          <span className="text-primary text-[0.65em] font-bold mr-3 align-baseline" aria-hidden="true">
+          <span className="text-cobalt-text text-[0.65em] font-bold mr-3 align-baseline" aria-hidden="true">
             {index}
           </span>
         )}
@@ -18,7 +18,7 @@ const SectionHeader = ({ index, title, blurb, href, linkLabel }) => (
       {href && linkLabel && (
         <Link
           href={href}
-          className="link-sweep shrink-0 text-sm font-medium text-primary whitespace-nowrap"
+          className="link-sweep shrink-0 text-sm font-medium text-cobalt-text whitespace-nowrap"
         >
           {linkLabel} →
         </Link>

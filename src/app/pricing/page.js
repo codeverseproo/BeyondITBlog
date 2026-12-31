@@ -65,7 +65,7 @@ export default function PricingPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-16">
-        <p className="text-sm font-medium text-primary mb-4">
+        <p className="text-sm font-medium text-cobalt-text mb-4">
           Pricing
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
@@ -88,7 +88,7 @@ export default function PricingPage() {
             }`}
           >
             {t.highlight && (
-              <span className="text-sm font-medium text-primary mb-4 self-start">
+              <span className="text-sm font-medium text-cobalt-text mb-4 self-start">
                 Recommended
               </span>
             )}
@@ -101,7 +101,7 @@ export default function PricingPage() {
             <ul className="space-y-3 flex-1 mb-8">
               {t.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary flex-shrink-0 mt-0.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cobalt-text flex-shrink-0 mt-0.5">
                     <polyline points="20 6 9 17 4 12"/>
                   </svg>
                   {f}
@@ -113,7 +113,7 @@ export default function PricingPage() {
               className={`text-center py-3 px-6 rounded-lg font-medium text-sm transition-colors ${
                 t.highlight
                   ? 'bg-primary text-white hover:bg-primary/90'
-                  : 'border border-border hover:border-primary/50 hover:text-primary'
+                  : 'border border-border hover:border-primary/50 hover:text-cobalt-text'
               }`}
             >
               {t.cta}
@@ -129,7 +129,7 @@ export default function PricingPage() {
         </p>
         <Link
           href="/sponsor"
-          className="inline-flex items-center gap-2 border border-border hover:border-primary/50 hover:text-primary px-6 py-3 rounded-lg font-medium transition-colors"
+          className="inline-flex items-center gap-2 border border-border hover:border-primary/50 hover:text-cobalt-text px-6 py-3 rounded-lg font-medium transition-colors"
         >
           View Sponsorship Options
         </Link>

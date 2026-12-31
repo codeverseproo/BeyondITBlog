@@ -29,21 +29,21 @@ const StartHere = ({ blogs }) => {
         {picked.map((blog, i) => (
           <li key={blog.slug} className="border-b border-border first:border-t">
             <Link href={blog.url} prefetch={false} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 sm:gap-6 py-5 sm:py-6">
-              <span className="font-mr font-semibold text-2xl sm:text-3xl text-primary" aria-hidden="true">
+              <span className="font-mr font-semibold text-2xl sm:text-3xl text-cobalt-text" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
                 <span className="title-sweep font-mr font-semibold text-xl sm:text-2xl leading-snug text-dark dark:text-light">
                   {blog.title}
                 </span>
-                <span className="mt-1 block text-base text-dark/60 dark:text-light/60 line-clamp-2 leading-relaxed">
+                <span className="mt-1 block text-base text-ink-soft line-clamp-2 leading-relaxed">
                   {blog.description}
                 </span>
                 <span className="mt-2 block text-sm text-muted-foreground">
                   {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
                 </span>
               </span>
-              <span className="text-primary text-xl transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+              <span className="text-cobalt-text text-xl transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
                 →
               </span>
             </Link>

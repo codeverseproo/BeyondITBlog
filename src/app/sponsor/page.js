@@ -108,7 +108,7 @@ export default function SponsorPage() {
   return (
     <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-16">
-        <p className="text-sm font-medium text-primary mb-4">
+        <p className="text-sm font-medium text-cobalt-text mb-4">
           Partnership
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
@@ -124,7 +124,7 @@ export default function SponsorPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-20">
         {benefits.map((b) => (
           <div key={b.title} className="flex gap-4 p-6 rounded-xl border border-border bg-muted/20">
-            <div className="text-primary flex-shrink-0 mt-1">{b.icon}</div>
+            <div className="text-cobalt-text flex-shrink-0 mt-1">{b.icon}</div>
             <div>
               <h3 className="font-semibold mb-2">{b.title}</h3>
               <p className="text-sm text-muted-foreground">{b.desc}</p>
@@ -147,17 +147,17 @@ export default function SponsorPage() {
               }`}
             >
               {t.highlight && (
-                <span className="text-sm font-medium text-primary mb-3 self-start">
+                <span className="text-sm font-medium text-cobalt-text mb-3 self-start">
                   Most Popular
                 </span>
               )}
               <h3 className="text-lg font-bold mb-1">{t.name}</h3>
-              <p className="text-3xl font-bold text-primary mb-1">{t.price}</p>
+              <p className="text-3xl font-bold text-cobalt-text mb-1">{t.price}</p>
               <p className="text-sm text-muted-foreground mb-6">{t.desc}</p>
               <ul className="space-y-2 flex-1 mb-6">
                 {t.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary flex-shrink-0 mt-0.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cobalt-text flex-shrink-0 mt-0.5">
                       <polyline points="20 6 9 17 4 12"/>
                     </svg>
                     {f}
@@ -169,7 +169,7 @@ export default function SponsorPage() {
                 className={`text-center py-3 px-6 rounded-lg font-medium text-sm transition-colors ${
                   t.highlight
                     ? 'bg-primary text-white hover:bg-primary/90'
-                    : 'border border-border hover:border-primary/50 hover:text-primary'
+                    : 'border border-border hover:border-primary/50 hover:text-cobalt-text'
                 }`}
               >
                 {t.cta}

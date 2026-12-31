@@ -25,9 +25,12 @@ const ModernHero = ({ issue = [] }) => {
           </p>
           <h1 className="font-mr font-semibold text-[clamp(44px,6.5vw,76px)] leading-[1.02] tracking-[-0.02em] text-dark dark:text-light">
             Deep Technical{" "}
-            <em className="not-italic bg-volt text-voltInk px-2 rounded-sm">Clarity.</em>
+            {/* Volt is a highlight marker only: a 6px underline, not a
+                neon background block. The old bg-volt block was the
+                single loudest "dumb theme" element on the page. */}
+            <em className="not-italic underline decoration-volt decoration-[6px] underline-offset-[10px]">Clarity.</em>
           </h1>
-          <p className="mt-6 max-w-xl text-lg sm:text-xl text-dark/70 dark:text-light/70 leading-relaxed">
+          <p className="mt-6 max-w-xl text-lg sm:text-xl text-ink-soft leading-relaxed">
             Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code, not tutorial followers.
           </p>
 
@@ -47,7 +50,7 @@ const ModernHero = ({ issue = [] }) => {
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow min-h-12 px-5 py-3 rounded-lg bg-card text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-border focus:outline-none focus:ring-2 focus:ring-primary text-sm disabled:opacity-60"
+                className="flex-grow min-h-12 px-5 py-3 rounded-lg bg-card text-dark dark:text-light placeholder:text-dark/60 dark:placeholder:text-light/60 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt-text text-sm disabled:opacity-60"
                 required
                 disabled={isLoading}
                 aria-describedby={isError ? "hero-email-error" : undefined}
@@ -55,7 +58,7 @@ const ModernHero = ({ issue = [] }) => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="min-h-12 px-6 py-3 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                className="min-h-12 px-6 py-3 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
               >
                 {isLoading ? "Subscribing…" : "Get The Signal — Sundays"}
               </button>
@@ -65,7 +68,7 @@ const ModernHero = ({ issue = [] }) => {
             <p id="hero-email-error" className="text-sm text-red-600 dark:text-red-400 font-medium mt-4">{message}</p>
           )}
 
-          <p className="mt-4 text-sm text-dark/50 dark:text-light/50">
+          <p className="mt-4 text-sm text-dark/60 dark:text-light/60">
             Join senior engineers who ship production code. Unsubscribe in one click. No spam, ever.
           </p>
         </div>
@@ -79,25 +82,30 @@ const ModernHero = ({ issue = [] }) => {
               {issue.slice(0, 3).map((blog, i) => (
                 <li key={blog.slug} className="border-b border-border">
                   <Link href={blog.url} prefetch={false} className="group flex items-baseline gap-4 py-4">
-                    <span className="font-mr font-semibold text-lg text-primary shrink-0" aria-hidden="true">
+                    <span className="font-mr font-semibold text-lg text-cobalt-text shrink-0" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
                       <span className="title-sweep block font-mr font-semibold text-lg sm:text-xl leading-snug text-dark dark:text-light">
                         {blog.title}
                       </span>
+                      {/* Inshorts-style scannability: one line of what the
+                          essay actually says, not just a title + date. */}
+                      <span className="mt-1 block text-sm text-ink-soft line-clamp-2 leading-relaxed">
+                        {blog.inShort || blog.description}
+                      </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
                         {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
                       </span>
                     </span>
-                    <span className="ml-auto shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+                    <span className="ml-auto shrink-0 text-cobalt-text transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
                       →
                     </span>
                   </Link>
                 </li>
               ))}
             </ol>
-            <Link href="/categories/all" className="link-sweep mt-4 inline-block text-sm font-medium text-primary">
+            <Link href="/categories/all" className="link-sweep mt-4 inline-block text-sm font-medium text-cobalt-text">
               See all essays →
             </Link>
           </nav>

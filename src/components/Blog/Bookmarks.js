@@ -58,7 +58,7 @@ const Bookmarks = () => {
                 <div key={b.slug} className="flex items-start justify-between gap-2">
                   <Link
                     href={`/blogs/${b.slug}`}
-                    className="text-sm font-medium hover:text-primary transition-colors line-clamp-2"
+                    className="text-sm font-medium hover:text-cobalt-text transition-colors line-clamp-2"
                   >
                     {b.title}
                   </Link>
@@ -110,7 +110,7 @@ export const BookmarkButton = ({ slug, title }) => {
       onClick={toggle}
       aria-label={bookmarked ? 'Remove from saved posts' : 'Save post'}
       aria-pressed={bookmarked}
-      className="text-muted-foreground hover:text-primary transition-colors"
+      className="text-muted-foreground hover:text-cobalt-text transition-colors"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill={bookmarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />

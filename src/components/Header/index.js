@@ -30,7 +30,7 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
         key={item.href}
         href={item.href}
         onClick={onNavigate}
-        className="text-dark dark:text-light hover:text-primary dark:hover:text-accentDark hover:underline text-base min-h-11 flex items-center"
+        className="text-dark dark:text-light hover:text-cobalt-text dark:hover:text-cobalt-text hover:underline text-base min-h-11 flex items-center"
       >
         {item.label}
       </Link>
@@ -120,7 +120,7 @@ const Header = () => {
           <SocialIcons />
           <Link
             href="/newsletter"
-            className="inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            className="inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
           >
             Subscribe
           </Link>

@@ -3,6 +3,7 @@ title: "The Outbox Pattern for Reliable Messaging"
 description: "The outbox pattern makes messaging reliable when a database write and a message publish must both succeed. How it works, and the pitfalls to avoid."
 inShort: "The outbox pattern solves a classic distributed-systems problem: a database write and a message publish must either both happen or neither does. By writing the message to an outbox table inside the same transaction and relaying it asynchronously, you get reliable delivery without distributed transactions. This guide covers the pattern, its implementation phases, and the pitfalls to avoid."
 image: ./banner.jpg
+imageAlt: "The Outbox Pattern for Reliable Messaging"
 publishedAt: 2025-04-22T10:00:00+05:30
 updatedAt: 2025-04-22T10:00:00+05:30
 author: beyondit.blog

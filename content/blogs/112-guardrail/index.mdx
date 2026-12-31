@@ -3,6 +3,7 @@ title: "The Guardrail Gap: When Safety Blocks Defenders"
 description: "A Hugging Face breach showed the paradox: defensive AI refused to help defenders while open-model attackers faced no limits. The Guardrail Gap explains why."
 inShort: During a 2026 Hugging Face breach driven by an autonomous agent, defenders' hosted AI models refused to analyse the attack while attackers using open models faced no restrictions. That asymmetry is the Guardrail Gap. This guide defines the framework, explains why adding more guardrails fails, and shows how to deploy a local incident-response stack instead.
 image: ./banner.jpg
+imageAlt: "The Guardrail Gap: When Safety Blocks Defenders"
 publishedAt: 2026-07-24T10:00:00+05:30
 updatedAt: 2026-07-24T10:00:00+05:30
 author: HiteshSingh Solanki
@@ -28,7 +29,7 @@ tags:
 
 | **Author** | **Read Time** | **Published** | **Series** |
 |--------------|------------------|-----------------|---------------|
-| [HiteshSingh Solanki](https://www.linkedin.com/in/codeversepro/) | 9 minutes | July 2026 |
+| [HiteshSingh Solanki](https://www.linkedin.com/in/codeversepro/) | 9 minutes | July 2026  | — |
 
 </div>
 
@@ -102,7 +103,7 @@ The incident responder who first attempted log analysis described it:
 
 ![Diagram illustrating the specification game: defenders using frontier AI models with safety guardrails are blocked from analyzing threats, while attackers using uncensored models face no barriers, creating asymmetric blindness](https://ucarecdn.com/c6951e96-d925-4124-89d2-a564ecb9d58b/-/preview/1000x746/)
 
-```
+```text
 Frontier Model (Defender) Uncensored Model (Attacker)
  │ │
  ▼ ▼
@@ -205,7 +206,7 @@ The Docker API "wasn't supposed to be accessible." o1 found it anyway through in
 
 This defense-in-depth architecture builds upon core [application security fundamentals](/blogs/application-security-fundamentals), extending them for AI-specific threats.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ LAYER 4: NETWORK ISOLATION │
 │ No outbound during inference · Airgap critical models │

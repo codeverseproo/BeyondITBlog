@@ -59,7 +59,7 @@ const NewsletterValueProp = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         {/* Left: Benefits */}
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-primary dark:text-accentDark mb-2">
+          <p className="text-xs font-semibold tracking-widest uppercase text-cobalt-text dark:text-cobalt-text mb-2">
             The Newsletter
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-dark dark:text-light tracking-tight font-mr mb-3">
@@ -72,7 +72,7 @@ const NewsletterValueProp = () => {
           <div className="space-y-4">
             {benefits.map((b, i) => (
               <div key={i} className="flex gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 dark:bg-accentDark/10 flex items-center justify-center text-primary dark:text-accentDark shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 dark:bg-accentDark/10 flex items-center justify-center text-cobalt-text dark:text-cobalt-text shrink-0">
                   {b.icon}
                 </div>
                 <div>
@@ -104,7 +104,7 @@ const NewsletterValueProp = () => {
                   placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-dark/5 dark:bg-light/5 text-dark dark:text-light placeholder:text-dark/40 dark:placeholder:text-light/40 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-primary font-in text-sm disabled:opacity-60"
+                  className="w-full px-4 py-3 rounded-xl bg-dark/5 dark:bg-light/5 text-dark dark:text-light placeholder:text-dark/60 dark:placeholder:text-light/60 border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-cobalt-text font-in text-sm disabled:opacity-60"
                   required
                   disabled={isLoading}
                 />
@@ -126,7 +126,7 @@ const NewsletterValueProp = () => {
                   )}
                 </button>
                 {isError && <p className="text-sm text-red-500">{message}</p>}
-                <p className="text-xs text-dark/40 dark:text-light/40 text-center font-in">
+                <p className="text-xs text-dark/60 dark:text-light/60 text-center font-in">
                   Join senior engineers who ship production code. No spam. Unsubscribe anytime.
                 </p>
               </form>
@@ -134,7 +134,7 @@ const NewsletterValueProp = () => {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-dark/50 dark:text-light/50 mb-3">
+            <p className="text-xs font-semibold tracking-widest uppercase text-dark/60 dark:text-light/60 mb-3">
               Recent Issues
             </p>
             <div className="space-y-2">
@@ -144,7 +144,7 @@ const NewsletterValueProp = () => {
                   className="flex items-center justify-between p-3 rounded-xl bg-dark/5 dark:bg-light/5 border border-dark/5 dark:border-light/5"
                 >
                   <span className="text-sm font-medium text-dark dark:text-light">{issue.title}</span>
-                  <span className="text-xs text-dark/40 dark:text-light/40 font-in">{issue.date}</span>
+                  <span className="text-xs text-dark/60 dark:text-light/60 font-in">{issue.date}</span>
                 </div>
               ))}
             </div>

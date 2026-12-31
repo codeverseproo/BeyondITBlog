@@ -38,7 +38,7 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [], compact = f
       ))}
       <Link
         href={`/categories/${tagSlug}`}
-        className="link-sweep font-medium text-primary text-sm mt-5 self-start"
+        className="link-sweep font-medium text-cobalt-text text-sm mt-5 self-start"
       >
         View all {title || tagSlug} essays →
       </Link>
@@ -55,7 +55,7 @@ const CategoryPosts = ({ blogs, tag, title, limit = 3, exclude = [], compact = f
         </h2>
         <Link
           href={`/categories/${tagSlug}`}
-          className="font-medium text-dark/50 dark:text-light/50 hover:text-dark dark:hover:text-light transition-colors text-sm"
+          className="font-medium text-dark/60 dark:text-light/60 hover:text-dark dark:hover:text-light transition-colors text-sm"
         >
           See All
         </Link>

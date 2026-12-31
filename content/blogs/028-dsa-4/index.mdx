@@ -3,6 +3,7 @@ title: "DSA Fundamentals #4: Number Theory Essentials"
 description: Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges
 inShort: "Number theory underpins much of algorithm design, and this guide connects the maths to working code: greatest common divisors and least common multiples with the Euclidean algorithm, modular arithmetic including exponentiation and inverses, and prime numbers with trial-division primality testing, ending with practice problems and resources for deeper study."
 image: banner.jpg
+imageAlt: "DSA Fundamentals #4: Number Theory Essentials"
 publishedAt: 2025-06-21 13:00:00
 updatedAt: 2025-06-21 13:00:00
 author: Hiteshsingh Solanki
@@ -108,7 +109,7 @@ The algorithm can be coded with recursion or a loop. The loop version often uses
 
 **C++ Code**
 
-```
+```c
 // Recursive Version
 int gcdRecursive(int a, int b) {
     if (b == 0) {
@@ -130,7 +131,7 @@ int gcdIterative(int a, int b) {
 
 **Python Code**
 
-```
+```python
 # Recursive Version
 def gcdRecursive(a, b):
     if b == 0:
@@ -308,7 +309,7 @@ Factors come in pairs. If a number n is composite, it can be n = a × b. It is n
 
 Here is an optimized Python implementation of the trial division test.
 
-```
+```python
 import math
 
 def is_prime(n):

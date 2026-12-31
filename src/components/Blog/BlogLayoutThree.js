@@ -13,7 +13,7 @@ const BlogLayoutThree = ({ blog }) => {
     <div className="group flex flex-row items-center justify-between text-dark dark:text-light py-5 border-b border-border w-full first:border-t">
 
       <div className="flex flex-col w-[65%] sm:w-[75%] pr-4 sm:pr-8">
-        <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block text-dark/70 dark:text-light/70 font-medium text-xs mb-2 hover:text-primary dark:hover:text-accentDark">
+        <Link href={`/categories/${slug(blog.tags[0])}`} prefetch={false} className="inline-block text-dark/70 dark:text-light/70 font-medium text-xs mb-2 hover:text-cobalt-text dark:hover:text-cobalt-text">
           {blog.tags[0]}
         </Link>
         <Link href={blog.url} prefetch={false} className="inline-block w-full">
@@ -25,7 +25,7 @@ const BlogLayoutThree = ({ blog }) => {
           </p>
         </Link>
 
-        <div className="flex items-center text-dark/50 dark:text-light/50 font-medium text-xs sm:text-sm mt-4">
+        <div className="flex items-center text-dark/60 dark:text-light/60 font-medium text-xs sm:text-sm mt-4">
           <span>
             {format(new Date(blog.publishedAt), "MMM dd")}
           </span>

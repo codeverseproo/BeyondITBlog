@@ -100,7 +100,7 @@ function TableOfContentsItem({ item, level = 2 }) {
   const textStyles = {
     2: "text-base font-semibold text-foreground dark:text-light",
     3: "text-sm font-medium text-muted-foreground dark:text-gray-300",
-    4: "text-sm font-normal text-muted-foreground/80 dark:text-gray-400",
+    4: "text-sm font-normal text-muted-foreground dark:text-gray-400",
   };
 
   const bulletMap = {
@@ -118,7 +118,7 @@ function TableOfContentsItem({ item, level = 2 }) {
     <li className="py-1">
       <a
         href={item.url}
-        className={`flex items-start group transition-all hover:text-primary ${containerStyles[level] || ""}`}
+        className={`flex items-start group transition-all hover:text-cobalt-text ${containerStyles[level] || ""}`}
       >
         {Bullet}
         <span className={`group-hover:underline ${textStyles[level] || ""}`}>
@@ -142,7 +142,7 @@ function InlineTOC({ toc }) {
 
   return (
     <details className="w-full max-w-2xl mx-auto border border-border text-dark dark:text-light rounded-lg bg-card p-4 mb-8 overflow-hidden">
-      <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary rounded-sm">
+      <summary className="text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-cobalt-text rounded-sm">
         In this article
       </summary>
       <ul className="mt-4 font-in text-sm sm:text-base">
@@ -157,10 +157,12 @@ function InlineTOC({ toc }) {
 
 
 
-const calcReadTime = (text) => {
-  const words = text ? text.trim().split(/\s+/).length : 0;
-  return Math.max(1, Math.ceil(words / 200));
-};
+// Read time comes from Velite's readingTime (computed from the compiled
+// body text, e.g. "9 min read"). The old code computed it from
+// blog.content, which Velite does not generate — so every article showed
+// a constant "5 min read" in the byline, contradicting the body tables
+// and the related-posts cards. Never hand-write a read time in the body.
+const getReadTimeText = (blog) => blog.readingTime?.text || "5 min read";
 
 export default async function BlogPage({ params }) {
   const { slug } = await params;
@@ -169,7 +171,7 @@ export default async function BlogPage({ params }) {
 
   if (!blog) notFound();
 
-  const readTime = blog.content ? calcReadTime(blog.content.join ? blog.content.join(' ') : String(blog.content)) : 5;
+  const readTimeText = getReadTimeText(blog);
 
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
@@ -218,7 +220,7 @@ export default async function BlogPage({ params }) {
               />
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted-foreground font-in">
-                  {readTime} min read
+                  {readTimeText}
                 </span>
                 <BookmarkButton slug={slug} title={blog.title} />
               </div>
@@ -240,7 +242,7 @@ export default async function BlogPage({ params }) {
               the answer text — one string cannot be both. Phase 3.
               id="ai-summary" is the speakable target in ArticleSchema. */}
           <section id="ai-summary" aria-label="In short" className="w-full rounded-lg px-5 py-5 mb-8 bg-cobalt-tint border-l-4 border-cobalt">
-            <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-cobalt">
+            <p className="flex items-center gap-2 text-sm font-semibold mb-2 text-cobalt-text">
               <span className="inline-block w-2 h-2 bg-cobalt" aria-hidden="true" />
               In short
             </p>
@@ -282,7 +284,9 @@ export default async function BlogPage({ params }) {
 
           {/* MDX Content — measure capped at ~65ch, 18px/1.75 body.
               Type scale lives in globals.css (.prose overrides). */}
-          <div className="w-full prose max-w-[65ch] leading-relaxed text-dark/80 dark:text-light/80 mt-8">
+          {/* Prose sets its own body colour (ink, 17.2:1). The old
+              text-dark/80 wrapper washed the whole body to 80% ink. */}
+          <div className="w-full prose max-w-[65ch] leading-relaxed mt-8">
             <RenderMdx blog={blog} />
           </div>
 

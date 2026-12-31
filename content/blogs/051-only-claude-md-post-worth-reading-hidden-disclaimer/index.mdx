@@ -3,6 +3,7 @@ title: "Why CLAUDE.md Rules Get Ignored (And the Fix)"
 description: "Anthropic wraps CLAUDE.md in a disclaimer that makes your rules optional. Why Claude ignores them, and the three lifecycle hooks that enforce them instead."
 inShort: CLAUDE.md is not a system prompt, because Anthropic wraps it in a disclaimer telling Claude the rules may or may not be relevant, so hard constraints get downgraded to optional requests. The fix is infrastructure rather than better wording, using PreToolUse hooks to block dangerous commands, SessionStart hooks to reinject rules after compaction, and UserPromptSubmit hooks to stop drift.
 image: banner.jpg
+imageAlt: "Why CLAUDE.md Rules Get Ignored (And the Fix)"
 publishedAt: 2026-03-31T13:45:00+05:30
 updatedAt: 2026-03-31T13:45:00+05:30
 author: Hiteshsingh Solanki

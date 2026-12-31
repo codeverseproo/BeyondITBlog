@@ -3,6 +3,7 @@ title: "Next.js 16.1: Migrating middleware.ts to proxy.ts"
 description: "A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary."
 inShort: Next.js 16.1 renames middleware.ts to proxy.ts, and the rename is really a boundary, because proxy.ts is a network gatekeeper for redirects, rewrites, and headers, not a backend server. This guide covers the codemod migration, where authentication logic should live now, how to fix auth loops, and the breaking changes to watch for.
 image: banner.jpg
+imageAlt: "Next.js 16.1: Migrating middleware.ts to proxy.ts"
 publishedAt: 2026-02-18 09:00:00
 updatedAt: 2026-02-18 09:00:00
 author: Hiteshsingh Solanki

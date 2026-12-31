@@ -30,7 +30,7 @@ const LeadStory = ({ blog }) => {
           />
         </Link>
         <div className="lg:col-span-5 flex flex-col justify-center">
-          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary mb-3">
+          <Link href={`/categories/${slug(pillar)}`} prefetch={false} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-cobalt-text mb-3">
             <span className="inline-block w-1.5 h-1.5 bg-primary" aria-hidden="true" />
             {pillar}
           </Link>
@@ -39,8 +39,10 @@ const LeadStory = ({ blog }) => {
               {blog.title}
             </h3>
           </Link>
-          <p className="mt-4 text-lg text-dark/70 dark:text-light/70 leading-relaxed line-clamp-3">
-            {blog.description}
+          {/* Summary is the inShort answer (40-60 words), not the SEO
+              description — it tells the reader what they will learn. */}
+          <p className="mt-4 text-lg text-ink-soft leading-relaxed line-clamp-3">
+            {blog.inShort || blog.description}
           </p>
           <p className="mt-4 text-sm text-muted-foreground">
             {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
@@ -48,12 +50,12 @@ const LeadStory = ({ blog }) => {
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link
               href={blog.url}
-              className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primaryDark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-cobalt-text focus:ring-offset-2"
             >
               Read the essay
             </Link>
             {blog.toolkitRepo && (
-              <a href={blog.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-primary font-semibold text-sm">
+              <a href={blog.toolkitRepo} target="_blank" rel="noopener noreferrer" className="link-sweep text-cobalt-text font-semibold text-sm">
                 Get the toolkit
               </a>
             )}
