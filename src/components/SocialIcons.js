@@ -5,10 +5,10 @@ export const LinkedinIcon = ({ className, ...rest }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={42}
-      height={43}
+      width={16}
+      height={16}
       viewBox="0 0 42 43"
-      className={cx("w-full h-auto", className)}
+      className={cx(className || "w-4 h-4")}
       {...rest}
     >
       <g clipPath="url(#a)">
@@ -40,7 +40,7 @@ export const TwitterIcon = ({ className, ...rest }) => {
       height={24}
       viewBox="0 0 24 24"
       fill="currentColor"
-      className={cx("w-full h-auto", className)}
+      className={cx(className || "w-4 h-4")}
       aria-hidden="true"
       {...rest}
     >
@@ -53,10 +53,10 @@ export const GithubIcon = ({ className, ...rest }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={42}
-      height={44}
+      width={16}
+      height={16}
       viewBox="0 0 42 44"
-      className={cx("w-full h-auto", className)}
+      className={cx(className || "w-4 h-4")}
       {...rest}
     >
       <path
@@ -73,10 +73,10 @@ export const DribbbleIcon = ({ className, ...rest }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={42}
-      height={43}
+      width={16}
+      height={16}
       viewBox="0 0 42 43"
-      className={cx("w-full h-auto", className)}
+      className={cx(className || "w-4 h-4")}
       {...rest}
     >
       <g clipPath="url(#a)">

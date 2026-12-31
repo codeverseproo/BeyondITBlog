@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import { slug } from "@/src/utils/slug";
 import SectionHeader from "./SectionHeader";
+import { getAuthor } from "@/src/lib/author";
 
 // Lead story slot H2 (spec 03 §3.4): newest signature essay (or the
 // featured pin). Bento: a large image on the left, the essay on the
@@ -45,7 +46,8 @@ const LeadStory = ({ blog }) => {
             {blog.inShort || blog.description}
           </p>
           <p className="mt-4 text-sm text-muted-foreground">
-            {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
+            By <Link href={getAuthor().url} className="font-medium text-foreground hover:text-cobalt-text">{getAuthor().name}</Link>
+            {" · "}{format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link

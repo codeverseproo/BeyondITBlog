@@ -1,11 +1,16 @@
 import AboutCoverSection from "@/src/components/About/AboutCoverSection";
 import Skills from "@/src/components/About/Skills";
+import AuthorBox from "@/src/components/Blog/AuthorBox";
 import Link from "next/link";
+import { getAuthor } from "@/src/lib/author";
 
+// About page author facts come from the central author source
+// (src/lib/author.js), never from per-article frontmatter.
+const author = getAuthor();
 
 export const metadata = {
   title: "About Us",
-  description: `BeyondIT is written by HiteshSingh Solanki for senior engineers who ship production code — essays on AI agents, systems architecture, and web performance.`,
+  description: `BeyondIT is written by ${author.name} for senior engineers who ship production code — essays on AI agents, systems architecture, and web performance.`,
   alternates: {
     canonical: "/about",
   },
@@ -15,6 +20,9 @@ export default function About() {
   return (
     <>
       <AboutCoverSection />
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <AuthorBox variant="full" />
+      </div>
       <Skills />
        <>
       {/* This component is assumed to be the top section of your About page */}

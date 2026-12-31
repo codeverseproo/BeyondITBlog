@@ -208,15 +208,19 @@ export default async function BlogPage({ params }) {
 
         {/* Main Article Content (Left Column on Desktop) */}
         <TrackReadsWrapper slug={slug}>
-        <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-dark dark:text-light">
-          {/* Medium Style Header Flow */}
+        <article className="col-span-1 lg:col-span-8 flex flex-col items-center lg:items-start text-foreground">
+          {/* Article header, redesigned Phase 7: tag + read time row,
+              H1, one compact byline (BlogDetails), then a slim author
+              row — NOT the old giant bordered AuthorBox, which left a
+              big empty box at the top of every article. The full author
+              card lives at the end of the article. */}
           <header className="flex flex-col items-start w-full mb-8">
             <Breadcrumbs items={[{ label: 'Essays', href: '/categories/all' }, { label: blog.title }]} />
-            <div className="flex items-center justify-between w-full mt-2">
+            <div className="flex items-center justify-between w-full mt-4">
               <Tag
                 name={blog.tags?.[0] || 'Essays'}
                 link={`/categories/${slugify(blog.tags?.[0] || 'essays')}`}
-                className="text-dark/60 dark:text-light/60 font-medium text-sm hover:text-dark dark:hover:text-light transition-colors"
+                className="text-muted-foreground font-medium text-sm hover:text-foreground transition-colors"
               />
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted-foreground font-in">
@@ -225,13 +229,15 @@ export default async function BlogPage({ params }) {
                 <BookmarkButton slug={slug} title={blog.title} />
               </div>
             </div>
-            <h1 className="font-mr font-semibold text-[clamp(36px,4.5vw,54px)] leading-[1.08] tracking-[-0.015em] text-dark dark:text-light mt-5 mb-6">
+            <h1 className="font-mr font-semibold text-[clamp(36px,4.5vw,54px)] leading-[1.08] tracking-[-0.015em] text-foreground mt-5 mb-4">
               {blog.title}
             </h1>
-            <div className="w-full border-b border-border py-4 mb-2">
+            <div className="w-full">
               <BlogDetails blog={blog} slug={slug} />
             </div>
-            <AuthorBox variant="compact" />
+            <div className="w-full mt-2">
+              <AuthorBox variant="row" />
+            </div>
           </header>
 
           {/* Visible "In short" answer block (AEO): the frontmatter

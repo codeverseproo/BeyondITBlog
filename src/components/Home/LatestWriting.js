@@ -11,7 +11,7 @@ const LatestWriting = ({ blogs }) => {
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10" aria-label="Latest essays">
       <SectionHeader index="01" title="Latest Essays" href="/categories/all" linkLabel="See all essays" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {latest.map((blog, i) => (
           <EssayCard key={blog.slug} blog={blog} index={i} />
         ))}

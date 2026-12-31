@@ -1,5 +1,6 @@
 import { blogs } from "@/.velite/generated";
 import { sortBlogs, getPublishedBlogs, getLeadBlog, getLatestEssays } from "@/src/utils";
+import { getContentStats } from "@/src/lib/content";
 
 import ModernHero from "../components/Home/ModernHero";
 import LeadStory from "../components/Home/LeadStory";
@@ -40,12 +41,13 @@ export default function Home() {
   const lead = getLeadBlog(publishedBlogs);
   const latestEssays = getLatestEssays(publishedBlogs, lead, 6);
   const issue = [lead, ...latestEssays.slice(0, 2)].filter(Boolean);
+  const stats = getContentStats();
 
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-150">
       <FirstPartyData tags={[]} slug="home" iabCategory="599" />
       {/* H1 — Hero: fixed copy + email capture + issue index */}
-      <ModernHero issue={issue} />
+      <ModernHero issue={issue} stats={stats} />
 
       {/* H2 — Lead story: newest signature essay (or featured pin) */}
       <LeadStory blog={lead} />

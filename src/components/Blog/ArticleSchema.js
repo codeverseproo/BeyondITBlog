@@ -1,5 +1,6 @@
 import React from 'react';
 import siteMetadata from '@/src/utils/siteMetaData';
+import { getAuthor } from '@/src/lib/author';
 
 // Single source of article structured data for every article page.
 // This is the ONLY article-type JSON-LD emitted per page: the inline
@@ -45,14 +46,15 @@ const ArticleSchema = ({ blog, imageList }) => {
         author: {
             "@type": "Person",
             "@id": `${siteMetadata.siteUrl}/#person`,
-            // One author identity, site-wide: a Person, never the domain
-            // string. Frontmatter `author` values are ignored here because
-            // 110 posts carry the domain string "beyondit.blog".
-            name: siteMetadata.author,
-            url: siteMetadata.authorUrl,
-            sameAs: siteMetadata.sameAs,
-            jobTitle: "Software Engineer & Content Creator",
-            knowsAbout: siteMetadata.knowsAbout || []
+            // One author identity, site-wide, from the central author
+            // source (src/lib/author.js). Frontmatter `author` values
+            // are never used here: 110 posts carry the domain string
+            // "beyondit.blog" as author.
+            name: getAuthor().name,
+            url: getAuthor().absoluteUrl,
+            sameAs: getAuthor().sameAs,
+            jobTitle: getAuthor().jobTitle,
+            knowsAbout: getAuthor().knowsAbout
         },
         publisher: {
             "@type": "Organization",

@@ -22,7 +22,7 @@ const Blockquote = ({ children }) => {
     const isWarning = textContent.includes('TL;DR') || textContent.includes('Warning');
     const isError = textContent.includes('Error') || textContent.includes('Fail');
 
-    let containerClass = "my-8 p-6 bg-cobalt-tint dark:bg-cobalt-tint border-l-4 border-cobalt rounded-r-lg";
+    let containerClass = "my-8 p-6 bg-cobalt-tint border-l-4 border-cobalt rounded-r-lg";
     let bodyClass = "text-dark dark:text-light";
     let label = "NOTE";
 

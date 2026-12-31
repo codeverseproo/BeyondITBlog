@@ -9,7 +9,7 @@ import Link from "next/link";
 // the next two, passed in from the homepage (server). No hero image
 // (the H1 is the LCP element — text, not an image), no gradient blobs,
 // no pill form, no all-caps kicker.
-const ModernHero = ({ issue = [] }) => {
+const ModernHero = ({ issue = [], stats }) => {
   const { email, setEmail, status, message, subscribe } = useNewsletter();
   const isLoading = status === "loading";
   const isSuccess = status === "success";
@@ -71,6 +71,28 @@ const ModernHero = ({ issue = [] }) => {
           <p className="mt-4 text-sm text-dark/60 dark:text-light/60">
             Join senior engineers who ship production code. Unsubscribe in one click. No spam, ever.
           </p>
+
+          {/* Real content stats (from the build, not hand-typed): essay
+              count, topic count, cadence. No subscriber count anywhere. */}
+          {stats && (
+            <dl className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              <div className="flex items-baseline gap-2">
+                <dt className="sr-only">Published essays</dt>
+                <dd className="font-mr font-semibold text-xl text-foreground">{stats.publishedPosts}</dd>
+                <dd className="text-muted-foreground">essays</dd>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <dt className="sr-only">Topics</dt>
+                <dd className="font-mr font-semibold text-xl text-foreground">{stats.tags}</dd>
+                <dd className="text-muted-foreground">topics</dd>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <dt className="sr-only">Cadence</dt>
+                <dd className="font-mr font-semibold text-xl text-foreground">Weekly</dd>
+                <dd className="text-muted-foreground">new essay every Sunday</dd>
+              </div>
+            </dl>
+          )}
         </div>
 
         {issue.length > 0 && (

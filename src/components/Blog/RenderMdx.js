@@ -20,16 +20,13 @@ const RenderMdx = ({ blog }) => {
   return (
     // Prose scale lives in globals.css (.prose overrides): 18px/1.75
     // body, ~65ch measure (set by the parent), Newsreader headings.
-    // The drop cap on the first paragraph is kept — it is the one
-    // editorial flourish in the body.
-    <div className='col-span-1 lg:col-span-8 font-in prose max-w-none w-full mx-auto leading-relaxed text-dark/80 dark:text-light/80
-    dark:prose-invert
-    first-letter:text-5xl
-    sm:first-letter:text-6xl
-    first-letter:font-mr
-    first-letter:font-semibold
-    first-letter:mr-2
-    first-letter:float-left first-letter:leading-[0.85] first-letter:text-cobalt-text'>
+    // Phase 7: NO drop cap. The first-letter drop cap broke the first
+    // paragraph of every article whose body opens with a tagline
+    // ("** U nderstand the Paradox..." — a giant "U" and literal
+    // asterisks, because the cap applied to the `**` markdown). The
+    // body opens with a clean paragraph now.
+    <div className='col-span-1 lg:col-span-8 font-in prose max-w-none w-full mx-auto leading-relaxed text-foreground
+    dark:prose-invert'>
 
       <NewsletterInjector>
         <AdInjector>

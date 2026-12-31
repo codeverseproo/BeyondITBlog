@@ -4,6 +4,7 @@ import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
+import { getAuthor } from "@/src/lib/author";
 import Script from "next/script";
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
@@ -143,15 +144,15 @@ export default function RootLayout({ children }) {
                 {
                   "@type": "Person",
                   "@id": "${siteMetadata.siteUrl}/#person",
-                  "name": "${siteMetadata.author}",
-                  "url": "${siteMetadata.authorUrl}",
+                  "name": "${getAuthor().name}",
+                  "url": "${getAuthor().absoluteUrl}",
                   "image": {
                     "@type": "ImageObject",
-                    "url": "${siteMetadata.siteUrl}/profile-img.png"
+                    "url": "${siteMetadata.siteUrl}${getAuthor().avatar}"
                   },
-                  "knowsAbout": ${JSON.stringify(siteMetadata.knowsAbout || [])},
-                  "jobTitle": "Software Engineer & Content Creator",
-                  "sameAs": ${JSON.stringify(siteMetadata.sameAs)}
+                  "knowsAbout": ${JSON.stringify(getAuthor().knowsAbout)},
+                  "jobTitle": "${getAuthor().jobTitle}",
+                  "sameAs": ${JSON.stringify(getAuthor().sameAs)}
                 }
               ]
             }

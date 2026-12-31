@@ -113,7 +113,7 @@ Microsoft's proposed IPC bridge will eventually unblock this. But IPC means seri
 
 Don't wait for the community. Move transformations to Oxc or SWC (Speedy Web Compiler) now, and let `tsgo` handle type-checking only.
 
-** "My typia transforms are deeply integrated. Migrating to Oxc is a multi-sprint project."**
+**"My typia transforms are deeply integrated. Migrating to Oxc is a multi-sprint project."**
 Fair. But consider the alternative. You wait for the IPC layer. Your AST serialises across a process boundary. The 10× gain shrinks to 2×, with three new latency spikes you can't explain. Controlled migration now beats emergency rollback at 11pm on release day.
 
 ---

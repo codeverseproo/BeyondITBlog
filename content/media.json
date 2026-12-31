@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T06:13:58.773Z",
+  "generatedAt": "2026-12-31T09:33:29.611Z",
   "items": [
     {
       "id": "23bbc364d65c",
@@ -47,6 +47,18 @@
       "format": "jpeg",
       "usedBy": [
         "The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"
+      ]
+    },
+    {
+      "id": "aa4b9b8c16e9",
+      "sha256": "aa4b9b8c16e928e48452664946701c48c83b37f0b036262dee548177e2a64f5c",
+      "file": "content/blogs/112-guardrail/banner.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 140885,
+      "format": "jpeg",
+      "usedBy": [
+        "ai-security-guardrail-vulnerability"
       ]
     },
     {
@@ -191,18 +203,6 @@
       "format": "jpeg",
       "usedBy": [
         "nextjs-14-server-actions-deep-dive-real-world-guide"
-      ]
-    },
-    {
-      "id": "caf41831c5f9",
-      "sha256": "caf41831c5f95413154d2e81a4ac0103e1ec8e51fd4caa7d9de87f1758c4e0a5",
-      "file": "content/blogs/112-guardrail/banner.jpg",
-      "width": 1376,
-      "height": 768,
-      "bytes": 88316,
-      "format": "jpeg",
-      "usedBy": [
-        "ai-security-guardrail-vulnerability"
       ]
     },
     {

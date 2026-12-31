@@ -39,7 +39,7 @@ const LeadMagnet = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
                   disabled={isLoading}
-                  className={`w-full min-h-12 px-4 py-3.5 rounded-lg bg-white text-ink placeholder:text-ink/40 border focus:ring-2 focus:ring-volt outline-none disabled:opacity-50 ${isError ? "border-red-500" : "border-transparent"}`}
+                  className={`w-full min-h-12 px-4 py-3.5 rounded-lg bg-white text-[#12151A] placeholder:text-[#12151A]/40 border focus:ring-2 focus:ring-volt outline-none disabled:opacity-50 ${isError ? "border-red-500" : "border-transparent"}`}
                   required
                   aria-describedby={isError ? "signal-email-error" : "signal-email-note"}
                 />

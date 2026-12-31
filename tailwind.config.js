@@ -19,15 +19,20 @@ module.exports = {
         // text-cobalt / text-primary for text: static #2438FF is 2.8:1
         // on the dark background. Text links use cobalt-text, which is
         // #2438FF in light mode and #8FA0FF in dark mode (7.9:1).
-        cobalt: "#2438FF",
+        // Phase 7: ink / cobalt / cobaltTint are mode-adaptive (CSS
+        // variables flip in .dark). Static hex made `text-ink` and
+        // `bg-cobalt-tint` invisible in dark mode (1.22:1). `primary`
+        // stays static #2438FF on purpose: buttons are cobalt fill
+        // with white text (6.8:1) in both modes.
+        cobalt: "rgb(var(--cobalt-rgb) / <alpha-value>)",
         "cobalt-text": "rgb(var(--cobalt-text-rgb) / <alpha-value>)",
         "ink-soft": "rgb(var(--ink-soft-rgb) / <alpha-value>)",
         cobaltDark: "#1A2BD1",
-        cobaltTint: "#E8EBFF",
+        cobaltTint: "rgb(var(--cobalt-tint-rgb) / <alpha-value>)",
         volt: "#D8FF3E",
         voltInk: "#1A2A00",
         paper: "#FAF8F3",
-        ink: "#12151A",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
         // Legacy token names, re-pointed at Cobalt Volt so existing
         // components change colour without a class-by-class rewrite.
         dark: "#0C0F1A",

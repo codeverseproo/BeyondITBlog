@@ -253,7 +253,7 @@ Fires automatically after every file edit. Claude Code can't skip it.
 
 On our 3,000-file repo, the hook adds ~8 seconds per edit. Without it, engineers disabled it within the first hour. The math on 8 seconds vs 23 minutes of debugging is not close.
 
-** Disable the hook for greenfield scaffolding.** New projects, fresh branches with no existing types. Re-enable once the skeleton is in place.
+**Disable the hook for greenfield scaffolding.** New projects, fresh branches with no existing types. Re-enable once the skeleton is in place.
 
 In CI: cache `.tsbuildinfo` between runs — GitHub Actions: `actions/cache` on that file path. Without the cache, CI ignores incremental and runs cold every time.
 

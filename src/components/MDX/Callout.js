@@ -5,7 +5,7 @@ import React from 'react';
 const Callout = ({ type = 'default', title, children }) => {
     const styles = {
         default: {
-            box: 'bg-cobalt-tint dark:bg-cobalt-tint border-cobalt',
+            box: 'bg-cobalt-tint border-cobalt',
             title: 'text-dark dark:text-light',
             body: 'text-dark dark:text-light',
             label: 'NOTE',

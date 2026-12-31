@@ -21,6 +21,16 @@
   --surface: #FFFFFF;
   --surface-muted: #F1EEE7;
   --ink: #12151A;
+  /* Phase 7: ink / cobalt-tint / cobalt are mode-adaptive RGB variables.
+     The old Tailwind tokens were static hex (#12151A ink, #E8EBFF tint),
+     so `text-ink` and `bg-cobalt-tint` rendered near-black text on a
+     dark panel in dark mode (measured 1.22:1 — invisible "In short").
+     These variables flip in .dark below, so the same classes read in
+     both modes. Anything that must stay light-mode ink on a white
+     surface (LeadMagnet input) uses an explicit #12151A hex instead. */
+  --ink-rgb: 18 21 26;
+  --cobalt-tint-rgb: 232 235 255;
+  --cobalt-rgb: 36 56 255;
   --ink-soft: #2E3440;
   --ink-soft-rgb: 46 52 64;
   --cobalt-text-rgb: 36 56 255;
@@ -52,6 +62,9 @@
   --surface: #131728;
   --surface-muted: #1B2138;
   --ink: #EDEFF5;
+  --ink-rgb: 237 239 245;
+  --cobalt-tint-rgb: 27 35 80;
+  --cobalt-rgb: 91 108 255;
   --ink-soft: #C9CEDB;
   --ink-soft-rgb: 201 206 219;
   --cobalt-text-rgb: 143 160 255;
@@ -351,6 +364,12 @@ button:active {
   display: block;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  /* Phase 7: rows separated by a hairline so tables read as a table,
+     not a pasted spreadsheet — header tint, body rows divided. */
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 .prose thead th {
   font-size: 0.8125rem;
@@ -358,11 +377,19 @@ button:active {
   text-transform: none;
   font-weight: 600;
   background: var(--surface-muted);
+  color: var(--ink);
+  text-align: left;
   padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
 }
 .prose tbody td {
   padding: 0.75rem 1rem;
   vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.prose tbody tr:first-child td {
+  border-top: none;
 }
 .prose pre {
   font-size: 0.9375rem;
@@ -397,6 +424,12 @@ button:active {
      +116 KB for a face nothing uses), and a synthesised oblique
      would look worse than the upright serif. */
   border-left-width: 3px;
+  /* Phase 7: quotes (TL;DR, official quotes) sit on a tinted panel
+     with breathing room instead of bare text against the page. */
+  background: var(--surface-muted);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--ink);
 }
 .prose hr {
   margin-top: 3rem;
