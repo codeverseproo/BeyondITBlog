@@ -51,6 +51,14 @@
   --muted: 241 236 227;
   --muted-foreground: 107 101 90;
   --border: 228 223 213;
+  /* Phase 12 cover contract: how far the cover title panel overlaps
+     the cover image's lower edge — 64px desktop, 32px phone. */
+  --cover-overlap: 64px;
+}
+@media (max-width: 640px) {
+  :root {
+    --cover-overlap: 32px;
+  }
 }
 .dark {
   --paper: #121110;

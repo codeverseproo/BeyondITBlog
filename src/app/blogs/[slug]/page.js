@@ -7,6 +7,7 @@ import { getPublishedBlogs } from "@/src/utils";
 import { slug as slugify } from "@/src/utils/slug";
 import { getIABCategory } from "@/src/config/ads.config";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
 import SidebarAd from "@/src/components/ads/SidebarAd";
@@ -17,12 +18,13 @@ import RelatedPosts from "@/src/components/Blog/RelatedPosts";
 import AuthorBox from "@/src/components/Blog/AuthorBox";
 import ShareButtons from "@/src/components/Blog/ShareButtons";
 import PrevNextNav from "@/src/components/Blog/PrevNextNav";
-import LeadMagnet from "@/src/components/Home/LeadMagnet";
+import SubscribeBand from "@/src/components/Home/SubscribeBand";
+import { getIssueForBlog, getIssueNeighbours, formatIssueDate } from "@/src/lib/issue";
 import ScrollToTop from "@/src/components/Blog/ScrollToTop";
 import ReadingProgressBar from "@/src/components/Blog/ReadingProgressBar";
 import TableOfContents from "@/src/components/Blog/TableOfContents";
 import { BookmarkButton } from "@/src/components/Blog/Bookmarks";
-import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
+import NewsletterCta from "@/src/components/MDX/NewsletterCta";
 import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
@@ -174,6 +176,13 @@ export default async function BlogPage({ params }) {
 
   const readTimeText = getReadTimeText(blog);
 
+  // Issue context (Phase 12 spec §4): the issue of this essay's
+  // publication week, computed at build time — for the breadcrumb
+  // line and the issue-relative prev/next navigation.
+  const publishedBlogs = getPublishedBlogs(blogs);
+  const issue = getIssueForBlog(publishedBlogs, blog);
+  const neighbours = getIssueNeighbours(publishedBlogs, blog);
+
   let imageList = [siteMetadata.socialBanner];
   if (blog.image) {
     imageList = typeof blog.image.src === "string"
@@ -216,7 +225,20 @@ export default async function BlogPage({ params }) {
               big empty box at the top of every article. The full author
               card lives at the end of the article. */}
           <header className="flex flex-col items-start w-full mb-8">
-            <Breadcrumbs items={[{ label: 'Essays', href: '/categories/all' }, { label: blog.title }]} />
+            {/* Issue breadcrumb line (Phase 12 spec §4): mono 12px,
+                muted, above the tag row. The issue number links to
+                the archive issue anchor. */}
+            {issue && (
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-3">
+                <Link href={`/archive#issue-${issue.number}`} className="hover:text-accent">
+                  Issue Nº {issue.number}
+                </Link>
+                {" — "}
+                {formatIssueDate(issue.coverDate)}
+                {" · "}
+                {(blog.tags?.[0] || "Essays").replace(/-/g, " ").toUpperCase()}
+              </p>
+            )}
             <div className="flex items-center justify-between w-full mt-4">
               <Tag
                 name={blog.tags?.[0] || 'Essays'}
@@ -289,6 +311,17 @@ export default async function BlogPage({ params }) {
           </figure>
           ) : null}
 
+          {/* Newsletter card — Phase 12: deterministic server-rendered
+              placement at a fixed position (after the TL;DR / hero,
+              before the body). Replaces the old NewsletterInjector,
+              which portal-injected the card after the 5th paragraph
+              with a MutationObserver + timers (late pop-in, layout
+              shift, wrong-place / missing-card failures). This card
+              carries no logo and no decorative square, per spec.
+              The end-of-article panel (SubscribeBand, below) is the
+              separate second placement. */}
+          <NewsletterCta />
+
           {/* Inline TOC for Mobile/Tablet ONLY */}
           <div className="block lg:hidden w-full">
             <InlineTOC toc={blog.toc} />
@@ -323,13 +356,14 @@ export default async function BlogPage({ params }) {
             <ShareButtons title={blog.title} url={`${siteMetadata.siteUrl}/blogs/${blog.slug}`} />
           </div>
 
-          <PrevNextNav slug={slug} />
+          <PrevNextNav prev={neighbours.prev} next={neighbours.next} inIssue={neighbours.inIssue} />
 
           <RelatedPosts currentSlug={slug} currentTags={blog.tags} />
 
-          {/* Newsletter card with wordmark (spec §3). */}
+          {/* End-of-article newsletter: the flat subscribe band
+              (Phase 12 spec §3.8), not the old ink panel. */}
           <div className="mt-10 w-full">
-            <LeadMagnet />
+            <SubscribeBand />
           </div>
         </article>
       </TrackReadsWrapper>

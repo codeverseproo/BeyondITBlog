@@ -21,7 +21,7 @@ export default function NotFound() {
             Start Here
           </Link>
           <Link href="/categories/all" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-accent transition-colors duration-150">
-            Articles
+            Essays
           </Link>
           <Link href="/newsletter" className="inline-flex items-center justify-center min-h-12 px-6 rounded-md border border-border bg-card font-semibold text-sm text-dark dark:text-light hover:border-accent transition-colors duration-150">
             Newsletter

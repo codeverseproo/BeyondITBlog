@@ -13,12 +13,17 @@
 
 // Shared chrome for one diagram: a labelled figure with a hairline
 // border and a paper background. The caption is the diagram's title.
-function DiagramFigure({ title, children }) {
+// `hideCaption` keeps the aria-label but drops the visible caption —
+// used when the surrounding section already carries the title as its
+// own heading (Phase 12 centre spread).
+function DiagramFigure({ title, children, hideCaption = false }) {
   return (
     <figure className="my-8 rounded-md border border-border bg-card px-4 py-6 sm:px-6" role="group" aria-label={title}>
-      <figcaption className="mb-5 text-center font-mr text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-        {title}
-      </figcaption>
+      {!hideCaption && (
+        <figcaption className="mb-5 text-center font-mr text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+          {title}
+        </figcaption>
+      )}
       {children}
     </figure>
   );
@@ -33,17 +38,26 @@ function DownArrow() {
 }
 
 // Stacked layers, top = outermost defence. Each layer is a card with a
-// numbered accent badge, a title and a detail line.
-export function LayerDiagram({ title, layers = [] }) {
+// numbered accent badge, a title and a detail line. `highlight` is the
+// number of the one layer rendered on the accent tint — the diagram's
+// single accent highlight (Phase 12 centre spread). Without it every
+// layer renders the same, as before.
+export function LayerDiagram({ title, layers = [], highlight, hideCaption = false }) {
   return (
-    <DiagramFigure title={title}>
+    <DiagramFigure title={title} hideCaption={hideCaption}>
       <ol className="mx-auto max-w-xl list-none">
         {layers.map((layer, i) => (
           <li key={layer.number ?? i}>
             {i > 0 && <DownArrow />}
-            <div className="flex items-start gap-3 rounded-md border border-border border-l-4 border-l-accent bg-muted px-4 py-4 sm:px-5">
+            <div
+              className={`flex items-start gap-3 rounded-md border px-4 py-4 sm:px-5 ${
+                highlight != null && layer.number === highlight
+                  ? "border-accent border-l-4 bg-accent-tint"
+                  : "border-border border-l-4 border-l-accent bg-muted"
+              }`}
+            >
               <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent font-mr text-sm font-bold text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent font-mr text-sm font-bold text-on-accent"
                 aria-hidden="true"
               >
                 {layer.number}

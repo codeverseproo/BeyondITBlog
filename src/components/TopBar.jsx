@@ -1,21 +1,26 @@
 "use client";
 import Link from "next/link";
-import Logo from "./Logo";
-import SearchWrapper from "../Blog/SearchWrapper";
-import { useThemeSwitch } from "../Hooks/useThemeSwitch";
+import SearchWrapper from "./Blog/SearchWrapper";
+import { useThemeSwitch } from "./Hooks/useThemeSwitch";
 import { useState, useEffect } from "react";
 import { cx } from "@/src/utils";
 
-// Masthead (2026 platform spec §2.1): sticky, 64px, paper background,
-// 1px bottom border. Wordmark, nav, ⌘K search, theme toggle,
-// Subscribe button. Social icons live in the footer only — not in
-// the header. Nav order follows the spec; every link is a real route.
+// Top bar (Phase 12 spec §3.0): sticky 64px, paper background, 1px
+// bottom hairline. Left: single-colour wordmark "BeyondIT"
+// (Newsreader 700, ink). Centre (desktop only): mono 12px muted
+// issue line — "ISSUE Nº 38 — SUNDAY 26 JULY 2026", computed at build
+// time and passed in as props. Right: nav (Essays, Departments,
+// Toolkits, Newsletter, About), ⌘K search button, theme toggle
+// (neutral bordered button), accent Subscribe button (min-height
+// 44px). Phone: wordmark + search + toggle + menu button; nav
+// collapses to a full-width menu panel (hairline-separated links, no
+// overlay gradient). Replaces the old Header (deleted).
 const NAV = [
   { label: "Essays", href: "/categories/all" },
-  { label: "AI Agents", href: "/categories/ai-and-agents" },
-  { label: "Architecture", href: "/categories/architecture" },
-  { label: "Web Dev", href: "/categories/web-dev" },
+  { label: "Departments", href: "/#departments" },
+  { label: "Toolkits", href: "/tools" },
   { label: "Newsletter", href: "/newsletter" },
+  { label: "About", href: "/about" },
 ];
 
 const NavLinks = ({ mode, setMode, onNavigate }) => (
@@ -30,7 +35,6 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
         {item.label}
       </Link>
     ))}
-    {/* Theme toggle: text label, 44px minimum (spec 02 §2.3). */}
     <button
       onClick={() => setMode(mode === "light" ? "dark" : "light")}
       className="min-w-11 min-h-11 px-3 flex items-center justify-center rounded-md border border-border bg-card text-sm font-medium text-dark dark:text-light hover:border-accent transition-colors"
@@ -41,20 +45,30 @@ const NavLinks = ({ mode, setMode, onNavigate }) => (
   </>
 );
 
-const Header = () => {
+const TopBar = ({ issueNumber, issueCoverDate }) => {
   const [mode, setMode] = useThemeSwitch();
   const [click, setClick] = useState(false);
   const toggle = () => setClick(!click);
 
   useEffect(() => {
-    document.body.style.overflow = click ? 'hidden' : 'auto';
-    return () => { document.body.style.overflow = 'auto'; };
+    document.body.style.overflow = click ? "hidden" : "auto";
+    return () => { document.body.style.overflow = "auto"; };
   }, [click]);
 
   return (
     <header className="sticky top-0 z-50 w-full h-16 bg-light dark:bg-dark border-b border-border">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Logo />
+        <Link href="/" className="inline-block shrink-0" aria-label="BeyondIT — home">
+          <span className="font-mr text-2xl font-bold tracking-tight text-dark dark:text-light">
+            BeyondIT
+          </span>
+        </Link>
+
+        {issueNumber != null && issueCoverDate && (
+          <p className="hidden xl:block font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground whitespace-nowrap">
+            Issue Nº {issueNumber} — {issueCoverDate}
+          </p>
+        )}
 
         <button
           className="inline-block lg:hidden z-[100] min-w-11 min-h-11 flex items-center justify-center"
@@ -110,4 +124,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default TopBar;

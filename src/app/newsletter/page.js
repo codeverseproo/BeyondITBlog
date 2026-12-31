@@ -1,14 +1,16 @@
 import siteMetadata from "@/src/utils/siteMetaData";
 import { blogs } from "@/.velite/generated";
+import { getPublishedBlogs } from "@/src/utils";
+import { getIssues } from "@/src/lib/issue";
 import NewsletterForm from "@/src/components/Newsletter/NewsletterForm";
-import Logo from "@/src/components/Header/Logo";
+import IssueIndex from "@/src/components/Home/IssueIndex";
 
 export const metadata = {
-  title: "The BeyondIT Newsletter — Deep Technical Signals for Builders",
+  title: "The Signal — BeyondIT Newsletter",
   description:
-    "Senior developers and AI engineers getting weekly deep-dives on systems architecture, AI agents, and web performance. No fluff. Pure signal.",
+    "One essay a week, on Sundays. Free. Senior developers and AI engineers getting weekly deep-dives on systems architecture, AI agents, and web performance.",
   openGraph: {
-    title: "The BeyondIT Newsletter",
+    title: "The Signal — BeyondIT Newsletter",
     description:
       "Weekly deep-dives on systems architecture, AI agents, and web performance.",
     url: `${siteMetadata.siteUrl}/newsletter`,
@@ -20,198 +22,85 @@ export const metadata = {
   },
 };
 
-const sampleIssues = [
-  {
-    title: "MCP in Production: Security, Token Overhead & Deployment Patterns",
-    tag: "AI Agents",
-    date: "May 2026",
-  },
-  {
-    title: "Next.js 16 Middleware Migration: The Complete Runbook",
-    tag: "Next.js",
-    date: "Apr 2026",
-  },
-  {
-    title: "React 19 Fiber Deadlock: A Post-Mortem",
-    tag: "React",
-    date: "Mar 2026",
-  },
-  {
-    title: "The Hidden Cost of Poor CRP Strategy",
-    tag: "Performance",
-    date: "Feb 2026",
-  },
-  {
-    title: "Agentic Engine Optimization: Beyond Traditional SEO",
-    tag: "AEO",
-    date: "Jan 2026",
-  },
-];
-
+// Newsletter page (Phase 12 spec §7): H1 "The Signal" (no accent
+// words), value line + subscribe form (the §3.8 band form), three
+// plain benefit rows with neutral square markers, past issues as
+// ruled rows computed from frontmatter (the old unverified "Recent
+// Issues" sample list — May 2026–Jan 2026 sample titles — is gone),
+// and the testimonial (ink-soft stars, no yellow). No subscriber
+// count anywhere.
 const benefits = [
-  {
-    title: "Weekly Deep-Dives",
-    desc: "One long-form technical essay every week. No listicles. No regurgitated docs.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Production-Ready Code",
-    desc: "Every post includes working code, architecture diagrams, and real-world tradeoffs.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
-  },
-  {
-    title: "No AI Slop",
-    desc: "Every word is researched, tested, and written by a senior engineer. Zero LLM-generated filler.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Early Access",
-    desc: "Newsletter subscribers get posts 48 hours before they go public on the blog.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
-  },
+  "One long essay a week — a named framework, runnable code, and the numbers checked.",
+  "No noise — no news roundup, no links list.",
+  "Read it in one sitting, or keep it for the weekend.",
 ];
 
 export default function NewsletterPage() {
+  const issues = getIssues(getPublishedBlogs(blogs)).slice().reverse();
   return (
-    <div className="w-full">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
       {/* Hero */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* The newsletter had no logo — the wordmark is the brand mark. */}
-          <div className="flex justify-center mb-8">
-            <Logo />
-          </div>
-          {/* Phase 10: plain label with an accent dot — the old version
-              was a tinted chip with an animated ping dot. No badges,
-              no decorative motion. */}
-          <div className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground mb-6">
-            <span className="inline-block h-2 w-2 bg-accent" aria-hidden="true" />
-            Free weekly newsletter
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark dark:text-light tracking-tight leading-[1.1] mb-6">
-            Signal for Senior Builders
-          </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Deep technical essays on systems architecture, AI agents, and web performance.
-            No fluff. No AI slop. Just signal.
+      <section className="max-w-3xl">
+        <h1 className="font-mr font-semibold text-[40px] leading-[1.08] tracking-[-0.015em]">
+          The Signal
+        </h1>
+        <p className="mt-3 text-lg text-ink-soft leading-relaxed max-w-2xl">
+          One essay a week, on Sundays. Free.
+        </p>
+        <div className="mt-8 max-w-md">
+          <NewsletterForm variant="band" buttonText="Subscribe" placeholder="you@company.com" />
+          <p className="text-sm text-muted-foreground mt-3">
+            Join senior engineers who ship production code. Unsubscribe anytime. No spam, ever.
           </p>
+        </div>
+      </section>
 
-          <div className="max-w-md mx-auto">
-            <NewsletterForm
-              buttonText="Join the Newsletter"
-              placeholder="you@company.com"
-            />
-            <p className="text-xs text-muted-foreground mt-3">
-              Join senior engineers who ship production code. Unsubscribe anytime. No spam, ever.
+      {/* Benefits: three plain rows, neutral square markers */}
+      <section className="mt-16 border-t border-border pt-8" aria-label="What you get">
+        <div className="flex flex-col gap-4 max-w-3xl">
+          {benefits.map((benefit) => (
+            <p key={benefit} className="flex items-start gap-3 text-base text-ink-soft leading-relaxed">
+              <span className="mt-2 inline-block h-2 w-2 shrink-0 bg-ink-muted" aria-hidden="true" />
+              <span>{benefit}</span>
             </p>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 border-y border-border">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {benefits.map((b) => (
-              <div key={b.title} className="flex flex-col items-start">
-                <div className="w-10 h-10 rounded-md bg-muted text-foreground flex items-center justify-center mb-4">
-                  {b.icon}
-                </div>
-                <h3 className="text-base font-semibold text-dark dark:text-light mb-2">
-                  {b.title}
-                </h3>
-                <p className="text-sm text-muted-foreground dark:text-gray-400 leading-relaxed">
-                  {b.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Past issues: all issues as ruled rows, computed from frontmatter */}
+      <section className="mt-16" aria-label="Past issues">
+        <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight border-b border-border pb-4 mb-6">
+          Past issues
+        </h2>
+        <p className="text-base text-ink-soft mb-2 max-w-2xl">
+          Every issue so far — the kind of depth you can expect every week.
+        </p>
+        <IssueIndex issues={issues} />
       </section>
 
-      {/* Sample Issues */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-dark dark:text-light text-center mb-4">
-            Recent Issues
-          </h2>
-          <p className="text-muted-foreground dark:text-gray-400 text-center mb-12">
-            The kind of depth you can expect every week.
-          </p>
-
-          <div className="space-y-4">
-            {sampleIssues.map((issue, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-4 p-4 rounded-md border border-border bg-card hover:border-accent/40 transition-colors"
-              >
-                <span className="text-xs font-mono text-muted-foreground mt-1 shrink-0 w-16">
-                  {issue.date}
-                </span>
-                <div className="flex-grow min-w-0">
-                  <h3 className="text-base font-medium text-dark dark:text-light leading-snug mb-1">
-                    {issue.title}
-                  </h3>
-                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
-                    {issue.tag}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* Testimonial */}
+      <section className="mt-16 border-t border-border pt-10 max-w-2xl" aria-label="What readers say">
+        <div className="flex items-center gap-1 mb-6" aria-label="Five out of five">
+          {[...Array(5)].map((_, i) => (
+            <svg
+              key={i}
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="text-ink-soft"
+              aria-hidden="true"
+            >
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          ))}
         </div>
-      </section>
-
-      {/* Social Proof / CTA */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-1 mb-6">
-            {[...Array(5)].map((_, i) => (
-              <svg
-                key={i}
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="text-ink-soft"
-              >
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-            ))}
-          </div>
-          <blockquote className="text-lg sm:text-xl text-dark dark:text-light font-medium italic mb-4 leading-relaxed">
-            &quot;The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture.&quot;
-          </blockquote>
-          <p className="text-sm text-muted-foreground dark:text-gray-400 mb-10">
-            — Senior Engineer at a Fortune 500 company
-          </p>
-
-          <div className="max-w-md mx-auto">
-            <NewsletterForm
-              buttonText="Get the Newsletter"
-              placeholder="you@company.com"
-            />
-          </div>
-        </div>
+        <blockquote className="font-mr text-xl sm:text-2xl leading-snug text-dark dark:text-light">
+          &ldquo;The only newsletter I actually read every week. Hitesh goes deeper than anyone else on AI agent architecture.&rdquo;
+        </blockquote>
+        <p className="text-sm text-muted-foreground mt-4">
+          — Senior Engineer at a Fortune 500 company
+        </p>
       </section>
     </div>
   );

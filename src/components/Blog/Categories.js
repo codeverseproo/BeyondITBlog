@@ -2,18 +2,21 @@ import { slug } from "@/src/utils/slug";
 import React from "react";
 import Category from "./Category";
 
-const Categories = ({ categories, currentSlug }) => {
+// Department nav (Phase 12 spec §5.1): hairline tabs, not pills —
+// active = accent text + accent underline, nothing else. Scrolls
+// horizontally on phone instead of wrapping into a chip cloud.
+const Categories = ({ categories, labels = {}, currentSlug }) => {
   return (
-    <div className=" px-0 md:px-10 sxl:px-20 mt-10 border-t text-dark dark:text-light border-b border-solid border-border py-4 flex items-start flex-wrap font-medium mx-5 md:mx-10">
+    <nav className="mt-6 border-b border-border flex items-start overflow-x-auto" aria-label="Departments">
       {categories.map((cat) => (
         <Category
           key={cat}
           link={`/categories/${cat}`}
-          name={cat}
+          name={labels[cat] || cat}
           active={currentSlug === slug(cat)}
         />
       ))}
-    </div>
+    </nav>
   );
 };
 

@@ -51,6 +51,7 @@ export default function NewsletterForm({
   const isInline = variant === "inline";
   const isHero = variant === "hero";
   const isCard = variant === "card";
+  const isBand = variant === "band";
 
   if (status === "success") {
     return (
@@ -72,10 +73,10 @@ export default function NewsletterForm({
       onSubmit={handleSubmit}
       className={`relative ${isInline ? "flex sm:flex-row flex-col gap-2 w-full" : ""} ${
         isHero ? "flex flex-col sm:flex-row gap-3 w-full max-w-md" : ""
-      } ${isCard ? "flex flex-col gap-4 w-full" : "flex flex-col gap-3 w-full"}`}
+      } ${isBand ? "flex flex-col sm:flex-row gap-3 w-full" : ""} ${isCard ? "flex flex-col gap-4 w-full" : "flex flex-col gap-3 w-full"}`}
       noValidate
     >
-      <div className={`relative ${isInline ? "flex-grow" : isHero ? "flex-grow" : "w-full"}`}>
+      <div className={`relative ${isInline ? "flex-grow" : isHero ? "flex-grow" : isBand ? "flex-grow" : "w-full"}`}>
         <input
           type="email"
           value={email}
@@ -83,11 +84,13 @@ export default function NewsletterForm({
           placeholder={placeholder}
           disabled={status === "loading"}
           required
-          className={`w-full rounded-xl bg-light dark:bg-dark text-dark dark:text-light placeholder:text-muted-foreground border border-dark/10 dark:border-light/10 focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
+          className={`w-full bg-white text-[#1B1A17] placeholder:text-[#6B655A] border border-border focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed font-in transition-all ${
             isInline
               ? "px-4 py-3 text-sm rounded-lg"
               : isHero
               ? "px-5 py-4 text-base rounded-lg"
+              : isBand
+              ? "px-4 py-3 text-base rounded-md min-h-11"
               : isCard
               ? "px-5 py-4 text-base rounded-xl"
               : "px-5 py-4 text-base rounded-xl"
@@ -103,6 +106,8 @@ export default function NewsletterForm({
             ? "px-6 py-3 rounded-lg text-sm whitespace-nowrap shadow-sm"
             : isHero
             ? "px-8 py-4 rounded-lg text-base shadow-card"
+            : isBand
+            ? "px-6 py-3 rounded-md text-sm whitespace-nowrap min-h-11"
             : isCard
             ? "px-5 py-4 rounded-xl text-lg w-full shadow-card"
             : "px-5 py-4 rounded-xl text-lg w-full shadow-card"

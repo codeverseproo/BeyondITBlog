@@ -1,15 +1,15 @@
 import { blogs } from "@/.velite/generated";
-import { sortBlogs, getPublishedBlogs, getLeadBlog, getLatestEssays } from "@/src/utils";
-import { getContentStats } from "@/src/lib/content";
+import { sortBlogs, getPublishedBlogs, getLeadBlog } from "@/src/utils";
+import { getCurrentIssue } from "@/src/lib/issue";
 
-import ModernHero from "../components/Home/ModernHero";
-import FrameworkPanel from "../components/Home/FrameworkPanel";
-import LatestWriting from '../components/Home/LatestWriting';
-import StartHere from "../components/Home/StartHere";
-import BestOf from "../components/Home/BestOf";
-import PillarCard from "../components/Home/PillarCard";
+import IssueCover from "../components/Home/IssueCover";
+import ContentsList from "../components/Home/ContentsList";
+import StartHereLine from "../components/Home/StartHereLine";
+import FrameworkSpread from "../components/Home/FrameworkSpread";
+import DepartmentColumn from "../components/Home/DepartmentColumn";
+import BackIssues from "../components/Home/BackIssues";
 import ToolkitTable from "../components/Home/ToolkitTable";
-import LeadMagnet from "../components/Home/LeadMagnet";
+import SubscribeBand from "../components/Home/SubscribeBand";
 import SectionHeader from "../components/Home/SectionHeader";
 import Reveal from "../components/Reveal";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
@@ -21,16 +21,16 @@ export const metadata = {
   },
 };
 
-// Homepage = slots (2026 platform spec §2). Publishing = one article
-// file; the build re-generates this page from frontmatter. Nothing here
-// is hand-typed per article. Order: hero (lead feature card + The
-// latest dated strip + stats line) → Latest Essays (next 6 after the
-// lead) → Start Here (3 thumbnail cards + naming line) → Best of
-// (evergreen dated thumbnail rows) → Pillars (3 aligned thumbnail
-// cards) → Framework (omitted if the lead has none) → Toolkits
-// (omitted until a post ships a toolkit) → newsletter panel.
-// No subscriber count anywhere. Below-fold sections reveal on scroll
-// (Reveal); the hero never animates — it is the LCP element.
+// Homepage = the current issue (Phase 12, "The Current Issue" spec §3).
+// One issue per Sunday: cover (the lead essay as the cover story) →
+// numbered contents → Start Here line → centre-spread framework →
+// departments → back issues → toolkits (omitted until a post ships
+// one) → the flat subscribe band. Every block is a slot driven by
+// frontmatter/site data; nothing is hand-typed per article. There is
+// NO lead-card-plus-sidebar pairing and NO card grid anywhere on this
+// page — the two structures rejected in Phases 6–11. No subscriber
+// count anywhere. Below-fold sections reveal on scroll (Reveal); the
+// cover never animates — it is the LCP element.
 const PILLARS = [
   { tag: "ai-and-agents", title: "AI Agents", blurb: "Agents that do the work — and how to check their work." },
   { tag: "architecture", title: "Architecture", blurb: "Systems that hold up under real load." },
@@ -41,49 +41,55 @@ export default function Home() {
   const publishedBlogs = getPublishedBlogs(blogs);
   const sortedBlogs = sortBlogs(publishedBlogs);
   const lead = getLeadBlog(publishedBlogs);
-  const latestEssays = getLatestEssays(publishedBlogs, lead, 6);
-  const issue = [lead, ...latestEssays.slice(0, 3)].filter(Boolean);
-  const stats = getContentStats();
+  const issue = getCurrentIssue(publishedBlogs, lead);
 
   return (
     <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-150">
       <FirstPartyData tags={[]} slug="home" iabCategory="599" />
-      {/* Hero: lead feature card + Inside this issue + stats line */}
-      <ModernHero lead={lead} issue={issue} stats={stats} />
+      {/* Cover: the lead essay as the cover story (the page's H1) */}
+      <IssueCover issue={issue} lead={lead} />
 
       {/* Homepage ad slot */}
       <HeaderAd />
 
-      {/* Latest Essays grid (lead excluded) */}
+      {/* In this issue: the numbered contents list */}
+      <section id="contents" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="In this issue">
+        <SectionHeader index="01" title="In this issue" href="/categories/all" linkLabel={`All ${issue?.totalEssays ?? publishedBlogs.length} essays`} />
+        <ContentsList contents={issue?.contents} totalEssays={issue?.totalEssays} isThinWeek={issue?.isThinWeek} />
+      </section>
+
+      {/* Start Here: one ruled line, not a section */}
       <Reveal>
-        <LatestWriting blogs={latestEssays} />
+        <StartHereLine blogs={sortedBlogs} />
       </Reveal>
 
-      {/* Start Here: fixed curation, 3 thumbnail cards */}
+      {/* Centre spread: the framework from the feature (omitted if the lead has none) */}
       <Reveal>
-        <StartHere blogs={sortedBlogs} />
+        <FrameworkSpread blog={lead} />
       </Reveal>
 
-      {/* Best of: evergreen best-of row (dated thumbnail rows) */}
+      {/* Departments: 3 independent columns, bottoms not aligned */}
       <Reveal>
-        <BestOf blogs={sortedBlogs} />
-      </Reveal>
-
-      {/* Pillars: 3 aligned thumbnail cards with essay rows */}
-      <Reveal>
-        <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Pillars">
-          <SectionHeader index="03" title="Pillars" />
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <section id="departments" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Departments">
+          <SectionHeader
+            index="02"
+            title="Departments"
+            blurb="Three beats, one standard: every essay leaves you able to do something the same day."
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             {PILLARS.map((pillar) => (
-              <PillarCard key={pillar.tag} pillar={pillar} blogs={publishedBlogs} leadUrl={lead?.url} />
+              <DepartmentColumn key={pillar.tag} pillar={pillar} blogs={publishedBlogs} />
             ))}
           </div>
         </section>
       </Reveal>
 
-      {/* Framework from the latest essay (omitted if the lead has none) */}
+      {/* Back issues: the 4 most recent earlier issues */}
       <Reveal>
-        <FrameworkPanel blog={lead} />
+        <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Back issues">
+          <SectionHeader index="03" title="Back issues" href="/archive" linkLabel="Archive" />
+          <BackIssues issues={issue?.backIssues} />
+        </section>
       </Reveal>
 
       {/* Toolkits (omitted until a post ships a toolkit) */}
@@ -91,10 +97,10 @@ export default function Home() {
         <ToolkitTable blogs={publishedBlogs} />
       </Reveal>
 
-      {/* The Signal (newsletter panel) */}
+      {/* The Signal (flat subscribe band) */}
       <Reveal>
         <div id="newsletter" className="w-full">
-          <LeadMagnet />
+          <SubscribeBand />
         </div>
       </Reveal>
     </main>

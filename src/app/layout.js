@@ -1,10 +1,13 @@
 import "./globals.css";
 import { cx } from "@/src/utils";
 import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
-import Header from "@/src/components/Header";
+import TopBar from "@/src/components/TopBar";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import { getAuthor } from "@/src/lib/author";
+import { blogs } from "@/.velite/generated";
+import { getPublishedBlogs, getLeadBlog } from "@/src/utils";
+import { getCurrentIssue, formatIssueDateLong } from "@/src/lib/issue";
 import Script from "next/script";
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
@@ -78,6 +81,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  // The top bar's centre issue line is computed at build time from
+  // frontmatter (Phase 12): "ISSUE Nº 38 — SUNDAY 26 JULY 2026".
+  const publishedBlogs = getPublishedBlogs(blogs);
+  const issue = getCurrentIssue(publishedBlogs, getLeadBlog(publishedBlogs));
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -119,7 +126,10 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <Header />
+        <TopBar
+          issueNumber={issue?.number}
+          issueCoverDate={issue ? formatIssueDateLong(issue.coverDate) : null}
+        />
         <GoogleAdProvider />
         <WebMCP />
         <Script id="schema-org-graph" type="application/ld+json">

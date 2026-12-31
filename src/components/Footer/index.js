@@ -4,45 +4,46 @@ import Link from "next/link";
 import siteMetadata from "@/src/utils/siteMetaData";
 import Analytics from "@/src/components/Analytics";
 
-// Footer (2026 platform spec §2.9): 4 columns, quiet. No newsletter
-// form here — the form belongs in the newsletter panel only. Same ink
-// background in both themes (the old footer turned cyan in dark).
-// Social icons (16px) live here only, never in the header. Text never
-// below white/60 on the ink background (the 4.5:1 floor).
+// Footer (Phase 12 spec §3.9): ink background in both themes, 1px top
+// hairline (no accent stripe), single-colour wordmark, white/60 body
+// (6.91:1) / white/70 links (8.98:1), tonal social hover (bg-white/20,
+// never accent). Columns: Essays (departments + all essays), The
+// publication (About, Newsletter, Archive, Contact), Elsewhere
+// (GitHub, LinkedIn, X, RSS). Colophon: "© 2026 BeyondIT · Built with
+// Next.js · llms.txt". No newsletter form here — the form belongs in
+// the subscribe band only. Social icons (16px) live here only, never
+// in the header. Text never below white/60 on the ink background
+// (the 4.5:1 floor).
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const columns = [
     {
-      heading: "Pillars",
-      links: [
-        { name: "AI Agents", href: "/categories/ai-and-agents" },
-        { name: "Architecture", href: "/categories/architecture" },
-        { name: "Web Dev", href: "/categories/web-dev" },
-      ],
-    },
-    {
       heading: "Essays",
       links: [
         { name: "All essays", href: "/categories/all" },
+        { name: "AI Agents", href: "/categories/ai-and-agents" },
+        { name: "Architecture", href: "/categories/architecture" },
+        { name: "Web Dev", href: "/categories/web-dev" },
         { name: "Start Here", href: "/#start-here" },
-        { name: "Newsletter", href: "/newsletter" },
       ],
     },
     {
-      heading: "About",
+      heading: "The publication",
       links: [
         { name: "About", href: "/about" },
+        { name: "Newsletter", href: "/newsletter" },
+        { name: "Archive", href: "/archive" },
         { name: "Contact", href: "/contactus" },
-        { name: "Sponsor", href: "/sponsor" },
       ],
     },
     {
-      heading: "Connect",
+      heading: "Elsewhere",
       links: [
-        { name: "RSS", href: "/rss.xml" },
         { name: "GitHub", href: siteMetadata.github },
         { name: "LinkedIn", href: siteMetadata.linkedin },
+        { name: "X", href: siteMetadata.twitter },
+        { name: "RSS", href: "/rss.xml" },
       ],
     },
   ];
@@ -92,7 +93,10 @@ const Footer = () => {
 
       <div className="border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/60 text-sm">© {currentYear} BeyondIT. Built with Next.js 16.</p>
+          <p className="text-white/60 text-sm">
+            © {currentYear} BeyondIT · Built with Next.js ·{" "}
+            <Link href="/llms.txt" className="text-white/60 hover:text-white transition-colors">llms.txt</Link>
+          </p>
           <div className="flex items-center gap-6 text-sm">
             <Link href="/rss.xml" className="text-white/60 hover:text-white transition-colors">RSS</Link>
             <Link href="/privacy-policy" className="text-white/60 hover:text-white transition-colors">Privacy</Link>

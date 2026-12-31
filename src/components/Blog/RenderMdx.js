@@ -1,13 +1,19 @@
 // Server component (deliberately NO "use client"): MDXContent evaluates
 // Velite-compiled MDX with new Function() on the server only. AdInjector
-// and NewsletterInjector below are client components that receive this
-// server-rendered content as children — that is allowed in App Router.
+// below is a client component that receives this server-rendered content
+// as children — that is allowed in App Router.
+// Phase 12: the old NewsletterInjector is gone. It injected the
+// newsletter card with a MutationObserver + setTimeout + 1500ms fallback
+// timer + createPortal into a div inserted after the 5th paragraph —
+// late pop-in, layout shift, wrong-place / missing-card failures, and
+// orphaned containers on unmount. The card is now a normal
+// server-rendered <NewsletterCta /> in the article page (after the
+// TL;DR / hero), so it is in the initial HTML at a fixed position.
 import React from 'react'
 import MDXContent from './MdxContent'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation';
 import AdInjector from './AdInjector';
-import NewsletterInjector from './NewsletterInjector';
 
 
 const mdxComponents = {
@@ -28,11 +34,9 @@ const RenderMdx = ({ blog }) => {
     <div className='col-span-1 lg:col-span-8 font-in prose max-w-none w-full mx-auto leading-relaxed text-foreground
     dark:prose-invert'>
 
-      <NewsletterInjector>
-        <AdInjector>
-          <MDXContent code={blog.body} components={mdxComponents} />
-        </AdInjector>
-      </NewsletterInjector>
+      <AdInjector>
+        <MDXContent code={blog.body} components={mdxComponents} />
+      </AdInjector>
 
     </div>
   )

@@ -1,11 +1,11 @@
 // Server component (deliberately NO "use client"): importing the Velite
 // corpus here is server-only. As a client component it shipped the whole
 // ~7 MB blogs.json (compiled MDX bodies) to every article page.
-// 2026 platform spec §3: Related essays are 3 thumbnail cards (the
-// same EssayCard as the homepage grids), not a numbered ruled index.
+// Phase 12 spec §4: Related essays are ruled rows in the contents-row
+// format (number-less, 96×72 thumb, title, deck, meta) — not cards.
 import React from "react";
 import { blogs } from "@/.velite/generated";
-import EssayCard from "@/src/components/Home/EssayCard";
+import { ContentsRow } from "@/src/components/Home/ContentsList";
 
 function getRelatedPosts(currentSlug, currentTags, count = 3) {
   if (!currentTags || currentTags.length === 0) return [];
@@ -67,9 +67,9 @@ export default function RelatedPosts({ currentSlug, currentTags }) {
       <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight text-dark dark:text-light mb-6">
         Continue reading
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
+      <div>
         {related.map((blog) => (
-          <EssayCard key={blog.slug} blog={blog} />
+          <ContentsRow key={blog.slug} blog={blog} layout="plain" />
         ))}
       </div>
     </section>

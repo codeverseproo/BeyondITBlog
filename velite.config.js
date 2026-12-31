@@ -132,6 +132,14 @@ const blog = s
     framework: s.string().optional(),
     frameworkShort: s.string().optional(),
     frameworkSteps: s.array(s.string()).optional(),
+    // Layer data for the centre-spread framework (Phase 12): the
+    // in-body <LayerDiagram> rendered as a spread. Same values as the
+    // essay's own diagram — never a second, divergent copy.
+    frameworkLayers: s.array(s.object({
+      number: s.number(),
+      title: s.string(),
+      detail: s.string(),
+    })).optional(),
     frameworkResult: s.string().optional(),
     toolkitRepo: s.string().optional(),
     faq: s.array(s.object({ question: s.string(), answer: s.string() })).optional(),

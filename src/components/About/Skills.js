@@ -21,9 +21,9 @@ const Skills = () => {
     <section className="w-full flex flex-col p-5 xs:p-10 sm:p-12 md:p-16 lg:p-20 border-b border-solid border-border
      text-dark dark:text-light">
 
-      <span className="font-semibold text-lg sm:text-3xl md:text-4xl text-dark dark:text-light">
-        We explore topics like...
-      </span>
+      <h2 className="font-mr font-semibold text-[28px] leading-[1.15] tracking-tight text-dark dark:text-light border-b border-border pb-4">
+        We explore topics like…
+      </h2>
       <ul className="flex flex-wrap mt-8 justify-center  xs:justify-start">
         {SkillList.map((item, index) => {
           return (
