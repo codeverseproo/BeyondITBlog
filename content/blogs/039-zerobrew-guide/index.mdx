@@ -9,64 +9,64 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: zerobrew-guide
 tags:
-  - architecture
+ - architecture
 ---
 
 <JsonLd
-  data={{
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Zerobrew",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "macOS, Linux",
-      "description": "A high-performance Homebrew client written in Rust that uses parallel streaming and APFS clonefiles to achieve up to 20x faster installs.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": "Parallel streaming, APFS clonefiles, Content-Addressable Storage, 20x faster warm installs",
-      "requirements": "macOS 14+ or Linux",
-      "softwareVersion": "0.1.0"
-    }}
+ data={{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Zerobrew",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "macOS, Linux",
+ "description": "A high-performance Homebrew client written in Rust that uses parallel streaming and APFS clonefiles to achieve up to 20x faster installs.",
+ "offers": {
+ "@type": "Offer",
+ "price": "0",
+ "priceCurrency": "USD"
+ },
+ "featureList": "Parallel streaming, APFS clonefiles, Content-Addressable Storage, 20x faster warm installs",
+ "requirements": "macOS 14+ or Linux",
+ "softwareVersion": "0.1.0"
+ }}
 />
 
 <JsonLd
-  data={{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is Zerobrew safe to use alongside Homebrew?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Zerobrew uses a completely separate directory (/opt/zerobrew). It reads Homebrew formulae but does not write to Homebrew's directory, acting as a read-only client."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Zerobrew work on Linux?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. On Linux, it typically installs to ~/.local/share/zerobrew. While it cannot use APFS clonefiles (macOS specific), it benefits from the multi-threaded download architecture."
-          }
-        },
-        {
-           "@type": "Question",
-           "name": "How do I uninstall Zerobrew?",
-           "acceptedAnswer": {
-             "@type": "Answer",
-             "text": "Run `zb uninstall` followed by deleting the `/opt/zerobrew` directory. It leaves no trace in your system folders."
-           }
-        }
-      ]
-    }}
+ data={{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "Is Zerobrew safe to use alongside Homebrew?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. Zerobrew uses a completely separate directory (/opt/zerobrew). It reads Homebrew formulae but does not write to Homebrew's directory, acting as a read-only client."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Does Zerobrew work on Linux?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Yes. On Linux, it typically installs to ~/.local/share/zerobrew. While it cannot use APFS clonefiles (macOS specific), it benefits from the multi-threaded download architecture."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "How do I uninstall Zerobrew?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Run `zb uninstall` followed by deleting the `/opt/zerobrew` directory. It leaves no trace in your system folders."
+ }
+ }
+ ]
+ }}
 />
 
 <AdSlot baseLabel="inarticle" slotNumber={1} isAboveFold={true} />
 
-> **⚡ TL;DR: Why Switch To Zerobrew?**
+> ** TL;DR: Why Switch To Zerobrew?**
 >
 > **Zerobrew** is an experimental, high-performance client for Homebrew written in Rust. It solves the "updating Homebrew..." delay by using **parallel streaming** and **APFS clonefiles**, aiming for speed without breaking your existing setup.
 >
@@ -87,7 +87,7 @@ This isn't just a wrapper; it's a complete architectural overhaul using parallel
 
 ---
 
-## 🏗️ How Zerobrew Architecture Achieves 20x Speed
+## How Zerobrew Architecture Achieves 20x Speed
 
 ![Architecture diagram of Zerobrew showing parallel streaming via Tokio and Content-Addressable Storage (CAS) for O(1) lookups.](https://3jnky0vh98.ucarecd.net/cb994aa1-9ac7-4e85-8c97-52b4277a32d7/-/preview/1000x666/)
 
@@ -101,7 +101,7 @@ While Homebrew downloads and extracts files one by one, Zerobrew uses the **toki
 
 Legacy managers install to versioned directories (e.g., `/usr/local/Cellar`). Zerobrew stores packages based on their SHA256 hash in a central store (`/opt/zerobrew/store`).
 
-*   **The Benefit**: If you uninstall a package and need it again later, Zerobrew performs an **O(1)** lookup. If the hash exists, the "download" is skipped entirely.
+* **The Benefit**: If you uninstall a package and need it again later, Zerobrew performs an **O(1)** lookup. If the hash exists, the "download" is skipped entirely.
 
 ### 3. The "Killer Feature": APFS Clonefiles
 
@@ -109,14 +109,14 @@ Legacy managers install to versioned directories (e.g., `/usr/local/Cellar`). Ze
 
 On macOS, Zerobrew leverages the Apple File System's **copy-on-write** capability. When you install a package, Zerobrew creates a "clonefile"—a filesystem reference to the existing data blocks in the store.
 
-*   **Result**: "Copying" a 1GB binary takes microseconds and consumes **zero additional disk space**.
-*   **Technical Deep Dive**: Read more about how <a href="https://eclecticlight.co/2020/04/17/file-cloning-in-apfs/" target="_blank" rel="noopener noreferrer">Apple implementation of Clonefiles</a> enables instant file duplication.
+* **Result**: "Copying" a 1GB binary takes microseconds and consumes **zero additional disk space**.
+* **Technical Deep Dive**: Read more about how <a href="https://eclecticlight.co/2020/04/17/file-cloning-in-apfs/" target="_blank" rel="noopener noreferrer">Apple implementation of Clonefiles</a> enables instant file duplication.
 
 <AdSlot baseLabel="inarticle" slotNumber={2} />
 
 ---
 
-## 📊 Verified Benchmarks: The Hard Data
+## Verified Benchmarks: The Hard Data
 
 We tested Zerobrew against standard Homebrew to measure raw throughput. Benchmarks performed on an **M3 Max MacBook Pro (Feb 2026)**.
 
@@ -133,7 +133,7 @@ We tested Zerobrew against standard Homebrew to measure raw throughput. Benchmar
 
 <small>*Note: ffmpeg cold installs show parity due to the CPU overhead of hashing large archives in Rust, but warm installs remain significantly faster.*</small>
 
-## 🚀 Installation and Safe Integration
+## Installation and Safe Integration
 
 Zerobrew is designed to act as a client, not a hostile replacement. It installs to `/opt/zerobrew` (macOS) or `~/.local/share/zerobrew` (Linux), ensuring it does not touch your existing `/opt/homebrew` setup.
 
@@ -158,22 +158,22 @@ This makes it a powerful tool for ephemeral CI/CD agents where build time equals
 
 <AdSlot baseLabel="inarticle" slotNumber={3} />
 
-## ⚖️ Addressing Governance and Stability
+## Addressing Governance and Stability
 
 In its early days, Zerobrew faced scrutiny over "vibe-coding" (heavy use of LLMs in prototyping). As of 2026, the project has pivoted to a strict engineering governance model:
 
-*   **Human Audit**: "Drive-by" AI-generated PRs are rejected; all code is manually reviewed by maintainers.
-*   **Security**: A formal threat model now covers package substitution and path traversal risks.
+* **Human Audit**: "Drive-by" AI-generated PRs are rejected; all code is manually reviewed by maintainers.
+* **Security**: A formal threat model now covers package substitution and path traversal risks.
 
 <SubscriptionComponent/>
 
-## 🔚 Conclusion: Should You Switch?
+## Conclusion: Should You Switch?
 
 If you are a **DevOps engineer** or a developer who frequently tears down environments, the **20x warm install speed** is a workflow changer. For casual users, it is a risk-free way to experience the future of package management without breaking your current tools.
 
 If you are obsessed with optimizing performance—whether it's your terminal speed or your application's frontend—every millisecond counts. (On that note, if you are also optimizing your frontend performance, check out our [No-Nonsense Guide to Fixing Web Vitals](/blogs/no-nonsense-guide-to-fixing-web-vitals) to bring this same efficiency to your users).
 
-## ❓ People Also Ask (FAQ)
+## People Also Ask (FAQ)
 
 ### Is Zerobrew safe to use alongside Homebrew?
 

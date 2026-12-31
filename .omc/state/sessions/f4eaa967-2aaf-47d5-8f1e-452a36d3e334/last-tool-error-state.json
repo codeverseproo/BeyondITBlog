@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"rtk git checkout working-adx 2>/dev/null\",\"description\":\"Switch to working-adx branch\"}",
-  "error": "Exit code 1\nerror: Your local changes to the following files would be overwritten by checkout:\n\tpublic/atom.xml\n\tpublic/rss.xml\nAborting",
-  "timestamp": "2026-08-26T16:13:45.750Z",
-  "retry_count": 2
-}

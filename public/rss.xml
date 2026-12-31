@@ -4,7 +4,7 @@
         <title>BeyondIT | Fuel Your Focus, Find Purpose &amp; Go Beyond</title>
         <link>https://beyondit.blog</link>
         <description>Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.</description>
-        <lastBuildDate>Wed, 30 Dec 2026 16:28:39 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 15 May 2025 08:30:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -135,7 +135,7 @@
             <title><![CDATA[Optimize Your Site for AI Agents: AEO Strategies]]></title>
             <link>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</link>
             <guid>https://beyondit.blog/blogs/optimize-website-for-ai-agents-aeo-strategies-2026</guid>
-            <pubDate>Sat, 21 Feb 2026 12:00:00 GMT</pubDate>
+            <pubDate>Sat, 21 Feb 2026 06:30:00 GMT</pubDate>
             <description><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></description>
             <content:encoded><![CDATA[Stop chasing blue links. Master how to optimize website for AI agents and deploy raw AEO strategies 2026 to force ChatGPT to cite your code.]]></content:encoded>
             <enclosure length="60553" type="image/jpeg" url="https://beyondit.blog/blogs/banner-87db0ebe.jpg"/>
@@ -144,7 +144,7 @@
             <title><![CDATA[Next.js 16 MCP Security: The Clinejection Fix]]></title>
             <link>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</link>
             <guid>https://beyondit.blog/blogs/next-js-16-mcp-security-fixing-the-clinejection-vulnerability</guid>
-            <pubDate>Sat, 21 Feb 2026 09:00:00 GMT</pubDate>
+            <pubDate>Sat, 21 Feb 2026 03:30:00 GMT</pubDate>
             <description><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></description>
             <content:encoded><![CDATA[Did you install cline@2.3.0? Your system is exposed. Master Next.js 16 MCP Security: Fixing the Clinejection Vulnerability and stop the OpenClaw backdoor today.]]></content:encoded>
             <enclosure length="62668" type="image/jpeg" url="https://beyondit.blog/blogs/banner-48c0317f.jpg"/>
@@ -162,7 +162,7 @@
             <title><![CDATA[Next.js 16.1: Migrating middleware.ts to proxy.ts]]></title>
             <link>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</link>
             <guid>https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy</guid>
-            <pubDate>Wed, 18 Feb 2026 09:00:00 GMT</pubDate>
+            <pubDate>Wed, 18 Feb 2026 03:30:00 GMT</pubDate>
             <description><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></description>
             <content:encoded><![CDATA[A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.]]></content:encoded>
             <enclosure length="62561" type="image/jpeg" url="https://beyondit.blog/blogs/banner-0e6a00bf.jpg"/>
@@ -171,7 +171,7 @@
             <title><![CDATA[Zerobrew: The 20x Faster Rust Homebrew Client]]></title>
             <link>https://beyondit.blog/blogs/zerobrew-guide</link>
             <guid>https://beyondit.blog/blogs/zerobrew-guide</guid>
-            <pubDate>Mon, 16 Feb 2026 09:00:00 GMT</pubDate>
+            <pubDate>Mon, 16 Feb 2026 03:30:00 GMT</pubDate>
             <description><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></description>
             <content:encoded><![CDATA[Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.]]></content:encoded>
             <enclosure length="66037" type="image/jpeg" url="https://beyondit.blog/blogs/banner-f28ea3fc.jpg"/>
@@ -180,7 +180,7 @@
             <title><![CDATA[CDNs Don't Fix Web Vitals: What Netflix Learned]]></title>
             <link>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</link>
             <guid>https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals</guid>
-            <pubDate>Mon, 02 Feb 2026 15:52:00 GMT</pubDate>
+            <pubDate>Mon, 02 Feb 2026 10:22:00 GMT</pubDate>
             <description><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></description>
             <content:encoded><![CDATA[Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.]]></content:encoded>
             <enclosure length="66891" type="image/jpeg" url="https://beyondit.blog/blogs/banner-cec62ffc.jpg"/>
@@ -189,7 +189,7 @@
             <title><![CDATA[Inside Netflix's $1 Billion Algorithm]]></title>
             <link>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</link>
             <guid>https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm</guid>
-            <pubDate>Tue, 12 Aug 2025 13:00:00 GMT</pubDate>
+            <pubDate>Tue, 12 Aug 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Netflix's recommendation system saves over $1 billion a year by cutting churn. How matrix factorization turns viewing history into your next binge, with code.]]></description>
             <content:encoded><![CDATA[Netflix's recommendation system saves over $1 billion a year by cutting churn. How matrix factorization turns viewing history into your next binge, with code.]]></content:encoded>
             <enclosure length="84121" type="image/jpeg" url="https://beyondit.blog/blogs/banner-8ad59b99.jpg"/>
@@ -198,7 +198,7 @@
             <title><![CDATA[Next.js 14 Server Actions: A Real-World Guide]]></title>
             <link>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</link>
             <guid>https://beyondit.blog/blogs/nextjs-14-server-actions-deep-dive-real-world-guide</guid>
-            <pubDate>Mon, 11 Aug 2025 13:00:00 GMT</pubDate>
+            <pubDate>Mon, 11 Aug 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Build a full-stack CRM with Next.js 14 Server Actions. Validation, error boundaries, caching, and deployment lessons the docs skip, from production apps.]]></description>
             <content:encoded><![CDATA[Build a full-stack CRM with Next.js 14 Server Actions. Validation, error boundaries, caching, and deployment lessons the docs skip, from production apps.]]></content:encoded>
             <enclosure length="89396" type="image/jpeg" url="https://beyondit.blog/blogs/banner-1a7ca5bd.jpg"/>
@@ -207,7 +207,7 @@
             <title><![CDATA[10 JavaScript Data Structure Interview Tricks]]></title>
             <link>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</link>
             <guid>https://beyondit.blog/blogs/10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews</guid>
-            <pubDate>Sun, 27 Jul 2025 13:00:00 GMT</pubDate>
+            <pubDate>Sun, 27 Jul 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Ten JavaScript data-structure patterns, from sliding window and bitwise flags to WeakMap caching, each with tested code, benchmarks and interview insight.]]></description>
             <content:encoded><![CDATA[Ten JavaScript data-structure patterns, from sliding window and bitwise flags to WeakMap caching, each with tested code, benchmarks and interview insight.]]></content:encoded>
             <enclosure length="60806" type="image/jpeg" url="https://beyondit.blog/blogs/banner-4e2e8679.jpg"/>
@@ -297,7 +297,7 @@
             <title><![CDATA[DSA Fundamentals #4: Number Theory Essentials]]></title>
             <link>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</link>
             <guid>https://beyondit.blog/blogs/dsa-fundamentals-4-guide-to-number-theory-for-programmers</guid>
-            <pubDate>Sat, 21 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Sat, 21 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></description>
             <content:encoded><![CDATA[Your practical guide to number theory in algorithms. Learn GCD, modular arithmetic, and primality testing to master DSA and competitive programming challenges]]></content:encoded>
             <enclosure length="59230" type="image/jpeg" url="https://beyondit.blog/blogs/banner-d0665bd9.jpg"/>
@@ -315,7 +315,7 @@
             <title><![CDATA[DSA Fundamentals 1: Propositional Logic Guide]]></title>
             <link>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</link>
             <guid>https://beyondit.blog/blogs/DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic</guid>
-            <pubDate>Fri, 20 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Fri, 20 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></description>
             <content:encoded><![CDATA[Start your DSA journey with the fundamentals of logic. This guide explains propositions, truth tables, and connectives to help you build stronger arguments.]]></content:encoded>
             <enclosure length="39757" type="image/jpeg" url="https://beyondit.blog/blogs/banner-410605a1.jpg"/>
@@ -342,7 +342,7 @@
             <title><![CDATA[CRA to Next.js: A Migration Guide for 2025]]></title>
             <link>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</link>
             <guid>https://beyondit.blog/blogs/CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO</guid>
-            <pubDate>Wed, 18 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Wed, 18 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Create React App is deprecated. This guide migrates you to the Next.js App Router, with server components, server actions and file routing, plus a template.]]></description>
             <content:encoded><![CDATA[Create React App is deprecated. This guide migrates you to the Next.js App Router, with server components, server actions and file routing, plus a template.]]></content:encoded>
             <enclosure length="107982" type="image/jpeg" url="https://beyondit.blog/blogs/banner-e10bef83.jpg"/>
@@ -369,7 +369,7 @@
             <title><![CDATA[The Only Frontend Roadmap You Need for 2025]]></title>
             <link>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</link>
             <guid>https://beyondit.blog/blogs/The-Only-Frontend-Roadmap-You-Need-for-2025</guid>
-            <pubDate>Mon, 16 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Mon, 16 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></description>
             <content:encoded><![CDATA[Master HTML, CSS & JS, choose the right tools like React & Vite, and learn the architectural patterns that define senior developers in 2025.]]></content:encoded>
             <enclosure length="128729" type="image/jpeg" url="https://beyondit.blog/blogs/banner-4291a406.jpg"/>
@@ -405,7 +405,7 @@
             <title><![CDATA[The Open-Source AI Browser Agents Revolution]]></title>
             <link>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</link>
             <guid>https://beyondit.blog/blogs/The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work</guid>
-            <pubDate>Fri, 13 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Fri, 13 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[H Company's Runner H, Surfer H and Holo1 bring open-source vision-language models to browser automation. What they do, how they work, and what needs solving.]]></description>
             <content:encoded><![CDATA[H Company's Runner H, Surfer H and Holo1 bring open-source vision-language models to browser automation. What they do, how they work, and what needs solving.]]></content:encoded>
             <enclosure length="60103" type="image/jpeg" url="https://beyondit.blog/blogs/banner-0baa22fc.jpg"/>
@@ -423,7 +423,7 @@
             <title><![CDATA[The tRPC Secret to 100% Type-Safe TypeScript]]></title>
             <link>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</link>
             <guid>https://beyondit.blog/blogs/The-tRPC-Secret-to-100-Type-Safe-TypeScript</guid>
-            <pubDate>Thu, 12 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Thu, 12 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Type safety dies at the API boundary, where manual sync, codegen or crossed fingers are usual. tRPC infers types from backend procedures, no schemas.]]></description>
             <content:encoded><![CDATA[Type safety dies at the API boundary, where manual sync, codegen or crossed fingers are usual. tRPC infers types from backend procedures, no schemas.]]></content:encoded>
             <enclosure length="63688" type="image/jpeg" url="https://beyondit.blog/blogs/banner-20f9746c.jpg"/>
@@ -441,7 +441,7 @@
             <title><![CDATA[Why I Replaced Frontends with MCP Servers]]></title>
             <link>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</link>
             <guid>https://beyondit.blog/blogs/Why-I-Replaced-Traditional-Frontends-with-MCP-Servers</guid>
-            <pubDate>Wed, 11 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Wed, 11 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[A dashboard that collapsed under React boilerplate led to a different approach: MCP servers that let AI act on your data and tools directly, no frontend needed.]]></description>
             <content:encoded><![CDATA[A dashboard that collapsed under React boilerplate led to a different approach: MCP servers that let AI act on your data and tools directly, no frontend needed.]]></content:encoded>
             <enclosure length="75872" type="image/jpeg" url="https://beyondit.blog/blogs/banner-ddbd8caf.jpg"/>
@@ -459,7 +459,7 @@
             <title><![CDATA[10 MCP Servers Every Developer Needs NOW!]]></title>
             <link>https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW</link>
             <guid>https://beyondit.blog/blogs/10-MCP-Servers-Every-Developer-Needs-NOW</guid>
-            <pubDate>Tue, 10 Jun 2025 13:00:00 GMT</pubDate>
+            <pubDate>Tue, 10 Jun 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Ten MCP servers that connect your AI assistant to GitHub, databases, browsers and design tools, so it can run tests and manage code instead of only chatting.]]></description>
             <content:encoded><![CDATA[Ten MCP servers that connect your AI assistant to GitHub, databases, browsers and design tools, so it can run tests and manage code instead of only chatting.]]></content:encoded>
             <enclosure length="68490" type="image/jpeg" url="https://beyondit.blog/blogs/banner-e909b9a5.jpg"/>
@@ -567,10 +567,10 @@
             <title><![CDATA[8KB Magic: Alpine.js Dropdowns for Static Sites]]></title>
             <link>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</link>
             <guid>https://beyondit.blog/blogs/8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites</guid>
-            <pubDate>Wed, 28 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Wed, 28 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></description>
             <content:encoded><![CDATA[Learn how to add interactive dropdown menus to any static site in under 5 minutes using Alpine.js. Minimal code, maximum impact – no jQuery required.]]></content:encoded>
-            <enclosure length="70567" type="image/jpeg" url="https://beyondit.blog/blogs/banner-a5a44f8b.jpg"/>
+            <enclosure length="115234" type="image/jpeg" url="https://beyondit.blog/blogs/banner-2e428a1d.jpg"/>
         </item>
         <item>
             <title><![CDATA[Penetration Testing: A DIY Guide for Teams]]></title>
@@ -585,7 +585,7 @@
             <title><![CDATA[Replace Your React App with 20 Lines of HTMX]]></title>
             <link>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</link>
             <guid>https://beyondit.blog/blogs/Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide</guid>
-            <pubDate>Tue, 27 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Tue, 27 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[A todo app built in React versus the same app in about 20 lines of HTMX. When hypermedia beats a JavaScript framework, and when to stick with React.]]></description>
             <content:encoded><![CDATA[A todo app built in React versus the same app in about 20 lines of HTMX. When hypermedia beats a JavaScript framework, and when to stick with React.]]></content:encoded>
             <enclosure length="82496" type="image/jpeg" url="https://beyondit.blog/blogs/banner-e82b40f6.jpg"/>
@@ -603,7 +603,7 @@
             <title><![CDATA[The Anti-Productivity Manifesto: Waste Time Well]]></title>
             <link>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</link>
             <guid>https://beyondit.blog/blogs/The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value</guid>
-            <pubDate>Mon, 26 May 2025 21:00:00 GMT</pubDate>
+            <pubDate>Mon, 26 May 2025 15:30:00 GMT</pubDate>
             <description><![CDATA[Relentless optimization kills the slack where breakthroughs happen. The Strategic Inefficiency Framework, from 3M's 15% culture to Google's 20% time.]]></description>
             <content:encoded><![CDATA[Relentless optimization kills the slack where breakthroughs happen. The Strategic Inefficiency Framework, from 3M's 15% culture to Google's 20% time.]]></content:encoded>
             <enclosure length="151489" type="image/jpeg" url="https://beyondit.blog/blogs/banner-935c89e3.jpg"/>
@@ -621,7 +621,7 @@
             <title><![CDATA[Chronos-Kairos Matrix: Unlock 5X Productivity]]></title>
             <link>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</link>
             <guid>https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity</guid>
-            <pubDate>Sun, 25 May 2025 15:00:00 GMT</pubDate>
+            <pubDate>Sun, 25 May 2025 09:30:00 GMT</pubDate>
             <description><![CDATA[Clock time and the right moment are different things. The Chronos-Kairos Matrix maps energy against timing, with the MOMENT method for flow, not grinding.]]></description>
             <content:encoded><![CDATA[Clock time and the right moment are different things. The Chronos-Kairos Matrix maps energy against timing, with the MOMENT method for flow, not grinding.]]></content:encoded>
             <enclosure length="109501" type="image/jpeg" url="https://beyondit.blog/blogs/banner-cefa0b7d.jpg"/>
@@ -639,7 +639,7 @@
             <title><![CDATA[Einstein's 7 Rules for a Better Life]]></title>
             <link>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</link>
             <guid>https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life</guid>
-            <pubDate>Sat, 24 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Sat, 24 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Einstein reshaped physics, but his habits of curiosity, imagination and persistence also map a better life. Seven rules for purpose, focus and joy.]]></description>
             <content:encoded><![CDATA[Einstein reshaped physics, but his habits of curiosity, imagination and persistence also map a better life. Seven rules for purpose, focus and joy.]]></content:encoded>
             <enclosure length="128714" type="image/jpeg" url="https://beyondit.blog/blogs/banner-a0e0ba43.jpg"/>
@@ -657,7 +657,7 @@
             <title><![CDATA[5 Habits of Transformative Leaders]]></title>
             <link>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</link>
             <guid>https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact</guid>
-            <pubDate>Fri, 23 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Fri, 23 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Five leadership habits, self-awareness, vision, adaptability, trust and intellectual stimulation, with the neuroscience behind each and two-minute practices.]]></description>
             <content:encoded><![CDATA[Five leadership habits, self-awareness, vision, adaptability, trust and intellectual stimulation, with the neuroscience behind each and two-minute practices.]]></content:encoded>
             <enclosure length="101944" type="image/jpeg" url="https://beyondit.blog/blogs/banner-a5ddb66f.jpg"/>
@@ -684,7 +684,7 @@
             <title><![CDATA[Nostalgia's 5 Steps to Boost Focus and Creativity]]></title>
             <link>https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity</link>
             <guid>https://beyondit.blog/blogs/Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity</guid>
-            <pubDate>Wed, 21 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Wed, 21 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Nostalgia reactivates dormant brain networks and quiets the inner critic. A five-step protocol for focus and creativity, with a 23% lift in one study.]]></description>
             <content:encoded><![CDATA[Nostalgia reactivates dormant brain networks and quiets the inner critic. A five-step protocol for focus and creativity, with a 23% lift in one study.]]></content:encoded>
             <enclosure length="188370" type="image/jpeg" url="https://beyondit.blog/blogs/banner-41add92b.jpg"/>
@@ -702,7 +702,7 @@
             <title><![CDATA[Success Archaeology: 5 Lost Productivity Secrets]]></title>
             <link>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</link>
             <guid>https://beyondit.blog/blogs/success-archaeology-5-lost-productivity-secrets</guid>
-            <pubDate>Tue, 20 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Tue, 20 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Five patterns recur in the habits of history's most productive figures: morning rituals, time blocking, and more. What they are and how to adopt them.]]></description>
             <content:encoded><![CDATA[Five patterns recur in the habits of history's most productive figures: morning rituals, time blocking, and more. What they are and how to adopt them.]]></content:encoded>
             <enclosure length="227958" type="image/jpeg" url="https://beyondit.blog/blogs/banner-b6a6d696.jpg"/>
@@ -720,7 +720,7 @@
             <title><![CDATA[Tired of Distraction? Try the 70/30 Formula]]></title>
             <link>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</link>
             <guid>https://beyondit.blog/blogs/Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity</guid>
-            <pubDate>Mon, 19 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Mon, 19 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Your brain has a focused mode and a diffuse mode, and constant notifications starve the second one. A six-step 70/30 detox to reclaim attention and deep work.]]></description>
             <content:encoded><![CDATA[Your brain has a focused mode and a diffuse mode, and constant notifications starve the second one. A six-step 70/30 detox to reclaim attention and deep work.]]></content:encoded>
             <enclosure length="91306" type="image/jpeg" url="https://beyondit.blog/blogs/banner-008632e6.jpg"/>
@@ -738,7 +738,7 @@
             <title><![CDATA[Escape the Specialist Trap with Explore/Exploit]]></title>
             <link>https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs</link>
             <guid>https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs</guid>
-            <pubDate>Sun, 18 May 2025 20:00:00 GMT</pubDate>
+            <pubDate>Sun, 18 May 2025 14:30:00 GMT</pubDate>
             <description><![CDATA[Stuck in a specialism that no longer grows your career? The four-step Explore/Exploit Code helps you test new directions and engineer your next breakthrough.]]></description>
             <content:encoded><![CDATA[Stuck in a specialism that no longer grows your career? The four-step Explore/Exploit Code helps you test new directions and engineer your next breakthrough.]]></content:encoded>
             <enclosure length="163374" type="image/jpeg" url="https://beyondit.blog/blogs/banner-2419aaa9.jpg"/>
@@ -747,10 +747,10 @@
             <title><![CDATA[8 Rules to Get Things Done Without Motivation]]></title>
             <link>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</link>
             <guid>https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done</guid>
-            <pubDate>Sun, 18 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Sun, 18 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Willpower is limited, so productive people rely on systems instead. Eight rules, design, habits, stencils and accountability, for getting things done.]]></description>
             <content:encoded><![CDATA[Willpower is limited, so productive people rely on systems instead. Eight rules, design, habits, stencils and accountability, for getting things done.]]></content:encoded>
-            <enclosure length="41313" type="image/jpeg" url="https://beyondit.blog/blogs/banner-8f834c96.jpg"/>
+            <enclosure length="61790" type="image/jpeg" url="https://beyondit.blog/blogs/banner-6c408823.jpg"/>
         </item>
         <item>
             <title><![CDATA[OAuth 2.0 and OIDC: Authentication Patterns]]></title>
@@ -765,16 +765,16 @@
             <title><![CDATA[The Five Seasons of You: Ditch the Age Clock]]></title>
             <link>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</link>
             <guid>https://beyondit.blog/blogs/The-Five-Seasons-of-You-Ditch-the-Age-Clock</guid>
-            <pubDate>Sat, 17 May 2025 19:00:00 GMT</pubDate>
+            <pubDate>Sat, 17 May 2025 13:30:00 GMT</pubDate>
             <description><![CDATA[Age milestones are the wrong calendar for a life. The Five Seasons, Learning, Editing, Mastering, Harvesting, Guiding, map growth by focus, not age.]]></description>
             <content:encoded><![CDATA[Age milestones are the wrong calendar for a life. The Five Seasons, Learning, Editing, Mastering, Harvesting, Guiding, map growth by focus, not age.]]></content:encoded>
-            <enclosure length="42469" type="image/jpeg" url="https://beyondit.blog/blogs/banner-f05a7128.jpg"/>
+            <enclosure length="70810" type="image/jpeg" url="https://beyondit.blog/blogs/banner-fcdc3943.jpg"/>
         </item>
         <item>
             <title><![CDATA[Learn Anything Faster: Stop Wasting Study Effort]]></title>
             <link>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</link>
             <guid>https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort</guid>
-            <pubDate>Sat, 17 May 2025 13:00:00 GMT</pubDate>
+            <pubDate>Sat, 17 May 2025 07:30:00 GMT</pubDate>
             <description><![CDATA[Re-reading and highlighting feel like learning but rarely stick. Ultralearning's metalearning, directness and active recall turn study into usable knowledge.]]></description>
             <content:encoded><![CDATA[Re-reading and highlighting feel like learning but rarely stick. Ultralearning's metalearning, directness and active recall turn study into usable knowledge.]]></content:encoded>
             <enclosure length="72513" type="image/jpeg" url="https://beyondit.blog/blogs/banner-61b1a970.jpg"/>
@@ -801,7 +801,7 @@
             <title><![CDATA[Bored Out vs. Burned Out: The Real Reason]]></title>
             <link>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</link>
             <guid>https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted</guid>
-            <pubDate>Thu, 15 May 2025 14:00:00 GMT</pubDate>
+            <pubDate>Thu, 15 May 2025 08:30:00 GMT</pubDate>
             <description><![CDATA[Exhausted but not overworked? The culprit may be boredom, not burnout. How to tell the difference and reconnect with work that actually challenges you.]]></description>
             <content:encoded><![CDATA[Exhausted but not overworked? The culprit may be boredom, not burnout. How to tell the difference and reconnect with work that actually challenges you.]]></content:encoded>
             <enclosure length="56506" type="image/jpeg" url="https://beyondit.blog/blogs/banner-09609b42.jpg"/>
@@ -810,7 +810,7 @@
             <title><![CDATA[Recursion: The State Transformation Method]]></title>
             <link>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</link>
             <guid>https://beyondit.blog/blogs/what-if-recursion-isnt-about-the-stack-but-the-now</guid>
-            <pubDate>Thu, 15 May 2025 13:05:00 GMT</pubDate>
+            <pubDate>Thu, 15 May 2025 07:35:00 GMT</pubDate>
             <description><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></description>
             <content:encoded><![CDATA[Master recursion by focusing on state, not stack traces. This Beyond IT article reveals a simpler way to reason about complex recursive problems.]]></content:encoded>
             <enclosure length="59730" type="image/jpeg" url="https://beyondit.blog/blogs/banner-c5679bff.jpg"/>

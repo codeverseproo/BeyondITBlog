@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
-import AdInjector from '@/components/Blog/AdInjector';
+import AdInjector from '@/src/components/Blog/AdInjector';
 
 // Mock InArticleAd component
-vi.mock('@/components/ads/InArticleAd', () => ({
+vi.mock('@/src/components/ads/InArticleAd', () => ({
   default: ({ index, className }) => (
     <div data-testid={`in-article-ad-${index}`} className={className}>
       Ad Slot {index}

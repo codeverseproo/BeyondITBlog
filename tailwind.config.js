@@ -28,6 +28,12 @@ module.exports = {
         light: "#FAF8F3",
         surfaceDark: "#131728",
         surfaceLight: "#FFFFFF",
+        // Restored from working-adx: master's own contactus page uses
+        // bg-lightSecondary / dark:bg-darkSecondary, and the tokens
+        // were dropped in the revamp config (the classes silently did
+        // nothing). Values are the working-adx ones.
+        lightSecondary: "#F3F4F6",
+        darkSecondary: "#121821",
         primaryDark: "#1A2BD1",
         accentDark: "#5B6CFF",
         muted: "rgb(var(--muted) / <alpha-value>)",
@@ -61,6 +67,10 @@ module.exports = {
         // Cards are separated by a 1px border, not elevation (spec 02).
         // Maximum shadow anywhere on the site.
         card: '0 1px 2px rgba(0,0,0,0.06)',
+        // Restored from working-adx: shadow-premium is used by surviving
+        // working-adx components (NewsletterForm, AboutSection, LeadMagnet,
+        // KeyFeatures). No `roll` animation is restored — the marquee is banned.
+        'premium': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
       },
       screens: {
         sxl: "1180px",

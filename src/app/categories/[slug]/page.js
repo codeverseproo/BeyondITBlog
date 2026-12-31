@@ -4,9 +4,10 @@ import Categories from "@/src/components/Blog/Categories";
 import { slug } from "@/src/utils/slug";
 import { sortBlogs, getPublishedBlogs } from "@/src/utils";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
+import HeaderAd from "@/src/components/ads/HeaderAd";
 
 export async function generateStaticParams() {
-  const categories = new Set();
+  const categories = new Set(["all"]);
   allBlogs.forEach((blog) => {
     if (blog.isPublished) {
       blog.tags.forEach((tag) => categories.add(slug(tag)));
@@ -94,6 +95,8 @@ export default async function CategoryPage({ params }) {
       </div>
 
       <Categories categories={allCategories} currentSlug={currentSlug} />
+
+      <HeaderAd />
 
       <div className="flex flex-col w-full mt-10">
         {sortedBlogs.map((blog, index) => (

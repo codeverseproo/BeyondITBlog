@@ -11,6 +11,7 @@ import LeadMagnet from "../components/Home/LeadMagnet";
 import SectionHeader from "../components/Home/SectionHeader";
 import Reveal from "../components/Reveal";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
+import HeaderAd from "@/src/components/ads/HeaderAd";
 
 export const metadata = {
   alternates: {
@@ -48,6 +49,9 @@ export default function Home() {
 
       {/* H2 — Lead story: newest signature essay (or featured pin) */}
       <LeadStory blog={lead} />
+
+      {/* Homepage ad slot — was zero ad slots on the homepage. */}
+      <HeaderAd />
 
       {/* H4 — Framework from the latest essay (omitted if the lead has none) */}
       <Reveal>

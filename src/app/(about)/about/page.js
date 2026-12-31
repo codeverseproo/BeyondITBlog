@@ -6,6 +6,9 @@ import Link from "next/link";
 export const metadata = {
   title: "About Us",
   description: `BeyondIT is written by HiteshSingh Solanki for senior engineers who ship production code — essays on AI agents, systems architecture, and web performance.`,
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function About() {

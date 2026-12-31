@@ -3,6 +3,9 @@ import React from "react";
 export const metadata = {
   title: "Disclaimer",
   description: "Legal disclaimer for using beyondit.blog.",
+  alternates: {
+    canonical: "/disclaimer",
+  },
 };
 
 export default function DisclaimerPage() {

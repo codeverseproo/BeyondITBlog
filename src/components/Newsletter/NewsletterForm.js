@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { subscribeToNewsletter } from "@/src/lib/beehiiv";
+// Newsletter goes through POST /api/newsletter ONLY — that route is
+// rate-limited. The old path called the Beehiiv Server Action directly
+// from this client component, bypassing all rate limiting.
 
 export default function NewsletterForm({
   variant = "default",
@@ -20,7 +22,20 @@ export default function NewsletterForm({
     setStatus("loading");
     setMessage("");
 
-    const result = await subscribeToNewsletter(email);
+    let result = { success: false, error: "Something went wrong." };
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      result = await res.json().catch(() => result);
+      if (res.status === 429) {
+        result = { success: false, error: "Too many tries — please wait a minute and try again." };
+      }
+    } catch {
+      result = { success: false, error: "Network error. Please try again." };
+    }
 
     if (result.success) {
       setStatus("success");

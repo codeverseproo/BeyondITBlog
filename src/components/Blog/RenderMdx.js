@@ -1,4 +1,7 @@
-"use client"
+// Server component (deliberately NO "use client"): MDXContent evaluates
+// Velite-compiled MDX with new Function() on the server only. AdInjector
+// and NewsletterInjector below are client components that receive this
+// server-rendered content as children — that is allowed in App Router.
 import React from 'react'
 import MDXContent from './MdxContent'
 

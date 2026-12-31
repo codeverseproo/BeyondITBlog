@@ -9,12 +9,12 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: react-19-fibre-deadlock-inside-nextjs-server-actions
 tags:
-  - web-dev
+ - web-dev
 ---
 
 > **I spent three days rewriting my `revalidatePath` calls. The network tab showed a perfect 200. The real failure was a 3-line dispatcher switch two abstraction layers below anything the docs told me to look at.**
 
-**📖 In this post**
+** In this post**
 - **The Moment It Breaks:** Why the network succeeds but the UI freezes
 - **The React 19 Fibre Dispatcher:** How it gets stuck in the wrong mode
 - **Two Terminal Commands:** The fix with no application code changes
@@ -42,7 +42,7 @@ You've checked it. Seven times. You read our <a href="/blogs/nextjs-16-2-ai-debu
 
 It wasn't you. It was never you.
 
-> ⚡ **TL;DR**
+> **TL;DR**
 >
 > Next.js `useTransition` stuck pending after a server action succeeds is a documented React 19 Fibre Reconciler bug, not a caching mistake. It was introduced by a specific Next.js canary React dependency bump in July 2025 and silently broke production systems for months. Your `revalidatePath` call was correct the entire time. The fix is two terminal commands, not a cache rewrite.
 
@@ -150,8 +150,8 @@ node -e "console.log(require('react/package.json').version)"
 # NOT the "engines" field - that sets Node/npm runtime requirements only
 # ─────────────────────────────────────────────────────────────────
 # "overrides": {
-#   "react": ">=19.0.0-canary-20260117",
-#   "react-dom": ">=19.0.0-canary-20260117"
+# "react": ">=19.0.0-canary-20260117",
+# "react-dom": ">=19.0.0-canary-20260117"
 # }
 ```
 

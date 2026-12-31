@@ -14,6 +14,9 @@ export const metadata = {
     siteName: siteMetadata.title,
     type: "website",
   },
+  alternates: {
+    canonical: "/newsletter",
+  },
 };
 
 const sampleIssues = [

@@ -298,15 +298,33 @@ export const cspConfig = {
     // Phase 1: this is the ONE CSP for the site (next.config.js no longer
     // sets one — see next.config.js). It must allow every host the site
     // actually loads, or analytics/ads break silently.
+    // Merge (working-adx): the working-adx CSP in next.config.js
+    // allow-listed the full Google Ad Manager / AdX / Funding Choices
+    // domain set. Those hosts are added here — the revamp CSP in
+    // security.js is the ONE CSP now, so omitting them would break ads.
+    // api.web3forms.com is deliberately NOT restored: the contact form
+    // posts server-side in the revamp.
     'script-src': [
       "'self'",
       "'unsafe-inline'", // Required by Next.js inline scripts
+      "'wasm-unsafe-eval'", // GPT (working-adx CSP had this)
       'https://www.googletagmanager.com',
+      'https://*.googletagmanager.com',
       'https://www.google-analytics.com',
+      'https://*.google-analytics.com',
       'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
       'https://securepubads.g.doubleclick.net',
       'https://*.g.doubleclick.net',
+      'https://*.googletagservices.com',
+      'https://*.googleadservices.com',
+      'https://*.google.com',
       'https://tpc.googlesyndication.com',
+      'https://fundingchoicesmessages.google.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
+      'https://cdn.jsdelivr.net',
+      'https://unpkg.com',
     ],
 
     'script-src-attr': ["'none'"],
@@ -314,12 +332,24 @@ export const cspConfig = {
     'script-src-elem': [
       "'self'",
       "'unsafe-inline'",
+      "'wasm-unsafe-eval'",
       'https://www.googletagmanager.com',
+      'https://*.googletagmanager.com',
       'https://www.google-analytics.com',
+      'https://*.google-analytics.com',
       'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
       'https://securepubads.g.doubleclick.net',
       'https://*.g.doubleclick.net',
+      'https://*.googletagservices.com',
+      'https://*.googleadservices.com',
+      'https://*.google.com',
       'https://tpc.googlesyndication.com',
+      'https://fundingchoicesmessages.google.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
+      'https://cdn.jsdelivr.net',
+      'https://unpkg.com',
     ],
 
     'style-src': [
@@ -344,9 +374,20 @@ export const cspConfig = {
     'connect-src': [
       "'self'",
       'https://www.google-analytics.com',
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
       'https://www.googletagmanager.com',
+      'https://*.googletagmanager.com',
       'https://api.beehiiv.com',
       'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://*.doubleclick.net',
+      'https://*.google.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
+      'https://fundingchoicesmessages.google.com',
+      'https://cdn.jsdelivr.net',
+      'https://unpkg.com',
     ],
 
     'media-src': [
@@ -359,8 +400,13 @@ export const cspConfig = {
     'frame-src': [
       "'self'",
       'https://googleads.g.doubleclick.net',
+      'https://*.doubleclick.net',
       'https://tpc.googlesyndication.com',
+      'https://*.googlesyndication.com',
       'https://www.google.com',
+      'https://fundingchoicesmessages.google.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
     ],
 
     'worker-src': ["'self'", 'blob:'],

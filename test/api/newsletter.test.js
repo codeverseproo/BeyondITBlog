@@ -208,6 +208,7 @@ describe('Newsletter API Route', () => {
             referring_site: 'beyondit.blog',
             reactivate_existing: false,
           }),
+          signal: expect.anything(),
         }
       );
     });

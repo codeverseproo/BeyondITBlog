@@ -21,12 +21,16 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-// Mock IntersectionObserver
-global.IntersectionObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+// Mock IntersectionObserver — as a constructible class, because
+// production code does `new IntersectionObserver(...)`. The previous
+// mock was a plain vi.fn() factory, which throws "is not a constructor"
+// under `new` and broke every ad-component test that mounts a slot.
+global.IntersectionObserver = class IntersectionObserver {
+  constructor() {}
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 // Mock fetch
 global.fetch = vi.fn();

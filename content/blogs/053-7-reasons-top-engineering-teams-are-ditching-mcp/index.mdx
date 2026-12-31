@@ -9,14 +9,14 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: 7-reasons-top-engineering-teams-are-ditching-mcp
 tags:
-  - ai-and-agents
+ - ai-and-agents
 ---
 
 Why are top engineering teams quietly ripping MCP out of their production stacks?
 
 We all loved the idea of a universal AI adapter when it launched. But the operational reality is proving to be a massive, expensive headache. And it's costing you more than just money.
 
-> ⚡ **TL;DR: The 3 Agent Architectures Defined**
+> **TL;DR: The 3 Agent Architectures Defined**
 >
 > 1. **Raw MCP:** The agent dynamically discovers tools at runtime by reading massive JSON schemas. High flexibility, but catastrophic token overhead.
 > 2. **CLI / Skills:** The agent executes targeted bash scripts or opinionated Markdown commands. Zero schema overhead, highly deterministic, but requires manual tool wiring.
@@ -116,23 +116,23 @@ Before you commit to Code Mode, here are the five things it won't fix for you:
 // PSEUDOCODE: illustrative pattern only - not a drop-in module.
 
 async function runOrchestration(env) {
-  // Step 1: Discover tools once - not on every call
-  const tools = await env.GITHUB_MCP.listTools();
-  const prTool = tools.find(t => t.name === "get_pull_request");
-  
-  // Step 2: Execute full workflow in a single sandboxed script
-  const pr = await env.GITHUB_MCP.callTool(prTool.name, {
-    repo: env.GITHUB_REPO,
-    pr_number: env.PR_NUMBER
-  });
-  
-  // Step 3: Return only the structured result - LLM context receives this only
-  return JSON.stringify({
-    title: pr.title,
-    changed_files: pr.changed_files,
-    additions: pr.additions,
-    deletions: pr.deletions
-  });
+ // Step 1: Discover tools once - not on every call
+ const tools = await env.GITHUB_MCP.listTools();
+ const prTool = tools.find(t => t.name === "get_pull_request");
+ 
+ // Step 2: Execute full workflow in a single sandboxed script
+ const pr = await env.GITHUB_MCP.callTool(prTool.name, {
+ repo: env.GITHUB_REPO,
+ pr_number: env.PR_NUMBER
+ });
+ 
+ // Step 3: Return only the structured result - LLM context receives this only
+ return JSON.stringify({
+ title: pr.title,
+ changed_files: pr.changed_files,
+ additions: pr.additions,
+ deletions: pr.deletions
+ });
 }
 ```
 
@@ -156,30 +156,30 @@ MAX_RETRIES=3
 RETRY_DELAY=2
 
 for ((i=0; i<=MAX_RETRIES; i++)); do
-  response=$(curl --fail-with-body --silent --show-error \
-    -H "Authorization: Bearer ${TOKEN}" \
-    -H "Accept: application/vnd.github.v3+json" \
-    "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}" 2>&1)
-  
-  exit_code=$?
-  if [ $exit_code -eq 0 ]; then
-    echo "$response" | jq '{
-      title: .title,
-      state: .state,
-      body: .body,
-      changed_files: .changed_files,
-      additions: .additions,
-      deletions: .deletions
-    }'
-    exit 0
-  fi
-  
-  if [ $i -eq $MAX_RETRIES ]; then
-    echo '{"status":"error","message":"API rate limit failed."}'
-    exit 1
-  fi
-  sleep $RETRY_DELAY
-  RETRY_DELAY=$((RETRY_DELAY * 2))
+ response=$(curl --fail-with-body --silent --show-error \
+ -H "Authorization: Bearer ${TOKEN}" \
+ -H "Accept: application/vnd.github.v3+json" \
+ "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}" 2>&1)
+ 
+ exit_code=$?
+ if [ $exit_code -eq 0 ]; then
+ echo "$response" | jq '{
+ title: .title,
+ state: .state,
+ body: .body,
+ changed_files: .changed_files,
+ additions: .additions,
+ deletions: .deletions
+ }'
+ exit 0
+ fi
+ 
+ if [ $i -eq $MAX_RETRIES ]; then
+ echo '{"status":"error","message":"API rate limit failed."}'
+ exit 1
+ fi
+ sleep $RETRY_DELAY
+ RETRY_DELAY=$((RETRY_DELAY * 2))
 done
 ```
 
@@ -196,15 +196,15 @@ set -euo pipefail
 ENDPOINT="${1:?Error: endpoint required}"
 
 response=$(curl --fail-with-body --silent --show-error \
-  --max-time 30 \
-  -H "Authorization: Bearer ${AGENT_API_TOKEN}" \
-  "${ENDPOINT}" 2>&1)
-  
+ --max-time 30 \
+ -H "Authorization: Bearer ${AGENT_API_TOKEN}" \
+ "${ENDPOINT}" 2>&1)
+ 
 exit_code=$?
 
 if [ $exit_code -ne 0 ]; then
-  echo '{"status":"error","code":"'"${exit_code}"'","message":"External call failed. Do not proceed."}'
-  exit 1
+ echo '{"status":"error","code":"'"${exit_code}"'","message":"External call failed. Do not proceed."}'
+ exit 1
 fi
 echo "${response}"
 ```

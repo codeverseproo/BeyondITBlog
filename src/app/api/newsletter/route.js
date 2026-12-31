@@ -1,5 +1,17 @@
+import { rateLimiters } from "@/src/lib/security";
+
 export async function POST(request) {
   try {
+    // Rate-limited like the contact form (5/min per IP). Previously this
+    // route had no limit at all, and the form bypassed it entirely.
+    const rateLimitResult = rateLimiters.formSubmission.check(request);
+    if (!rateLimitResult.allowed) {
+      return Response.json(
+        { success: false, error: "Too many tries — please wait a minute and try again.", retryAfter: rateLimitResult.retryAfter },
+        { status: 429, headers: { "Retry-After": String(rateLimitResult.retryAfter) } }
+      );
+    }
+
     const body = await request.json();
     const { email, utm_source, utm_medium, referring_site } = body;
 
@@ -20,23 +32,31 @@ export async function POST(request) {
       );
     }
 
-    const beehiivRes = await fetch(
-      `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          utm_source: utm_source || "beyondit.blog",
-          utm_medium: utm_medium || "website",
-          referring_site: referring_site || "beyondit.blog",
-          reactivate_existing: false,
-        }),
-      }
-    );
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    let beehiivRes;
+    try {
+      beehiivRes = await fetch(
+        `https://api.beehiiv.com/v2/publications/${publicationId}/subscriptions`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            utm_source: utm_source || "beyondit.blog",
+            utm_medium: utm_medium || "website",
+            referring_site: referring_site || "beyondit.blog",
+            reactivate_existing: false,
+          }),
+          signal: controller.signal,
+        }
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
 
     const data = await beehiivRes.json().catch(() => ({}));
 

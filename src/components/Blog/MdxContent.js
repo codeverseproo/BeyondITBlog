@@ -7,9 +7,9 @@ import InArticleAd from '../ads/InArticleAd'
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
 import JsonLd from './JsonLd'
 
-const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'), { ssr: false })
-const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'), { ssr: false })
-const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'), { ssr: false })
+const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'))
+const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'))
+const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'))
 import Blockquote from '../MDX/Blockquote'
 
 import CopyCodeButton from './CopyCodeButton'
@@ -55,6 +55,13 @@ const sharedComponents = {
   RetirementContributionPlanner,
 }
 
+// SERVER-ONLY: this file must never be imported by a client component.
+// Velite compiles MDX to JS code; `new Function(code)` evaluates it on
+// Node during prerender / RSC render, where there is no CSP. The browser
+// never runs this code — it receives rendered HTML + RSC payload — so the
+// CSP correctly has no 'unsafe-eval'. Previously RenderMdx was "use client",
+// so the browser tried to eval every article body and hydration threw
+// EvalError on every article page. See DIAG-ARTICLE-CRASH.md.
 const useMDXComponent = (code) => {
   const fn = new Function(code)
   return fn({ ...runtime }).default

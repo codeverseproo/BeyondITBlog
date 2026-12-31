@@ -4,7 +4,6 @@ import { Newsreader, Archivo, JetBrains_Mono } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
-import Link from "next/link";
 import Script from "next/script";
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
@@ -98,12 +97,11 @@ export default function RootLayout({ children }) {
           <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>
         </noscript>
 
+        {/* working-adx: same theme logic as the revamp, wrapped in
+            try/catch so privacy-mode localStorage errors cannot break
+            first paint. */}
         <Script id="theme-switcher" strategy="beforeInteractive">
-          {`if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-              document.documentElement.classList.add('dark')
-            } else {
-              document.documentElement.classList.remove('dark')
-            }`}
+          {`(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`}
         </Script>
       </head>
       <body
@@ -114,6 +112,12 @@ export default function RootLayout({ children }) {
           "font-in bg-light dark:bg-dark text-dark dark:text-light selection:bg-primary selection:text-white"
         )}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+        >
+          Skip to content
+        </a>
         <Header />
         <GoogleAdProvider />
         <WebMCP />
@@ -153,13 +157,11 @@ export default function RootLayout({ children }) {
             }
           `}
         </Script>
-        {children}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
-        >
-          Skip to content
-        </a>
+        {/* Merge fix: the skip link above targets #main-content, but no
+            element carried that id on most pages (only a few static pages
+            had it on their own <main>). A <div> wrapper gives every page
+            a valid target without nesting <main> elements. */}
+        <div id="main-content">{children}</div>
         <SessionReadCounter />
         <Footer />
       </body>

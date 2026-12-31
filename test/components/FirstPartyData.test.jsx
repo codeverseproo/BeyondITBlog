@@ -1,6 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act } from '@testing-library/react';
-import FirstPartyData from '@/components/ads/FirstPartyData';
+import FirstPartyData from '@/src/components/ads/FirstPartyData';
+import { refreshEligibleSlots } from '@/src/utils/gptQueue';
+
+// The component delegates slot refreshes to the gptQueue scheduler; mock
+// that collaborator (not the component) so refresh timing is assertable
+// without mounting real GPT slots.
+vi.mock('@/src/utils/gptQueue', () => ({
+  refreshEligibleSlots: vi.fn(() => 0),
+}));
 
 // Mock timers
 vi.useFakeTimers();
@@ -52,26 +60,23 @@ describe('FirstPartyData', () => {
   };
 
   describe('Initial targeting application', () => {
-    it('should apply targeting for category, tags, content_id, and iab_category after initial delay', async () => {
+    it('should apply targeting for category, tags, content_id, and iab_category immediately on mount', async () => {
       const tags = ['technology', 'ai', 'startup'];
       const slug = 'article-slug-123';
       const iabCategory = '599';
 
       render(<FirstPartyData tags={tags} slug={slug} iabCategory={iabCategory} />);
 
-      // Before timer fires, no targeting should be applied
+      // Targeting is queued into googletag.cmd by the mount effect (there is
+      // no initial delay) and applied when the queue is flushed — before
+      // that, pubads is untouched.
       expect(window.googletag.pubads).not.toHaveBeenCalled();
-
-      // Advance past initial 500ms delay
-      act(() => {
-        vi.advanceTimersByTime(500);
-      });
 
       // Flush queued commands
       flushGPTCommands();
 
-      // Verify clearTargeting was called first
-      expect(mockPubads.clearTargeting).toHaveBeenCalled();
+      // The component never clears targeting first: it only sets keys.
+      expect(mockPubads.clearTargeting).not.toHaveBeenCalled();
 
       // Verify targeting was applied
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('category', 'technology');
@@ -79,7 +84,10 @@ describe('FirstPartyData', () => {
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('content_id', slug);
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('iab_category', iabCategory);
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('section', 'blog');
-      expect(mockPubads.setTargeting).toHaveBeenCalledWith('reader_tier', 'standard');
+      // reader_tier is owned by GoogleAdProvider ('standard' default) and is
+      // only upgraded to 'engaged' here after 120s — it is not part of
+      // initial targeting.
+      expect(mockPubads.setTargeting).not.toHaveBeenCalledWith('reader_tier', expect.anything());
     });
 
     it('should limit tags to maximum of 5', async () => {
@@ -124,18 +132,15 @@ describe('FirstPartyData', () => {
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('iab_category', '123');
     });
 
-    it('should not apply targeting twice even with multiple refresh calls', async () => {
+    it('should not re-apply initial targeting on time-based refresh', async () => {
       const tags = ['tech'];
       render(<FirstPartyData tags={tags} slug="test" />);
 
-      act(() => {
-        vi.advanceTimersByTime(500);
-      });
-
       flushGPTCommands();
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('category', 'tech');
 
-      // Clear mock for clearTargeting to check if it's called again
-      mockPubads.clearTargeting.mockClear();
+      // Clear setTargeting calls to check whether initial keys are set again
+      mockPubads.setTargeting.mockClear();
 
       // Trigger first time-based refresh (60s)
       act(() => {
@@ -144,8 +149,13 @@ describe('FirstPartyData', () => {
 
       flushGPTCommands();
 
-      // clearTargeting should NOT be called again
-      expect(mockPubads.clearTargeting).not.toHaveBeenCalled();
+      // The refresh only sets time_on_page and delegates the slot refresh —
+      // category/tags/content_id are never re-applied.
+      expect(mockPubads.setTargeting).not.toHaveBeenCalledWith('category', expect.anything());
+      expect(mockPubads.setTargeting).not.toHaveBeenCalledWith('tags', expect.anything());
+      expect(mockPubads.setTargeting).not.toHaveBeenCalledWith('content_id', expect.anything());
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('time_on_page', '60s');
+      expect(refreshEligibleSlots).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -343,6 +353,7 @@ describe('FirstPartyData', () => {
       flushGPTCommands();
 
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('time_on_page', '60s');
+      expect(refreshEligibleSlots).toHaveBeenCalledTimes(1);
     });
 
     it('should schedule second refresh at 60 seconds (total 120s)', async () => {
@@ -368,6 +379,7 @@ describe('FirstPartyData', () => {
       flushGPTCommands();
 
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('time_on_page', '120s');
+      expect(refreshEligibleSlots).toHaveBeenCalledTimes(2);
     });
 
     it('should schedule subsequent refreshes at 90 second intervals', async () => {
@@ -399,12 +411,10 @@ describe('FirstPartyData', () => {
       flushGPTCommands();
 
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('time_on_page', '210s');
+      expect(refreshEligibleSlots).toHaveBeenCalledTimes(3);
     });
 
-    it('should refresh googletag slots on each time-based refresh', async () => {
-      const mockSlots = [{ id: 'slot1' }, { id: 'slot2' }];
-      mockPubads.getSlots = vi.fn(() => mockSlots);
-
+    it('should delegate the slot refresh to refreshEligibleSlots on each time-based refresh', async () => {
       render(<FirstPartyData tags={['test']} slug="article" />);
 
       act(() => {
@@ -412,15 +422,20 @@ describe('FirstPartyData', () => {
       });
       flushGPTCommands();
 
-      mockPubads.refresh.mockClear();
+      // Initial targeting never refreshes slots itself.
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
+      expect(refreshEligibleSlots).not.toHaveBeenCalled();
 
-      // First time-based refresh
+      // First time-based refresh delegates to the gptQueue scheduler.
       act(() => {
         vi.advanceTimersByTime(60000);
       });
       flushGPTCommands();
 
-      expect(mockPubads.refresh).toHaveBeenCalledWith(mockSlots);
+      expect(refreshEligibleSlots).toHaveBeenCalledTimes(1);
+      // The component never calls pubads.refresh directly; the scheduler
+      // decides which registered slots are eligible (none here).
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
     });
   });
 
@@ -450,7 +465,7 @@ describe('FirstPartyData', () => {
       expect(mockPubads.setTargeting).toHaveBeenCalledWith('reader_tier', 'engaged');
     });
 
-    it('should include standard reader_tier in initial targeting', async () => {
+    it('should NOT set reader_tier during initial targeting (GoogleAdProvider owns the default tier)', async () => {
       render(<FirstPartyData tags={['test']} slug="article" />);
 
       act(() => {
@@ -458,7 +473,7 @@ describe('FirstPartyData', () => {
       });
       flushGPTCommands();
 
-      expect(mockPubads.setTargeting).toHaveBeenCalledWith('reader_tier', 'standard');
+      expect(mockPubads.setTargeting).not.toHaveBeenCalledWith('reader_tier', expect.anything());
     });
   });
 

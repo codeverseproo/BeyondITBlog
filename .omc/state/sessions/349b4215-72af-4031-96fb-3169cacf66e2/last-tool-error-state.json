@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"git show feature/enterprise-upgrade:test/lib/beehiiv.test.js > test/lib/beehiiv.test.js 2>&1\",\"description\":\"Extract beehiiv tests\"}",
-  "error": "Exit code 1\n(eval):1: no such file or directory: test/lib/beehiiv.test.js",
-  "timestamp": "2026-08-27T13:28:23.564Z",
-  "retry_count": 1
-}

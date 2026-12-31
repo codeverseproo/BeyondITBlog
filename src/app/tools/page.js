@@ -3,6 +3,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Tools I Use',
   description: 'The tools, services, and resources I use daily as a developer — and recommend to the BeyondIT community.',
+  alternates: {
+    canonical: "/tools",
+  },
 };
 
 const tools = [

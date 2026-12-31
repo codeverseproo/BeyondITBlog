@@ -1,65 +1,36 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { adsConfig } from "@/src/config/ads.config";
+import { refreshEligibleSlots } from "@/src/utils/gptQueue";
 
-export default function FirstPartyData({ tags = [], slug = "", iabCategory = "599" }) {
+export default function FirstPartyData({ tags = [], slug = "", iabCategory }) {
   const scrollFired = useRef({ half: false, full: false });
-  const targetingApplied = useRef(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!window.googletag || !window.googletag.pubads) return;
+    if (!adsConfig.enabled || typeof window === "undefined") return;
 
-    const refreshAds = (trigger = "unknown") => {
+    const resolvedIab = iabCategory || adsConfig.targeting.defaultIabCategory;
+    const section = slug === "home" ? "home" : slug ? "blog" : "category";
+
+    if (adsConfig.targeting.enabled) {
+      window.googletag = window.googletag || { cmd: [] };
       window.googletag.cmd.push(() => {
         const pubads = window.googletag.pubads();
-        
-        // Apply first-party targeting only once per page
-        if (!targetingApplied.current) {
-          // Clear any existing targeting first
-          pubads.clearTargeting();
-          
-          // Set contextual targeting based on content
-          if (tags && tags.length > 0) {
-            pubads.setTargeting("category", tags[0]);
-            pubads.setTargeting("tags", tags.slice(0, 5));
-          }
-          
-          if (slug) {
-            pubads.setTargeting("content_id", slug);
-          }
-          
-          if (iabCategory) {
-            pubads.setTargeting("iab_category", iabCategory);
-          }
-          
-          // Page section
-          const section = slug === "home" ? "home" : "blog";
-          pubads.setTargeting("section", section);
-          
-          // Reader engagement (will be updated)
-          pubads.setTargeting("reader_tier", "standard");
-          
-          targetingApplied.current = true;
 
-          // REMOVED: console.log was exposing targeting data in browser console
-          // Analytics should use server-side tracking or proper logging library
+        if (Array.isArray(tags) && tags.length > 0) {
+          pubads.setTargeting("category", String(tags[0]));
+          pubads.setTargeting("tags", tags.slice(0, 5).map(String));
         }
-
-        // Refresh all slots
-        const slots = pubads.getSlots();
-        if (slots.length > 0) {
-          pubads.refresh(slots);
-          // REMOVED: console.log for production security
+        if (slug) {
+          pubads.setTargeting("content_id", String(slug));
         }
+        if (resolvedIab) {
+          pubads.setTargeting("iab_category", String(resolvedIab));
+        }
+        pubads.setTargeting("section", section);
       });
-    };
+    }
 
-    // Initial targeting application
-    const initTimer = setTimeout(() => {
-      refreshAds("initial");
-    }, 500);
-
-    // Scroll depth tracking (updates targeting only, no refresh)
     const onScroll = () => {
       const doc = document.documentElement;
       const scrollTop = doc.scrollTop || document.body.scrollTop;
@@ -81,20 +52,25 @@ export default function FirstPartyData({ tags = [], slug = "", iabCategory = "59
       }
     };
 
-    // Time-based refresh scheduler
-    // First refresh: 60s, Second refresh: 60s (+60s), subsequent refreshes: 90s (+90s, +90s, ...)
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     let nextTimerId;
-    let refreshCount = 0;
+    let refreshStep = 0;
     let totalTimeSec = 0;
 
+    const schedule = adsConfig.refresh.scheduleSeconds || [60, 60, 90];
+
     const scheduleNextRefresh = () => {
-      let intervalSec = 90;
-      if (refreshCount === 0 || refreshCount === 1) {
-        intervalSec = 60;
-      }
+      if (!adsConfig.refresh.enabled) return;
+
+      const rawInterval =
+        refreshStep < schedule.length
+          ? schedule[refreshStep]
+          : schedule[schedule.length - 1] || 90;
+      const intervalSec = Math.max(adsConfig.refresh.minCooldownSeconds || 60, rawInterval);
 
       nextTimerId = setTimeout(() => {
-        refreshCount++;
+        refreshStep += 1;
         totalTimeSec += intervalSec;
 
         window.googletag?.cmd?.push?.(() => {
@@ -105,19 +81,18 @@ export default function FirstPartyData({ tags = [], slug = "", iabCategory = "59
           }
         });
 
-        refreshAds(`time_${totalTimeSec}s`);
+        refreshEligibleSlots();
         scheduleNextRefresh();
       }, intervalSec * 1000);
     };
 
-    scheduleNextRefresh();
-
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (adsConfig.refresh.enabled) {
+      scheduleNextRefresh();
+    }
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      clearTimeout(nextTimerId);
-      clearTimeout(initTimer);
+      if (nextTimerId) clearTimeout(nextTimerId);
     };
   }, [tags, slug, iabCategory]);
 

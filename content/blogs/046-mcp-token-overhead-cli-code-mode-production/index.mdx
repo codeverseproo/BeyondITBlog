@@ -9,7 +9,7 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: mcp-token-overhead-cli-code-mode-production
 tags:
-  - ai-and-agents
+ - ai-and-agents
 ---
 
 Why are top engineering teams quietly ripping MCP out of their production stacks?
@@ -53,10 +53,10 @@ MCP's tool schema overhead had already consumed **72–74% of the available 200,
 ***
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/a516bfcf-2e99-4243-90fa-85510221a47a/-/preview/1000x666/"
-  alt="Bar diagram comparing context window usage across three agent architectures: Raw MCP consumes 72–74% before first prompt, CLI uses under 1%, Code Mode uses approximately 2–3%"
-  width={1000}
-  height={666}
+ src="https://3jnky0vh98.ucarecd.net/a516bfcf-2e99-4243-90fa-85510221a47a/-/preview/1000x666/"
+ alt="Bar diagram comparing context window usage across three agent architectures: Raw MCP consumes 72–74% before first prompt, CLI uses under 1%, Code Mode uses approximately 2–3%"
+ width={1000}
+ height={666}
 />
 
 ***
@@ -78,10 +78,10 @@ The schema overhead alone — before the agent processes its first useful token 
 And that is exactly why the smartest teams are jumping ship.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/184a6974-b151-4397-b246-f1e460804c2d/-/preview/1000x666/"
-  alt="Bar chart showing token count and task success rate for Raw MCP (44,026 tokens, 72% success), CLI (1,365 tokens, 100% success), and Code Mode MCP (600–2,000 tokens, 98.7% success)"
-  width={1000}
-  height={666}
+ src="https://3jnky0vh98.ucarecd.net/184a6974-b151-4397-b246-f1e460804c2d/-/preview/1000x666/"
+ alt="Bar chart showing token count and task success rate for Raw MCP (44,026 tokens, 72% success), CLI (1,365 tokens, 100% success), and Code Mode MCP (600–2,000 tokens, 98.7% success)"
+ width={1000}
+ height={666}
 />
 
 ***
@@ -139,10 +139,10 @@ The MCPGAUGE study found MCP's context window tax degrades agent reasoning accur
 High token counts act as noise. The signal your agent needs — the actual task, the business logic, the relevant data — gets drowned out by thousands of tokens describing tool schemas it will never use in that session.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/e5ea9132-8100-4edc-9ae7-0d00fc539cad/-/preview/1000x666/"
-  alt="Line graph showing AI agent reasoning accuracy declining as context window fills, with markers at 50% peak intelligence, 60% proactive rotation threshold, and 80% auto-compaction zone"
-  width={1000}
-  height={666}
+ src="https://3jnky0vh98.ucarecd.net/e5ea9132-8100-4edc-9ae7-0d00fc539cad/-/preview/1000x666/"
+ alt="Line graph showing AI agent reasoning accuracy declining as context window fills, with markers at 50% peak intelligence, 60% proactive rotation threshold, and 80% auto-compaction zone"
+ width={1000}
+ height={666}
 />
 
 ***
@@ -193,37 +193,37 @@ CLI wins on discrete, high-frequency calls. Code Mode wins when the agent orches
 // Cloudflare implementation: MCP server bindings injected via Worker env object (env.YOUR_MCP).
 // Anthropic reference: use @modelcontextprotocol/sdk client directly.
 // Full implementation guides:
-//   blog.cloudflare.com/code-mode-mcp
-//   anthropic.com/engineering/code-execution-with-mcp
+// blog.cloudflare.com/code-mode-mcp
+// anthropic.com/engineering/code-execution-with-mcp
 
 async function runOrchestration(env) {
-  // Note: Bindings must be scoped to READ_ONLY permissions at the infrastructure level
+ // Note: Bindings must be scoped to READ_ONLY permissions at the infrastructure level
 
-  // Step 1: Discover tools once — not on every call
-  const tools = await env.GITHUB_MCP.listTools();
-  const prTool = tools.find(t => t.name === "get_pull_request");
+ // Step 1: Discover tools once — not on every call
+ const tools = await env.GITHUB_MCP.listTools();
+ const prTool = tools.find(t => t.name === "get_pull_request");
 
-  // Step 2: Execute full workflow in a single sandboxed script
-  const pr = await env.GITHUB_MCP.callTool(prTool.name, {
-    repo: env.GITHUB_REPO,
-    pr_number: env.PR_NUMBER
-  });
+ // Step 2: Execute full workflow in a single sandboxed script
+ const pr = await env.GITHUB_MCP.callTool(prTool.name, {
+ repo: env.GITHUB_REPO,
+ pr_number: env.PR_NUMBER
+ });
 
-  // Step 3: Return only the structured result — LLM context receives this only
-  return JSON.stringify({
-    title: pr.title,
-    changed_files: pr.changed_files,
-    additions: pr.additions,
-    deletions: pr.deletions
-  });
+ // Step 3: Return only the structured result — LLM context receives this only
+ return JSON.stringify({
+ title: pr.title,
+ changed_files: pr.changed_files,
+ additions: pr.additions,
+ deletions: pr.deletions
+ });
 }
 ```
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/550017d4-02f2-4643-a476-1ed3b533ab80/-/preview/1000x666/"
-  alt="Flow diagram comparing Raw MCP full schema load, CLI targeted bash output, and Code Mode MCP sandboxed script execution, with token cost labelled at each stage"
-  width={1000}
-  height={666}
+ src="https://3jnky0vh98.ucarecd.net/550017d4-02f2-4643-a476-1ed3b533ab80/-/preview/1000x666/"
+ alt="Flow diagram comparing Raw MCP full schema load, CLI targeted bash output, and Code Mode MCP sandboxed script execution, with token cost labelled at each stage"
+ width={1000}
+ height={666}
 />
 
 ***
@@ -249,7 +249,7 @@ The core principle is explicit control over the context string. Instead of letti
 # Requires curl >= 7.76.0 (April 2021). Verify: curl --version
 # macOS Monterey+ ships curl 7.77+ — safe by default.
 # RHEL 7 (curl 7.29) / Ubuntu 18.04 (curl 7.58): replace --fail-with-body with:
-#   curl -s -o /tmp/response_$$.json -w "%{http_code}" and check status manually.
+# curl -s -o /tmp/response_$$.json -w "%{http_code}" and check status manually.
 
 set -euo pipefail
 
@@ -262,34 +262,34 @@ MAX_RETRIES=3
 RETRY_DELAY=2
 
 for ((i=0; i<=MAX_RETRIES; i++)); do
-  # Six fields only — not the full GH API blob (~200+ fields, ~8,000+ tokens)
-  # --fail-with-body: non-zero exit on HTTP 4xx/5xx, error body preserved
-  response=$(curl --fail-with-body --silent --show-error \
-    -H "Authorization: Bearer ${TOKEN}" \
-    -H "Accept: application/vnd.github.v3+json" \
-    "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}" 2>&1)
+ # Six fields only — not the full GH API blob (~200+ fields, ~8,000+ tokens)
+ # --fail-with-body: non-zero exit on HTTP 4xx/5xx, error body preserved
+ response=$(curl --fail-with-body --silent --show-error \
+ -H "Authorization: Bearer ${TOKEN}" \
+ -H "Accept: application/vnd.github.v3+json" \
+ "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}" 2>&1)
 
-  exit_code=$?
+ exit_code=$?
 
-  if [ $exit_code -eq 0 ]; then
-    echo "$response" | jq '{
-      title: .title,
-      state: .state,
-      body: .body,
-      changed_files: .changed_files,
-      additions: .additions,
-      deletions: .deletions
-    }'
-    exit 0
-  fi
+ if [ $exit_code -eq 0 ]; then
+ echo "$response" | jq '{
+ title: .title,
+ state: .state,
+ body: .body,
+ changed_files: .changed_files,
+ additions: .additions,
+ deletions: .deletions
+ }'
+ exit 0
+ fi
 
-  if [ $i -eq $MAX_RETRIES ]; then
-    echo '{"status":"error","message":"API rate limit or connection failed after retries."}'
-    exit 1
-  fi
+ if [ $i -eq $MAX_RETRIES ]; then
+ echo '{"status":"error","message":"API rate limit or connection failed after retries."}'
+ exit 1
+ fi
 
-  sleep $RETRY_DELAY
-  RETRY_DELAY=$((RETRY_DELAY * 2))
+ sleep $RETRY_DELAY
+ RETRY_DELAY=$((RETRY_DELAY * 2))
 done
 ```
 
@@ -327,27 +327,27 @@ MAX_RETRIES=3
 RETRY_DELAY=2
 
 for ((i=0; i<=MAX_RETRIES; i++)); do
-  response=$(curl --fail-with-body --silent --show-error \
-    --max-time 30 \
-    -H "Authorization: Bearer ${TOKEN}" \
-    -H "Content-Type: application/json" \
-    "${API_BASE}/${ENDPOINT}" 2>&1)
+ response=$(curl --fail-with-body --silent --show-error \
+ --max-time 30 \
+ -H "Authorization: Bearer ${TOKEN}" \
+ -H "Content-Type: application/json" \
+ "${API_BASE}/${ENDPOINT}" 2>&1)
 
-  exit_code=$?
+ exit_code=$?
 
-  if [ $exit_code -eq 0 ]; then
-    echo "${response}"
-    exit 0
-  fi
+ if [ $exit_code -eq 0 ]; then
+ echo "${response}"
+ exit 0
+ fi
 
-  if [ $i -eq $MAX_RETRIES ]; then
-    # Covers network failures AND HTTP 4xx/5xx — curl exit 0 is not a success guarantee
-    echo '{"status":"error","code":"'"${exit_code}"'","message":"API call failed. Stop current task. Await instruction.","detail":"'"${response}"'"}'
-    exit 1
-  fi
+ if [ $i -eq $MAX_RETRIES ]; then
+ # Covers network failures AND HTTP 4xx/5xx — curl exit 0 is not a success guarantee
+ echo '{"status":"error","code":"'"${exit_code}"'","message":"API call failed. Stop current task. Await instruction.","detail":"'"${response}"'"}'
+ exit 1
+ fi
 
-  sleep $RETRY_DELAY
-  RETRY_DELAY=$((RETRY_DELAY * 2))
+ sleep $RETRY_DELAY
+ RETRY_DELAY=$((RETRY_DELAY * 2))
 done
 ```
 
@@ -364,10 +364,10 @@ It reads a structured handover contract, does its discrete task, writes its outp
 One thing that bites teams at this step: the `AGENT_API_TOKEN` is never visible in the prompt or the LLM's context. In a production ephemeral runtime, it must be injected into the isolated container via a secrets manager — [HashiCorp Vault](https://developer.hashicorp.com/vault/docs/secrets/aws) or AWS Secrets Manager using short-lived STS tokens. The agent executes the script; the infrastructure handles the authentication.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/40a1544e-1678-4b69-a1c9-ddb6f62dff09/-/preview/1000x666/"
-  alt="Three-stage ephemeral agent pipeline diagram with Code Review, Test Runner, and Deploy Summary agents each reading a handover contract and terminating, contrasted with a degrading long-running MCP session"
-  width={1000}
-  height={666}
+ src="https://3jnky0vh98.ucarecd.net/40a1544e-1678-4b69-a1c9-ddb6f62dff09/-/preview/1000x666/"
+ alt="Three-stage ephemeral agent pipeline diagram with Code Review, Test Runner, and Deploy Summary agents each reading a handover contract and terminating, contrasted with a degrading long-running MCP session"
+ width={1000}
+ height={666}
 />
 
 This is the pattern borrowed from serverless architecture. Each agent invocation starts with a clean slate and a structured brief — not a rotted transcript from hours ago. The overhead drops. The reliability goes up.
@@ -406,7 +406,7 @@ Use a deterministic REST endpoint or CLI script for any operation called more th
 
 This one bites teams that move from MCP to CLIs and assume the hard problems are behind them.
 
-> ⚠️ **[WARNING]** If an external API your CLI script calls hangs or times out, your agent won't wait patiently. It will time out and may **hallucinate a successful execution** rather than surface a clean failure. The agent moves on. Your pipeline corrupts silently.
+> **[WARNING]** If an external API your CLI script calls hangs or times out, your agent won't wait patiently. It will time out and may **hallucinate a successful execution** rather than surface a clean failure. The agent moves on. Your pipeline corrupts silently.
 
 ```bash
 #!/bin/bash
@@ -418,15 +418,15 @@ set -euo pipefail
 ENDPOINT="${1:?Error: endpoint required}"
 
 response=$(curl --fail-with-body --silent --show-error \
-  --max-time 30 \
-  -H "Authorization: Bearer ${AGENT_API_TOKEN}" \
-  "${ENDPOINT}" 2>&1)
+ --max-time 30 \
+ -H "Authorization: Bearer ${AGENT_API_TOKEN}" \
+ "${ENDPOINT}" 2>&1)
 
 exit_code=$?
 
 if [ $exit_code -ne 0 ]; then
-  echo '{"status":"error","code":"'"${exit_code}"'","message":"External call failed. Do not proceed. Await human instruction.","detail":"'"${response}"'"}'
-  exit 1
+ echo '{"status":"error","code":"'"${exit_code}"'","message":"External call failed. Do not proceed. Await human instruction.","detail":"'"${response}"'"}'
+ exit 1
 fi
 
 echo "${response}"

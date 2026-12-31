@@ -9,7 +9,7 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade
 tags:
-  - typescript
+ - typescript
 ---
 
 `error TS2307`. That's what our pipeline printed at 6:42am. I'd seen that error before — but never from a version bump.
@@ -28,11 +28,11 @@ It doesn't mention that `import 'typescript'` — the single line your entire to
 
 Not one word about it.
 
-> 💥 **TypeScript 7 didn't just get faster. It stopped being a library.**
+> **TypeScript 7 didn't just get faster. It stopped being a library.**
 
 ---
 
-> ⚡ **TL;DR**
+> **TL;DR**
 >
 > TypeScript 7's compiler is now a native Go binary — currently available as `@typescript/native-preview`, with a stable release targeting mid-2026.
 >
@@ -104,7 +104,7 @@ Once you see that boundary, every failure mode becomes predictable. And every fi
 > 2. Something else runs your code. 
 > 3. They don't need to be the same tool anymore.
 
-### 🔴 Failure 1 — Custom AST Transformers
+### Failure 1 — Custom AST Transformers
 
 If your project uses `ts-patch`, `ttypescript`, or anything that patches the compiler API — `typia` for runtime validation, Angular's legacy transformer pipeline — those hooks are calling into a JavaScript object. That object no longer exists in `tsgo`.
 
@@ -112,23 +112,23 @@ Microsoft's proposed IPC bridge will eventually unblock this. But IPC means seri
 
 Don't wait for the community. Move transformations to Oxc or SWC (Speedy Web Compiler) now, and let `tsgo` handle type-checking only.
 
-**⚠️ "My typia transforms are deeply integrated. Migrating to Oxc is a multi-sprint project."**
+** "My typia transforms are deeply integrated. Migrating to Oxc is a multi-sprint project."**
 Fair. But consider the alternative. You wait for the IPC layer. Your AST serialises across a process boundary. The 10× gain shrinks to 2×, with three new latency spikes you can't explain. Controlled migration now beats emergency rollback at 11pm on release day.
 
 ---
 
-### 🔴 The Audit Command + Full Migration Sequence
+### The Audit Command + Full Migration Sequence
 
 Four commands. Run them in order. The first one tells you everything that's about to break — before you touch a single version number:
 
 ```bash
 # ── STEP 1: Audit your AST dependency chain ──────────────────────
 # Run this before changing your TypeScript version
-# ⚠️  Windows CI runners: replace tsconfig*.json with explicit filenames
-#     e.g. tsconfig.json tsconfig.build.json tsconfig.test.json
+# Windows CI runners: replace tsconfig*.json with explicit filenames
+# e.g. tsconfig.json tsconfig.build.json tsconfig.test.json
 
 grep -E "ts-patch|ttypescript|typia|ts-node|ts-loader" \
-  package.json package-lock.json tsconfig*.json
+ package.json package-lock.json tsconfig*.json
 
 # ── STEP 2: Swap your execution layer ────────────────────────────
 npm uninstall ts-node
@@ -136,19 +136,19 @@ npm uninstall ts-node
 # tsx is esbuild-powered - Go under the hood, instant type-stripping
 npm install -D tsx
 # BEFORE: "dev": "ts-node src/index.ts"
-# AFTER:  "dev": "tsx watch src/index.ts"
+# AFTER: "dev": "tsx watch src/index.ts"
 
 # ── STEP 3: Install tsgo alongside tsc - don't replace yet ───────
 npm install -D @typescript/native-preview
 
 # Run both. Compare. Measure the gap.
-npx tsc --noEmit    # baseline
-npx tsgo --noEmit   # native preview
+npx tsc --noEmit # baseline
+npx tsgo --noEmit # native preview
 
 # ── STEP 4: Harden your tsconfig for 7.0 ─────────────────────────
-# "strict": true               → now default; fix errors before 7.0 enforces them
+# "strict": true → now default; fix errors before 7.0 enforces them
 # "moduleResolution": "bundler" or "nodenext" → node10 is dead
-# Remove "baseUrl" entirely    → unsupported in tsgo; see GH Issue #1431
+# Remove "baseUrl" entirely → unsupported in tsgo; see GH Issue #1431
 
 # ── STEP 4b: Run tsgo with stability flag (CLI only) ─────────────
 # --stableTypeOrdering is a CLI flag - tsconfig support not yet confirmed
@@ -157,13 +157,13 @@ npx tsgo --noEmit   # native preview
 npx tsgo --noEmit --stableTypeOrdering
 ```
 
-### 🔴 Failure 2 — The Execution Layer (`ts-node`)
+### Failure 2 — The Execution Layer (`ts-node`)
 
 `tsx` uses `esbuild` under the hood — also written in Go. It strips types and runs the code instantly. It doesn't type-check. That's the point.
 
 Run `tsx` for local hot-reload. Run `npx tsgo --noEmit` in CI for type validation. They're complementary tools, not competing ones. And if you want zero extra dependencies — Node 22.6+ ships `--experimental-strip-types` natively. Same pattern. Nothing to install.
 
-### 🔴 Failure 3 — Browser WASM Compiler Integrations
+### Failure 3 — Browser WASM Compiler Integrations
 
 For browser-based TypeScript tools, the safest move right now is to run both compilers in parallel. Keep the JavaScript `typescript@6.x` bundle for client-side IntelliSense and REPL execution. Use `tsgo` server-side for validation.
 
@@ -171,7 +171,7 @@ It's not a permanent solution. But your browser playground is stuck on `typescri
 
 ---
 
-## ⚡ 3 Guardrails Before You Cut Over
+## 3 Guardrails Before You Cut Over
 
 #### Guardrail 1 — Don't go solo on `tsgo` yet
 Don't ship `tsgo` as your sole type checker until you've run it against your full codebase in parallel. The Go compiler passes 99.6% of the official test suite. But the remaining 0.4% is 74 specific edge cases. They're concentrated in complex nested generics, deep conditional types, and exotic module resolution setups. Run `tsc` and `tsgo` side-by-side for at least one sprint before you cut over.
@@ -188,7 +188,7 @@ Every team does this the same way. They see the benchmarks. They bump the versio
 
 This isn't a TypeScript upgrade. It's a <a href="/blogs/ai-identity-crisis-software-engineers-2026" className="text-primary font-semibold hover:underline">runtime migration</a>. The checklist for surviving it exists — it just isn't in the changelog.
 
-> 🎯 *"The compiler stopped being a library the moment it became Go. Every tool in your stack that called `import 'typescript'` is now calling a number that's been disconnected. Audit before you upgrade."*
+> *"The compiler stopped being a library the moment it became Go. Every tool in your stack that called `import 'typescript'` is now calling a number that's been disconnected. Audit before you upgrade."*
 
 Run that `grep` command right now. Before the next sprint kicks off. You'll thank yourself on upgrade day. So will whoever gets paged at 2am when the release pipeline breaks.
 

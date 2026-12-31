@@ -1,60 +1,69 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, act, waitFor, screen } from '@testing-library/react';
-import HeaderAd from '@/components/ads/HeaderAd';
+import { render, screen, act } from '@testing-library/react';
+import HeaderAd from '@/src/components/ads/HeaderAd';
+import { adsConfig } from '@/src/config/ads.config';
 
-// Mock timers
+// The kept HeaderAd is config-driven, not standalone:
+// - It reads window.innerWidth ONCE at mount and picks the desktop or mobile
+//   ad unit path / sizes from adsConfig.slots.header (breakpoint 768px).
+//   It never uses matchMedia and has no resize listener.
+// - It assigns a generated slot id (`div-gpt-ad-header-{d|m}-<useId>`) to its
+//   container div and hands the slot to mountGptSlot (gptQueue), which queues
+//   the GPT define/display work on googletag.cmd, applies a responsive size
+//   mapping, and refreshes via a 60ms coalesced batch — refresh is NOT
+//   immediate after display.
+// - It renders null when adsConfig.enabled or slots.header.enabled is false.
 vi.useFakeTimers();
 
 describe('HeaderAd', () => {
   let mockPubads;
   let mockAdSlot;
-  let matchMediaListeners;
+  let sizeMappingBuilder;
   let consoleSpy;
-  let destroySlotsSpy;
+  let origEnabled;
+  let origSlotEnabled;
+  let origLabel;
 
-  // Helper to flush queued googletag commands
+  // Execute every command currently queued on googletag.cmd.
   const flushGPTCommands = () => {
     const gpt = window.googletag;
     if (gpt && gpt.cmd && gpt.cmd.length > 0) {
       const commands = [...gpt.cmd];
       gpt.cmd.length = 0;
-      commands.forEach(cmd => cmd());
+      commands.forEach((cmd) => cmd());
     }
   };
 
-  const createMockMatchMedia = (initialMatches = false) => {
-    matchMediaListeners = [];
-    return vi.fn((query) => ({
-      matches: initialMatches,
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn((event, handler) => {
-        if (event === 'change') {
-          matchMediaListeners.push({ handler, query });
-        }
-      }),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
+  // Fire the 60ms coalesced initial-refresh batch, then run the command it queues.
+  const flushBatchRefresh = () => {
+    act(() => {
+      vi.advanceTimersByTime(60);
+    });
+    flushGPTCommands();
+  };
+
+  const setViewportWidth = (width) => {
+    Object.defineProperty(window, 'innerWidth', {
+      value: width,
+      configurable: true,
+    });
   };
 
   beforeEach(() => {
-    // Spy on console.log to verify it's NEVER called
     consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    matchMediaListeners = [];
+    origEnabled = adsConfig.enabled;
+    origSlotEnabled = adsConfig.slots.header.enabled;
+    origLabel = adsConfig.slots.header.label;
 
-    // Setup mock destroySlots
-    destroySlotsSpy = vi.fn();
+    delete window.__beyonditGptState;
+    setViewportWidth(1024);
 
-    // Setup mock ad slot
     mockAdSlot = {
       addService: vi.fn(() => mockAdSlot),
+      defineSizeMapping: vi.fn(),
       getSlotElementId: vi.fn(() => 'div-gpt-ad-header-d-test123'),
     };
 
-    // Setup mock pubads
     mockPubads = {
       setTargeting: vi.fn(),
       clearTargeting: vi.fn(),
@@ -62,13 +71,18 @@ describe('HeaderAd', () => {
       getSlots: vi.fn(() => []),
     };
 
-    // Setup mock googletag
+    sizeMappingBuilder = {
+      addSize: vi.fn(() => sizeMappingBuilder),
+      build: vi.fn(() => 'mock-size-mapping'),
+    };
+
     window.googletag = {
       cmd: [],
       pubads: vi.fn(() => mockPubads),
       defineSlot: vi.fn(() => mockAdSlot),
       display: vi.fn(),
-      destroySlots: destroySlotsSpy,
+      destroySlots: vi.fn(),
+      sizeMapping: vi.fn(() => sizeMappingBuilder),
     };
   });
 
@@ -76,843 +90,479 @@ describe('HeaderAd', () => {
     vi.clearAllMocks();
     vi.clearAllTimers();
     consoleSpy.mockRestore();
-    if (typeof window !== 'undefined') {
-      delete window.googletag;
-    }
-    vi.restoreAllMocks();
+    adsConfig.enabled = origEnabled;
+    adsConfig.slots.header.enabled = origSlotEnabled;
+    adsConfig.slots.header.label = origLabel;
+    delete window.__beyonditGptState;
+    delete window.googletag;
+    setViewportWidth(1024);
   });
 
-  describe('Initial render and loading state', () => {
-    it('should render a placeholder div while determining mobile state', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+  describe('Initial render', () => {
+    it('should render an aside labelled Advertisement with the config label', () => {
       const { container } = render(<HeaderAd />);
 
-      const placeholder = container.querySelector('[aria-hidden="true"]');
-      expect(placeholder).toBeInTheDocument();
-      expect(placeholder).toHaveClass('w-full', 'flex', 'justify-center', 'text-center');
+      const aside = screen.getByRole('complementary', { name: 'Advertisement' });
+      expect(aside).toBeInTheDocument();
+      expect(aside.tagName).toBe('ASIDE');
+      expect(screen.getByText('Advertisement')).toBeInTheDocument();
+      expect(aside).toHaveClass('w-full', 'flex', 'flex-col', 'items-center', 'my-4');
+      expect(container.firstChild).toBe(aside);
     });
 
-    it('should have correct min-height for placeholder', () => {
-      window.matchMedia = createMockMatchMedia(false);
+    it('should reserve vertical space to prevent CLS', () => {
+      const { container } = render(<HeaderAd />);
+
+      // Reserved height is responsive via classes (100px mobile, 90px desktop),
+      // not an inline style — the old code always reserved the mobile height.
+      const reserved = container.querySelector('aside > div');
+      expect(reserved).toBeInTheDocument();
+      expect(reserved).toHaveClass('min-h-[100px]', 'md:min-h-[90px]');
+      expect(reserved).toHaveClass('max-w-[970px]');
+    });
+
+    it('should render the slot container with the min-height classes', () => {
+      const { container } = render(<HeaderAd />);
+
+      const slotDiv = container.querySelector('div[id^="div-gpt-ad-header-"]');
+      expect(slotDiv).toBeInTheDocument();
+      expect(slotDiv).toHaveClass('min-h-[100px]', 'md:min-h-[90px]');
+    });
+
+    it('should not render the label when the config label is empty', () => {
+      adsConfig.slots.header.label = '';
+
+      render(<HeaderAd />);
+
+      expect(screen.getByRole('complementary', { name: 'Advertisement' })).toBeInTheDocument();
+      expect(screen.queryByText('Advertisement')).not.toBeInTheDocument();
+    });
+
+    it('should render nothing when the master kill-switch is off', () => {
+      adsConfig.enabled = false;
 
       const { container } = render(<HeaderAd />);
 
-      const div = container.querySelector('.min-h-\\[100px\\]');
-      expect(div).toBeInTheDocument();
+      expect(container).toBeEmptyDOMElement();
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
+      expect(window.googletag.cmd).toHaveLength(0);
+    });
+
+    it('should render nothing when the header slot is disabled in config', () => {
+      adsConfig.slots.header.enabled = false;
+
+      const { container } = render(<HeaderAd />);
+
+      expect(container).toBeEmptyDOMElement();
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
+      expect(window.googletag.cmd).toHaveLength(0);
     });
   });
 
   describe('Desktop ad rendering', () => {
-    it('should render desktop ad container when not mobile', async () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should assign a desktop slot id to the slot div', () => {
       const { container } = render(<HeaderAd />);
 
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-d"]');
-      expect(adDiv).toBeDefined();
+      const slotDiv = container.querySelector('div[id^="div-gpt-ad-header-d-"]');
+      expect(slotDiv).toBeInTheDocument();
+      expect(slotDiv.id).toMatch(/^div-gpt-ad-header-d-.+$/);
     });
 
-    it('should use correct desktop slot ID prefix', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-d"]');
-      expect(adDiv).toBeDefined();
-    });
-
-    it('should configure desktop ad with correct ad unit path', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should define the desktop slot with the config ad unit path and sizes', () => {
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
       expect(window.googletag.defineSlot).toHaveBeenCalledWith(
         '/22883051288/ca-pub-1469539638475845-tag/Header',
-        [[970, 250], [970, 90], [728, 90]],
-        expect.stringContaining('div-gpt-ad-header-d-')
+        [[970, 90], [728, 90]],
+        expect.stringMatching(/^div-gpt-ad-header-d-.+$/)
       );
     });
 
-    it('should set correct minimum dimensions for desktop ad', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
+    it('should use the desktop ad unit path and sizes from ads.config', () => {
+      render(<HeaderAd />);
       flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
 
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-d"]');
-      expect(adDiv.style.minWidth).toBe('728px');
-      expect(adDiv.style.minHeight).toBe('90px');
+      const [path, sizes] = window.googletag.defineSlot.mock.calls[0];
+      expect(path).toBe(adsConfig.slots.header.desktopAdUnitPath);
+      expect(sizes).toEqual(adsConfig.slots.header.desktopSizes);
+    });
+
+    it('should treat exactly 768px as desktop (breakpoint is innerWidth < 768)', () => {
+      setViewportWidth(768);
+
+      render(<HeaderAd />);
+      flushGPTCommands();
+
+      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
+        expect.stringContaining('Header'),
+        expect.any(Array),
+        expect.stringMatching(/^div-gpt-ad-header-d-.+$/)
+      );
+    });
+
+    it('should build the desktop responsive size mapping', () => {
+      render(<HeaderAd />);
+      flushGPTCommands();
+
+      expect(window.googletag.sizeMapping).toHaveBeenCalled();
+      expect(sizeMappingBuilder.addSize).toHaveBeenCalledWith(
+        [1024, 0],
+        [[970, 90], [728, 90]]
+      );
+      expect(sizeMappingBuilder.addSize).toHaveBeenCalledWith([768, 0], [[728, 90]]);
+      expect(sizeMappingBuilder.addSize).toHaveBeenCalledWith([0, 0], []);
+      expect(sizeMappingBuilder.build).toHaveBeenCalled();
+      expect(mockAdSlot.defineSizeMapping).toHaveBeenCalledWith('mock-size-mapping');
     });
   });
 
   describe('Mobile ad rendering', () => {
-    it('should render mobile ad container when viewport is mobile', () => {
-      window.matchMedia = createMockMatchMedia(true);
+    beforeEach(() => {
+      setViewportWidth(500);
+    });
 
+    it('should assign a mobile slot id to the slot div', () => {
+      const { container } = render(<HeaderAd />);
+
+      const slotDiv = container.querySelector('div[id^="div-gpt-ad-header-m-"]');
+      expect(slotDiv).toBeInTheDocument();
+      expect(slotDiv.id).toMatch(/^div-gpt-ad-header-m-.+$/);
+    });
+
+    it('should define the mobile slot with the config ad unit path and sizes', () => {
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
       expect(window.googletag.defineSlot).toHaveBeenCalledWith(
         '/22883051288/ca-pub-1469539638475845-tag/HeaderSmall',
         [[320, 100], [320, 50]],
-        expect.stringContaining('div-gpt-ad-header-m-')
+        expect.stringMatching(/^div-gpt-ad-header-m-.+$/)
       );
     });
 
-    it('should use correct mobile slot ID prefix', () => {
-      window.matchMedia = createMockMatchMedia(true);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-m-"]');
-      expect(adDiv).toBeDefined();
-    });
-
-    it('should configure mobile ad with correct sizes', () => {
-      window.matchMedia = createMockMatchMedia(true);
-
+    it('should use the mobile ad unit path and sizes from ads.config', () => {
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        expect.any(String),
-        [[320, 100], [320, 50]],
-        expect.any(String)
-      );
+      const [path, sizes] = window.googletag.defineSlot.mock.calls[0];
+      expect(path).toBe(adsConfig.slots.header.mobileAdUnitPath);
+      expect(sizes).toEqual(adsConfig.slots.header.mobileSizes);
     });
 
-    it('should set correct minimum dimensions for mobile ad', () => {
-      window.matchMedia = createMockMatchMedia(true);
+    it('should build the mobile size mapping with a single [0, 0] rule', () => {
+      render(<HeaderAd />);
+      flushGPTCommands();
 
+      expect(sizeMappingBuilder.addSize).toHaveBeenCalledTimes(1);
+      expect(sizeMappingBuilder.addSize).toHaveBeenCalledWith(
+        [0, 0],
+        [[320, 100], [320, 50]]
+      );
+      expect(mockAdSlot.defineSizeMapping).toHaveBeenCalledWith('mock-size-mapping');
+    });
+
+    it('should still reserve the mobile min-height on mobile', () => {
       const { container } = render(<HeaderAd />);
 
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-m-"]');
-      expect(adDiv.style.minWidth).toBe('320px');
-      expect(adDiv.style.minHeight).toBe('50px');
+      const reserved = container.querySelector('aside > div');
+      expect(reserved).toHaveClass('min-h-[100px]', 'md:min-h-[90px]');
     });
   });
 
   describe('Unique ID generation', () => {
-    it('should generate unique slot IDs on each render', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { unmount } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
+    it('should generate unique slot IDs for each instance', () => {
+      render(<HeaderAd />);
       flushGPTCommands();
-
-      const firstCallId = window.googletag.defineSlot.mock.calls[0][2];
-      unmount();
+      const firstSlotId = window.googletag.defineSlot.mock.calls[0][2];
 
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
+      const secondSlotId = window.googletag.defineSlot.mock.calls[1][2];
 
-      const lastCall = window.googletag.defineSlot.mock.calls[
-        window.googletag.defineSlot.mock.calls.length - 1
-      ];
-      const secondCallId = lastCall[2];
-
-      expect(firstCallId).not.toBe(secondCallId);
+      expect(firstSlotId).toMatch(/^div-gpt-ad-header-d-.+$/);
+      expect(secondSlotId).toMatch(/^div-gpt-ad-header-d-.+$/);
+      expect(firstSlotId).not.toBe(secondSlotId);
     });
 
-    it('should include unique ID in slot element ID', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
+    it('should keep the same slot ID across re-renders of the same instance', () => {
+      const { container, rerender } = render(<HeaderAd />);
       flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
 
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-"]');
-      const id = adDiv?.id || '';
-      const pattern = /^div-gpt-ad-header-[dm]-[a-z0-9]+$/;
-      expect(id).toMatch(pattern);
+      const slotIdBefore = container.querySelector('div[id^="div-gpt-ad-header-"]').id;
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+
+      rerender(<HeaderAd />);
+      flushGPTCommands();
+
+      const slotIdAfter = container.querySelector('div[id^="div-gpt-ad-header-"]').id;
+      expect(slotIdAfter).toBe(slotIdBefore);
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
     });
   });
 
   describe('GPT (Google Publisher Tags) integration', () => {
-    it('should initialize googletag.cmd array if not exists', () => {
+    it('should initialize googletag.cmd if it does not exist', () => {
       delete window.googletag;
-      window.matchMedia = createMockMatchMedia(false);
 
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
 
       expect(window.googletag).toBeDefined();
       expect(Array.isArray(window.googletag.cmd)).toBe(true);
+      expect(window.googletag.cmd.length).toBeGreaterThan(0);
     });
 
-    it('should define and display ad slot through GPT', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should queue the slot work on googletag.cmd instead of calling GPT synchronously', () => {
       render(<HeaderAd />);
 
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
+      expect(window.googletag.cmd.length).toBeGreaterThan(0);
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
 
+      flushGPTCommands();
+
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+    });
+
+    it('should define, add the pubads service to, and display the slot', () => {
+      render(<HeaderAd />);
       flushGPTCommands();
 
       expect(window.googletag.defineSlot).toHaveBeenCalled();
       expect(mockAdSlot.addService).toHaveBeenCalledWith(mockPubads);
-      expect(window.googletag.display).toHaveBeenCalled();
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(window.googletag.display).toHaveBeenCalledWith(slotId);
     });
 
-    it('should call refresh after displaying ad', () => {
-      window.matchMedia = createMockMatchMedia(false);
+    it('should check for a stale slot occupying the same id before defining', () => {
+      render(<HeaderAd />);
+      flushGPTCommands();
+
+      expect(mockPubads.getSlots).toHaveBeenCalled();
+    });
+
+    it('should destroy a stale slot with the same id before defining the new one', () => {
+      const staleSlot = { getSlotElementId: vi.fn() };
 
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
+      // The id is assigned to the element synchronously by the effect.
+      const slotId = document.querySelector('div[id^="div-gpt-ad-header-"]').id;
+      staleSlot.getSlotElementId.mockReturnValue(slotId);
+      mockPubads.getSlots.mockReturnValue([staleSlot]);
 
       flushGPTCommands();
 
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([staleSlot]);
+      expect(window.googletag.defineSlot).toHaveBeenCalled();
+    });
+
+    it('should not destroy slots whose id does not match', () => {
+      const otherSlot = { getSlotElementId: vi.fn(() => 'div-gpt-ad-someone-else') };
+      mockPubads.getSlots.mockReturnValue([otherSlot]);
+
+      render(<HeaderAd />);
+      flushGPTCommands();
+
+      expect(window.googletag.destroySlots).not.toHaveBeenCalled();
+      expect(window.googletag.defineSlot).toHaveBeenCalled();
+    });
+
+    it('should NOT refresh immediately after display — refresh comes from the 60ms batch', () => {
+      render(<HeaderAd />);
+      flushGPTCommands();
+
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
+
+      flushBatchRefresh();
+
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
       expect(mockPubads.refresh).toHaveBeenCalledWith([mockAdSlot]);
     });
 
-    it('should destroy existing slot before creating new one with same ID', () => {
-      // The component creates a unique slot ID, so we need to match the exact pattern
-      // The component checks for existing slots and destroys them if they match
-      const existingSlot = {
-        getSlotElementId: vi.fn(() => 'div-gpt-ad-header-d-someid123'),
-      };
-      mockPubads.getSlots = vi.fn(() => []);
-
-      // Mock defineSlot to return the same slot
-      window.googletag.defineSlot = vi.fn(() => mockAdSlot);
-
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should refresh only once even if more time passes', () => {
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
+      flushBatchRefresh();
 
-      // The slot should be defined and displayed
-      expect(window.googletag.defineSlot).toHaveBeenCalled();
-      expect(window.googletag.display).toHaveBeenCalled();
-    });
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
 
-    it('should call destroySlots when slot already exists', () => {
-      // Create a slot that matches the pattern the component will generate
-      const matchingSlotId = 'div-gpt-ad-header-d-testid';
-      const existingSlot = {
-        getSlotElementId: vi.fn(() => matchingSlotId),
-      };
+      flushBatchRefresh();
+      flushBatchRefresh();
 
-      // Return existing slot when getSlots is called
-      mockPubads.getSlots = vi.fn(() => [existingSlot]);
-
-      // Mock the slot ID to match
-      const mockMatchMedia = vi.fn(() => ({
-        matches: false,
-        media: expect.any(String),
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-      window.matchMedia = mockMatchMedia;
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      // DefineSlot should be called (the component destroys the existing one and creates a new one)
-      expect(window.googletag.defineSlot).toHaveBeenCalled();
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
     });
 
     it('should handle defineSlot returning null gracefully', () => {
       window.googletag.defineSlot = vi.fn(() => null);
-      window.matchMedia = createMockMatchMedia(false);
 
-      expect(() => {
-        render(<HeaderAd />);
-        act(() => {
-          vi.advanceTimersByTime(0);
-        });
-        flushGPTCommands();
-      }).not.toThrow();
+      render(<HeaderAd />);
+      expect(() => flushGPTCommands()).not.toThrow();
+
+      expect(window.googletag.display).not.toHaveBeenCalled();
+      expect(mockAdSlot.addService).not.toHaveBeenCalled();
+
+      flushBatchRefresh();
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
     });
   });
 
-  describe('Responsive behavior', () => {
-    it('should update ad when viewport changes from desktop to mobile', () => {
-      let isMobile = false;
-      let listeners = [];
-
-      window.matchMedia = vi.fn((query) => ({
-        matches: isMobile,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, handler) => {
-          if (event === 'change') {
-            listeners.push(handler);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      // Initial desktop ad
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        expect.stringContaining('Header'),
-        [[970, 250], [970, 90], [728, 90]],
-        expect.any(String)
-      );
-
-      window.googletag.defineSlot.mockClear();
-
-      // Simulate viewport change to mobile by calling the handler
-      act(() => {
-        listeners.forEach(handler => handler({ matches: true }));
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        expect.stringContaining('HeaderSmall'),
-        [[320, 100], [320, 50]],
-        expect.any(String)
-      );
-    });
-
-    it('should update ad when viewport changes from mobile to desktop', () => {
-      let isMobile = true;
-      let listeners = [];
-
-      window.matchMedia = vi.fn((query) => ({
-        matches: isMobile,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, handler) => {
-          if (event === 'change') {
-            listeners.push(handler);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
+  describe('Viewport behaviour', () => {
+    it('should read the viewport once at mount and not use matchMedia', () => {
       render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        expect.stringContaining('HeaderSmall'),
-        [[320, 100], [320, 50]],
-        expect.any(String)
-      );
-
-      window.googletag.defineSlot.mockClear();
-
-      // Simulate viewport change to desktop
-      act(() => {
-        listeners.forEach(handler => handler({ matches: false }));
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        expect.stringContaining('Header'),
-        [[970, 250], [970, 90], [728, 90]],
-        expect.any(String)
-      );
+      expect(window.matchMedia).not.toHaveBeenCalled();
     });
 
-    it('should remove media query listener on unmount', () => {
-      const removeEventListenerMock = vi.fn();
-      window.matchMedia = vi.fn((query) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: removeEventListenerMock,
-        dispatchEvent: vi.fn(),
-      }));
+    it('should NOT re-create the slot when the viewport changes after mount', () => {
+      const { rerender } = render(<HeaderAd />);
+      flushGPTCommands();
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
 
-      const { unmount } = render(<HeaderAd />);
+      // Resize to mobile and force a re-render: the component has no
+      // resize listener, so nothing should happen.
+      setViewportWidth(500);
+      rerender(<HeaderAd />);
+      flushGPTCommands();
 
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      unmount();
-
-      expect(removeEventListenerMock).toHaveBeenCalledWith('change', expect.any(Function));
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+      const slotDiv = document.querySelector('div[id^="div-gpt-ad-header-"]');
+      expect(slotDiv.id).toMatch(/^div-gpt-ad-header-d-/);
     });
   });
 
   describe('Cleanup on unmount', () => {
-    it('should destroy ad slots on unmount', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should destroy the ad slot on unmount', () => {
       const { unmount } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
       unmount();
-
       flushGPTCommands();
 
-      expect(destroySlotsSpy).toHaveBeenCalled();
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([mockAdSlot]);
+    });
+
+    it('should not refresh a slot that was unmounted before the batch fired', () => {
+      const { unmount } = render(<HeaderAd />);
+      flushGPTCommands();
+
+      unmount();
+      flushGPTCommands();
+      flushBatchRefresh();
+
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
     });
 
     it('should handle unmount when googletag is undefined', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
       const { unmount } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
+      flushGPTCommands();
 
       delete window.googletag;
 
       expect(() => unmount()).not.toThrow();
     });
 
-    it('should handle unmount when googletag.cmd is not available', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should handle unmount when the slot was never defined', () => {
+      window.googletag.defineSlot = vi.fn(() => null);
       const { unmount } = render(<HeaderAd />);
+      flushGPTCommands();
 
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      window.googletag = {};
-
-      expect(() => unmount()).not.toThrow();
+      expect(() => {
+        unmount();
+        flushGPTCommands();
+      }).not.toThrow();
+      expect(window.googletag.destroySlots).not.toHaveBeenCalled();
     });
   });
 
   describe('Console.log security verification', () => {
-    it('should NEVER call console.log during initialization', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      expect(consoleSpy).not.toHaveBeenCalled();
-    });
-
-    it('should NEVER call console.log on viewport change', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      if (matchMediaListeners.length > 0) {
-        matchMediaListeners[0].handler({ matches: true });
-      }
-
-      flushGPTCommands();
-
-      expect(consoleSpy).not.toHaveBeenCalled();
-    });
-
-    it('should NEVER call console.log on unmount', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should NEVER call console.log during render, GPT work, or unmount', () => {
       const { unmount } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
-
+      flushBatchRefresh();
       unmount();
+      flushGPTCommands();
 
       expect(consoleSpy).not.toHaveBeenCalled();
     });
   });
 
   describe('Accessibility', () => {
-    it('should have aria-hidden="true" on ad container', () => {
-      window.matchMedia = createMockMatchMedia(false);
+    it('should expose the ad as a complementary landmark named Advertisement', () => {
+      render(<HeaderAd />);
 
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adContainer = container.querySelector('[aria-hidden="true"]');
-      expect(adContainer).toBeInTheDocument();
+      expect(
+        screen.getByRole('complementary', { name: 'Advertisement' })
+      ).toBeInTheDocument();
     });
 
-    it('should have aria-hidden on placeholder while loading', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
+    it('should not mark the ad container aria-hidden', () => {
       const { container } = render(<HeaderAd />);
 
-      const placeholder = container.querySelector('[aria-hidden="true"]');
-      expect(placeholder).toBeInTheDocument();
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
     });
   });
 
   describe('Error handling', () => {
-    it('should handle googletag.defineSlot throwing an error', () => {
+    it('should not throw during render when defineSlot throws', () => {
       window.googletag.defineSlot = vi.fn(() => {
         throw new Error('GPT error');
       });
-      window.matchMedia = createMockMatchMedia(false);
 
-      expect(() => {
-        render(<HeaderAd />);
-        act(() => {
-          vi.advanceTimersByTime(0);
-        });
-      }).not.toThrow();
+      expect(() => render(<HeaderAd />)).not.toThrow();
     });
 
-    it('should handle pubads throwing an error', () => {
+    it('should NOT surface the error when the queued GPT command runs', () => {
+      window.googletag.defineSlot = vi.fn(() => {
+        throw new Error('GPT error');
+      });
+
+      render(<HeaderAd />);
+
+      // Phase 5: mountGptSlot catches GPT errors so a failing ad never
+      // breaks the page; the queued command must not throw.
+      expect(() => flushGPTCommands()).not.toThrow();
+    });
+
+    it('should not throw during render when pubads throws', () => {
       window.googletag.pubads = vi.fn(() => {
         throw new Error('pubads error');
       });
-      window.matchMedia = createMockMatchMedia(false);
 
-      expect(() => {
-        render(<HeaderAd />);
-        act(() => {
-          vi.advanceTimersByTime(0);
-        });
-      }).not.toThrow();
-    });
-  });
-
-  describe('Slot ID format validation', () => {
-    it('should generate slot IDs matching GPT format', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-"]');
-      expect(adDiv).toBeTruthy();
-
-      const slotId = adDiv.id;
-      expect(slotId).toMatch(/^div-gpt-ad-header-[dm]-[a-z0-9]+$/);
-    });
-  });
-
-  describe('SSR compatibility', () => {
-    it('should render without errors with window available', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      expect(container.firstChild).toBeTruthy();
-    });
-  });
-
-  describe('Ad container styling', () => {
-    it('should apply correct Tailwind classes to container', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const containerDiv = container.querySelector('.w-full.flex.justify-center.text-center.overflow-hidden.my-4');
-      expect(containerDiv).toBeDefined();
-    });
-
-    it('should have min-height classes for proper ad sizing', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const containerDiv = container.querySelector('.min-h-\\[100px\\]');
-      expect(containerDiv).toBeDefined();
+      expect(() => render(<HeaderAd />)).not.toThrow();
+      expect(() => flushGPTCommands()).not.toThrow();
     });
   });
 
   describe('Multiple instances', () => {
-    it('should maintain separate slot IDs for multiple instances', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container: container1 } = render(<HeaderAd />);
-      const { container: container2 } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv1 = container1.querySelector('div[id^="div-gpt-ad-header-"]');
-      const adDiv2 = container2.querySelector('div[id^="div-gpt-ad-header-"]');
-
-      expect(adDiv1).toBeTruthy();
-      expect(adDiv2).toBeTruthy();
-      expect(adDiv1.id).not.toBe(adDiv2.id);
-    });
-  });
-
-  describe('Desktop sizes array', () => {
-    it('should use correct desktop ad sizes', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      const call = window.googletag.defineSlot.mock.calls.find(
-        c => c[1] && c[1].includes && c[1].some(s => s[0] === 970 && s[1] === 250)
+    it('should maintain separate slot IDs and define two slots', () => {
+      render(
+        <>
+          <HeaderAd />
+          <HeaderAd />
+        </>
       );
-      expect(call).toBeTruthy();
-      expect(call[1]).toEqual([[970, 250], [970, 90], [728, 90]]);
-    });
-  });
-
-  describe('Mobile sizes array', () => {
-    it('should use correct mobile ad sizes', () => {
-      window.matchMedia = createMockMatchMedia(true);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
 
-      const call = window.googletag.defineSlot.mock.calls.find(
-        c => c[1] && c[1].includes && c[1].some(s => s[0] === 320)
+      const slotDivs = document.querySelectorAll('div[id^="div-gpt-ad-header-"]');
+      expect(slotDivs).toHaveLength(2);
+      expect(slotDivs[0].id).not.toBe(slotDivs[1].id);
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(2);
+    });
+
+    it('should coalesce the initial refresh of two slots into a single refresh call', () => {
+      render(
+        <>
+          <HeaderAd />
+          <HeaderAd />
+        </>
       );
-      expect(call).toBeTruthy();
-      expect(call[1]).toEqual([[320, 100], [320, 50]]);
-    });
-  });
-
-  describe('Ad unit paths', () => {
-    it('should use correct desktop ad unit path', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
       flushGPTCommands();
+      flushBatchRefresh();
 
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        '/22883051288/ca-pub-1469539638475845-tag/Header',
-        expect.any(Array),
-        expect.any(String)
-      );
-    });
-
-    it('should use correct mobile ad unit path', () => {
-      window.matchMedia = createMockMatchMedia(true);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
-        '/22883051288/ca-pub-1469539638475845-tag/HeaderSmall',
-        expect.any(Array),
-        expect.any(String)
-      );
-    });
-  });
-
-  describe('addService call', () => {
-    it('should add pubads service to ad slot', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      expect(mockAdSlot.addService).toHaveBeenCalledWith(mockPubads);
-    });
-  });
-
-  describe('Key prop for remounting', () => {
-    it('should use key to force remount on viewport change', () => {
-      window.matchMedia = createMockMatchMedia(false);
-
-      const { container } = render(<HeaderAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      flushGPTCommands();
-
-      // Simulate viewport change
-      if (matchMediaListeners.length > 0) {
-        matchMediaListeners[0].handler({ matches: true });
-      }
-
-      flushGPTCommands();
-      act(() => {
-        vi.advanceTimersByTime(0);
-      });
-
-      const adDiv = container.querySelector('div[id^="div-gpt-ad-header-"]');
-      expect(adDiv).toBeTruthy();
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
+      expect(mockPubads.refresh.mock.calls[0][0]).toHaveLength(2);
     });
   });
 });

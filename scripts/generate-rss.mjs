@@ -27,9 +27,11 @@ const feed = new Feed({
   favicon: `${siteMetadata.siteUrl}/favicon.ico`,
   image: `${siteMetadata.siteUrl}/social-banner.png`, // Optional if exists
   copyright: `All rights reserved ${new Date().getFullYear()}, ${siteMetadata.author}`,
-  updated: new Date(),
+  // working-adx: feed date = newest post's update, not build time.
+  updated: blogs[0] ? new Date(blogs[0].updatedAt || blogs[0].publishedAt) : new Date(),
   feedLinks: {
     rss2: `${siteMetadata.siteUrl}/rss.xml`,
+    atom: `${siteMetadata.siteUrl}/atom.xml`,
   },
   author: {
     name: siteMetadata.author,
@@ -43,7 +45,7 @@ const feed = new Feed({
 // description; do not claim full text until a render step exists.
 const seen = new Set();
 const published = blogs
-  .filter((post) => post.isPublished !== false)
+  .filter((post) => post && post.isPublished !== false)
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 published.forEach((post) => {
   const slug = post.url;
@@ -82,5 +84,4 @@ fs.writeFileSync(outputPath, feed.rss2());
 const atomOutputPath = path.join(__dirname, '../public/atom.xml');
 fs.writeFileSync(atomOutputPath, feed.atom1());
 
-console.log('✅ RSS and Atom feeds successfully written to public/');
-
+console.log(`✅ RSS and Atom feeds written for ${seen.size} published posts.`);

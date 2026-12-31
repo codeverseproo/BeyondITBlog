@@ -5,10 +5,10 @@ import siteMetadata from "@/src/utils/siteMetaData";
 import { blogs } from '@/.velite/generated';
 import { getPublishedBlogs } from "@/src/utils";
 import { slug as slugify } from "@/src/utils/slug";
+import { getIABCategory } from "@/src/config/ads.config";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
-import InArticleAd from "@/src/components/ads/InArticleAd";
 import SidebarAd from "@/src/components/ads/SidebarAd";
 import ArticleSchema from "@/src/components/Blog/ArticleSchema";
 import BreadcrumbSchema from "@/src/components/Blog/BreadcrumbSchema";
@@ -25,33 +25,6 @@ import Breadcrumbs from "@/src/components/Blog/Breadcrumbs";
 import TrackReadsWrapper from "@/src/components/Blog/TrackReadsWrapper";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
 
-const IAB_TAXONOMY = {
-  ai: "684",
-  agents: "684",
-  "machine learning": "684",
-  llm: "684",
-  frontend: "484",
-  react: "484",
-  nextjs: "484",
-  vite: "484",
-  css: "484",
-  systems: "678",
-  architecture: "678",
-  backend: "678",
-  devops: "678",
-  cloud: "678",
-  engineering: "685",
-  "software engineering": "685",
-  performance: "685",
-  testing: "685",
-};
-
-function getIABCategory(tags) {
-  if (!tags || tags.length === 0) return "599";
-  const first = tags[0].toLowerCase();
-  return IAB_TAXONOMY[first] || "599";
-}
-
 export async function generateStaticParams() {
   return getPublishedBlogs(blogs).map((blog) => ({ slug: blog.slug }));
 }
@@ -59,7 +32,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = getPublishedBlogs(blogs).find((blog) => blog.slug === slug);
-  if (!blog) return;
+  if (!blog) {
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
   // Honest dateModified: only a real, different updatedAt counts as a
@@ -234,8 +212,8 @@ export default async function BlogPage({ params }) {
             <Breadcrumbs items={[{ label: 'Essays', href: '/categories/all' }, { label: blog.title }]} />
             <div className="flex items-center justify-between w-full mt-2">
               <Tag
-                name={blog.tags[0]}
-                link={`/categories/${slugify(blog.tags[0])}`}
+                name={blog.tags?.[0] || 'Essays'}
+                link={`/categories/${slugify(blog.tags?.[0] || 'essays')}`}
                 className="text-dark/60 dark:text-light/60 font-medium text-sm hover:text-dark dark:hover:text-light transition-colors"
               />
               <div className="flex items-center gap-3">
@@ -280,12 +258,13 @@ export default async function BlogPage({ params }) {
 
           {/* Standardized Hero Image (Uncropped) — the only priority
               image on the article route. */}
+          {blog.image?.src ? (
           <div className="relative w-full rounded-lg overflow-hidden mb-12 flex items-center justify-center bg-muted border border-border">
             <Image
               src={blog.image.src}
               placeholder="blur"
               blurDataURL={blog.image.blurDataURL}
-              alt={blog.title}
+              alt={blog.imageAlt || blog.title}
               width={blog.image.width || 1200}
               height={blog.image.height || 600}
               className="w-full h-auto object-contain"
@@ -294,6 +273,7 @@ export default async function BlogPage({ params }) {
               sizes="(max-width: 1024px) 100vw, 800px"
             />
           </div>
+          ) : null}
 
           {/* Inline TOC for Mobile/Tablet ONLY */}
           <div className="block lg:hidden w-full">

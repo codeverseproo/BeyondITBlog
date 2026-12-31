@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-12-31T04:05:30.534Z",
+  "items": [
+    {
+      "id": "23bbc364d65c",
+      "sha256": "23bbc364d65c663a899e6c06da9f4ac104ae925f932ce45640c31478c09db991",
+      "file": "content/blogs/010-Uncover History's Lost Genius Productivity Secrets Success Archaeology/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 227958,
+      "format": "jpeg",
+      "usedBy": [
+        "success-archaeology-5-lost-productivity-secrets"
+      ]
+    },
+    {
+      "id": "1b6ac67f6d54",
+      "sha256": "1b6ac67f6d54a76fce6e03e1995e16f18148dc2054b204601deb2a079fcc5192",
+      "file": "content/blogs/011-nostelgia/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 188370,
+      "format": "jpeg",
+      "usedBy": [
+        "Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity"
+      ]
+    },
+    {
+      "id": "616dd88e3fb2",
+      "sha256": "616dd88e3fb2bddab793286ec6e05c02c15f5e1668547446b744f090458a71f1",
+      "file": "content/blogs/008-Escape the Specialist Trap: Engineer Career Breakthroughs with the Explore-Exploit Code/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 163374,
+      "format": "jpeg",
+      "usedBy": [
+        "escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs"
+      ]
+    },
+    {
+      "id": "84f0aa439554",
+      "sha256": "84f0aa4395545d151a4aaa94d0bbabd3fb24b2899d7f2836b04c47ea7e079fd3",
+      "file": "content/blogs/016-The-Anti-Productivity-Manifesto/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 151489,
+      "format": "jpeg",
+      "usedBy": [
+        "The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"
+      ]
+    },
+    {
+      "id": "29fb3be270c0",
+      "sha256": "29fb3be270c0f062726c6a0bf5d8cd583679e6553386c9fe3b61d6044b0f4973",
+      "file": "content/blogs/023-frontend-roadmap/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 128729,
+      "format": "jpeg",
+      "usedBy": [
+        "The-Only-Frontend-Roadmap-You-Need-for-2025"
+      ]
+    },
+    {
+      "id": "f30364a79074",
+      "sha256": "f30364a79074b3b3a253ebf32900932fd3d01341a06244075ce6b14cbc4020e2",
+      "file": "content/blogs/013-einstien/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 128714,
+      "format": "jpeg",
+      "usedBy": [
+        "Einstein-s-7-Rules-for-a-Better-Life"
+      ]
+    },
+    {
+      "id": "38e2c6b6e12d",
+      "sha256": "38e2c6b6e12dd6de5f988faf8be0799d40948f59d412899592090fc34a989b9d",
+      "file": "content/blogs/045-nextjs-16-2-ai-debugging-agents-md/banner.jpg",
+      "width": 1600,
+      "height": 893,
+      "bytes": 123696,
+      "format": "jpeg",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "7b329a00a868",
+      "sha256": "7b329a00a868be77eecb43ec0bb0c8fb60ead483638b038b21bcbb17d5576abd",
+      "file": "content/blogs/053-7-reasons-top-engineering-teams-are-ditching-mcp/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 122987,
+      "format": "jpeg",
+      "usedBy": [
+        "7-reasons-top-engineering-teams-are-ditching-mcp"
+      ]
+    },
+    {
+      "id": "a5b879922bd5",
+      "sha256": "a5b879922bd50347feb833f932b0a17df0ab4d25b459863fc84e91c4f2b05be5",
+      "file": "content/blogs/018-How Alpine.js Creates Perfect Dropdowns for Static Sites/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 115234,
+      "format": "jpeg",
+      "usedBy": [
+        "8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"
+      ]
+    },
+    {
+      "id": "cca61e135587",
+      "sha256": "cca61e135587bc958159684b8a51fdbff1a633b68179bb6144b59b0a448bade6",
+      "file": "content/blogs/015Chronos-Kairos Matrix/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 109501,
+      "format": "jpeg",
+      "usedBy": [
+        "Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"
+      ]
+    },
+    {
+      "id": "894fbb307371",
+      "sha256": "894fbb3073715dee8cbb9c795cc47dcc9e1548b39db77eeff6aaf5e4709abd3e",
+      "file": "content/blogs/024-crp-next/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 107982,
+      "format": "jpeg",
+      "usedBy": [
+        "CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"
+      ]
+    },
+    {
+      "id": "3d46601a3fd6",
+      "sha256": "3d46601a3fd6b0893427d371d759474551775440a328acf827e9224ede3cc6d7",
+      "file": "content/blogs/012-5-habits-leader/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 101944,
+      "format": "jpeg",
+      "usedBy": [
+        "5-Habits-of-Transformative-Leaders-Unlock-Your-Impact"
+      ]
+    },
+    {
+      "id": "ced202919c33",
+      "sha256": "ced202919c33c33f7c4f1abbe432c76940ffe7dc0300030110cdacdbbb2a1e94",
+      "file": "content/blogs/111-ai-agent-backpressure-guide/banner.jpg",
+      "width": 1600,
+      "height": 841,
+      "bytes": 98285,
+      "format": "jpeg",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "094d7205574f",
+      "sha256": "094d7205574f74e8c348f3afd1065881e7c7602aea809ac7d185c1aa1b3cafc5",
+      "file": "content/blogs/009-Tired of Distraction/banner.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 91306,
+      "format": "jpeg",
+      "usedBy": [
+        "Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"
+      ]
+    },
+    {
+      "id": "d78fd8051852",
+      "sha256": "d78fd80518525567b3a33589888be79541ccba80f3141eb288ffb6c754121342",
+      "file": "content/blogs/052-7-signs-youre-in-the-ai-career-trap/banner.jpg",
+      "width": 1600,
+      "height": 845,
+      "bytes": 90310,
+      "format": "jpeg",
+      "usedBy": [
+        "7-signs-youre-in-the-ai-career-trap"
+      ]
+    },
+    {
+      "id": "45c2b2907ae1",
+      "sha256": "45c2b2907ae108e4602e7bb2dc34fae9b3ee1255461bf8a3506c20ca6664a83f",
+      "file": "content/blogs/030-nexjs-server/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 89396,
+      "format": "jpeg",
+      "usedBy": [
+        "nextjs-14-server-actions-deep-dive-real-world-guide"
+      ]
+    },
+    {
+      "id": "caf41831c5f9",
+      "sha256": "caf41831c5f95413154d2e81a4ac0103e1ec8e51fd4caa7d9de87f1758c4e0a5",
+      "file": "content/blogs/112-guardrail/banner.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 88316,
+      "format": "jpeg",
+      "usedBy": [
+        "ai-security-guardrail-vulnerability"
+      ]
+    },
+    {
+      "id": "d9b925f5140c",
+      "sha256": "d9b925f5140c9147dd8149eb69e9c132d4daca8b3c2c6f011c93afedfb4ab811",
+      "file": "content/blogs/031-netflix/banner.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 84121,
+      "format": "jpeg",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "894488c70845",
+      "sha256": "894488c708457d4b5008ac5aa99bd9a135f4ca63740fdefcfc01e906256524b5",
+      "file": "content/blogs/046-mcp-token-overhead-cli-code-mode-production/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 84035,
+      "format": "jpeg",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
+      ]
+    },
+    {
+      "id": "f2846f307638",
+      "sha256": "f2846f307638c58975208d072bce5a509c0d1c47f166830979f4872cf27b7a4f",
+      "file": "content/blogs/017-Replace Your Entire React App with 20 Lines of HTMX/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 82496,
+      "format": "jpeg",
+      "usedBy": [
+        "Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"
+      ]
+    },
+    {
+      "id": "c6bfc8dd72a8",
+      "sha256": "c6bfc8dd72a8a492ed6ddb969b3b3245be9d22ac7299dbc173a6ef9fea1f3475",
+      "file": "content/blogs/035-finance1/banner.jpg",
+      "width": 1280,
+      "height": 854,
+      "bytes": 81384,
+      "format": "webp",
+      "usedBy": [
+        "roth-ira-vs-401k-tax-free-wealth-blueprint",
+        "life-insurance-vs-roth-ira-2025",
+        "estate-planning-strategies-2025",
+        "ecommerce-wealth-blueprint-2025"
+      ]
+    },
+    {
+      "id": "5ae6eed34ed4",
+      "sha256": "5ae6eed34ed4faf243e7a15079bde94cc177fd4fc4ab9bc5285c1c24dac2af03",
+      "file": "content/blogs/047-ai-identity-crisis-software-engineers-2026/banner.jpg",
+      "width": 1600,
+      "height": 845,
+      "bytes": 80676,
+      "format": "jpeg",
+      "usedBy": [
+        "ai-identity-crisis-software-engineers-2026"
+      ]
+    },
+    {
+      "id": "03ad1af3904c",
+      "sha256": "03ad1af3904cde7be60b713a1cf6ebc6969cd54faa5876e9c7a43c873b5af8f4",
+      "file": "content/blogs/020-replace-frontend-mcp/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 75872,
+      "format": "jpeg",
+      "usedBy": [
+        "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
+      ]
+    },
+    {
+      "id": "3b33fe601001",
+      "sha256": "3b33fe6010015e547c10d4559e4c61858747c5190c34c357b2604e6023577ea1",
+      "file": "content/blogs/005-Learn Anything Faster: Stop Wasting Study Effort/banner.jpg",
+      "width": 1472,
+      "height": 832,
+      "bytes": 72513,
+      "format": "jpeg",
+      "usedBy": [
+        "Learn-Anything-Faster-Stop-Wasting-Study-Effort"
+      ]
+    },
+    {
+      "id": "5a52dfecc386",
+      "sha256": "5a52dfecc386ccb4857195b2c77517526e6ec689a1d8cf55e12655fc4e502ef5",
+      "file": "content/blogs/006-The Five Seasons of You: Ditch the Age Clock/banner.jpg",
+      "width": 1024,
+      "height": 442,
+      "bytes": 70810,
+      "format": "jpeg",
+      "usedBy": [
+        "The-Five-Seasons-of-You-Ditch-the-Age-Clock"
+      ]
+    },
+    {
+      "id": "f1022b1725c4",
+      "sha256": "f1022b1725c4afbb374819f1fde9b0972e23833ce09106690b4b8eade196227b",
+      "file": "content/blogs/019-10 MCP Servers/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 68490,
+      "format": "jpeg",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "4d0194d4bfd0",
+      "sha256": "4d0194d4bfd068f4fb5653969d75a064912b3ef7ab42572027a3b3804c4e836b",
+      "file": "content/blogs/032-cdn-perfromace/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 66891,
+      "format": "jpeg",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "effcc8b55bbc",
+      "sha256": "effcc8b55bbc5660dd3f612f57e702020013e63613ff23707ce2b656bc72e441",
+      "file": "content/blogs/039-zerobrew-guide/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 66037,
+      "format": "jpeg",
+      "usedBy": [
+        "zerobrew-guide"
+      ]
+    },
+    {
+      "id": "1ad51a87444f",
+      "sha256": "1ad51a87444f6e087d4dc08821da86d5b23aa0885cb9742e2d6a5c9a9768ca0d",
+      "file": "content/blogs/26-dsa-2/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 64177,
+      "format": "jpeg",
+      "usedBy": [
+        "DSA-Fundamentals-2-guide-to-computer-number-systems"
+      ]
+    },
+    {
+      "id": "f50380f58b00",
+      "sha256": "f50380f58b006a2547a3d7f9b830b6f34c1cd62014c6aa818dc07ae382b0cef8",
+      "file": "content/blogs/021-trpc-typescript/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 63688,
+      "format": "jpeg",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
+      ]
+    },
+    {
+      "id": "179660ebe997",
+      "sha256": "179660ebe997ff474451bb542351f986e8c01c891fec3154ce72c95e66594490",
+      "file": "content/blogs/042-nextjs-16-mcp-security/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 62668,
+      "format": "jpeg",
+      "usedBy": [
+        "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+      ]
+    },
+    {
+      "id": "b7da00c959ea",
+      "sha256": "b7da00c959ea6e5f242585faed293090c55ee98ab8d5d3435eaa3ff774e36153",
+      "file": "content/blogs/040-nextjs-16-1-migration-middleware-to-proxy/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 62561,
+      "format": "jpeg",
+      "usedBy": [
+        "nextjs-16-1-migration-middleware-to-proxy"
+      ]
+    },
+    {
+      "id": "ec48ac92d4e8",
+      "sha256": "ec48ac92d4e8e028dc130f78490d3ec022e9d7f0f6764b9a186474a24440626b",
+      "file": "content/blogs/041-tailwind-v4-migration-guide/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 62530,
+      "format": "jpeg",
+      "usedBy": [
+        "tailwind-v4-migration-guide"
+      ]
+    },
+    {
+      "id": "44b0aa9086d3",
+      "sha256": "44b0aa9086d3f77f0ddb6a5c9f2103bda880829cdc35d5b7d41cd4a41ed3d7fe",
+      "file": "content/blogs/007-The 8 Rules of Getting Things Done/banner.jpg",
+      "width": 1024,
+      "height": 510,
+      "bytes": 61790,
+      "format": "jpeg",
+      "usedBy": [
+        "The-8-Rules-of-Getting-Things-Done"
+      ]
+    },
+    {
+      "id": "7099217e09bc",
+      "sha256": "7099217e09bca5c2169ae355145add42eb71798ebbd7d505a9e16108e2a92bc4",
+      "file": "content/blogs/029-js-dsa/banner.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 60806,
+      "format": "jpeg",
+      "usedBy": [
+        "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
+      ]
+    },
+    {
+      "id": "560db574c1a8",
+      "sha256": "560db574c1a84d48341343a419396494049b74367906f446c4ecf2341b41d0fb",
+      "file": "content/blogs/048-i-let-3-ai-agents-touch-my-typescript-codebase/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 60654,
+      "format": "jpeg",
+      "usedBy": [
+        "i-let-3-ai-agents-touch-my-typescript-codebase"
+      ]
+    },
+    {
+      "id": "b19eebb0f21f",
+      "sha256": "b19eebb0f21f05f41c8fc6bed7e63c7d407ee4fc98426afab6cdab0817c4ed14",
+      "file": "content/blogs/043-optimize-website-for-ai-agents-aeo-2026/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 60553,
+      "format": "jpeg",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
+      ]
+    },
+    {
+      "id": "438c283920ff",
+      "sha256": "438c283920ff0cf25aa07335fc1b4ec5bafa7b770c0280c09ae121ec2405c845",
+      "file": "content/blogs/022-browser-agents/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 60103,
+      "format": "jpeg",
+      "usedBy": [
+        "The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"
+      ]
+    },
+    {
+      "id": "c69ea84b8d9b",
+      "sha256": "c69ea84b8d9be9e8808f370c9a992b3dea8775a1703c543e744662412b3f0bdb",
+      "file": "content/blogs/27-dsa-3/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 59987,
+      "format": "jpeg",
+      "usedBy": [
+        "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
+      ]
+    },
+    {
+      "id": "de638bac5a8a",
+      "sha256": "de638bac5a8ac43c69a7507590602c74b4d81b3ab5327d67bc012c9c53c30f77",
+      "file": "content/blogs/002-what-if-recursion-isnt-about-the-stack-but-the-now/banner.jpg",
+      "width": 1472,
+      "height": 832,
+      "bytes": 59730,
+      "format": "jpeg",
+      "usedBy": [
+        "what-if-recursion-isnt-about-the-stack-but-the-now"
+      ]
+    },
+    {
+      "id": "dc4c64e4f10d",
+      "sha256": "dc4c64e4f10d78bb8c8c31d378fa9e21ed0a84b328522f5e573021be77fac8a9",
+      "file": "content/blogs/051-only-claude-md-post-worth-reading-hidden-disclaimer/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 59543,
+      "format": "jpeg",
+      "usedBy": [
+        "only-claude-md-post-worth-reading-hidden-disclaimer"
+      ]
+    },
+    {
+      "id": "2e7d85461555",
+      "sha256": "2e7d85461555da56a7fd1b1d40483f53e84c5516ca54aad47002a612ab051a87",
+      "file": "content/blogs/028-dsa-4/banner.jpg",
+      "width": 1224,
+      "height": 816,
+      "bytes": 59230,
+      "format": "jpeg",
+      "usedBy": [
+        "dsa-fundamentals-4-guide-to-number-theory-for-programmers"
+      ]
+    },
+    {
+      "id": "ebb6ce6225b0",
+      "sha256": "ebb6ce6225b0950d282b57a5f801d78ecd275b967a2cc55eb78c46cb3610e296",
+      "file": "content/blogs/001-Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted/banner.jpg",
+      "width": 1472,
+      "height": 832,
+      "bytes": 56506,
+      "format": "jpeg",
+      "usedBy": [
+        "Bored-Out-vs-Burned-Out-The-Real-Reason-You",
+        "complete-guide-modern-it-professional-skills-2026",
+        "cloud-computing-fundamentals-aws-azure-gcp",
+        "devops-cicd-pipelines-infrastructure-code",
+        "cybersecurity-essentials-it-professionals",
+        "it-project-management-agile-scrum-methods",
+        "data-analytics-fundamentals-it-decision-makers",
+        "network-security-firewalls-vpns-zero-trust",
+        "api-development-management-best-practices",
+        "technical-documentation-developers-stakeholders",
+        "it-career-development-skills-certifications",
+        "feature-stores-ml-data",
+        "senior-engineer-mindset-transition",
+        "staff-engineer-path-technical-leadership",
+        "system-design-interviews-preparation",
+        "technical-writing-career-accelerator",
+        "open-source-contributions-career-impact",
+        "mentoring-junior-developers-guide",
+        "negotiating-engineering-salary",
+        "remote-work-engineering-effectiveness",
+        "burnout-prevention-sustainable-career",
+        "ai-llm-fundamentals-engineers-2025",
+        "future-of-software-engineering-2030",
+        "open-source-llm-deployment-production",
+        "rag-systems-implementing-retrieval",
+        "llm-prompt-engineering-patterns",
+        "ai-agent-architectures-autonomous-systems",
+        "llm-cost-optimization-production",
+        "multimodal-ai-vision-language-models",
+        "vector-databases-embeddings-production",
+        "fine-tuning-llms-custom-domain",
+        "ai-infrastructure-scaling-challenges",
+        "llm-evaluation-metrics-production",
+        "agent-orchestration-frameworks-compared",
+        "ai-security-prompt-injection-defense",
+        "llm-observability-monitoring-production",
+        "future-ai-engineering-career-pivot",
+        "nextjs-app-router-deep-dive-production",
+        "react-server-components-explained",
+        "typescript-advanced-patterns-production",
+        "css-container-queries-modern-layout",
+        "web-performance-core-web-vitals-2025",
+        "edge-computing-deployments-workers",
+        "fullstack-authentication-modern-patterns",
+        "progressive-web-apps-production",
+        "state-management-react-evolution",
+        "monorepo-frontend-architecture",
+        "webassembly-production-use-cases",
+        "frontend-testing-strategies-e2e-unit",
+        "headless-cms-architecture-decisions",
+        "micro-frontends-reality-check",
+        "web-accessibility-wcag-compliance",
+        "distributed-systems-fundamentals-2025",
+        "event-driven-architecture-production",
+        "database-indexing-strategies-performance",
+        "microservices-vs-monoliths-2025",
+        "message-queues-async-processing",
+        "caching-strategies-scale-redis",
+        "graphql-vs-rest-api-design",
+        "database-sharding-scaling-data",
+        "saga-pattern-distributed-transactions",
+        "api-gateway-patterns-rate-limiting",
+        "idempotency-designing-reliable-apis",
+        "data-consistency-eventual-strong",
+        "circuit-breaker-pattern-resilience",
+        "outbox-pattern-reliable-messaging",
+        "backend-performance-profiling-optimization",
+        "kubernetes-production-patterns",
+        "docker-container-best-practices",
+        "terraform-infrastructure-code-patterns",
+        "gitops-continuous-deployment",
+        "observability-three-pillars",
+        "github-actions-advanced-workflows",
+        "kubernetes-networking-service-mesh",
+        "cost-optimization-cloud-resources",
+        "secrets-management-production",
+        "multi-region-deployment-strategies",
+        "kubernetes-operators-extending-etcd",
+        "infrastructure-testing-validation",
+        "container-security-scanning-hardening",
+        "blue-green-canary-deployments",
+        "platform-engineering-team-productivity",
+        "application-security-fundamentals",
+        "threat-modeling-practical-guide",
+        "oauth-oidc-authentication-patterns",
+        "secure-coding-practices-checklist",
+        "sdlc-security-devsecops",
+        "jwt-security-best-practices",
+        "dependency-vulnerability-management",
+        "sast-dast-security-testing",
+        "zero-trust-architecture-implementation",
+        "encryption-data-rest-transit",
+        "incident-response-playbook",
+        "supply-chain-security-software",
+        "penetration-testing-diy-guide",
+        "security-compliance-soc2-gdpr",
+        "secrets-rotation-automation",
+        "data-engineering-fundamentals-2025",
+        "data-pipeline-orchestration-airflow",
+        "data-warehouse-modern-architecture",
+        "streaming-data-kafka-pulsar",
+        "etl-vs-elt-choosing-strategy",
+        "data-lakehouse-architecture",
+        "dbt-data-transformation",
+        "data-quality-testing-pipelines",
+        "real-time-analytics-infrastructure",
+        "data-governance-implementation",
+        "change-data-capture-cdc-patterns",
+        "data-mesh-architecture-domain",
+        "analytics-engineering-evolution",
+        "data-pipeline-monitoring-debugging"
+      ]
+    },
+    {
+      "id": "706f3cbdafc5",
+      "sha256": "706f3cbdafc54f2e7e2df126d72d650f3c86a46e73745a7492453040f7ead4a1",
+      "file": "content/blogs/049-three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 53973,
+      "format": "jpeg",
+      "usedBy": [
+        "three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade"
+      ]
+    },
+    {
+      "id": "4197c0f6236a",
+      "sha256": "4197c0f6236a709d0aafe60d6725ff4082e34bcb98ec64cb25c8d899e4802ce9",
+      "file": "content/blogs/050-react-19-fibre-deadlock-inside-nextjs-server-actions/banner.jpg",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 52240,
+      "format": "jpeg",
+      "usedBy": [
+        "react-19-fibre-deadlock-inside-nextjs-server-actions"
+      ]
+    },
+    {
+      "id": "e08b64e7a341",
+      "sha256": "e08b64e7a34145a1fb3ab35a3b2349e6aec3379d74629b258535173feb357b9a",
+      "file": "content/blogs/025-dsa-1/banner.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 39757,
+      "format": "jpeg",
+      "usedBy": [
+        "DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"
+      ]
+    },
+    {
+      "id": "aa34c77ea618",
+      "sha256": "aa34c77ea618e2eb738dc0aaed2bae68adfe970c12ea0fc247b9d269424120ea",
+      "file": "content/blogs/044-nextjs-16-vs-tanstack-start-data-comparison/banner.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 39351,
+      "format": "jpeg",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "20b919b9165a",
+      "sha256": "20b919b9165ac1ae07f2c7f033106091b159662faf997923461eed9e5e9f5508",
+      "file": "content/blogs/054-ingress-nginx-open-source-sustainability/banner.jpg",
+      "width": 900,
+      "height": 473,
+      "bytes": 33494,
+      "format": "jpeg",
+      "usedBy": [
+        "ingress-nginx-open-source-sustainability"
+      ]
+    }
+  ]
+}

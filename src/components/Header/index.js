@@ -52,7 +52,7 @@ const SocialIcons = () => (
     <a href={siteMetadata.linkedin} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <LinkedinIcon className="w-4 h-4" />
     </a>
-    <a href={siteMetadata.twitter} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+    <a href={siteMetadata.twitter} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)">
       <TwitterIcon className="w-4 h-4" />
     </a>
     <a href={siteMetadata.github} className="w-11 h-11 flex items-center justify-center" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

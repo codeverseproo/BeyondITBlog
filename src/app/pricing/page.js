@@ -3,6 +3,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Pricing',
   description: 'Join The Signal — a premium newsletter for senior developers and engineering leaders.',
+  alternates: {
+    canonical: "/pricing",
+  },
 };
 
 const tiers = [

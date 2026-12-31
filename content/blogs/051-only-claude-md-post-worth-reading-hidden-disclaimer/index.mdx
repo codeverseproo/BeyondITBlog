@@ -9,7 +9,7 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: only-claude-md-post-worth-reading-hidden-disclaimer
 tags:
-  - ai-and-agents
+ - ai-and-agents
 ---
 
 <AdSlot baseLabel="inarticle" slotNumber={1} isAboveFold={true} />
@@ -28,7 +28,7 @@ What I found made me feel genuinely stupid — not because I'd made a mistake, b
 
 ---
 
-> ⚡ **TL;DR**
+> **TL;DR**
 >
 > `CLAUDE.md` is not a system prompt. Anthropic wraps it in a disclaimer that tells Claude your rules *"may or may not be relevant."* 
 > 
@@ -122,19 +122,19 @@ It's a bash script. Zero LLM involvement. Zero negotiation. Claude cannot bypass
 
 ```json
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/firewall.sh"
-          }
-        ]
-      }
-    ]
-  }
+ "hooks": {
+ "PreToolUse": [
+ {
+ "matcher": "Bash",
+ "hooks": [
+ {
+ "type": "command",
+ "command": "~/.claude/hooks/firewall.sh"
+ }
+ ]
+ }
+ ]
+ }
 }
 ```
 
@@ -151,18 +151,18 @@ cmd=$(echo "$input" | jq -r '.tool_input.command // ""')
 deny_patterns=("rm -rf" "git push --force" "cp.*PRODUCTION" "npm install")
 
 for pat in "${deny_patterns[@]}"; do
-  if echo "$cmd" | grep -Eiq "$pat"; then
-    jq -n \
-      --arg reason "Blocked: matches denied pattern '${pat}'. Use an approved alternative." \
-      '{
-        "hookSpecificOutput": {
-          "hookEventName": "PreToolUse",
-          "permissionDecision": "deny",
-          "permissionDecisionReason": $reason
-        }
-      }'
-    exit 0
-  fi
+ if echo "$cmd" | grep -Eiq "$pat"; then
+ jq -n \
+ --arg reason "Blocked: matches denied pattern '${pat}'. Use an approved alternative." \
+ '{
+ "hookSpecificOutput": {
+ "hookEventName": "PreToolUse",
+ "permissionDecision": "deny",
+ "permissionDecisionReason": $reason
+ }
+ }'
+ exit 0
+ fi
 done
 
 exit 0
@@ -192,15 +192,15 @@ Keep `current-state.md` to 10–50 lines:
 
 ```json
 "SessionStart": [
-  {
-    "matcher": "compact",
-    "hooks": [
-      {
-        "type": "command",
-        "command": "cat ~/.claude/current-state.md"
-      }
-    ]
-  }
+ {
+ "matcher": "compact",
+ "hooks": [
+ {
+ "type": "command",
+ "command": "cat ~/.claude/current-state.md"
+ }
+ ]
+ }
 ]
 ```
 
@@ -219,7 +219,7 @@ This is recency injection, not documentation.
 ```bash
 #!/usr/bin/env bash
 jq -n '{
-  "additionalContext": "MOTTO: No half solutions. Fix root causes. Never suppress errors."
+ "additionalContext": "MOTTO: No half solutions. Fix root causes. Never suppress errors."
 }'
 ```
 

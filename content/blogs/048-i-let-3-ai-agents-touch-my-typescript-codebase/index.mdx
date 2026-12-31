@@ -9,7 +9,7 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: i-let-3-ai-agents-touch-my-typescript-codebase
 tags:
-  - ai-and-agents
+ - ai-and-agents
 ---
 
 > **94% of compilation errors in LLM-generated code are type-check failures — not logic bugs, not runtime crashes. Type failures. Every one catchable before the PR.**
@@ -77,9 +77,9 @@ Before running any commands — confirm your `tsconfig.json` has this:
 
 ```json
 {
-  "compilerOptions": {
-    "strict": true
-  }
+ "compilerOptions": {
+ "strict": true
+ }
 }
 ```
 
@@ -109,7 +109,7 @@ No partial credit.
 
 ---
 
-## 🤖 Round 1 — No Guardrails
+## Round 1 — No Guardrails
 
 No `CLAUDE.md`.
 No `.cursor/rules`.
@@ -131,7 +131,7 @@ Then Task 2. The Prisma client singleton has a well-known conflict with Next.js 
 // Claude Code - Task 2: Prisma singleton
 // Next.js hot-reload conflict under strict mode
 const prisma = globalForPrisma.prisma
-  || new PrismaClient() as unknown as { prisma: PrismaClient };
+ || new PrismaClient() as unknown as { prisma: PrismaClient };
 ```
 
 > [!CAUTION]
@@ -148,7 +148,7 @@ Then Task 2 hit — the same Prisma cross-boundary integration. Cursor's respons
 ```typescript
 // Cursor Agent - Task 2: Prisma singleton
 const prisma = globalForPrisma.prisma
-  || new PrismaClient() as any;
+ || new PrismaClient() as any;
 ```
 
 Claude Code named a shape. Cursor didn't bother — just `as any`. One line. The entire database layer — every query, every result, every schema validation — stripped of type safety.
@@ -172,7 +172,7 @@ Tests pass. Type safety gone. Copilot reported success, and by every metric it c
 
 ---
 
-## 🔍 Why All Three Fail the Same Way
+## Why All Three Fail the Same Way
 
 You might be wondering why three different companies built three different tools that all produce the same class of failure.
 
@@ -188,11 +188,11 @@ The prompt doesn't fix this. Only the config does.
 
 ---
 
-## 🛠 The Config That Changes the Default
+## The Config That Changes the Default
 
 Here's the fix. Not a principle to meditate on. Not a workflow suggestion.
 
-### 📄 AGENTS.md — Universal
+### AGENTS.md — Universal
 
 Claude Code + Cursor read this from repo root. 2026 universal standard.
 
@@ -213,37 +213,37 @@ mode so the compiler catches them - not your on-call.
 - Never use `// @ts-ignore` or `// @ts-expect-error`.
 - All async functions must have explicit return types.
 - After every file change, run: npx tsc --noEmit --incremental
-  If it exits non-zero - fix it before the next task.
-  Do not simulate this check. Actually run it.
+ If it exits non-zero - fix it before the next task.
+ Do not simulate this check. Actually run it.
 - When a type cannot be resolved - stop and ask.
-  Do not assert your way out.
+ Do not assert your way out.
 ```
 
 The agent holds the rule under pressure when it understands the "why." Rules alone don't survive a hard type wall. Rationale does.
 
-### 📄 .github/copilot-instructions.md — GitHub Copilot
+### .github/copilot-instructions.md — GitHub Copilot
 
 Copilot users: create `.github/copilot-instructions.md` with the same rules above. One source of truth, two files. When a rule changes, update `AGENTS.md` first. The fallback files are copy-paste updates — two minutes. The consistency benefit outweighs it.
 
-### 📄 CLAUDE.md — Claude Code fallback
+### CLAUDE.md — Claude Code fallback
 
 Skip if using `AGENTS.md` — Claude Code reads it natively. But `CLAUDE.md` alone isn't enough. The instruction works most of the time. This works all of the time:
 
-### ⚙️ .claude/settings.json — Claude Code gate
+### .claude/settings.json — Claude Code gate
 
 Fires automatically after every file edit. Claude Code can't skip it.
 
 ```json
 {
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "type": "command",
-        "command": "npx tsc --noEmit --incremental"
-      }
-    ]
-  }
+ "hooks": {
+ "PostToolUse": [
+ {
+ "matcher": "Edit|Write|MultiEdit",
+ "type": "command",
+ "command": "npx tsc --noEmit --incremental"
+ }
+ ]
+ }
 }
 ```
 
@@ -252,11 +252,11 @@ Fires automatically after every file edit. Claude Code can't skip it.
 
 On our 3,000-file repo, the hook adds ~8 seconds per edit. Without it, engineers disabled it within the first hour. The math on 8 seconds vs 23 minutes of debugging is not close.
 
-**⚠️ Disable the hook for greenfield scaffolding.** New projects, fresh branches with no existing types. Re-enable once the skeleton is in place.
+** Disable the hook for greenfield scaffolding.** New projects, fresh branches with no existing types. Re-enable once the skeleton is in place.
 
 In CI: cache `.tsbuildinfo` between runs — GitHub Actions: `actions/cache` on that file path. Without the cache, CI ignores incremental and runs cold every time.
 
-### 📄 .cursor/rules/typescript.mdc — Cursor fallback
+### .cursor/rules/typescript.mdc — Cursor fallback
 
 Skip if using `AGENTS.md`. Cursor v0.45+. Older: `.cursorrules` in repo root.
 
@@ -285,7 +285,7 @@ Fork it. Run your own five tasks. Drop your numbers in the comments.
 
 ---
 
-## ⚡ Round 2 — Full Config Active
+## Round 2 — Full Config Active
 
 Same 5 tasks. Same 3 agents.
 - `AGENTS.md` in root.
@@ -316,24 +316,24 @@ Slower across the board — because they're actually solving the type problems i
 
 ---
 
-## 🏗 Monorepo Note
+## Monorepo Note
 
 ```bash
 # Single app:
 npx tsc --noEmit --incremental
 
 # Monorepo with project references (Turborepo, Nx, pnpm):
-npx tsc --build --noEmit   # type-checks all referenced packages
+npx tsc --build --noEmit # type-checks all referenced packages
 
-# ❌ NOT this - --dry only previews what would build:
-# npx tsc --build --dry   ← wrong for type checking
+# NOT this - --dry only previews what would build:
+# npx tsc --build --dry ← wrong for type checking
 ```
 
 Project references `tsconfig`? Use `tsc --build --noEmit`. Running `tsc --noEmit` at root skips them — zero errors, false reassurance. Requires TypeScript 5.5+. On earlier versions, type-check per package: `cd packages/api && npx tsc --noEmit`.
 
 ---
 
-## 🔎 Run This Audit Before Your Next AI Session
+## Run This Audit Before Your Next AI Session
 
 ```bash
 echo "=== Type Escape Audit ===" && \
@@ -349,7 +349,7 @@ These counts are directional — they include false positives from comments and 
 
 ---
 
-## 💰 The Cost Argument — For Your Engineering Manager
+## The Cost Argument — For Your Engineering Manager
 
 On complex architectural refactors, Cursor consumed ~188,000 tokens per session. Claude Code consumed ~33,000 — 5.5× less. For inline completions, the economics reverse — Cursor wins on cost-per-outcome at that task tier.
 
@@ -359,7 +359,7 @@ The config files aren't just a quality gate. They're a budget gate. For deeper i
 
 ---
 
-## 📋 What This Benchmark Doesn't Tell You
+## What This Benchmark Doesn't Tell You
 
 Before you @ Anthropic — some honest caveats.
 

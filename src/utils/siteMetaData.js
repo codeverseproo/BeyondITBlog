@@ -10,6 +10,7 @@ const siteMetadata = {
   siteLogo: '/logo1.png', // public/logo.png does not exist; logo1.png is the real file
   socialBanner: '/social-banner.png', // add social banner in the public folder
   email: 'codeversepro@gmail.com',
+  address: 'Palanpur, Gujarat, India 385510',
   github: 'https://github.com/codeverseproo',
   twitter: 'https://x.com/Beyyond_IT',
   facebook: '#',

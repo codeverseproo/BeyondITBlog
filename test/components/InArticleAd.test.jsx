@@ -1,27 +1,71 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, act, screen } from '@testing-library/react';
-import InArticleAd from '@/components/ads/InArticleAd';
+import { render, screen, act } from '@testing-library/react';
+import InArticleAd from '@/src/components/ads/InArticleAd';
+import { adsConfig } from '@/src/config/ads.config';
 
-// Use fake timers for all tests
+// The kept InArticleAd is config-driven, not standalone:
+// - It resolves its index from `index ?? slotNumber ?? 0` (non-numeric -> 0)
+//   and builds the slot id `div-gpt-ad-article-{d|m}-<index>-<useId>`.
+// - It reads window.innerWidth ONCE at mount and picks the desktop or mobile
+//   ad unit path / sizes from adsConfig.slots.inArticle (breakpoint 768px).
+//   It never uses matchMedia and has no resize listener, and it passes NO
+//   sizeMappingBuilder to mountGptSlot.
+// - mountGptSlot (gptQueue) queues the GPT define/display work on
+//   googletag.cmd and refreshes via a 60ms coalesced batch — refresh is NOT
+//   immediate after display.
+// - It renders null when adsConfig.enabled or slots.inArticle.enabled is false.
 vi.useFakeTimers();
 
 describe('InArticleAd', () => {
   let mockPubads;
   let mockAdSlot;
-  let matchMediaListeners;
+  let consoleSpy;
   let consoleErrorSpy;
+  let origEnabled;
+  let origSlotEnabled;
+  let origLabel;
+
+  // Execute every command currently queued on googletag.cmd.
+  const flushGPTCommands = () => {
+    const gpt = window.googletag;
+    if (gpt && gpt.cmd && gpt.cmd.length > 0) {
+      const commands = [...gpt.cmd];
+      gpt.cmd.length = 0;
+      commands.forEach((cmd) => cmd());
+    }
+  };
+
+  // Fire the 60ms coalesced initial-refresh batch, then run the command it queues.
+  const flushBatchRefresh = () => {
+    act(() => {
+      vi.advanceTimersByTime(60);
+    });
+    flushGPTCommands();
+  };
+
+  const setViewportWidth = (width) => {
+    Object.defineProperty(window, 'innerWidth', {
+      value: width,
+      configurable: true,
+    });
+  };
 
   beforeEach(() => {
-    // Track matchMedia event listeners
-    matchMediaListeners = [];
+    consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    origEnabled = adsConfig.enabled;
+    origSlotEnabled = adsConfig.slots.inArticle.enabled;
+    origLabel = adsConfig.slots.inArticle.label;
 
-    // Create mock ad slot
+    delete window.__beyonditGptState;
+    setViewportWidth(1024);
+
     mockAdSlot = {
       addService: vi.fn(() => mockAdSlot),
-      getSlotElementId: vi.fn(),
+      defineSizeMapping: vi.fn(),
+      getSlotElementId: vi.fn(() => 'div-gpt-ad-article-d-0-test123'),
     };
 
-    // Create mock pubads service
     mockPubads = {
       setTargeting: vi.fn(),
       clearTargeting: vi.fn(),
@@ -29,817 +73,485 @@ describe('InArticleAd', () => {
       getSlots: vi.fn(() => []),
     };
 
-    // Setup mock googletag
     window.googletag = {
       cmd: [],
       pubads: vi.fn(() => mockPubads),
       defineSlot: vi.fn(() => mockAdSlot),
       display: vi.fn(),
       destroySlots: vi.fn(),
+      sizeMapping: vi.fn(),
     };
-
-    // Spy on console.error to ensure no errors are logged
-    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-    // Override window.matchMedia mock from setup.js for more control
-    window.matchMedia = vi.fn().mockImplementation(query => ({
-      matches: false,
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn((event, listener) => {
-        if (event === 'change') {
-          matchMediaListeners.push({ query, listener });
-        }
-      }),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
   });
 
   afterEach(() => {
     vi.clearAllMocks();
     vi.clearAllTimers();
+    consoleSpy.mockRestore();
     consoleErrorSpy.mockRestore();
-    matchMediaListeners = [];
+    adsConfig.enabled = origEnabled;
+    adsConfig.slots.inArticle.enabled = origSlotEnabled;
+    adsConfig.slots.inArticle.label = origLabel;
+    delete window.__beyonditGptState;
+    delete window.googletag;
+    setViewportWidth(1024);
   });
-
-  // Helper to execute all queued googletag commands
-  const flushGPTCommands = () => {
-    const gpt = window.googletag;
-    if (gpt && gpt.cmd) {
-      const commands = [...gpt.cmd];
-      gpt.cmd.length = 0;
-      commands.forEach(cmd => cmd());
-    }
-  };
-
-  // Helper to simulate media query change
-  const simulateMediaQueryChange = (matches) => {
-    matchMediaListeners.forEach(({ listener }) => {
-      listener({ matches, media: '(max-width: 767px)' });
-    });
-  };
 
   describe('Initial rendering', () => {
-    it('should render a loading state initially when isMobile is null', () => {
+    it('should render an aside labelled Advertisement with the config label', () => {
       const { container } = render(<InArticleAd index={0} />);
 
-      // Should render placeholder div without ad content
-      const wrapper = container.firstChild;
-      expect(wrapper).toBeInTheDocument();
-      expect(wrapper).toHaveClass('w-full', 'flex', 'justify-center', 'text-center', 'overflow-hidden');
-      // minHeight is applied via Tailwind class min-h-[250px]
-      expect(wrapper.className).toContain('min-h-[250px]');
+      const aside = screen.getByRole('complementary', { name: 'Advertisement' });
+      expect(aside).toBeInTheDocument();
+      expect(aside.tagName).toBe('ASIDE');
+      expect(screen.getByText('Advertisement')).toBeInTheDocument();
+      expect(aside).toHaveClass('not-prose', 'w-full', 'flex', 'flex-col', 'my-8');
+      expect(container.firstChild).toBe(aside);
     });
 
-    it('should render with custom className', async () => {
-      const { container } = render(<InArticleAd index={0} className="custom-class another-class" />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      const wrapper = container.firstChild;
-      expect(wrapper).toHaveClass('custom-class', 'another-class');
-    });
-
-    it('should use default index value of 0 when not provided', async () => {
-      render(<InArticleAd />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Should create slot with index 0
-      expect(window.googletag.defineSlot).toHaveBeenCalled();
-      const slotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(slotId).toMatch(/^div-gpt-ad-article-d-0-[a-z0-9]+$/);
-    });
-
-    it('should use default empty className when not provided', async () => {
+    it('should reserve vertical space on the slot div to prevent CLS', () => {
       const { container } = render(<InArticleAd index={0} />);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      const slotDiv = container.querySelector('div[id^="div-gpt-ad-article-"]');
+      expect(slotDiv).toBeInTheDocument();
+      expect(slotDiv.style.minHeight).toBe(
+        `${adsConfig.slots.inArticle.reservedMinHeightPx}px`
+      );
+      expect(slotDiv.style.minHeight).toBe('250px');
+    });
 
-      expect(container.firstChild).toBeInTheDocument();
+    it('should apply a custom className to the aside', () => {
+      const { container } = render(
+        <InArticleAd index={0} className="custom-class another-class" />
+      );
+
+      const aside = container.firstChild;
+      expect(aside).toHaveClass('custom-class', 'another-class');
+    });
+
+    it('should not render the label when the config label is empty', () => {
+      adsConfig.slots.inArticle.label = '';
+
+      render(<InArticleAd index={0} />);
+
+      expect(screen.getByRole('complementary', { name: 'Advertisement' })).toBeInTheDocument();
+      expect(screen.queryByText('Advertisement')).not.toBeInTheDocument();
+    });
+
+    it('should render nothing when the master kill-switch is off', () => {
+      adsConfig.enabled = false;
+
+      const { container } = render(<InArticleAd index={0} />);
+
+      expect(container).toBeEmptyDOMElement();
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
+      expect(window.googletag.cmd).toHaveLength(0);
+    });
+
+    it('should render nothing when the in-article slot is disabled in config', () => {
+      adsConfig.slots.inArticle.enabled = false;
+
+      const { container } = render(<InArticleAd index={0} />);
+
+      expect(container).toBeEmptyDOMElement();
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
+      expect(window.googletag.cmd).toHaveLength(0);
     });
   });
 
-  describe('Unique ID generation', () => {
-    it('should generate a unique ID for each component instance', async () => {
-      const { unmount: unmount1 } = render(<InArticleAd index={0} />);
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+  describe('Index resolution and unique ID generation', () => {
+    it('should default the index to 0 when no index or slotNumber is provided', () => {
+      render(<InArticleAd />);
       flushGPTCommands();
 
-      const firstSlotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(firstSlotId).toMatch(/^div-gpt-ad-article-d-0-[a-z0-9]+$/);
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(slotId).toMatch(/^div-gpt-ad-article-d-0-.+$/);
+    });
 
-      unmount1();
-      vi.clearAllMocks();
+    it('should include the index in the slot ID', () => {
+      render(<InArticleAd index={5} />);
+      flushGPTCommands();
 
-      // Render second instance
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(slotId).toMatch(/^div-gpt-ad-article-d-5-.+$/);
+    });
+
+    it('should accept the legacy slotNumber prop', () => {
+      render(<InArticleAd slotNumber={2} />);
+      flushGPTCommands();
+
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(slotId).toMatch(/^div-gpt-ad-article-d-2-.+$/);
+    });
+
+    it('should prefer index over slotNumber when both are given', () => {
+      render(<InArticleAd index={1} slotNumber={2} />);
+      flushGPTCommands();
+
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(slotId).toMatch(/^div-gpt-ad-article-d-1-.+$/);
+    });
+
+    it('should resolve a non-numeric index to 0', () => {
+      render(<InArticleAd index={'abc'} />);
+      flushGPTCommands();
+
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(slotId).toMatch(/^div-gpt-ad-article-d-0-.+$/);
+    });
+
+    it('should generate unique slot IDs for each component instance', () => {
       render(<InArticleAd index={0} />);
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
+      const firstSlotId = window.googletag.defineSlot.mock.calls[0][2];
 
-      const secondSlotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(secondSlotId).toMatch(/^div-gpt-ad-article-d-0-[a-z0-9]+$/);
+      render(<InArticleAd index={0} />);
+      flushGPTCommands();
+      const secondSlotId = window.googletag.defineSlot.mock.calls[1][2];
 
-      // IDs should be different
+      expect(firstSlotId).toMatch(/^div-gpt-ad-article-d-0-.+$/);
+      expect(secondSlotId).toMatch(/^div-gpt-ad-article-d-0-.+$/);
       expect(firstSlotId).not.toBe(secondSlotId);
     });
 
-    it('should include index in the slot ID', async () => {
-      render(<InArticleAd index={5} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+    it('should keep a stable slot ID across re-renders with the same index', () => {
+      const { container, rerender } = render(<InArticleAd index={0} />);
       flushGPTCommands();
 
-      const slotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(slotId).toMatch(/^div-gpt-ad-article-d-5-[a-z0-9]+$/);
+      const slotIdBefore = container.querySelector('div[id^="div-gpt-ad-article-"]').id;
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+
+      rerender(<InArticleAd index={0} />);
+      flushGPTCommands();
+
+      const slotIdAfter = container.querySelector('div[id^="div-gpt-ad-article-"]').id;
+      expect(slotIdAfter).toBe(slotIdBefore);
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
     });
 
-    it('should generate stable unique IDs that persist across re-renders', async () => {
+    it('should destroy the old slot and define a new one when the index changes', () => {
       const { rerender } = render(<InArticleAd index={0} />);
+      flushGPTCommands();
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      rerender(<InArticleAd index={1} />);
       flushGPTCommands();
 
-      const firstSlotId = window.googletag.defineSlot.mock.calls[0][2];
-
-      // Rerender with same props
-      rerender(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Slot ID should remain the same (uniqueId state persists)
-      const rerenderSlotIds = window.googletag.defineSlot.mock.calls.map(call => call[2]);
-      const matchingSlots = rerenderSlotIds.filter(id => id === firstSlotId);
-
-      // The unique ID should be stable
-      expect(matchingSlots.length).toBeGreaterThan(0);
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([mockAdSlot]);
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(2);
+      const newSlotId = window.googletag.defineSlot.mock.calls[1][2];
+      expect(newSlotId).toMatch(/^div-gpt-ad-article-d-1-.+$/);
     });
   });
 
   describe('Desktop ad configuration', () => {
-    beforeEach(() => {
-      // Ensure desktop mode
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: query === '(max-width: 767px)' ? false : true,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-    });
-
-    it('should use desktop ad unit path on larger screens', async () => {
+    it('should define the desktop slot with the config ad unit path and sizes', () => {
       render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      const adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toBe('/22883051288/ca-pub-1469539638475845-tag/In-Article');
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
+        '/22883051288/ca-pub-1469539638475845-tag/In-Article',
+        ['fluid', [336, 280], [300, 250]],
+        expect.stringMatching(/^div-gpt-ad-article-d-0-.+$/)
+      );
     });
 
-    it('should use desktop sizes (fluid, 336x280, 300x250) on larger screens', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+    it('should use the desktop ad unit path and sizes from ads.config', () => {
+      render(<InArticleAd index={3} />);
       flushGPTCommands();
 
-      const sizes = window.googletag.defineSlot.mock.calls[0][1];
+      const [path, sizes] = window.googletag.defineSlot.mock.calls[0];
+      expect(path).toBe(adsConfig.slots.inArticle.desktopAdUnitPath);
+      expect(sizes).toEqual(adsConfig.slots.inArticle.desktopSizes);
       expect(sizes).toContainEqual('fluid');
       expect(sizes).toContainEqual([336, 280]);
       expect(sizes).toContainEqual([300, 250]);
     });
 
-    it('should use desktop slot ID prefix on larger screens', async () => {
-      render(<InArticleAd index={3} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+    it('should NOT apply a size mapping (in-article passes no sizeMappingBuilder)', () => {
+      render(<InArticleAd index={0} />);
       flushGPTCommands();
 
-      const slotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(slotId.startsWith('div-gpt-ad-article-d-')).toBe(true);
+      expect(window.googletag.sizeMapping).not.toHaveBeenCalled();
+      expect(mockAdSlot.defineSizeMapping).not.toHaveBeenCalled();
     });
   });
 
   describe('Mobile ad configuration', () => {
     beforeEach(() => {
-      // Ensure mobile mode
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: query === '(max-width: 767px)' ? true : false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
+      setViewportWidth(500);
     });
 
-    it('should use mobile ad unit path on smaller screens', async () => {
+    it('should define the mobile slot with the config ad unit path and sizes', () => {
       render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      const adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toBe('/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile');
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
+        '/22883051288/ca-pub-1469539638475845-tag/In-ArticleMobile',
+        ['fluid', [300, 250]],
+        expect.stringMatching(/^div-gpt-ad-article-m-0-.+$/)
+      );
     });
 
-    it('should use mobile sizes (fluid, 300x250) on smaller screens', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+    it('should use the mobile ad unit path and sizes from ads.config', () => {
+      render(<InArticleAd index={2} />);
       flushGPTCommands();
 
-      const sizes = window.googletag.defineSlot.mock.calls[0][1];
+      const [path, sizes] = window.googletag.defineSlot.mock.calls[0];
+      expect(path).toBe(adsConfig.slots.inArticle.mobileAdUnitPath);
+      expect(sizes).toEqual(adsConfig.slots.inArticle.mobileSizes);
       expect(sizes).toContainEqual('fluid');
       expect(sizes).toContainEqual([300, 250]);
       expect(sizes).not.toContainEqual([336, 280]);
     });
 
-    it('should use mobile slot ID prefix on smaller screens', async () => {
-      render(<InArticleAd index={2} />);
+    it('should treat exactly 768px as desktop (breakpoint is innerWidth < 768)', () => {
+      setViewportWidth(768);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      render(<InArticleAd index={0} />);
       flushGPTCommands();
 
-      const slotId = window.googletag.defineSlot.mock.calls[0][2];
-      expect(slotId.startsWith('div-gpt-ad-article-m-')).toBe(true);
+      expect(window.googletag.defineSlot).toHaveBeenCalledWith(
+        expect.stringContaining('In-Article'),
+        expect.any(Array),
+        expect.stringMatching(/^div-gpt-ad-article-d-0-.+$/)
+      );
     });
   });
 
   describe('GPT integration', () => {
-    it('should initialize googletag.cmd array if not present', async () => {
+    it('should initialize googletag.cmd if it does not exist', () => {
       delete window.googletag;
-      render(<InArticleAd index={0} />);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      render(<InArticleAd index={0} />);
 
       expect(window.googletag).toBeDefined();
-      // googletag.cmd should be an array (may have commands pushed to it)
       expect(Array.isArray(window.googletag.cmd)).toBe(true);
-    });
-
-    it('should push command to googletag.cmd', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      // Should have queued a command
       expect(window.googletag.cmd.length).toBeGreaterThan(0);
     });
 
-    it('should call defineSlot with correct parameters', async () => {
-      render(<InArticleAd index={1} />);
+    it('should queue the slot work on googletag.cmd instead of calling GPT synchronously', () => {
+      render(<InArticleAd index={0} />);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      expect(window.googletag.cmd.length).toBeGreaterThan(0);
+      expect(window.googletag.defineSlot).not.toHaveBeenCalled();
+
+      flushGPTCommands();
+
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+    });
+
+    it('should define, add the pubads service to, and display the slot', () => {
+      render(<InArticleAd index={1} />);
       flushGPTCommands();
 
       expect(window.googletag.defineSlot).toHaveBeenCalledWith(
         expect.any(String),
         expect.any(Array),
-        expect.stringMatching(/^div-gpt-ad-article-d-1-[a-z0-9]+$/)
+        expect.stringMatching(/^div-gpt-ad-article-d-1-.+$/)
       );
-    });
-
-    it('should add pubads service to slot', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
       expect(mockAdSlot.addService).toHaveBeenCalledWith(mockPubads);
+      const slotId = window.googletag.defineSlot.mock.calls[0][2];
+      expect(window.googletag.display).toHaveBeenCalledWith(slotId);
     });
 
-    it('should call display and refresh after slot creation', async () => {
+    it('should check for a stale slot occupying the same id before defining', () => {
       render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      expect(window.googletag.display).toHaveBeenCalled();
-      expect(mockPubads.refresh).toHaveBeenCalled();
-    });
-
-    it('should call refresh with the ad slot', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      expect(mockPubads.refresh).toHaveBeenCalledWith([mockAdSlot]);
-    });
-  });
-
-  describe('Slot cleanup and recreation', () => {
-    it('should check for existing slots before creating new one', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Should check for existing slots
       expect(mockPubads.getSlots).toHaveBeenCalled();
     });
 
-    it('should destroy existing slot with matching ID before creating new one', async () => {
-      // Create a mock slot that matches the slotId structure
-      const mockExistingSlot = {
-        getSlotElementId: vi.fn(),
-        addService: vi.fn(() => mockExistingSlot),
-      };
-
-      // First, render the component with a known slotId
-      let capturedSlotId;
-      window.googletag.defineSlot = vi.fn().mockImplementation((path, sizes, slotId) => {
-        capturedSlotId = slotId;
-        mockExistingSlot.getSlotElementId = vi.fn(() => slotId);
-        return mockExistingSlot;
-      });
-
-      const { unmount } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Now simulate existing slot in getSlots
-      mockPubads.getSlots = vi.fn(() => [mockExistingSlot]);
-
-      unmount();
-      vi.clearAllMocks();
-
-      // Restore defineSlot mock
-      window.googletag.defineSlot = vi.fn(() => mockAdSlot);
-
-      // Render again - should find existing slot and destroy it
-      const { unmount: unmount2 } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Should have called destroySlots with the existing slot
-      expect(window.googletag.destroySlots).toHaveBeenCalled();
-
-      unmount2();
-    });
-
-    it('should handle existing slot cleanup gracefully', async () => {
-      const existingSlot = { getSlotElementId: vi.fn(() => 'existing-slot') };
-      mockPubads.getSlots = vi.fn(() => [existingSlot]);
+    it('should destroy a stale slot with the same id before defining the new one', () => {
+      const staleSlot = { getSlotElementId: vi.fn() };
 
       render(<InArticleAd index={0} />);
+      const slotId = document.querySelector('div[id^="div-gpt-ad-article-"]').id;
+      staleSlot.getSlotElementId.mockReturnValue(slotId);
+      mockPubads.getSlots.mockReturnValue([staleSlot]);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([staleSlot]);
       expect(window.googletag.defineSlot).toHaveBeenCalled();
     });
 
-    it('should not call destroySlots if no existing slot matches', async () => {
-      const existingSlot = { getSlotElementId: vi.fn(() => 'different-slot-id') };
-      mockPubads.getSlots = vi.fn(() => [existingSlot]);
+    it('should not destroy slots whose id does not match', () => {
+      const otherSlot = { getSlotElementId: vi.fn(() => 'different-slot-id') };
+      mockPubads.getSlots.mockReturnValue([otherSlot]);
 
       render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Should not call destroySlots when slot ID doesn't match
       expect(window.googletag.destroySlots).not.toHaveBeenCalled();
+      expect(window.googletag.defineSlot).toHaveBeenCalled();
+    });
+
+    it('should NOT refresh immediately after display — refresh comes from the 60ms batch', () => {
+      render(<InArticleAd index={0} />);
+      flushGPTCommands();
+
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
+
+      flushBatchRefresh();
+
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
+      expect(mockPubads.refresh).toHaveBeenCalledWith([mockAdSlot]);
+    });
+
+    it('should handle defineSlot returning null gracefully', () => {
+      window.googletag.defineSlot = vi.fn(() => null);
+
+      render(<InArticleAd index={0} />);
+      expect(() => flushGPTCommands()).not.toThrow();
+
+      expect(window.googletag.display).not.toHaveBeenCalled();
+      expect(mockAdSlot.addService).not.toHaveBeenCalled();
+
+      flushBatchRefresh();
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
     });
   });
 
-  describe('Responsive behavior', () => {
-    it('should switch from desktop to mobile configuration on resize', async () => {
-      let currentMatches = false;
-      const listeners = [];
-
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: currentMatches,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, listener) => {
-          if (event === 'change') {
-            listeners.push(listener);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
+  describe('Viewport behaviour', () => {
+    it('should read the viewport once at mount and not use matchMedia', () => {
       render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Initially desktop
-      let adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toContain('In-Article');
-
-      vi.clearAllMocks();
-
-      // Simulate resize to mobile
-      currentMatches = true;
-      act(() => {
-        listeners.forEach(listener => listener({ matches: true, media: '(max-width: 767px)' }));
-      });
-      flushGPTCommands();
-
-      // Should now use mobile ad unit
-      adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toContain('In-ArticleMobile');
+      expect(window.matchMedia).not.toHaveBeenCalled();
     });
 
-    it('should switch from mobile to desktop configuration on resize', async () => {
-      let currentMatches = true;
-      const listeners = [];
+    it('should NOT re-create the slot when the viewport changes after mount', () => {
+      const { rerender } = render(<InArticleAd index={0} />);
+      flushGPTCommands();
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
 
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: query === '(max-width: 767px)' ? currentMatches : false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, listener) => {
-          if (event === 'change') {
-            listeners.push(listener);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      // Resize to mobile and force a re-render: the component has no
+      // resize listener, so nothing should happen.
+      setViewportWidth(500);
+      rerender(<InArticleAd index={0} />);
       flushGPTCommands();
 
-      // Initially mobile
-      let adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toContain('In-ArticleMobile');
-
-      vi.clearAllMocks();
-
-      // Simulate resize to desktop
-      currentMatches = false;
-      act(() => {
-        listeners.forEach(listener => listener({ matches: false, media: '(max-width: 767px)' }));
-      });
-      flushGPTCommands();
-
-      // Should now use desktop ad unit
-      adUnitPath = window.googletag.defineSlot.mock.calls[0][0];
-      expect(adUnitPath).toContain('In-Article');
-    });
-
-    it('should recreate ad slot when device type changes', async () => {
-      const listeners = [];
-      let currentMatches = false;
-
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: currentMatches,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, listener) => {
-          if (event === 'change') {
-            listeners.push(listener);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Should create slot once initially
-      const initialCallCount = window.googletag.defineSlot.mock.calls.length;
-      expect(initialCallCount).toBeGreaterThan(0);
-
-      vi.clearAllMocks();
-
-      // Trigger resize
-      act(() => {
-        listeners.forEach(listener => listener({ matches: true, media: '(max-width: 767px)' }));
-      });
-      flushGPTCommands();
-
-      // Should create a new slot after resize
-      expect(window.googletag.defineSlot).toHaveBeenCalled();
+      expect(window.googletag.defineSlot).toHaveBeenCalledTimes(1);
+      const slotDiv = document.querySelector('div[id^="div-gpt-ad-article-"]');
+      expect(slotDiv.id).toMatch(/^div-gpt-ad-article-d-0-/);
     });
   });
 
   describe('Cleanup on unmount', () => {
-    it('should destroy ad slot on unmount', async () => {
+    it('should destroy the ad slot on unmount', () => {
       const { unmount } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
       unmount();
-
-      // After unmount, googletag.destroySlots should be called in cleanup
-      // Need to flush commands in cleanup
       flushGPTCommands();
-      expect(window.googletag.destroySlots).toHaveBeenCalled();
+
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([mockAdSlot]);
     });
 
-    it('should remove media query listener on unmount', async () => {
-      const removeEventListenerSpy = vi.fn();
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: removeEventListenerSpy,
-        dispatchEvent: vi.fn(),
-      }));
-
+    it('should not refresh a slot that was unmounted before the batch fired', () => {
       const { unmount } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+      flushGPTCommands();
 
       unmount();
+      flushGPTCommands();
+      flushBatchRefresh();
 
-      expect(removeEventListenerSpy).toHaveBeenCalledWith('change', expect.any(Function));
+      expect(mockPubads.refresh).not.toHaveBeenCalled();
     });
 
-    it('should handle cleanup gracefully when googletag is not present', () => {
+    it('should handle unmount when googletag is undefined', () => {
+      const { unmount } = render(<InArticleAd index={0} />);
+      flushGPTCommands();
+
       delete window.googletag;
 
-      const { unmount } = render(<InArticleAd index={0} />);
-
-      // Should not throw on unmount
       expect(() => unmount()).not.toThrow();
     });
 
-    it('should handle cleanup gracefully when adSlot is undefined', async () => {
+    it('should handle unmount when the slot was never defined', () => {
       window.googletag.defineSlot = vi.fn(() => null);
-
       const { unmount } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Should not throw on unmount
-      expect(() => unmount()).not.toThrow();
+      expect(() => {
+        unmount();
+        flushGPTCommands();
+      }).not.toThrow();
+      expect(window.googletag.destroySlots).not.toHaveBeenCalled();
     });
   });
 
   describe('Error handling and edge cases', () => {
-    it('should handle googletag.defineSlot returning null', async () => {
-      window.googletag.defineSlot = vi.fn(() => null);
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Should attempt to create slot
-      expect(window.googletag.defineSlot).toHaveBeenCalled();
-
-      // Should not throw when slot is null
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
-    });
-
-    it('should handle missing googletag gracefully', async () => {
+    it('should not throw during render when googletag is missing', () => {
       delete window.googletag;
 
-      expect(() => {
-        render(<InArticleAd index={0} />);
-      }).not.toThrow();
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      // googletag should be initialized
+      expect(() => render(<InArticleAd index={0} />)).not.toThrow();
       expect(window.googletag).toBeDefined();
+      expect(Array.isArray(window.googletag.cmd)).toBe(true);
     });
 
-    it('should handle missing pubads gracefully', async () => {
-      window.googletag = { cmd: [] };
-
-      const { container } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      // Should not throw during render
-      expect(container.firstChild).toBeInTheDocument();
-
-      // Restore for other tests
-      window.googletag = {
-        cmd: [],
-        pubads: vi.fn(() => mockPubads),
-        defineSlot: vi.fn(() => mockAdSlot),
-        display: vi.fn(),
-        destroySlots: vi.fn(),
-      };
-    });
-
-    it('should handle missing adRef.current gracefully', async () => {
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      // Should not throw even if ref behavior varies
-      flushGPTCommands();
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
-    });
-
-    it('should handle multiple rapid index changes', async () => {
+    it('should handle multiple rapid index changes without throwing', () => {
       const { rerender } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Rapidly change index
       rerender(<InArticleAd index={1} />);
       rerender(<InArticleAd index={2} />);
       rerender(<InArticleAd index={3} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Should not throw
       expect(consoleErrorSpy).not.toHaveBeenCalled();
+      const lastSlotId =
+        window.googletag.defineSlot.mock.calls[
+          window.googletag.defineSlot.mock.calls.length - 1
+        ][2];
+      expect(lastSlotId).toMatch(/^div-gpt-ad-article-d-3-.+$/);
+    });
+
+    it('should not throw during render when defineSlot throws', () => {
+      window.googletag.defineSlot = vi.fn(() => {
+        throw new Error('GPT error');
+      });
+
+      expect(() => render(<InArticleAd index={0} />)).not.toThrow();
+      // mountGptSlot does not catch errors from the GPT calls it queues;
+      // they surface when the queued command executes.
+      expect(() => flushGPTCommands()).not.toThrow();
     });
   });
 
   describe('Accessibility', () => {
-    it('should set aria-hidden on the ad container', async () => {
-      const { container } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-
-      const wrapper = container.firstChild;
-      expect(wrapper).toHaveAttribute('aria-hidden', 'true');
-    });
-
-    it('should render placeholder with aria-hidden during loading', () => {
-      const { container } = render(<InArticleAd index={0} />);
-
-      const wrapper = container.firstChild;
-      expect(wrapper).toHaveAttribute('aria-hidden', 'true');
-    });
-  });
-
-  describe('Performance optimizations', () => {
-    it('should use stable uniqueId to prevent unnecessary re-renders', async () => {
-      const { rerender } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      const initialCallCount = window.googletag.defineSlot.mock.calls.length;
-
-      // Rerender with same props
-      rerender(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      // Additional renders should not dramatically increase defineSlot calls
-      const finalCallCount = window.googletag.defineSlot.mock.calls.length;
-      expect(finalCallCount - initialCallCount).toBeLessThan(3);
-    });
-
-    it('should debounce ad recreation on rapid resize events', async () => {
-      const listeners = [];
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, listener) => {
-          if (event === 'change') {
-            listeners.push(listener);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
+    it('should expose the ad as a complementary landmark named Advertisement', () => {
       render(<InArticleAd index={0} />);
 
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
+      expect(
+        screen.getByRole('complementary', { name: 'Advertisement' })
+      ).toBeInTheDocument();
+    });
 
-      vi.clearAllMocks();
+    it('should not mark the ad container aria-hidden', () => {
+      const { container } = render(<InArticleAd index={0} />);
 
-      // Simulate rapid resize events
-      act(() => {
-        listeners.forEach(listener => listener({ matches: true }));
-        listeners.forEach(listener => listener({ matches: false }));
-        listeners.forEach(listener => listener({ matches: true }));
-      });
-      flushGPTCommands();
-
-      // Should handle multiple resize events without errors
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
     });
   });
 
-  describe('Integration scenarios', () => {
-    it('should work correctly when multiple InArticleAd components are rendered', async () => {
+  describe('Console.log security verification', () => {
+    it('should NEVER call console.log during render, GPT work, or unmount', () => {
+      const { unmount } = render(<InArticleAd index={0} />);
+      flushGPTCommands();
+      flushBatchRefresh();
+      unmount();
+      flushGPTCommands();
+
+      expect(consoleSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Multiple instances', () => {
+    it('should create one slot per instance when three are rendered', () => {
       render(
         <div>
           <InArticleAd index={0} />
@@ -847,17 +559,14 @@ describe('InArticleAd', () => {
           <InArticleAd index={2} />
         </div>
       );
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Should create 3 ad slots
       expect(window.googletag.defineSlot).toHaveBeenCalledTimes(3);
+      const slotIds = window.googletag.defineSlot.mock.calls.map((call) => call[2]);
+      expect(new Set(slotIds).size).toBe(3);
     });
 
-    it('should handle concurrent slot creation without conflicts', async () => {
+    it('should give same-index instances unique slot IDs', () => {
       render(
         <>
           <InArticleAd index={0} />
@@ -865,127 +574,45 @@ describe('InArticleAd', () => {
           <InArticleAd index={0} />
         </>
       );
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // All slots should have unique IDs despite same index
-      const slotIds = window.googletag.defineSlot.mock.calls.map(call => call[2]);
-      const uniqueSlotIds = new Set(slotIds);
-
-      expect(uniqueSlotIds.size).toBe(3);
+      const slotIds = window.googletag.defineSlot.mock.calls.map((call) => call[2]);
+      expect(new Set(slotIds).size).toBe(3);
+      slotIds.forEach((id) => expect(id).toMatch(/^div-gpt-ad-article-d-0-.+$/));
     });
 
-    it('should properly cleanup when component is removed while others remain', async () => {
+    it('should clean up only the removed instance when one of two is removed', () => {
       const { rerender } = render(
         <div>
           <InArticleAd index={0} key="ad-0" />
           <InArticleAd index={1} key="ad-1" />
         </div>
       );
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Remove one ad
       rerender(
         <div>
           <InArticleAd index={0} key="ad-0" />
         </div>
       );
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
       flushGPTCommands();
 
-      // Should not throw and should cleanup properly
+      expect(window.googletag.destroySlots).toHaveBeenCalledWith([mockAdSlot]);
       expect(consoleErrorSpy).not.toHaveBeenCalled();
     });
-  });
 
-  describe('Console.log security verification', () => {
-    it('should NEVER call console.log during initial render', async () => {
-      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
+    it('should coalesce the initial refresh of multiple slots into a single refresh call', () => {
+      render(
+        <>
+          <InArticleAd index={0} />
+          <InArticleAd index={1} />
+        </>
+      );
       flushGPTCommands();
+      flushBatchRefresh();
 
-      expect(consoleLogSpy).not.toHaveBeenCalled();
-      consoleLogSpy.mockRestore();
-    });
-
-    it('should NEVER call console.log during slot creation', async () => {
-      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      expect(consoleLogSpy).not.toHaveBeenCalled();
-      consoleLogSpy.mockRestore();
-    });
-
-    it('should NEVER call console.log during resize', async () => {
-      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-      const listeners = [];
-
-      window.matchMedia = vi.fn().mockImplementation(query => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn((event, listener) => {
-          if (event === 'change') {
-            listeners.push(listener);
-          }
-        }),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }));
-
-      render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      act(() => {
-        listeners.forEach(listener => listener({ matches: true }));
-      });
-      flushGPTCommands();
-
-      expect(consoleLogSpy).not.toHaveBeenCalled();
-      consoleLogSpy.mockRestore();
-    });
-
-    it('should NEVER call console.log during cleanup', async () => {
-      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-
-      const { unmount } = render(<InArticleAd index={0} />);
-
-      act(() => {
-        vi.advanceTimersByTime(100);
-      });
-      flushGPTCommands();
-
-      unmount();
-
-      expect(consoleLogSpy).not.toHaveBeenCalled();
-      consoleLogSpy.mockRestore();
+      expect(mockPubads.refresh).toHaveBeenCalledTimes(1);
+      expect(mockPubads.refresh.mock.calls[0][0]).toHaveLength(2);
     });
   });
 });

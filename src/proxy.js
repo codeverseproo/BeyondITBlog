@@ -94,8 +94,41 @@ function getSecurityHeaders(pathname) {
 /**
  * Main proxy function
  */
+function isAdminAuthorized(request) {
+  const user = process.env.ADMIN_USER;
+  const pass = process.env.ADMIN_PASSWORD;
+  if (!user || !pass) return false;
+  const header = request.headers.get('authorization') || '';
+  if (!header.startsWith('Basic ')) return false;
+  let decoded = '';
+  try {
+    decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
+  } catch {
+    return false;
+  }
+  return decoded === `${user}:${pass}`;
+}
+
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  // /admin/* (media library) is protected by HTTP Basic Auth.
+  // Set ADMIN_USER / ADMIN_PASSWORD in the environment. If they are not
+  // set, admin is disabled entirely — never open by default.
+  if (pathname.startsWith('/admin/') || pathname.startsWith('/api/admin/')) {
+    if (!isAdminAuthorized(request)) {
+      return new NextResponse(
+        process.env.ADMIN_USER ? 'Admin login required' : 'Admin is not configured',
+        {
+          status: 401,
+          headers: {
+            'WWW-Authenticate': 'Basic realm="BeyondIT Admin"',
+            'Content-Type': 'text/plain',
+          },
+        }
+      );
+    }
+  }
 
   // Rate limiting for API routes — check() is called ONCE per request.
   // (Previously it was called twice, so every request consumed 2 tokens

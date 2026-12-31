@@ -9,7 +9,7 @@ author: Hiteshsingh Solanki
 isPublished: true
 slug: Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide
 tags:
-  - web-dev
+ - web-dev
 ---
 
 
@@ -18,7 +18,7 @@ Ever feel like you're **drowning in JavaScript frameworks**? Like you're spendin
 
 I hit this wall last month while rebuilding our team's **dashboard app**. What started as a "simple React project" had ballooned into a **200MB node_modules** directory and enough boilerplate to make my eyes glaze over. **There had to be a better way**.
 
-## The JavaScript Framework Fatigue Is Real 😫
+## The JavaScript Framework Fatigue Is Real 
 
 As web developers, we've been conditioned to **believe that complex problems require complex solutions**. Need a dynamic UI? Reach for React. Need state management? Add Redux. Need routing? Toss in React Router.
 
@@ -29,13 +29,13 @@ Don't get me wrong – React is an incredible tool that revolutionized web devel
 What if there was a way to achieve the same dynamic, interactive UIs with dramatically less code? [If you're feeling bored out or burned out ](https://beyondit.blog/blogs/Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted)from JavaScript complexity, t**here's a better approach I've been experimenting with**.
 
 <Image
-  src="https://ucarecdn.com/0e4392d8-bd94-4e26-92c0-9de451d7d0a7/-/preview/666x1000/"
-  alt="016 Replace Your Entire React App with 20 Lines of HTMX A Step-by-Step Guide"
-  width="555"
-  height="800"
-  unoptimized
+ src="https://ucarecdn.com/0e4392d8-bd94-4e26-92c0-9de451d7d0a7/-/preview/666x1000/"
+ alt="016 Replace Your Entire React App with 20 Lines of HTMX A Step-by-Step Guide"
+ width="555"
+ height="800"
+ unoptimized
 />
-## Enter HTMX: Hypermedia on Steroids ✨
+## Enter HTMX: Hypermedia on Steroids 
 
 **HTMX is a small (~14KB min.gz)**, dependency-free JavaScript library that allows you to access modern browser features directly from HTML. Instead of bringing data to your JavaScript and then rendering HTML, **HTMX lets you request HTML fragments from your server and inject them directly into your page**. While other libraries like Alpine.js also aim to enhance HTML, HTMX focuses specifically on simplifying server interactions.
 
@@ -46,30 +46,30 @@ As Carson Gross, the creator of HTMX puts it:
 This approach aligns perfectly with how the web was originally designed to work – as a hypermedia system where servers send HTML and browsers render it. It leverages server-rendered HTML benefits for modern interactivity.
 
 <Image
-  src="https://ucarecdn.com/a504c3ad-b798-49ca-a1b2-a32d6d743d72/-/preview/1000x666/"
-  alt="Replace Your Entire React App with 20 Lines of HTMX A Step-by-Step Guide"
-  width="500"
-  height="333"
-  unoptimized
+ src="https://ucarecdn.com/a504c3ad-b798-49ca-a1b2-a32d6d743d72/-/preview/1000x666/"
+ alt="Replace Your Entire React App with 20 Lines of HTMX A Step-by-Step Guide"
+ width="500"
+ height="333"
+ unoptimized
 />
 
 ## HTMX vs. React: Key Differences at a Glance
 
 Before diving into an example, let's look at a high-level HTMX comparison with React:
 
-| **Feature**         | **HTMX**                                  | **React**                                         |
+| **Feature** | **HTMX** | **React** |
 | ------------------- | ----------------------------------------- | ------------------------------------------------- |
-| Core Concept        | Extends HTML with attributes              | JavaScript library for building UIs               |
-| Primary Unit        | HTML attributes (hx-*)                    | Reusable Components                               |
-| Interactivity       | Server sends HTML fragments               | Client-side rendering via Virtual DOM             |
-| State Management    | Primarily server-side                     | Primarily client-side (useState, Context, Redux)  |
-| Bundle Size         | Very small (~14KB min.gz)                 | Larger (~40KB + ReactDOM ~120KB + extras)         |
-| Complexity          | Lower; less JS, no build step required    | Higher; requires JS, JSX, build tools, state mgmt |
-| Learning Curve      | Easier for HTML/backend devs              | Steeper; requires JS/React ecosystem knowledge    |
-| Use Case Sweet Spot | Enhancing server-rendered apps, simple UI | Complex SPAs, rich client-side interactions       |
-| JavaScript Req.     | Minimal (library only)                    | Significant                                       |
+| Core Concept | Extends HTML with attributes | JavaScript library for building UIs |
+| Primary Unit | HTML attributes (hx-*) | Reusable Components |
+| Interactivity | Server sends HTML fragments | Client-side rendering via Virtual DOM |
+| State Management | Primarily server-side | Primarily client-side (useState, Context, Redux) |
+| Bundle Size | Very small (~14KB min.gz) | Larger (~40KB + ReactDOM ~120KB + extras) |
+| Complexity | Lower; less JS, no build step required | Higher; requires JS, JSX, build tools, state mgmt |
+| Learning Curve | Easier for HTML/backend devs | Steeper; requires JS/React ecosystem knowledge |
+| Use Case Sweet Spot | Enhancing server-rendered apps, simple UI | Complex SPAs, rich client-side interactions |
+| JavaScript Req. | Minimal (library only) | Significant |
 
-## The Challenge: A Simple Todo App 📝
+## The Challenge: A Simple Todo App 
 
 **To demonstrate the power of HTMX**, I built the quintessential web developer example: a **todo list application.** I implemented the same functionality twice – once with **React and once with HTMX** – and the results honestly shocked me.
 
@@ -81,7 +81,7 @@ Before diving into an example, let's look at a high-level HTMX comparison with R
 
 3.Delete a todo
 
-### The React Implementation 🔄
+### The React Implementation 
 
 Here's our minimal React implementation:
 
@@ -92,62 +92,62 @@ import React, { useState, useEffect } from 'react';
 // import axios from 'axios'; // Removed for simplicity in example
 
 function App() {
-  const [todos, setTodos] = useState([]);
-  const [newTodo, setNewTodo] = useState('');
-  
-  // Simulate fetching todos from an API
-  useEffect(() => {
-    // In a real app, this would be an actual API call
-    const initialTodos = [
-      { id: 1, text: 'Learn React' },
-      { id: 2, text: 'Build something cool' }
-    ];
-    setTodos(initialTodos);
-  }, []);
-  
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!newTodo.trim()) return;
-    
-    // In a real app, this would be a POST request
-    const todo = {
-      id: Date.now(), // Simple ID generation for example
-      text: newTodo
-    };
-    
-    setTodos([...todos, todo]);
-    setNewTodo('');
-  };
-  
-  const handleDelete = (id) => {
-    // In a real app, this would be a DELETE request
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
-  
-  return (
-    <div>
-      <h1>React Todo App</h1>
-      
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          value={newTodo}
-          onChange={(e) => setNewTodo(e.target.value)}
-          placeholder="Add a new todo"
-        />
-        <button type="submit">Add</button>
-      </form>
-      
-      <div>
-        {todos.map(todo => (
-          <div key={todo.id} className="todo-item"> {/* Added basic class */} 
-            <span>{todo.text}</span>
-            <button onClick={() => handleDelete(todo.id)}>Delete</button>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+ const [todos, setTodos] = useState([]);
+ const [newTodo, setNewTodo] = useState('');
+ 
+ // Simulate fetching todos from an API
+ useEffect(() => {
+ // In a real app, this would be an actual API call
+ const initialTodos = [
+ { id: 1, text: 'Learn React' },
+ { id: 2, text: 'Build something cool' }
+ ];
+ setTodos(initialTodos);
+ }, []);
+ 
+ const handleSubmit = (e) => {
+ e.preventDefault();
+ if (!newTodo.trim()) return;
+ 
+ // In a real app, this would be a POST request
+ const todo = {
+ id: Date.now(), // Simple ID generation for example
+ text: newTodo
+ };
+ 
+ setTodos([...todos, todo]);
+ setNewTodo('');
+ };
+ 
+ const handleDelete = (id) => {
+ // In a real app, this would be a DELETE request
+ setTodos(todos.filter(todo => todo.id !== id));
+ };
+ 
+ return (
+ <div>
+ <h1>React Todo App</h1>
+ 
+ <form onSubmit={handleSubmit}>
+ <input
+ type="text"
+ value={newTodo}
+ onChange={(e) => setNewTodo(e.target.value)}
+ placeholder="Add a new todo"
+ />
+ <button type="submit">Add</button>
+ </form>
+ 
+ <div>
+ {todos.map(todo => (
+ <div key={todo.id} className="todo-item"> {/* Added basic class */} 
+ <span>{todo.text}</span>
+ <button onClick={() => handleDelete(todo.id)}>Delete</button>
+ </div>
+ ))}
+ </div>
+ </div>
+ );
 }
 
 export default App;
@@ -165,7 +165,7 @@ This is already a simplified version, but to make it work properly in a real pro
 
 I spent three hours debugging a weird state update issue last week that turned out to be a React 18 concurrent rendering quirk. No wonder developers are looking for ways to simplify web development and [unlock 5X productivity with simpler approaches](https://beyondit.blog/blogs/Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity).
 
-### The HTMX Alternative: ~20 Lines That Change Everything 🚀
+### The HTMX Alternative: ~20 Lines That Change Everything 
 
 Now, let's implement the same functionality with HTMX. Here's the entire HTML for our application:
 
@@ -175,38 +175,38 @@ Now, let's implement the same functionality with HTMX. Here's the entire HTML fo
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTMX Todo App</title>
-  <script src="https://unpkg.com/htmx.org@1.9.6"></script>
-  <!-- Basic CSS styles omitted for brevity -->
-  <style>
-    .todo-item { margin-bottom: 5px; }
-    /* Add other styles as needed */
-  </style>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>HTMX Todo App</title>
+ <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+ <!-- Basic CSS styles omitted for brevity -->
+ <style>
+ .todo-item { margin-bottom: 5px; }
+ /* Add other styles as needed */
+ </style>
 </head>
 <body>
-  <h1>HTMX Todo App</h1>
-  
-  <!-- Form to add new todos -->
-  <form hx-post="/todos" hx-target="#todo-list" hx-swap="beforeend" hx-on::after-request="this.reset()">
-    <input type="text" name="todo" placeholder="Add a new todo" required>
-    <button type="submit">Add</button>
-  </form>
-  
-  <!-- Container for the list of todos -->
-  <div id="todo-list">
-    <!-- Initial todos rendered by the server -->
-    <div class="todo-item">
-      <span>Learn React</span>
-      <button hx-delete="/todos/1" hx-target="closest .todo-item" hx-swap="outerHTML">Delete</button>
-    </div>
-    <div class="todo-item">
-      <span>Build something cool</span>
-      <button hx-delete="/todos/2" hx-target="closest .todo-item" hx-swap="outerHTML">Delete</button>
-    </div>
-    <!-- New todos will be appended here by HTMX -->
-  </div>
+ <h1>HTMX Todo App</h1>
+ 
+ <!-- Form to add new todos -->
+ <form hx-post="/todos" hx-target="#todo-list" hx-swap="beforeend" hx-on::after-request="this.reset()">
+ <input type="text" name="todo" placeholder="Add a new todo" required>
+ <button type="submit">Add</button>
+ </form>
+ 
+ <!-- Container for the list of todos -->
+ <div id="todo-list">
+ <!-- Initial todos rendered by the server -->
+ <div class="todo-item">
+ <span>Learn React</span>
+ <button hx-delete="/todos/1" hx-target="closest .todo-item" hx-swap="outerHTML">Delete</button>
+ </div>
+ <div class="todo-item">
+ <span>Build something cool</span>
+ <button hx-delete="/todos/2" hx-target="closest .todo-item" hx-swap="outerHTML">Delete</button>
+ </div>
+ <!-- New todos will be appended here by HTMX -->
+ </div>
 </body>
 </html>
 ```
@@ -241,7 +241,7 @@ That's it. **Roughly 20 lines of meaningful HTML** (excluding boilerplate and ba
 
 (Server-side code example omitted for brevity, but crucial for HTMX functionality)
 
-## The Paradigm Shift: What's Really Happening Here? 🤯
+## The Paradigm Shift: What's Really Happening Here? 
 
 The HTMX approach represents a fundamental shift compared to typical SPAs:
 
@@ -256,7 +256,7 @@ As Tom MacWright notes in his essay "If not SPAs, What?":
 
 This approach reminds me of [Einstein's philosophy](https://beyondit.blog/blogs/Einstein-s-7-Rules-for-a-Better-Life): "**Everything should be made as simple as possible, but no simpler.**"
 
-## Why This Matters: The Real-World Benefits 📊
+## Why This Matters: The Real-World Benefits 
 
 This simpler approach yields tangible benefits:
 
@@ -270,7 +270,7 @@ This simpler approach yields tangible benefits:
 
 According to web performance research by the HTTP Archive, the median website ships over 400KB of JavaScript. HTMX offers a path to drastically reduce this while maintaining rich interactivity.
 
-## Making the Switch: A Practical Migration Path 🛣️
+## Making the Switch: A Practical Migration Path 
 
 Want to migrate React applications to HTMX incrementally?
 
@@ -284,7 +284,7 @@ Breaking the migration into small chunks makes the process manageable.
 
 This approach allows you to [learn the new paradigm faster](https://beyondit.blog/blogs/Learn-Anything-Faster-Stop-Wasting-Study-Effort) by applying it incrementally. Following [the 8 Rules of Getting Things Done](https://beyondit.blog/blogs/The-8-Rules-of-Getting-Things-Done), I found that breaking the migration into small, manageable chunks made the process much more efficient.
 
-## When to Stick with React ⚠️
+## When to Stick with React 
 
 HTMX isn't a silver bullet. React (or similar frameworks like Vue, Svelte, Angular) remains a better choice when:
 
@@ -298,7 +298,7 @@ HTMX isn't a silver bullet. React (or similar frameworks like Vue, Svelte, Angul
 
 Choose the right tool for the job. As a [transformative leader](https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact), recognize where each technology shines.
 
-## Conclusion: Less JavaScript, More Hypermedia 🌟
+## Conclusion: Less JavaScript, More Hypermedia 
 
 The web began as a hypermedia system. Complex JavaScript frameworks, while powerful, often add significant overhead. HTMX offers a compelling return to simplicity, leveraging server-rendered HTML benefits for modern interactivity.
 

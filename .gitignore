@@ -1,5 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Credentials & local secrets
 beyondit-462606-99f12530487a.json
 /beyondit-462606-99f12530487a.json
 beyondit-462606-99f12530487a.json/
@@ -16,6 +17,7 @@ beyondit-462606-99f12530487a.json/
 
 # next.js
 /.next/
+/.next.bak*
 /out/
 
 # production
@@ -41,12 +43,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# velite
 .velite
+.velite.bak*
 
+# generated SEO files (App Router generates robots/sitemap dynamically;
+# next-sitemap output, if ever re-enabled, is also generated)
+# NOTE: merged build uses App Router src/app/sitemap.js + robots.js —
+# next-sitemap is not used. These entries only cover stale generated files.
 /public/robots.txt
 /public/sitemap.xml
 /public/sitemap-0.xml
 
-
-# partytown
+# partytown (removed in the revamp; no script used text/partytown)
 /public/~partytown

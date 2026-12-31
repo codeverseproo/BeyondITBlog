@@ -1,71 +1,65 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { adsConfig } from "@/src/config/ads.config";
+import { mountGptSlot } from "@/src/utils/gptQueue";
 
 export default function HeaderAd() {
   const adRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(null);
-  const [uniqueId] = useState(() => Math.random().toString(36).substring(2, 9));
-  
-  useEffect(() => {
-    const mql = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mql.matches);
-    const handleResize = (e) => setIsMobile(e.matches);
-    mql.addEventListener("change", handleResize);
-    return () => mql.removeEventListener("change", handleResize);
-  }, []);
+  const reactId = useId().replace(/:/g, "-");
+  const cfg = adsConfig.slots.header;
+  // Collapse the slot when GPT renders nothing, instead of leaving a
+  // reserved empty box (100px mobile / 90px desktop) on the page.
+  const [isEmpty, setIsEmpty] = useState(false);
 
   useEffect(() => {
-    if (isMobile === null) return;
-    
-    let adSlot;
-    const baseSlotId = isMobile ? "div-gpt-ad-header-m" : "div-gpt-ad-header-d";
-    const slotId = `${baseSlotId}-${uniqueId}`;
-    const adUnitPath = isMobile 
-      ? "/22883051288/ca-pub-1469539638475845-tag/HeaderSmall" 
-      : "/22883051288/ca-pub-1469539638475845-tag/Header";
-    const sizes = isMobile ? [[320, 100], [320, 50]] : [[970, 250], [970, 90], [728, 90]];
+    if (!adsConfig.enabled || !cfg.enabled || !adRef.current) return;
 
-    if (typeof window !== "undefined" && adRef.current) {
-      window.googletag = window.googletag || { cmd: [] };
-      window.googletag.cmd.push(() => {
-        const existingSlots = window.googletag.pubads().getSlots();
-        const existingSlot = existingSlots.find(s => s.getSlotElementId() === slotId);
+    const isMobile = window.innerWidth < cfg.mobileBreakpointPx;
+    const slotId = `div-gpt-ad-header-${isMobile ? "m" : "d"}-${reactId}`;
+    const adUnitPath = isMobile ? cfg.mobileAdUnitPath : cfg.desktopAdUnitPath;
+    const sizes = isMobile ? cfg.mobileSizes : cfg.desktopSizes;
 
-        if (existingSlot) {
-            window.googletag.destroySlots([existingSlot]);
-        }
+    adRef.current.id = slotId;
 
-        adSlot = window.googletag.defineSlot(adUnitPath, sizes, slotId);
-        
-        if (adSlot) {
-          adSlot.addService(window.googletag.pubads());
-          window.googletag.display(slotId);
-          window.googletag.pubads().refresh([adSlot]);
-        }
-      });
-    }
+    return mountGptSlot({
+      slotId,
+      adUnitPath,
+      sizes,
+      element: adRef.current,
+      onRenderEnded: ({ isEmpty }) => setIsEmpty(isEmpty),
+      sizeMappingBuilder: (builder) =>
+        isMobile
+          ? builder.addSize([0, 0], cfg.mobileSizes).build()
+          : builder
+              .addSize([1024, 0], cfg.desktopSizes)
+              .addSize([768, 0], [[728, 90]])
+              .addSize([0, 0], [])
+              .build(),
+    });
+  }, [cfg, reactId]);
 
-    return () => {
-      if (typeof window !== "undefined" && window.googletag && adSlot) {
-        window.googletag.cmd.push(() => {
-          window.googletag.destroySlots([adSlot]);
-        });
-      }
-    };
-  }, [isMobile, uniqueId]);
-
-  if (isMobile === null) {
-      return <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}></div>;
+  if (!adsConfig.enabled || !cfg.enabled || isEmpty) {
+    return null;
   }
 
-  const baseSlotId = isMobile ? "div-gpt-ad-header-m" : "div-gpt-ad-header-d";
-  const slotId = `${baseSlotId}-${uniqueId}`;
-  const minW = isMobile ? "320px" : "728px";
-  const minH = isMobile ? "50px" : "90px";
-
   return (
-    <div className="w-full flex justify-center text-center overflow-hidden my-4 min-h-[100px] md:min-h-[250px]" aria-hidden={true}>
-      <div key={isMobile ? 'mobile' : 'desktop'} id={slotId} ref={adRef} style={{ minWidth: minW, minHeight: minH }}></div>
-    </div>
+    <aside
+      aria-label="Advertisement"
+      className="w-full max-w-full flex flex-col items-center justify-center overflow-hidden my-4"
+    >
+      {cfg.label ? (
+        <span className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1 select-none">
+          {cfg.label}
+        </span>
+      ) : null}
+      {/* Reserved height is responsive: 100px on mobile, 90px on desktop.
+          The previous code always reserved the mobile height. */}
+      <div className="w-full max-w-[970px] flex items-center justify-center overflow-hidden min-h-[100px] md:min-h-[90px]">
+        <div
+          ref={adRef}
+          className="w-full flex items-center justify-center min-h-[100px] md:min-h-[90px]"
+        />
+      </div>
+    </aside>
   );
 }

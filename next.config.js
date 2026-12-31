@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
-})
+});
 
 const withPWA = require("@ducanh2912/next-pwa").default({
   dest: "public",
@@ -18,17 +18,35 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 });
 
 const nextConfig = {
-  // NOTE (Phase 1): the only redirect here previously sent
+  // NOTE (Phase 1, revamp): the only redirect here previously sent
   // /blogs/Unlock-Your-ADHD-Brain-s-Secret-Productivity-Superpower to "/".
   // That post does not exist and no successor article exists, so the
   // redirect was removed rather than 301ing an article to the homepage
   // (a soft-404). Add a redirect here only when the target article exists.
+  // The three remaining redirects are pre-existing route aliases from the
+  // working-adx branch (index/contact aliases, not slug changes).
   async redirects() {
-    return [];
+    return [
+      {
+        source: '/categories',
+        destination: '/categories/all',
+        permanent: true,
+      },
+      {
+        source: '/contact',
+        destination: '/contactus',
+        permanent: true,
+      },
+      {
+        source: '/blogs',
+        destination: '/categories/all',
+        permanent: true,
+      },
+    ];
   },
-  // othor next config here...
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production' ? true : false,
+    // working-adx: keep console.error in production builds.
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
   },
   experimental: {
     optimizePackageImports: ['date-fns', 'lucide-react', 'framer-motion', 'github-slugger'],
@@ -63,7 +81,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/:all*(svg|jpg|png|webp|avif)',
+        source: '/:all*(svg|jpg|jpeg|png|webp|avif|ico)',
         headers: [
           {
             key: 'Cache-Control',
@@ -81,6 +99,27 @@ const nextConfig = {
         ]
       },
       {
+        // working-adx: ads.txt must revalidate hourly so AdX/AdSense
+        // account changes propagate.
+        source: '/ads.txt',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, must-revalidate',
+          },
+        ],
+      },
+      {
+        // working-adx: slim search index, regenerated at build time.
+        source: '/search-index.json',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, stale-while-revalidate=86400',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
@@ -95,13 +134,18 @@ const nextConfig = {
             key: 'X-DNS-Prefetch-Control',
             value: 'on'
           },
-          // NOTE (Phase 1, updated Phase 2): HSTS / X-Frame-Options /
-          // X-Content-Type-Options and the Content-Security-Policy are set
-          // ONLY in src/proxy.js (renamed from src/middleware.js in Phase 2)
-          // (via src/lib/security.js cspConfig). The permissive CSP that
-          // used to live here ("default-src * 'unsafe-inline' 'unsafe-eval'")
-          // conflicted with the middleware CSP — browsers enforce BOTH, so
-          // the strict one silently blocked GTM/ads. Do not re-add a CSP here.
+          // NOTE (Phase 1, updated Phase 2): HSTS / Referrer-Policy /
+          // Permissions-Policy / COOP and the Content-Security-Policy are
+          // set ONLY in src/proxy.js (renamed from src/middleware.js in
+          // Phase 2) via src/lib/security.js cspConfig. Do NOT re-add a
+          // CSP here: browsers enforce BOTH, so a second CSP here would
+          // silently block GTM/ads even when the proxy CSP allows them.
+          // The working-adx CSP that used to live here listed the GPT /
+          // Prebid / AdSense domains (securepubads, googlesyndication,
+          // googletagservices, fundingchoicesmessages, ep1/ep2
+          // adtrafficquality, jsdelivr, unpkg) — the single CSP in
+          // src/lib/security.js MUST allow-list those same domains or
+          // ads break. Verify it before deploying the merged build.
         ],
       },
     ];

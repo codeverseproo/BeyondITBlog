@@ -33,8 +33,15 @@ export default defineConfig({
     },
   },
   resolve: {
+    // Merge fix: this alias used to map '@' to ./src, while jsconfig
+    // (and Next) map '@/*' to ./* — so source files importing
+    // '@/src/config/ads.config' resolved under Vitest to the nonexistent
+    // './src/src/config/ads.config' and every ad-component test file
+    // failed to load. '@' now maps to the repo root, exactly like
+    // jsconfig; the test files' '@/components/...' imports were updated
+    // to '@/src/components/...' to match.
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(__dirname, '.'),
     },
   },
 });

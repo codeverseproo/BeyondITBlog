@@ -10,7 +10,7 @@ isPublished: true
 noindex: false
 slug: no-nonsense-guide-to-fixing-web-vitals
 tags:
-  - web-dev
+ - web-dev
 ---
 
 
@@ -28,7 +28,7 @@ This isn’t a CDN problem — it’s an architectural one.
 In this guide, we’ll break down why CDNs fail Web Vitals, what real companies discovered the hard way, and how to fix performance at the system level instead of chasing Lighthouse scores.
 
 
-> ⚠️ **Important Note**
+> **Important Note**
 >
 > - This content is for **educational purposes** based on industry case studies.
 > - Performance results may vary based on your specific implementation.
@@ -175,9 +175,9 @@ If the CDN delivers assets in unpredictable order, it can worsen CLS. You have t
 ![PageSpeed Insights](https://3jnky0vh98.ucarecd.net/7207d147-8ba2-479f-b5f0-29373dbde03c/-/preview/500x499/)
 
 - **Run PageSpeed Insights** on important pages like Homepage, Product Page, and Checkout page
-  - Homepage: [https://developers.google.com/speed/pagespeed/insights/?url=YOUR_URL](https://developers.google.com/speed/pagespeed/insights)
+ - Homepage: [https://developers.google.com/speed/pagespeed/insights/?url=YOUR_URL](https://developers.google.com/speed/pagespeed/insights)
 - Capture not just scores but whole _diagnostic details_
-  - Export JSON: Use _Chrome Developer Tools_, Network Tab → Right-click request → Save as HAR
+ - Export JSON: Use _Chrome Developer Tools_, Network Tab → Right-click request → Save as HAR
 - Run comparison: Test _with and without CDN_ by adding "`?bypass-cdn`"
 
 #### Step 2: CDN Cache Hit Ratio Analysis
@@ -185,11 +185,11 @@ If the CDN delivers assets in unpredictable order, it can worsen CLS. You have t
 ![CDN Cache Analysis](https://3jnky0vh98.ucarecd.net/f0e88c16-cb58-440f-a2d8-c403f59bb783/-/preview/500x499/)
 
 - Analyze _CDN hit ratio vs. origin calls_
-  - **Cloudflare**: Analytics → Cache tab
-  - **Fastly**: Real-time analytics → Cache performance
+ - **Cloudflare**: Analytics → Cache tab
+ - **Fastly**: Real-time analytics → Cache performance
 - Cache TTL analysis
 - Personalization impact on caching
-  - Custom metric: Add header "`X-Cache: HIT/MISS`" and log it
+ - Custom metric: Add header "`X-Cache: HIT/MISS`" and log it
 
 What if your CDN had **95% hit ratio but still poor LCP**? It may be **caching the wrong assets**—maybe caching small JS files instead of large images.
 
@@ -232,12 +232,12 @@ Add this simple JavaScript code to the website **header**:
 import {onCLS, onLCP, onINP, onFCP, onTTFB} from 'web-vitals';
 
 function sendToAnalytics(metric) {
-  ga('send', 'event', {
-    eventCategory: 'Web Vitals',
-    eventAction: metric.name,
-    eventValue: Math.round(metric.value),
-    nonInteraction: true,
-  });
+ ga('send', 'event', {
+ eventCategory: 'Web Vitals',
+ eventAction: metric.name,
+ eventValue: Math.round(metric.value),
+ nonInteraction: true,
+ });
 }
 
 onCLS(sendToAnalytics);
@@ -297,9 +297,9 @@ This tells the browser to _download this font early_.
 ```html
 <style>
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter.woff2') format('woff2');
-  font-display: swap; 
+ font-family: 'Inter';
+ src: url('/fonts/inter.woff2') format('woff2');
+ font-display: swap; 
 }
 </style>
 ```
@@ -311,13 +311,13 @@ This tells the browser to _download this font early_.
 ```html
 <style>
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 
-               'Segoe UI', Roboto, sans-serif;
+ font-family: -apple-system, BlinkMacSystemFont, 
+ 'Segoe UI', Roboto, sans-serif;
 }
 
 /* When font is ready, switch to Inter */
 .fonts-loaded body {
-  font-family: 'Inter', -apple-system, sans-serif;
+ font-family: 'Inter', -apple-system, sans-serif;
 }
 </style>
 ```
@@ -329,7 +329,7 @@ This code handles loading the _system fonts initially_ and moves to _Inter font 
 ```html
 <script>
 document.fonts.load('1em Inter').then(() => {
-  document.documentElement.classList.add('fonts-loaded');
+ document.documentElement.classList.add('fonts-loaded');
 });
 </script>
 ```
@@ -369,20 +369,20 @@ If any _developer breaks the limit_, the code cannot be merged.
 
 ```javascript
 module.exports = {
-  homepage: {
-    lcp: 2500,        // must load under 2.5s
-    inp: 200,         // must respond fast
-    cls: 0.1,         // minimal layout shift
-    bundle: 200000,   // max 200KB JS
-    thirdParty: 300000 // max 300KB external scripts
-  },
-  product: {
-    lcp: 2200,
-    inp: 150,
-    cls: 0.05,
-    bundle: 150000,
-    thirdParty: 200000
-  }
+ homepage: {
+ lcp: 2500, // must load under 2.5s
+ inp: 200, // must respond fast
+ cls: 0.1, // minimal layout shift
+ bundle: 200000, // max 200KB JS
+ thirdParty: 300000 // max 300KB external scripts
+ },
+ product: {
+ lcp: 2200,
+ inp: 150,
+ cls: 0.05,
+ bundle: 150000,
+ thirdParty: 200000
+ }
 };
 ```
 
@@ -396,17 +396,17 @@ name: Performance Check
 on: [pull_request]
 
 jobs:
-  performance:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Run Lighthouse
-        uses: treosh/lighthouse-ci-action@v3
-        with:
-          urls: |
-            https://your-site.com/
-            https://your-site.com/product
-          budgetPath: ./.performance-budgets.js
+ performance:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v2
+ - name: Run Lighthouse
+ uses: treosh/lighthouse-ci-action@v3
+ with:
+ urls: |
+ https://your-site.com/
+ https://your-site.com/product
+ budgetPath: ./.performance-budgets.js
 ```
 
 Now all _pull requests_ will be tested automatically.
@@ -429,19 +429,19 @@ npm install -g @lhci/cli
 
 ```json
 {
-  "ci": {
-    "collect": {
-      "url": ["http://localhost:3000/"],
-      "startServerCommand": "npm start",
-      "numberOfRuns": 3
-    },
-    "assert": {
-      "assertions": {
-        "categories:performance": ["error", {"minScore": 0.9}],
-        "largest-contentful-paint": ["error", {"maxNumericValue": 2500}]
-      }
-    }
-  }
+ "ci": {
+ "collect": {
+ "url": ["http://localhost:3000/"],
+ "startServerCommand": "npm start",
+ "numberOfRuns": 3
+ },
+ "assert": {
+ "assertions": {
+ "categories:performance": ["error", {"minScore": 0.9}],
+ "largest-contentful-paint": ["error", {"maxNumericValue": 2500}]
+ }
+ }
+ }
 }
 ```
 
@@ -476,13 +476,13 @@ const Checkout = React.lazy(() => import('./Checkout'));
 
 ```javascript
 export async function getServerSideProps(context) {
-  const userData = await getUserData(context.req);
+ const userData = await getUserData(context.req);
 
-  return {
-    props: {
-      recommendations: await getRecommendations(userData),
-    }
-  };
+ return {
+ props: {
+ recommendations: await getRecommendations(userData),
+ }
+ };
 }
 ```
 

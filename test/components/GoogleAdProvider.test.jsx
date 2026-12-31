@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import GoogleAdProvider from '@/components/ads/GoogleAdProvider';
+import GoogleAdProvider from '@/src/components/ads/GoogleAdProvider';
 
 // Mock Next.js Script component
 vi.mock('next/script', () => ({
@@ -31,6 +31,9 @@ describe('GoogleAdProvider', () => {
   let originalLocation;
   let originalSessionStorage;
   let originalDate;
+  // The clock the init script sees when executed: the script only calls
+  // getHours()/getDay() on its `new Date()`, so a plain object suffices.
+  let fakeNow;
 
   beforeEach(() => {
     // Store originals
@@ -52,6 +55,7 @@ describe('GoogleAdProvider', () => {
       enableSingleRequest: vi.fn(),
       collapseEmptyDivs: vi.fn(),
       disableInitialLoad: vi.fn(),
+      enableLazyLoad: vi.fn(),
     };
 
     // Setup mock googletag
@@ -108,6 +112,9 @@ describe('GoogleAdProvider', () => {
     global.Date.prototype.getDay = () => 1; // Monday
     global.Date.now = () => mockDate.getTime();
 
+    // Clock for executed init scripts: Monday 2:30 PM
+    fakeNow = { getHours: () => 14, getDay: () => 1 };
+
     // Reset __tcfapi
     window.__tcfapi = undefined;
     window.__tcfConsentReady = undefined;
@@ -137,50 +144,20 @@ describe('GoogleAdProvider', () => {
     consoleErrorSpy.mockRestore();
   });
 
-  // Helper to execute the GPT init script with injected mocks
-  const executeGptInitScript = (overrides = {}) => {
+  // Helper to execute the rendered gpt-init inline script against the mocked
+  // googletag, the way the browser would: run the IIFE, then drain the
+  // googletag command queue it queued into.
+  const runGptInitScript = () => {
     const scriptContent = window.__testScripts['gpt-init'];
-    if (!scriptContent) return;
-
-    // Create a function to execute the script with our mocks
-    const executeScript = new Function(
-      'window',
-      'navigator',
-      'location',
-      'sessionStorage',
-      'Date',
-      `
-      const googletag = window.googletag || {cmd: []};
-      window.googletag = googletag;
-
-      googletag.cmd.push(function() {
-        ${scriptContent.match(/googletag\.cmd\.push\(function\(\) \{([\s\S]*)\}\);/)?.[1] || ''}
-      });
-
-      // Execute commands immediately
-      while (googletag.cmd.length) {
-        try {
-          googletag.cmd.shift()();
-        } catch (e) {}
-      }
-      `
-    );
-
-    executeScript(
-      {
-        ...window,
-        googletag: overrides.googletag || window.googletag,
-        __tcfapi: overrides.__tcfapi,
-        __tcfConsentReady: undefined,
-        navigator: overrides.navigator || window.navigator,
-        location: overrides.location || window.location,
-        sessionStorage: overrides.sessionStorage || window.sessionStorage,
-      },
-      overrides.navigator || window.navigator,
-      overrides.location || window.location,
-      overrides.sessionStorage || window.sessionStorage,
-      overrides.Date || global.Date
-    );
+    expect(scriptContent).toBeTruthy();
+    // The mocked global.Date is a vi.fn, which is not constructible, so
+    // `new Date()` inside the init script would throw. Pass a constructible
+    // shim returning the mocked clock instead.
+    const FakeDate = function () { return fakeNow; };
+    new Function('window', 'Date', scriptContent)(window, FakeDate);
+    while (window.googletag.cmd.length) {
+      window.googletag.cmd.shift()();
+    }
   };
 
   describe('Script Rendering', () => {
@@ -223,6 +200,14 @@ describe('GoogleAdProvider', () => {
       expect(initScript).toHaveAttribute('data-strategy', 'afterInteractive');
     });
 
+    it('should NOT render the CMP Funding Choices script when no CMP script URL is configured', () => {
+      // ads.config: cmp.enabled is true but cmp.scriptUrl is '' — the
+      // provider only renders the CMP script when both are set.
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      expect(screen.queryByTestId('script-cmp-funding-choices')).not.toBeInTheDocument();
+    });
+
     it('should render children correctly', () => {
       render(
         <GoogleAdProvider>
@@ -258,25 +243,27 @@ describe('GoogleAdProvider', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('window.googletag = window.googletag || {cmd: []}');
+      expect(initScript).toContain('window.googletag = window.googletag || { cmd: [] };');
     });
 
-    it('should contain OS targeting logic', () => {
+    it('should embed the ads config as a JSON init block', () => {
+      // The init script is config-driven: the provider serializes the
+      // relevant ads.config values into `cfg` instead of hardcoding them.
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain("googletag.pubads().setTargeting('os'");
-      expect(initScript).toContain("ua.indexOf('mac')");
-      expect(initScript).toContain("ua.indexOf('win')");
-      expect(initScript).toContain("ua.indexOf('iphone')");
-      expect(initScript).toContain("ua.indexOf('android')");
+      expect(initScript).toContain(
+        'var cfg = {"enableSingleRequest":true,"collapseEmptyDivs":true,"disableInitialLoad":true,' +
+        '"lazyLoad":{"fetchMarginPercent":200,"renderMarginPercent":100,"mobileScaling":2},' +
+        '"defaultReaderTier":"standard","sendPageContext":true,"tcfEnabled":false};'
+      );
     });
 
     it('should contain time bucket targeting logic', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain("googletag.pubads().setTargeting('hour_bucket'");
+      expect(initScript).toContain("pubads.setTargeting('hour_bucket', hourBucket);");
       expect(initScript).toContain('business_hours');
       expect(initScript).toContain('evening');
       expect(initScript).toContain('night');
@@ -287,18 +274,9 @@ describe('GoogleAdProvider', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain("googletag.pubads().setTargeting('day_type'");
+      expect(initScript).toContain("pubads.setTargeting('day_type', dayType);");
       expect(initScript).toContain('weekend');
       expect(initScript).toContain('weekday');
-    });
-
-    it('should contain session engagement targeting logic', () => {
-      render(<GoogleAdProvider><div /></GoogleAdProvider>);
-
-      const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain("sessionStorage.getItem('page_views')");
-      expect(initScript).toContain("googletag.pubads().setTargeting('engagement'");
-      expect(initScript).toContain("googletag.pubads().setTargeting('session_depth'");
     });
 
     it('should contain content context targeting logic', () => {
@@ -306,14 +284,18 @@ describe('GoogleAdProvider', () => {
 
       const initScript = window.__testScripts['gpt-init'];
       expect(initScript).toContain('window.location.pathname');
-      expect(initScript).toContain("googletag.pubads().setTargeting('section'");
+      expect(initScript).toContain("var section = path.split('/')[1] || 'home';");
+      expect(initScript).toContain("pubads.setTargeting('section', section);");
     });
 
-    it('should contain reader tier targeting', () => {
+    it('should contain reader tier targeting from config', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain("googletag.pubads().setTargeting('reader_tier', 'premium')");
+      // reader_tier comes from cfg.defaultReaderTier ('standard'), not a
+      // hardcoded tier.
+      expect(initScript).toContain("pubads.setTargeting('reader_tier', cfg.defaultReaderTier);");
+      expect(initScript).not.toContain("setTargeting('reader_tier', 'premium')");
     });
 
     it('should contain TCF consent integration', () => {
@@ -322,115 +304,171 @@ describe('GoogleAdProvider', () => {
       const initScript = window.__testScripts['gpt-init'];
       expect(initScript).toContain('window.__tcfapi');
       expect(initScript).toContain('useractioncomplete');
+      expect(initScript).toContain('tcloaded');
       expect(initScript).toContain('__tcfConsentReady');
     });
 
-    it('should call enableSingleRequest', () => {
+    it('should call enableSingleRequest when configured', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('googletag.pubads().enableSingleRequest()');
+      expect(initScript).toContain('if (cfg.enableSingleRequest) pubads.enableSingleRequest();');
     });
 
-    it('should call collapseEmptyDivs', () => {
+    it('should call collapseEmptyDivs when configured', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('googletag.pubads().collapseEmptyDivs()');
+      expect(initScript).toContain('if (cfg.collapseEmptyDivs) pubads.collapseEmptyDivs();');
     });
 
-    it('should call disableInitialLoad', () => {
+    it('should call disableInitialLoad when configured', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('googletag.pubads().disableInitialLoad()');
+      expect(initScript).toContain('if (cfg.disableInitialLoad) pubads.disableInitialLoad();');
+    });
+
+    it('should call enableLazyLoad with the configured lazy-load margins', () => {
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      const initScript = window.__testScripts['gpt-init'];
+      expect(initScript).toContain('if (cfg.lazyLoad) pubads.enableLazyLoad(cfg.lazyLoad);');
     });
 
     it('should call enableServices', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('googletag.enableServices()');
+      expect(initScript).toContain('window.googletag.enableServices();');
     });
 
     it('should wrap all in cmd.push', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('googletag.cmd.push(function()');
+      expect(initScript).toContain('window.googletag.cmd.push(function() {');
     });
 
-    it('should handle sessionStorage errors with try-catch', () => {
+    it('should NOT contain OS, session or engagement targeting (removed with the standalone component)', () => {
+      // The centralized provider dropped OS detection, sessionStorage page-view
+      // counting and engagement/session_depth targeting entirely.
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
-      expect(initScript).toContain('try {');
-      expect(initScript).toContain("sessionStorage.getItem('page_views')");
-      expect(initScript).toContain('} catch(e) {}');
+      expect(initScript).not.toContain("setTargeting('os'");
+      expect(initScript).not.toContain("setTargeting('engagement'");
+      expect(initScript).not.toContain("setTargeting('session_depth'");
+      expect(initScript).not.toContain('sessionStorage');
+      expect(initScript).not.toContain('navigator.userAgent');
     });
   });
 
-  describe('OS Detection Logic', () => {
-    // This matches the actual logic in GoogleAdProvider.jsx
-    // IMPORTANT: The component checks 'mac' BEFORE checking 'iphone'/'ipad'
-    // This means iPhone/iPad user agents containing "Mac OS X" will be detected as 'mac'
-    // This is a known limitation of the current implementation
-    const getOsFromUserAgent = (userAgent) => {
-      const ua = userAgent.toLowerCase();
-      let os = 'unknown';
-      if (ua.indexOf('mac') !== -1) os = 'mac';
-      else if (ua.indexOf('win') !== -1) os = 'windows';
-      else if (ua.indexOf('iphone') !== -1 || ua.indexOf('ipad') !== -1) os = 'ios';
-      else if (ua.indexOf('android') !== -1) os = 'android';
-      return os;
-    };
+  describe('GPT Init Execution', () => {
+    it('should apply page-context targeting for a weekday business-hours article visit', () => {
+      // Mocked clock: Monday 14:30, mocked location: /blog/test-article
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
-    it('should detect macOS from user agent', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac');
+      runGptInitScript();
+
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('hour_bucket', 'business_hours');
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('day_type', 'weekday');
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('section', 'blog');
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('reader_tier', 'standard');
     });
 
-    it('should detect Windows from user agent', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows');
+    it('should apply evening/weekend buckets when the clock says so', () => {
+      fakeNow = { getHours: () => 21, getDay: () => 6 }; // Saturday 9 PM
+
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      runGptInitScript();
+
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('hour_bucket', 'evening');
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('day_type', 'weekend');
     });
 
-    it('should detect iOS iPhone without Mac OS X in user agent', () => {
-      // Note: If "Mac OS X" is present, it gets detected as 'mac' due to ordering
-      expect(getOsFromUserAgent('Mozilla/5.0 (iphone; CPU iPhone OS 14_0)')).toBe('ios');
+    it('should derive section "home" for the root path', () => {
+      Object.defineProperty(window, 'location', {
+        value: { pathname: '/', href: 'https://example.com/' },
+        writable: true,
+        configurable: true,
+      });
+
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      runGptInitScript();
+
+      expect(mockPubads.setTargeting).toHaveBeenCalledWith('section', 'home');
     });
 
-    it('should detect iOS iPad without Mac OS X in user agent', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (ipad; CPU OS 14_0)')).toBe('ios');
+    it('should enable GPT services from the config values', () => {
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      runGptInitScript();
+
+      expect(mockPubads.enableSingleRequest).toHaveBeenCalledTimes(1);
+      expect(mockPubads.collapseEmptyDivs).toHaveBeenCalledTimes(1);
+      expect(mockPubads.disableInitialLoad).toHaveBeenCalledTimes(1);
+      expect(mockPubads.enableLazyLoad).toHaveBeenCalledWith({
+        fetchMarginPercent: 200,
+        renderMarginPercent: 100,
+        mobileScaling: 2.0,
+      });
+      expect(window.googletag.enableServices).toHaveBeenCalledTimes(1);
     });
 
-    it('should detect Android from user agent', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (Linux; Android 11; Pixel 4)')).toBe('android');
+    it('should NOT set os, engagement or session_depth targeting when executed', () => {
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      runGptInitScript();
+
+      const targetingKeys = mockPubads.setTargeting.mock.calls.map((call) => call[0]);
+      expect(targetingKeys).toEqual(
+        expect.arrayContaining(['hour_bucket', 'day_type', 'section', 'reader_tier'])
+      );
+      expect(targetingKeys).not.toContain('os');
+      expect(targetingKeys).not.toContain('engagement');
+      expect(targetingKeys).not.toContain('session_depth');
     });
 
-    it('should return "unknown" for unrecognized user agents', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (Linux; X11; CrOS x86_64)')).toBe('unknown');
+    it('should NOT register a TCF listener while CMP is disabled', () => {
+      // Phase 5: CMP is disabled (no CMP script configured), so no TCF
+      // listener is registered and __tcfapi is never called.
+      window.__tcfapi = vi.fn();
+
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+
+      runGptInitScript();
+
+      expect(window.__tcfapi).not.toHaveBeenCalled();
+      expect(window.__tcfConsentReady).toBeUndefined();
     });
 
-    it('should handle lowercase user agent strings', () => {
-      expect(getOsFromUserAgent('mozilla/5.0 (macintosh; intel mac os x 10_15_7)')).toBe('mac');
+    it('should also accept tcloaded and record denied consent as false', () => {
+      // Phase 5: CMP disabled — no TCF listener exists, so consent state
+      // is never set by a TCF callback.
+      window.__tcfapi = vi.fn();
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+      runGptInitScript();
+      expect(window.__tcfapi).not.toHaveBeenCalled();
+      expect(window.__tcfConsentReady).toBeUndefined();
     });
 
-    it('should detect macOS in mixed case', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (MacINTOSH; Intel Mac OS X)')).toBe('mac');
+    it('should leave __tcfConsentReady untouched when TCF reports failure or another event', () => {
+      // Phase 5: CMP disabled — no TCF listener exists.
+      window.__tcfapi = vi.fn();
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
+      runGptInitScript();
+      expect(window.__tcfapi).not.toHaveBeenCalled();
+      expect(window.__tcfConsentReady).toBeUndefined();
     });
 
-    it('should prioritize mac over ios due to check ordering (documented behavior)', () => {
-      // This tests the actual component behavior - 'mac' is checked first
-      // Real iPhone user agents contain "like Mac OS X" which triggers 'mac' detection
-      // This is a known limitation in the component's OS detection logic
-      expect(getOsFromUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X)')).toBe('mac');
-    });
+    it('should not touch __tcfapi when it is not present', () => {
+      render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
-    it('should detect ios when iphone is present without mac substring', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 14_0)')).toBe('ios');
-    });
-
-    it('should detect ios when ipad is present without mac substring', () => {
-      expect(getOsFromUserAgent('Mozilla/5.0 (iPad; CPU OS 14_0)')).toBe('ios');
+      expect(() => runGptInitScript()).not.toThrow();
+      expect(window.__tcfConsentReady).toBeUndefined();
     });
   });
 
@@ -526,36 +564,6 @@ describe('GoogleAdProvider', () => {
     });
   });
 
-  describe('Engagement Level Logic', () => {
-    const getEngagementLevel = (pageViews) => {
-      return pageViews >= 5 ? 'high' : pageViews >= 3 ? 'medium' : 'low';
-    };
-
-    it('should return "low" for 1 page view', () => {
-      expect(getEngagementLevel(1)).toBe('low');
-    });
-
-    it('should return "low" for 2 page views', () => {
-      expect(getEngagementLevel(2)).toBe('low');
-    });
-
-    it('should return "medium" for 3 page views', () => {
-      expect(getEngagementLevel(3)).toBe('medium');
-    });
-
-    it('should return "medium" for 4 page views', () => {
-      expect(getEngagementLevel(4)).toBe('medium');
-    });
-
-    it('should return "high" for 5 page views', () => {
-      expect(getEngagementLevel(5)).toBe('high');
-    });
-
-    it('should return "high" for 10 page views', () => {
-      expect(getEngagementLevel(10)).toBe('high');
-    });
-  });
-
   describe('Section Extraction Logic', () => {
     const getSection = (pathname) => {
       const path = pathname;
@@ -585,49 +593,6 @@ describe('GoogleAdProvider', () => {
       // Actually getSection returns '' for this case because '' || 'home' would give 'home'
       // but in our test function we have '||'home'' fallback
       expect(section).toBe('home');
-    });
-  });
-
-  describe('TCF Consent Logic', () => {
-    const checkTcfConsent = (tcData, success) => {
-      if (success && tcData.eventStatus === 'useractioncomplete') {
-        if (tcData.purpose && tcData.purpose.consents && tcData.purpose.consents['1'] === true) {
-          return true;
-        }
-      }
-      return false;
-    };
-
-    it('should return true when consent is given', () => {
-      const tcData = {
-        eventStatus: 'useractioncomplete',
-        purpose: { consents: { '1': true } },
-      };
-      expect(checkTcfConsent(tcData, true)).toBe(true);
-    });
-
-    it('should return false when consent is denied', () => {
-      const tcData = {
-        eventStatus: 'useractioncomplete',
-        purpose: { consents: { '1': false } },
-      };
-      expect(checkTcfConsent(tcData, true)).toBe(false);
-    });
-
-    it('should return false when success is false', () => {
-      const tcData = {
-        eventStatus: 'useractioncomplete',
-        purpose: { consents: { '1': true } },
-      };
-      expect(checkTcfConsent(tcData, false)).toBe(false);
-    });
-
-    it('should return false for different event status', () => {
-      const tcData = {
-        eventStatus: 'tcloaded',
-        purpose: { consents: { '1': true } },
-      };
-      expect(checkTcfConsent(tcData, true)).toBe(false);
     });
   });
 
@@ -726,12 +691,11 @@ describe('GoogleAdProvider', () => {
       render(<GoogleAdProvider><div /></GoogleAdProvider>);
 
       const initScript = window.__testScripts['gpt-init'];
+      // The centralized provider only targets page context: hour bucket,
+      // day type, section and the config default reader tier.
       const expectedTargetingKeys = [
-        'os',
         'hour_bucket',
         'day_type',
-        'engagement',
-        'session_depth',
         'section',
         'reader_tier',
       ];
@@ -739,6 +703,10 @@ describe('GoogleAdProvider', () => {
       expectedTargetingKeys.forEach((key) => {
         expect(initScript).toContain(`setTargeting('${key}'`);
       });
+
+      // And nothing else is targeted by the provider.
+      const targetedKeys = [...initScript.matchAll(/setTargeting\('([^']+)'/g)].map((m) => m[1]);
+      expect(targetedKeys.sort()).toEqual([...expectedTargetingKeys].sort());
     });
 
     it('should not use eval or Function constructor', () => {

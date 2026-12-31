@@ -6,11 +6,12 @@ export const cx = (...classNames) => classNames.filter(Boolean).join(" ");
 // article route, category pages, RSS, search index) must filter through
 // this — never trust frontmatter `noindex` (Velite drops it) or a bare
 // `blogs` import. Drafts (isPublished: false) are not public.
-export const getPublishedBlogs = (blogs) =>
-  (blogs || []).filter((b) => b.isPublished !== false);
+export const getPublishedBlogs = (blogs = []) => {
+  return blogs.filter((blog) => blog && blog.isPublished !== false);
+};
 
-export const sortBlogs = (blogs) => {
-  return blogs
+export const sortBlogs = (blogs = []) => {
+  return getPublishedBlogs(blogs)
     .slice()
     .sort((a, b) =>
       compareDesc(parseISO(a.publishedAt), parseISO(b.publishedAt))

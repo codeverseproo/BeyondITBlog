@@ -4,6 +4,9 @@ import siteMetadata from '@/src/utils/siteMetaData';
 export const metadata = {
   title: 'Sponsor',
   description: 'Partner with BeyondIT for sponsored deep-dives that reach senior developers and engineering leaders.',
+  alternates: {
+    canonical: "/sponsor",
+  },
 };
 
 const benefits = [

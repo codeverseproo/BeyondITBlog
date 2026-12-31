@@ -5,6 +5,9 @@ import siteMetadata from "@/src/utils/siteMetaData";
 export const metadata = {
   title: "Contact Me",
   description: `Get in touch via form, email, or mail at ${siteMetadata.email} / ${siteMetadata.address}`,
+  alternates: {
+    canonical: "/contactus",
+  },
 };
 
 export default function Contact() {

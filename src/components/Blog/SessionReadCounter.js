@@ -8,8 +8,14 @@ const SessionReadCounter = () => {
 
   useEffect(() => {
     setMounted(true);
-    const stored = localStorage.getItem('beyondit_reads');
-    const current = stored ? JSON.parse(stored) : [];
+    let current = [];
+    try {
+      const stored = localStorage.getItem('beyondit_reads');
+      current = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(current)) current = [];
+    } catch {
+      current = [];
+    }
     setCount(current.length);
   }, []);
 
@@ -32,8 +38,14 @@ const SessionReadCounter = () => {
 export const useTrackRead = (slug) => {
   useEffect(() => {
     const KEY = 'beyondit_reads';
-    const stored = localStorage.getItem(KEY);
-    const current = stored ? JSON.parse(stored) : [];
+    let current = [];
+    try {
+      const stored = localStorage.getItem(KEY);
+      current = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(current)) current = [];
+    } catch {
+      current = [];
+    }
     const already = current.includes(slug);
     if (!already) {
       const updated = [...current, slug].slice(-50); // keep last 50

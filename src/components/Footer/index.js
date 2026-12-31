@@ -62,7 +62,7 @@ const Footer = () => {
               <a href={siteMetadata.linkedin} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <LinkedinIcon className="w-4 h-4" />
               </a>
-              <a href={siteMetadata.twitter} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+              <a href={siteMetadata.twitter} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="X (formerly Twitter)" target="_blank" rel="noopener noreferrer">
                 <TwitterIcon className="w-4 h-4" />
               </a>
               <a href={siteMetadata.github} className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors duration-150" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -95,6 +95,9 @@ const Footer = () => {
             <Link href="/rss.xml" className="text-white/60 hover:text-white transition-colors">RSS</Link>
             <Link href="/privacy-policy" className="text-white/60 hover:text-white transition-colors">Privacy</Link>
             <Link href="/terms" className="text-white/60 hover:text-white transition-colors">Terms</Link>
+            {/* Merge fix: working-adx footer linked Disclaimer; the revamp
+                footer dropped it, leaving /disclaimer unlinked. */}
+            <Link href="/disclaimer" className="text-white/60 hover:text-white transition-colors">Disclaimer</Link>
           </div>
         </div>
       </div>
