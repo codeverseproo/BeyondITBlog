@@ -1,6 +1,7 @@
 import siteMetadata from "@/src/utils/siteMetaData";
 import { blogs } from "@/.velite/generated";
 import NewsletterForm from "@/src/components/Newsletter/NewsletterForm";
+import Logo from "@/src/components/Header/Logo";
 
 export const metadata = {
   title: "The BeyondIT Newsletter — Deep Technical Signals for Builders",
@@ -95,6 +96,10 @@ export default function NewsletterPage() {
       {/* Hero */}
       <section className="w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20">
         <div className="max-w-3xl mx-auto text-center">
+          {/* The newsletter had no logo — the wordmark is the brand mark. */}
+          <div className="flex justify-center mb-8">
+            <Logo />
+          </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 dark:bg-accentDark/10 text-cobalt-text dark:text-cobalt-text text-sm font-medium mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-lg bg-accent opacity-75"></span>

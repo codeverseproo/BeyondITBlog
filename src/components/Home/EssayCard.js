@@ -12,7 +12,7 @@ import { slug } from "@/src/utils/slug";
 const EssayCard = ({ blog, index }) => {
   const pillar = blog.tags?.[0] || "Essays";
   return (
-    <article className="group flex flex-col bg-card border border-border rounded-lg overflow-hidden hover:border-line-strong transition-colors duration-150">
+    <article className="group flex flex-col bg-card border border-border rounded-md overflow-hidden hover:border-line-strong transition-colors duration-150">
       <Link href={blog.url} prefetch={false} className="block relative aspect-[16/9] overflow-hidden bg-muted">
         <Image
           src={blog.image.src}
@@ -45,9 +45,12 @@ const EssayCard = ({ blog, index }) => {
         <p className="mt-2 text-base text-ink-soft line-clamp-2 leading-relaxed">
           {blog.inShort || blog.description}
         </p>
-        {/* mt-auto pins the meta row to the card bottom so cards in a row
-            are the same height and the meta lines up. */}
-        <p className="mt-auto pt-4 text-sm text-muted-foreground">
+        {/* The meta row used to be pinned to the card bottom with
+            mt-auto: on equal-height rows, cards with short titles got a
+            large dead gap between the summary text and the date. It now
+            follows the summary with a fixed gap, so no card has an
+            empty band between text and meta. */}
+        <p className="mt-4 text-sm text-muted-foreground">
           {format(new Date(blog.publishedAt), "d MMM yyyy")} · {blog.readingTime?.text || ""}
         </p>
       </div>

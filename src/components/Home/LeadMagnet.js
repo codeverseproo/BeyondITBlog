@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useNewsletter } from "@/src/hooks/useNewsletter";
+import Logo from "@/src/components/Header/Logo";
 
 // The Signal — newsletter panel (spec 03 §3.4 H7). Fixed copy, cobalt
 // panel, squared capture. No gradient blobs, no offset shadow.
@@ -11,10 +12,15 @@ const LeadMagnet = () => {
   const isError = status === "error";
 
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="rounded-lg bg-cobalt text-white px-6 py-10 md:py-12 md:px-12">
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="rounded-md bg-cobalt text-white px-6 py-10 md:py-12 md:px-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="w-full md:w-1/2">
+            {/* The newsletter had no logo at all — the wordmark is the
+                brand mark (there is no logo image in the repo). */}
+            <div className="mb-5">
+              <Logo tone="light" />
+            </div>
             <p className="text-sm font-medium text-white/90 mb-2">The Signal</p>
             <h2 className="font-mr font-semibold text-[clamp(28px,3.5vw,36px)] leading-tight tracking-tight mb-3">
               One signature essay every Sunday.

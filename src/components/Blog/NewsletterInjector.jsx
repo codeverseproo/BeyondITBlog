@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import NewsletterForm from "../Newsletter/NewsletterForm";
+import Logo from "../Header/Logo";
 
 export default function NewsletterInjector({ children }) {
   const contentRef = useRef(null);
@@ -97,8 +98,12 @@ export default function NewsletterInjector({ children }) {
       {children}
       {target &&
         createPortal(
-          <div className="w-full bg-cobalt-tint p-8 rounded-lg border border-primary/20 dark:border-primary/30 my-8">
+          <div className="w-full bg-cobalt-tint p-8 rounded-md border border-primary/20 dark:border-primary/30 my-8">
             <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
+              {/* The newsletter had no logo — the wordmark is the brand mark. */}
+              <div className="mb-5">
+                <Logo />
+              </div>
               <span className="inline-block w-3 h-3 bg-volt mb-4" aria-hidden="true" />
               <h3 className="text-2xl md:text-3xl font-bold text-dark dark:text-light mb-3">
                 Enjoying this article?

@@ -19,7 +19,7 @@ const StartHere = ({ blogs }) => {
     .filter(Boolean);
   if (picked.length === 0) return null;
   return (
-    <section id="start-here" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10" aria-label="Start here">
+    <section id="start-here" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-label="Start here">
       <SectionHeader
         index="02"
         title="Start Here"

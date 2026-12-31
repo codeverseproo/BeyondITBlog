@@ -18,8 +18,8 @@ const FrameworkPanel = ({ blog }) => {
     return null;
   }
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-label="Framework from the latest essay">
-      <div className="rounded-lg bg-card border border-border border-l-4 border-l-cobalt p-6 md:p-8">
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6" aria-label="Framework from the latest essay">
+      <div className="rounded-md bg-card border border-border border-l-4 border-l-cobalt p-6 md:p-8">
         <p className="flex items-center gap-2 text-sm font-semibold text-cobalt-text mb-3">
           <span className="inline-block w-2 h-2 bg-volt" aria-hidden="true" />
           Framework from the latest essay

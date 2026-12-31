@@ -16,7 +16,7 @@ const ModernHero = ({ issue = [], stats }) => {
   const isError = status === "error";
 
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 border-b border-border">
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 border-b border-border">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-7">
           <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-5">

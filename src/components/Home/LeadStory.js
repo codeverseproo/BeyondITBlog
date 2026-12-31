@@ -14,10 +14,10 @@ const LeadStory = ({ blog }) => {
   if (!blog) return null;
   const pillar = blog.tags?.[0] || "Essays";
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4" aria-label="Latest essay">
+    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4" aria-label="Latest essay">
       <SectionHeader title="Latest essay" blurb={null} />
       <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-        <Link href={blog.url} prefetch={false} className="group block lg:col-span-7 relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
+        <Link href={blog.url} prefetch={false} className="group block lg:col-span-7 relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-muted">
           <Image
             src={blog.image.src}
             placeholder="blur"

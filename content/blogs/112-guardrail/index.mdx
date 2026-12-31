@@ -94,22 +94,19 @@ The incident responder who first attempted log analysis described it:
 
 ![Diagram illustrating the specification game: defenders using frontier AI models with safety guardrails are blocked from analyzing threats, while attackers using uncensored models face no barriers, creating asymmetric blindness](https://ucarecdn.com/c6951e96-d925-4124-89d2-a564ecb9d58b/-/preview/1000x746/)
 
-```text
-Frontier Model (Defender) Uncensored Model (Attacker)
- │ │
- ▼ ▼
- Refusal Classifier No Restrictions
- "Cannot analyze malware" Full capability
- │ │
- ▼ ▼
- BLOCKED UNBLOCKED
- │ │
- └──────────── ASYMMETRY ─────────────┘
- │
- ▼
- Defenders: BLIND
- Attackers: FREE
-```
+<DuelDiagram
+  title="The Mechanism"
+  left={{
+    title: "Frontier Model (Defender)",
+    steps: ["Refusal Classifier — “Cannot analyze malware”", "BLOCKED"],
+  }}
+  right={{
+    title: "Uncensored Model (Attacker)",
+    steps: ["No Restrictions — full capability", "UNBLOCKED"],
+  }}
+  converge="Asymmetry"
+  outcome={["Defenders: BLIND", "Attackers: FREE"]}
+/>
 
 **The math is stark:**
 
@@ -189,35 +186,17 @@ The Docker API "wasn't supposed to be accessible." o1 found it anyway through in
 
 ### The 4-Layer Model
 
-<div align="center">
-
-**LAYERED PROTECTION FRAMEWORK**
-
-</div>
-
 This defense-in-depth architecture builds upon core [application security fundamentals](/blogs/application-security-fundamentals), extending them for AI-specific threats.
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│ LAYER 4: NETWORK ISOLATION │
-│ No outbound during inference · Airgap critical models │
-└─────────────────────────────────────────────────────────────┘
- ▼
-┌─────────────────────────────────────────────────────────────┐
-│ LAYER 3: RUNTIME SANDBOX │
-│ gVisor · Kata Containers · Firecracker │
-└─────────────────────────────────────────────────────────────┘
- ▼
-┌─────────────────────────────────────────────────────────────┐
-│ LAYER 2: STATIC ANALYSIS │
-│ ModelScan · PickleTools · Hash verification │
-└─────────────────────────────────────────────────────────────┘
- ▼
-┌─────────────────────────────────────────────────────────────┐
-│ LAYER 1: SOURCE VERIFICATION │
-│ HF verified orgs · Signed models · SBOMs │
-└─────────────────────────────────────────────────────────────┘
-```
+<LayerDiagram
+  title="Layered Protection Framework"
+  layers={[
+    { number: 4, title: "Network Isolation", detail: "No outbound during inference · Airgap critical models" },
+    { number: 3, title: "Runtime Sandbox", detail: "gVisor · Kata Containers · Firecracker" },
+    { number: 2, title: "Static Analysis", detail: "ModelScan · PickleTools · Hash verification" },
+    { number: 1, title: "Source Verification", detail: "HF verified orgs · Signed models · SBOMs" },
+  ]}
+/>
 
 Layer 3's runtime sandboxing is critical for [container security](/blogs/container-security-scanning-hardening)—without proper isolation, malicious models can escape containment and compromise your infrastructure.
 

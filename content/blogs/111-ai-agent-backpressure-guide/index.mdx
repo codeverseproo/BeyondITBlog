@@ -225,14 +225,11 @@ Instead of dropping data (bad code) or overwhelming the consumer (burnout), back
 
 ![The 4-Component Backpressure Framework: Volume Control, PR Triage, Exploratory Review, and Approval Workflow with automated quality gates between AI generation and human review](https://ucarecdn.com/7cdb85ef-57c3-4baf-9b74-61976519e97d/-/preview/1000x666/)
 
-```text
-┌─────────────────────────────────────────────────────────┐
-│ AI GENERATES ──► QUALITY GATES ──► HUMAN REVIEW │
-│ ▲ │ │ │
-│ │ ▼ │ │
-│ └──────── FEEDBACK LOOP ◄───────────┘ │
-└─────────────────────────────────────────────────────────┘
-```
+<FlowDiagram
+  title="Backpressure in Code Review"
+  steps={["AI generates", "Quality gates", "Human review"]}
+  feedback="Review findings flow back to the gates and to generation — the loop is what keeps pressure controlled instead of dropping work."
+/>
 
 The gates create **controlled pressure**—AI can generate, but must pass checkpoints before human review time is spent.
 
@@ -313,11 +310,11 @@ def check_review_backpressure(repo_config):
 
 **Our workflow**:
 
-```text
-Author submits ──► Auto-checks (lint, tests) ──► Triage ──► Review ──► Approval
- │ │ │
- └── FAIL ──────────────────────┴──────────┘
-```
+<FlowDiagram
+  title="Approval Workflow"
+  steps={["Author submits", "Auto-checks (lint, tests)", "Triage", "Review", "Approval"]}
+  fail="Any step can fail the PR and send it back to the author."
+/>
 
 **Tool versions tested**: GitHub Actions v4, GitLab CI v16.x
 

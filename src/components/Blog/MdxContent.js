@@ -11,6 +11,7 @@ const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/Cur
 const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'))
 const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'))
 import Blockquote from '../MDX/Blockquote'
+import { LayerDiagram, FlowDiagram, DuelDiagram } from './Diagram'
 
 import CopyCodeButton from './CopyCodeButton'
 
@@ -53,6 +54,11 @@ const sharedComponents = {
   CurrentTaxSavingsCalculator,
   TaxBracketAnalysisTool,
   RetirementContributionPlanner,
+  // Real diagrams (src/components/Blog/Diagram.js). ASCII box-drawing
+  // in ```text fences renders as a <pre>, not a diagram — never again.
+  LayerDiagram,
+  FlowDiagram,
+  DuelDiagram,
 }
 
 // SERVER-ONLY: this file must never be imported by a client component.
