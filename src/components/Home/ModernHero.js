@@ -4,18 +4,18 @@ import Link from "next/link";
 import LeadStory from "./LeadStory";
 
 // Hero (Phase 10 Ink & Signal): one row, no dead space. 12-col grid,
-// items-stretch. Left (8 cols): the lead essay as a feature card
-// (LeadStory, its headline is the page's single H1). Right (4 cols):
-// "The latest" — a dated changelog-style strip: the next 3 essays as
-// thumbnail rows (64×48 thumb, title clamp-2, date + read time) in a
-// flex flex-col justify-between column so the rows distribute evenly
-// across the left card's height.
-// No filler, no empty bottom, no min-h. Below the grid, one stats
-// line (essays · topics · Weekly) — no subscriber count anywhere.
+// items-start so each column ends where its content ends. Left (8
+// cols): the lead essay as a feature card (LeadStory, its headline is
+// the page's single H1). Right (4 cols): "The latest" — a dated
+// changelog-style strip: the next 3 essays as thumbnail rows (64×48
+// thumb, title clamp-2, date + read time) stacked in a compact column
+// with one consistent gap between rows. The column is never stretched
+// to match the lead card's height. Below the grid, one stats line
+// (essays · topics · Weekly) — no subscriber count anywhere.
 // The old hero (fixed H1 copy + email capture + text-only numbered
 // index) is gone: the capture lives in the newsletter panel only.
 const IssueRow = ({ blog }) => (
-  <Link href={blog.url} prefetch={false} className="group flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+  <Link href={blog.url} prefetch={false} className="group flex items-center gap-3 py-2 first:pt-0 last:pb-0">
     {blog.image?.src ? (
       <span className="relative block w-16 h-12 shrink-0 overflow-hidden rounded-md bg-muted">
         <Image
@@ -47,7 +47,7 @@ const ModernHero = ({ lead, issue = [], stats }) => {
   const nextEssays = (issue || []).filter((b) => !lead || b.slug !== lead.slug).slice(0, 3);
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10" aria-label="Latest essay">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <div className="lg:col-span-8">
           <LeadStory blog={lead} headingLevel="h1" size="hero" />
         </div>
@@ -57,7 +57,10 @@ const ModernHero = ({ lead, issue = [], stats }) => {
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground pb-3 border-b border-border">
               The latest
             </p>
-            <div className="flex-1 flex flex-col justify-between py-2">
+            {/* Compact stack: one consistent gap between rows. Never
+                stretched to the lead card's height — no flex-1, no
+                justify-between here. */}
+            <div className="flex flex-col gap-4 pt-4">
               {nextEssays.map((blog) => (
                 <IssueRow key={blog.slug} blog={blog} />
               ))}
@@ -70,9 +73,10 @@ const ModernHero = ({ lead, issue = [], stats }) => {
       </div>
 
       {/* Real content stats (from the build, not hand-typed): essay
-          count, topic count, cadence. No subscriber count anywhere. */}
+          count, topic count, cadence. Sits directly under the hero
+          with one consistent gap. No subscriber count anywhere. */}
       {stats && (
-        <p className="mt-8 pt-6 border-t border-border text-sm text-muted-foreground">
+        <p className="mt-6 text-sm text-muted-foreground">
           {stats.publishedPosts} essays · {stats.tags} topics · Weekly
         </p>
       )}
