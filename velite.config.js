@@ -142,6 +142,12 @@ const blog = s
     })).optional(),
     frameworkResult: s.string().optional(),
     toolkitRepo: s.string().optional(),
+    // Toolkit table (homepage /tools): name, one-line description and
+    // test count. Optional; the table falls back to framework/title,
+    // frameworkShort/description, and "—" when these are absent.
+    toolkitName: s.string().optional(),
+    toolkitWhat: s.string().optional(),
+    toolkitTests: s.string().optional(),
     faq: s.array(s.object({ question: s.string(), answer: s.string() })).optional(),
     body: s.mdx(),
     toc: s.toc(),

@@ -2,7 +2,7 @@
 
 > Essays on AI agents, systems architecture, and web performance. Written for engineers who ship production code.
 
-> 157 published essays. Generated from the site content at build time; see /llms.txt for the short version.
+> 158 published essays. Generated from the site content at build time; see /llms.txt for the short version.
 
 ## backend-systems (51)
 
@@ -109,8 +109,10 @@
 - [Open Source LLM Deployment: Local to Production](https://beyondit.blog/blogs/open-source-llm-deployment-production): Deep dive into Open Source LLM Deployment. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
   Tags: ai-and-agents, backend-systems
 
-## web-dev (29)
+## web-dev (30)
 
+- [Web Developers -22%, AI +38%: Audit Your Role](https://beyondit.blog/blogs/web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027): Web developers -22%, AI specialists +38% by 2032 (WEF 2027). The Role Exposure Audit turns that headline into a task-level verdict on your role.
+  Tags: ai-and-agents, career, web-dev
 - [The 5ms React 19 Deadlock Freezing Next.js UIs](https://beyondit.blog/blogs/react-19-fibre-deadlock-inside-nextjs-server-actions): A React 19 fibre dispatcher bug froze production UIs after server actions returned a clean 200. How the deadlock happens, and the two commands that fix it.
   Tags: web-dev
 - [Next.js 16 vs TanStack Start: A Performance Test](https://beyondit.blog/blogs/nextjs-16-vs-tanstack-start-data-comparison): We benchmarked Next.js 16 against TanStack Start on dev speed, memory, cost, and production risk. What the numbers say about which framework to choose.
@@ -170,8 +172,10 @@
 - [LLM Prompt Engineering Patterns for Production](https://beyondit.blog/blogs/llm-prompt-engineering-patterns): Prompt patterns that survive production: structure, failure modes, and versioning for LLM applications that must behave reliably under real user input.
   Tags: ai-and-agents, web-dev
 
-## ai-and-agents (27)
+## ai-and-agents (28)
 
+- [Web Developers -22%, AI +38%: Audit Your Role](https://beyondit.blog/blogs/web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027): Web developers -22%, AI specialists +38% by 2032 (WEF 2027). The Role Exposure Audit turns that headline into a task-level verdict on your role.
+  Tags: ai-and-agents, career, web-dev
 - [Why Top Engineering Teams Are Ditching MCP](https://beyondit.blog/blogs/7-reasons-top-engineering-teams-are-ditching-mcp): Raw MCP forces agents to read JSON tool schemas before working, inflating tokens and degrading reasoning, per the MCPGAUGE benchmark. Why teams switch to CLI.
   Tags: ai-and-agents
 - [7 Signs You're in the AI Career Trap: The Exit](https://beyondit.blog/blogs/7-signs-youre-in-the-ai-career-trap): AI writes more of your code every day while your own understanding thins out. Seven warning signs, an employer audit, and a three-step exit.
@@ -280,6 +284,47 @@
 - [AI and LLM Fundamentals Every Engineer Needs](https://beyondit.blog/blogs/ai-llm-fundamentals-engineers-2025): Deep dive into AI and LLM fundamentals: practical patterns, implementation strategies and production best practices for engineers building with language models.
   Tags: ai-and-agents, architecture
 
+## career (19)
+
+- [Web Developers -22%, AI +38%: Audit Your Role](https://beyondit.blog/blogs/web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027): Web developers -22%, AI specialists +38% by 2032 (WEF 2027). The Role Exposure Audit turns that headline into a task-level verdict on your role.
+  Tags: ai-and-agents, career, web-dev
+- [The Future of Software Engineering: 2030 Outlook](https://beyondit.blog/blogs/future-of-software-engineering-2030): Where software engineering is heading by 2030: the skills, practices and shifts that will decide which engineers stay in demand in the decade ahead.
+  Tags: career, ai-and-agents
+- [Burnout Prevention: Building a Sustainable Career](https://beyondit.blog/blogs/burnout-prevention-sustainable-career): Deep dive into Burnout Prevention. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: career
+- [Remote Work: Engineering Effectiveness](https://beyondit.blog/blogs/remote-work-engineering-effectiveness): Remote engineering effectiveness comes down to decision-making, async communication, and trust, not hours online. How to stay effective when distributed.
+  Tags: career
+- [Negotiating Your Engineering Salary](https://beyondit.blog/blogs/negotiating-engineering-salary): Negotiating an engineering salary is a skill, not a confrontation. How to research market rates, frame your value, and negotiate an offer with confidence.
+  Tags: career
+- [Mentoring Junior Developers: A Practical Guide](https://beyondit.blog/blogs/mentoring-junior-developers-guide): Deep dive into Mentoring Junior Developers. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: career
+- [Open Source Contributions: Real Career Impact](https://beyondit.blog/blogs/open-source-contributions-career-impact): Deep dive into Open Source Contributions. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: career
+- [Technical Writing: A Career Accelerator](https://beyondit.blog/blogs/technical-writing-career-accelerator): Technical writing is a career accelerator for engineers: clear docs build trust, visibility, and influence. How writing well compounds into better roles.
+  Tags: career
+- [System Design Interviews: Preparation Strategy](https://beyondit.blog/blogs/system-design-interviews-preparation): System design interviews test how you reason about tradeoffs under pressure, not memorised answers. Prepare with fundamentals, practice, and communication.
+  Tags: career, architecture
+- [Staff Engineer Path: Technical Leadership](https://beyondit.blog/blogs/staff-engineer-path-technical-leadership): Staff engineering is technical leadership without managing people: setting direction and raising the bar. How the role works and how to grow into it.
+  Tags: career
+- [The Senior Engineer Mindset Transition](https://beyondit.blog/blogs/senior-engineer-mindset-transition): Becoming a senior engineer is a shift in how you decide, not how much you code. The mindset changes that move you from tickets to solving valuable problems.
+  Tags: career
+- [5 Habits of Transformative Leaders](https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact): Five leadership habits, self-awareness, vision, adaptability, trust and intellectual stimulation, with the neuroscience behind each and two-minute practices.
+  Tags: career
+- [Escape the Specialist Trap with Explore/Exploit](https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs): Stuck in a specialism that no longer grows your career? The four-step Explore/Exploit Code helps you test new directions and engineer your next breakthrough.
+  Tags: career
+- [Platform Engineering: Boosting Team Productivity](https://beyondit.blog/blogs/platform-engineering-team-productivity): Platform engineering turns tooling into leverage: paved paths and self-service infrastructure. How to build a platform team that speeds up product teams.
+  Tags: career, backend-systems
+- [Cloud Cost Optimization: Beyond Quick Wins](https://beyondit.blog/blogs/cost-optimization-cloud-resources): Deep dive into Cloud Cost Optimization. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: career, backend-systems
+- [Future AI Engineering: Career Pivot Guide](https://beyondit.blog/blogs/future-ai-engineering-career-pivot): Deep dive into The Future of AI Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: ai-and-agents, career
+- [AI Security: Defending Against Prompt Injection](https://beyondit.blog/blogs/ai-security-prompt-injection-defense): Deep dive into AI Security. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: ai-and-agents, career
+- [LLM Evaluation Metrics That Actually Matter](https://beyondit.blog/blogs/llm-evaluation-metrics-production): Not every LLM metric deserves your dashboard. Which evaluation metrics actually predict production quality, and how to measure them without fooling yourself.
+  Tags: ai-and-agents, career
+- [LLM Cost Optimization for Production AI Systems](https://beyondit.blog/blogs/llm-cost-optimization-production): Deep dive into LLM Cost Optimization. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
+  Tags: ai-and-agents, career
+
 ## security (19)
 
 - [Secrets Rotation: Automation Strategies](https://beyondit.blog/blogs/secrets-rotation-automation): Rotating secrets by hand is how outages and leaks happen. Automate rotation so credentials change on schedule, services keep running, and leaks expire fast.
@@ -320,45 +365,6 @@
   Tags: backend-systems, security
 - [Full-Stack Authentication Patterns That Scale](https://beyondit.blog/blogs/fullstack-authentication-modern-patterns): Deep dive into Full-Stack Authentication. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
   Tags: web-dev, security
-
-## career (18)
-
-- [The Future of Software Engineering: 2030 Outlook](https://beyondit.blog/blogs/future-of-software-engineering-2030): Where software engineering is heading by 2030: the skills, practices and shifts that will decide which engineers stay in demand in the decade ahead.
-  Tags: career, ai-and-agents
-- [Burnout Prevention: Building a Sustainable Career](https://beyondit.blog/blogs/burnout-prevention-sustainable-career): Deep dive into Burnout Prevention. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: career
-- [Remote Work: Engineering Effectiveness](https://beyondit.blog/blogs/remote-work-engineering-effectiveness): Remote engineering effectiveness comes down to decision-making, async communication, and trust, not hours online. How to stay effective when distributed.
-  Tags: career
-- [Negotiating Your Engineering Salary](https://beyondit.blog/blogs/negotiating-engineering-salary): Negotiating an engineering salary is a skill, not a confrontation. How to research market rates, frame your value, and negotiate an offer with confidence.
-  Tags: career
-- [Mentoring Junior Developers: A Practical Guide](https://beyondit.blog/blogs/mentoring-junior-developers-guide): Deep dive into Mentoring Junior Developers. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: career
-- [Open Source Contributions: Real Career Impact](https://beyondit.blog/blogs/open-source-contributions-career-impact): Deep dive into Open Source Contributions. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: career
-- [Technical Writing: A Career Accelerator](https://beyondit.blog/blogs/technical-writing-career-accelerator): Technical writing is a career accelerator for engineers: clear docs build trust, visibility, and influence. How writing well compounds into better roles.
-  Tags: career
-- [System Design Interviews: Preparation Strategy](https://beyondit.blog/blogs/system-design-interviews-preparation): System design interviews test how you reason about tradeoffs under pressure, not memorised answers. Prepare with fundamentals, practice, and communication.
-  Tags: career, architecture
-- [Staff Engineer Path: Technical Leadership](https://beyondit.blog/blogs/staff-engineer-path-technical-leadership): Staff engineering is technical leadership without managing people: setting direction and raising the bar. How the role works and how to grow into it.
-  Tags: career
-- [The Senior Engineer Mindset Transition](https://beyondit.blog/blogs/senior-engineer-mindset-transition): Becoming a senior engineer is a shift in how you decide, not how much you code. The mindset changes that move you from tickets to solving valuable problems.
-  Tags: career
-- [5 Habits of Transformative Leaders](https://beyondit.blog/blogs/5-Habits-of-Transformative-Leaders-Unlock-Your-Impact): Five leadership habits, self-awareness, vision, adaptability, trust and intellectual stimulation, with the neuroscience behind each and two-minute practices.
-  Tags: career
-- [Escape the Specialist Trap with Explore/Exploit](https://beyondit.blog/blogs/escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs): Stuck in a specialism that no longer grows your career? The four-step Explore/Exploit Code helps you test new directions and engineer your next breakthrough.
-  Tags: career
-- [Platform Engineering: Boosting Team Productivity](https://beyondit.blog/blogs/platform-engineering-team-productivity): Platform engineering turns tooling into leverage: paved paths and self-service infrastructure. How to build a platform team that speeds up product teams.
-  Tags: career, backend-systems
-- [Cloud Cost Optimization: Beyond Quick Wins](https://beyondit.blog/blogs/cost-optimization-cloud-resources): Deep dive into Cloud Cost Optimization. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: career, backend-systems
-- [Future AI Engineering: Career Pivot Guide](https://beyondit.blog/blogs/future-ai-engineering-career-pivot): Deep dive into The Future of AI Engineering. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: ai-and-agents, career
-- [AI Security: Defending Against Prompt Injection](https://beyondit.blog/blogs/ai-security-prompt-injection-defense): Deep dive into AI Security. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: ai-and-agents, career
-- [LLM Evaluation Metrics That Actually Matter](https://beyondit.blog/blogs/llm-evaluation-metrics-production): Not every LLM metric deserves your dashboard. Which evaluation metrics actually predict production quality, and how to measure them without fooling yourself.
-  Tags: ai-and-agents, career
-- [LLM Cost Optimization for Production AI Systems](https://beyondit.blog/blogs/llm-cost-optimization-production): Deep dive into LLM Cost Optimization. Learn practical patterns, implementation strategies, and production best practices for modern engineering teams.
-  Tags: ai-and-agents, career
 
 ## software-engineering (11)
 

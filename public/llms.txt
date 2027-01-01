@@ -9,8 +9,9 @@
 - [Newsletter — The Signal](https://beyondit.blog/newsletter): one signature essay every Sunday.
 - [About BeyondIT](https://beyondit.blog/about): the mission and the author.
 
-## Newest essays (20 of 157 published)
+## Newest essays (20 of 158 published)
 
+- [Web Developers -22%, AI +38%: Audit Your Role](https://beyondit.blog/blogs/web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027): Web developers -22%, AI specialists +38% by 2032 (WEF 2027). The Role Exposure Audit turns that headline into a task-level verdict on your role.
 - [The Guardrail Gap: When Safety Blocks Defenders](https://beyondit.blog/blogs/ai-security-guardrail-vulnerability): A Hugging Face breach showed the paradox: defensive AI refused to help defenders while open-model attackers faced no limits. The Guardrail Gap explains why.
 - [AI Agent Backpressure for Code Review Bottlenecks](https://beyondit.blog/blogs/ai-agent-backpressure-guide): AI coding agents raised PR volume faster than reviewer capacity, so review quality fell. Backpressure: throttling, triage, depth-first review, approval gates.
 - [Ingress-NGINX Went Dark: The CVE in Your Cluster](https://beyondit.blog/blogs/ingress-nginx-open-source-sustainability): Ingress-NGINX went read-only in March 2026, leaving clusters unpatched. What the funding gap means, how to check for CVE-2025-1974, and what to migrate to.
@@ -30,16 +31,15 @@
 - [Next.js 16.1: Migrating middleware.ts to proxy.ts](https://beyondit.blog/blogs/nextjs-16-1-migration-middleware-to-proxy): A complete guide to migrating middleware.ts to proxy.ts in Next.js 16.1. Fix build failures, resolve auth loops, and master the new network boundary.
 - [Zerobrew: The 20x Faster Rust Homebrew Client](https://beyondit.blog/blogs/zerobrew-guide): Stop waiting for Homebrew. Discover Zerobrew: the Rust-based client using APFS clonefiles and parallel streaming to install 20x faster. Updated Feb 2026.
 - [CDNs Don't Fix Web Vitals: What Netflix Learned](https://beyondit.blog/blogs/no-nonsense-guide-to-fixing-web-vitals): Is your CDN failing your Core Web Vitals? Discover the real bottlenecks hurting LCP, INP & CLS and get a proven 90-day performance optimization roadmap.
-- [Inside Netflix's $1 Billion Algorithm](https://beyondit.blog/blogs/Inside-Netflixs-1-Billion-Algorithm): Netflix's recommendation system saves over $1 billion a year by cutting churn. How matrix factorization turns viewing history into your next binge, with code.
 
 ## Categories
 
 - [backend-systems](https://beyondit.blog/categories/backend-systems): 51 published essays.
-- [web-dev](https://beyondit.blog/categories/web-dev): 29 published essays.
-- [ai-and-agents](https://beyondit.blog/categories/ai-and-agents): 27 published essays.
+- [web-dev](https://beyondit.blog/categories/web-dev): 30 published essays.
+- [ai-and-agents](https://beyondit.blog/categories/ai-and-agents): 28 published essays.
 - [architecture](https://beyondit.blog/categories/architecture): 25 published essays.
+- [career](https://beyondit.blog/categories/career): 19 published essays.
 - [security](https://beyondit.blog/categories/security): 19 published essays.
-- [career](https://beyondit.blog/categories/career): 18 published essays.
 - [software-engineering](https://beyondit.blog/categories/software-engineering): 11 published essays.
 - [productivity](https://beyondit.blog/categories/productivity): 7 published essays.
 - [cloud-computing](https://beyondit.blog/categories/cloud-computing): 6 published essays.

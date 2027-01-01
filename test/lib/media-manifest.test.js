@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { findRemoteImageUrls, countPriorityProps, parseFrontmatter } from '../../scripts/check-images.mjs';
+import { findRemoteImageUrls, findMediaRefs, countPriorityProps, parseFrontmatter } from '../../scripts/check-images.mjs';
 import manifest from '@/src/lib/media-manifest.json';
 
 // Vitest runs from the repo root.
@@ -38,6 +38,16 @@ describe('check-images helpers (Phase 13)', () => {
       slug: 'my-post',
       isPublished: 'false',
     });
+  });
+
+  it('finds media: refs, deduped, and ignores other colons', () => {
+    const text = [
+      '![a](media:abc123def456)',
+      '![b](media:abc123def456)',
+      '![c](media:6d26d5df5616)',
+      'a link to https://example.com:8080/page',
+    ].join('\n');
+    expect(findMediaRefs(text)).toEqual(['abc123def456', '6d26d5df5616']);
   });
 });
 
@@ -78,6 +88,29 @@ describe('image manifest vs corpus (Phase 13)', () => {
       }
     }
     expect(files).toBeGreaterThan(300);
+  });
+
+  it('every media: ref in a published post resolves to a complete manifest entry', () => {
+    const blogsDir = join(ROOT, 'content/blogs');
+    let refs = 0;
+    for (const dir of readdirSync(blogsDir)) {
+      const mdxPath = join(blogsDir, dir, 'index.mdx');
+      if (!existsSync(mdxPath)) continue;
+      const text = readFileSync(mdxPath, 'utf8');
+      const fm = parseFrontmatter(text);
+      if (!fm.slug || fm.isPublished === 'false') continue;
+      for (const id of findMediaRefs(text)) {
+        refs += 1;
+        const entry = manifest.byId[id];
+        expect(entry, `post ${fm.slug} media:${id} has a manifest entry`).toBeTruthy();
+        expect(entry.width, `media:${id} width`).toBeGreaterThan(0);
+        expect(entry.height, `media:${id} height`).toBeGreaterThan(0);
+        expect(entry.blur, `media:${id} blur`).toMatch(/^data:image\/webp;base64,/);
+        expect(Object.keys(entry.variants.webp).length, `media:${id} webp variants`).toBeGreaterThan(0);
+        expect(Object.keys(entry.variants.avif).length, `media:${id} avif variants`).toBeGreaterThan(0);
+      }
+    }
+    expect(refs).toBeGreaterThan(0);
   });
 
   it('no MDX file references a remote image URL', () => {

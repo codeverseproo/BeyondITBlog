@@ -13,6 +13,10 @@
 //   5. More than one `priority` image prop in a single source file
 //      (exactly one priority image per page), or any `loading="eager"`
 //      in src/ (priority is the only eager mechanism).
+//   6. A `media:<id>` ref in any published post with no complete
+//      manifest entry — without one the in-body image renders nothing
+//      (OptimizedImage returns null), so a missing entry must fail
+//      the build, not ship a silent hole in the article.
 // Run from `prebuild` (after build-images.mjs). Pure helpers are
 // exported for unit tests.
 import { execSync } from 'node:child_process';
@@ -94,6 +98,11 @@ async function listFiles(dir, exts) {
   return out;
 }
 
+/** `media:<id>` refs in one MDX source text (in-body images). */
+export function findMediaRefs(text) {
+  return [...new Set([...text.matchAll(/media:([0-9a-f]{12})\b/g)].map((m) => m[1]))];
+}
+
 export async function runChecks() {
   const failures = [];
   const registry = JSON.parse(await readFile(path.join(ROOT, 'content/media.json'), 'utf8'));
@@ -127,6 +136,27 @@ export async function runChecks() {
     }
     if (!entry.variants?.avif || !entry.variants?.webp || Object.keys(entry.variants.webp).length === 0) {
       failures.push(`post ${fm.slug}: manifest entry ${entry.id} missing AVIF/WebP variants`);
+    }
+  }
+
+  // 6. Every `media:<id>` ref in a published post resolves to a
+  // complete manifest entry — the in-body images.
+  for (const file of mdxFiles) {
+    const text = await readFile(file, 'utf8');
+    const fm = parseFrontmatter(text);
+    if (!fm.slug || fm.isPublished === 'false') continue;
+    for (const id of findMediaRefs(text)) {
+      const entry = manifest.byId?.[id];
+      if (!entry) {
+        failures.push(`${fm.slug}: in-body image media:${id} has no manifest entry (run build-images.mjs)`);
+        continue;
+      }
+      if (!entry.width || !entry.height || !entry.blur) {
+        failures.push(`${fm.slug}: manifest entry ${id} missing width/height/blur`);
+      }
+      if (!entry.variants?.avif || !entry.variants?.webp || Object.keys(entry.variants.webp).length === 0) {
+        failures.push(`${fm.slug}: manifest entry ${id} missing AVIF/WebP variants`);
+      }
     }
   }
 

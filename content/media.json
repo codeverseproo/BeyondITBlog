@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T05:28:33.495Z",
+  "generatedAt": "2027-01-01T08:59:17.477Z",
   "items": [
     {
       "id": "5c29c34c346f",
@@ -483,6 +483,19 @@
       ]
     },
     {
+      "id": "48313b6f5dbe",
+      "sha256": "48313b6f5dbe15a7344f5994d74e15be5433f7b7fcbdae7b3dc66af2f0802e3d",
+      "file": "content/blogs/113-web-developers-ai-specialists-wef-2027/banner.jpg",
+      "width": 1600,
+      "height": 900,
+      "bytes": 101293,
+      "format": "jpeg",
+      "kind": "banner",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
+      ]
+    },
+    {
       "id": "bd281fe705bd",
       "sha256": "bd281fe705bd8c8964d5c8e8566ad3bcbe200f061ec762a143cfc5785934ca26",
       "file": "content/media/in-body/bd281fe705bd.webp",
@@ -759,6 +772,19 @@
       ]
     },
     {
+      "id": "19ce0940cd3a",
+      "sha256": "19ce0940cd3a9a7bcc6d4a0bb9dc109540eafd0c4bc991b347e2b97f7bb9d7c1",
+      "file": "content/media/in-body/19ce0940cd3a.webp",
+      "width": 1600,
+      "height": 820,
+      "bytes": 81044,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
+      ]
+    },
+    {
       "id": "6fbf800ccd2c",
       "sha256": "6fbf800ccd2c290342faa570cf08701d15e2219f5bc1c195aefcc77a8be53212",
       "file": "content/media/in-body/6fbf800ccd2c.webp",
@@ -808,6 +834,32 @@
       "kind": "in-body",
       "usedBy": [
         "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "111615bf5e37",
+      "sha256": "111615bf5e37aab1f862233cf6679cc33ca4c1f762cd19504d10539332615724",
+      "file": "content/media/in-body/111615bf5e37.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 79562,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
+      ]
+    },
+    {
+      "id": "6d26d5df5616",
+      "sha256": "6d26d5df5616d1d12abe56edebcd0be500f2708b8b5c194aa99c6c327596f0d1",
+      "file": "content/media/in-body/6d26d5df5616.webp",
+      "width": 1600,
+      "height": 1180,
+      "bytes": 78340,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
       ]
     },
     {
@@ -1029,6 +1081,19 @@
       "kind": "in-body",
       "usedBy": [
         "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "99543a2a67fb",
+      "sha256": "99543a2a67fb18cf441a9145ca5678a76acf48501669cb120a0710b4eb61b900",
+      "file": "content/media/in-body/99543a2a67fb.webp",
+      "width": 1600,
+      "height": 740,
+      "bytes": 64618,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
       ]
     },
     {
@@ -1581,6 +1646,19 @@
       "kind": "banner",
       "usedBy": [
         "three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade"
+      ]
+    },
+    {
+      "id": "27ba59c1a70a",
+      "sha256": "27ba59c1a70af205cb9dc6ce2a500a3b8d53045ed8c97c86aad3dddcc0e199b2",
+      "file": "content/media/in-body/27ba59c1a70a.webp",
+      "width": 1600,
+      "height": 800,
+      "bytes": 52892,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027"
       ]
     },
     {

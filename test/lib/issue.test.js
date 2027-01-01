@@ -88,34 +88,34 @@ describe('issue model against the real corpus', () => {
   const blogs = JSON.parse(readFileSync(resolve(process.cwd(), '.velite/generated/blogs.json'), 'utf8'));
   const published = blogs.filter((b) => b.isPublished !== false);
 
-  it('current issue is Nº 38, week of 20–26 Jul 2026, lead is the Guardrail essay', () => {
+  it('current issue is Nº 39, week of 28 Dec 2026–3 Jan 2027, lead is the Idea 02 essay', () => {
     const lead = published.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))[0];
     const issue = getCurrentIssue(published, lead);
-    expect(issue.number).toBe(38);
-    expect(issue.totalIssues).toBe(38);
-    expect(issue.weekStart).toBe('2026-07-20');
-    expect(issue.coverDate).toBe('2026-07-26');
-    expect(issue.lead.slug).toBe('ai-security-guardrail-vulnerability');
+    expect(issue.number).toBe(39);
+    expect(issue.totalIssues).toBe(39);
+    expect(issue.weekStart).toBe('2026-12-28');
+    expect(issue.coverDate).toBe('2027-01-03');
+    expect(issue.lead.slug).toBe('web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027');
     expect(issue.isThinWeek).toBe(true);
     expect(issue.contents).toHaveLength(6);
     expect(issue.contents.map((b) => b.slug)).toEqual([
+      'web-developers-minus-22-ai-specialists-plus-38-wef-future-of-jobs-2027',
       'ai-security-guardrail-vulnerability',
       'ai-agent-backpressure-guide',
       'ingress-nginx-open-source-sustainability',
       '7-reasons-top-engineering-teams-are-ditching-mcp',
       '7-signs-youre-in-the-ai-career-trap',
-      'only-claude-md-post-worth-reading-hidden-disclaimer',
     ]);
-    expect(issue.backIssues.map((i) => i.number)).toEqual([37, 36, 35, 34]);
-    expect(issue.backIssues[0].lead.slug).toBe('ai-agent-backpressure-guide');
+    expect(issue.backIssues.map((i) => i.number)).toEqual([38, 37, 36, 35]);
+    expect(issue.backIssues[0].lead.slug).toBe('ai-security-guardrail-vulnerability');
     expect(issue.backIssues[0].count).toBe(1);
-    expect(issue.backIssues[2].count).toBe(6);
+    expect(issue.backIssues[2].count).toBe(1);
   });
 
-  it('department counts are the first-tag counts (26 / 9 / 26)', () => {
+  it('department counts are the first-tag counts (27 / 9 / 26)', () => {
     const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const count = (tag) => published.filter((b) => slugify(b.tags?.[0] || '') === tag).length;
-    expect(count('ai-and-agents')).toBe(26);
+    expect(count('ai-and-agents')).toBe(27);
     expect(count('architecture')).toBe(9);
     expect(count('web-dev')).toBe(26);
   });
