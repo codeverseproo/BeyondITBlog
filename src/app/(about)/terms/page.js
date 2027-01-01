@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main id="main-content" className="w-full max-w-4xl mx-auto px-4 md:px-12 py-12 text-dark dark:text-light space-y-8">
+    <div className="w-full max-w-4xl mx-auto px-4 md:px-12 py-12 text-dark dark:text-light space-y-8">
       <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-8 font-mr">
         Terms &amp; Conditions
       </h1>
@@ -93,6 +93,6 @@ export default function TermsPage() {
           </li>
         </ul>
       </section>
-    </main>
+    </div>
   );
 }

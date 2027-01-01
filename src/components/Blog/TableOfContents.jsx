@@ -12,7 +12,13 @@ const TOCItem = ({ id, text, active, level }) => (
     } ${
       active
         ? 'text-accent font-medium border-l-accent'
-        : 'text-muted-foreground/70 hover:text-foreground border-l-primary/40'
+        // Phase 14: full-strength muted, not /70 — muted at 70%
+        // opacity measured 2.93:1 on paper (4.07:1 in dark mode),
+        // below the 4.5:1 WCAG AA floor for 14px text. Full muted is
+        // 5.40:1 on paper, 7.19:1 in dark mode. Re-measured 1 Jan 2027
+        // (Python relative-luminance calc) — do not reintroduce an
+        // opacity below 1 on these links.
+        : 'text-muted-foreground hover:text-foreground border-l-primary/40'
     }`}
     onClick={(e) => {
       e.preventDefault();

@@ -325,6 +325,14 @@ export const cspConfig = {
       'https://ep2.adtrafficquality.google',
       'https://cdn.jsdelivr.net',
       'https://unpkg.com',
+      // Phase 14: Cloudflare Web Analytics (enabled on the Cloudflare
+      // zone — the edge injects beacon.min.js into every page).
+      // PageSpeed Insights 1 Jan 2027 logged a CSP violation for it
+      // ("blocked by script-src-elem"); allow-listing the beacon host
+      // is the fix, not removing analytics the site intentionally
+      // runs. The beacon also reports back to the same host, so it
+      // is allow-listed in connect-src below as well.
+      'https://static.cloudflareinsights.com',
     ],
 
     'script-src-attr': ["'none'"],
@@ -350,6 +358,8 @@ export const cspConfig = {
       'https://ep2.adtrafficquality.google',
       'https://cdn.jsdelivr.net',
       'https://unpkg.com',
+      // Phase 14: Cloudflare Web Analytics beacon (see script-src).
+      'https://static.cloudflareinsights.com',
     ],
 
     'style-src': [
@@ -389,6 +399,8 @@ export const cspConfig = {
       'https://fundingchoicesmessages.google.com',
       'https://cdn.jsdelivr.net',
       'https://unpkg.com',
+      // Phase 14: Cloudflare Web Analytics beacon reports here.
+      'https://static.cloudflareinsights.com',
     ],
 
     'media-src': [

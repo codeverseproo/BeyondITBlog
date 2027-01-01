@@ -40,6 +40,7 @@ const ShareButtons = ({ title, url }) => {
       <button
         type="button"
         onClick={share}
+        aria-label="Share this article"
         className="inline-flex items-center justify-center min-h-11 min-w-11 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
       >
         Share

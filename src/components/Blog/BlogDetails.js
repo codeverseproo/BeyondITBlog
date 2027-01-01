@@ -14,15 +14,15 @@ const BlogDetails = ({ blog, slug: blogSlug }) => {
       <Link href={author.url} className="text-foreground font-semibold hover:text-accent transition-colors">
         {author.name}
       </Link>
-      <span className="hidden sm:inline-block text-muted-foreground/50" aria-hidden="true">•</span>
+      <span className="hidden sm:inline-block text-muted-foreground" aria-hidden="true">•</span>
       <time>
         {format(parseISO(blog.publishedAt), "MMM d, yyyy")}
       </time>
-      <span className="hidden sm:inline-block text-muted-foreground/50" aria-hidden="true">•</span>
+      <span className="hidden sm:inline-block text-muted-foreground" aria-hidden="true">•</span>
       <div>{blog.readingTime.text}</div>
       {tag && (
         <>
-          <span className="hidden sm:inline-block text-muted-foreground/50" aria-hidden="true">•</span>
+          <span className="hidden sm:inline-block text-muted-foreground" aria-hidden="true">•</span>
           <Link href={`/categories/${slug(tag)}`} className="hover:underline text-accent">
             {tag}
           </Link>

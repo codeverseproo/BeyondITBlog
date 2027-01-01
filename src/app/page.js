@@ -44,7 +44,7 @@ export default function Home() {
   const issue = getCurrentIssue(publishedBlogs, lead);
 
   return (
-    <main className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-150">
+    <div className="flex flex-col items-center justify-center bg-light dark:bg-dark transition-colors duration-150">
       <FirstPartyData tags={[]} slug="home" iabCategory="599" />
       {/* Cover: the lead essay as the cover story (the page's H1) */}
       <IssueCover issue={issue} lead={lead} />
@@ -103,6 +103,6 @@ export default function Home() {
           <SubscribeBand />
         </div>
       </Reveal>
-    </main>
+    </div>
   );
 }

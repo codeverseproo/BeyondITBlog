@@ -63,7 +63,7 @@ const tiers = [
 
 export default function PricingPage() {
   return (
-    <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-16">
         <p className="text-sm font-medium text-muted-foreground mb-4">
           Pricing
@@ -134,6 +134,6 @@ export default function PricingPage() {
           View Sponsorship Options
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

@@ -96,6 +96,7 @@ const TopBar = ({ issueNumber, issueCoverDate }) => {
           <Link
             href="/newsletter"
             onClick={() => setClick(false)}
+            aria-label="Subscribe to the BeyondIT newsletter"
             className="mt-8 inline-flex items-center justify-center min-h-12 px-6 rounded-md bg-accent text-on-accent font-semibold text-sm"
           >
             Subscribe
@@ -110,6 +111,7 @@ const TopBar = ({ issueNumber, issueCoverDate }) => {
           <SearchWrapper />
           <Link
             href="/newsletter"
+            aria-label="Subscribe to the BeyondIT newsletter"
             className="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
           >
             Subscribe

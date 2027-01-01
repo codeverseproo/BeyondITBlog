@@ -9,6 +9,13 @@ export default function NewsletterForm({
   onSuccess,
   placeholder = "Enter your email",
   buttonText = "Subscribe",
+  // Phase 14: the visible button text ("Subscribe" / "Subscribe Now")
+  // repeats across the header link, the author card and both article
+  // forms, but a link to the newsletter page and a form submit are
+  // different purposes — identical accessible names for different
+  // purposes fail "identical links have the same purpose". Callers
+  // pass a context-specific accessible name for the submit button.
+  buttonAriaLabel = "Subscribe to the newsletter",
   successText = "You are in. Check your inbox.",
 }) {
   const [email, setEmail] = useState("");
@@ -101,6 +108,7 @@ export default function NewsletterForm({
       <button
         type="submit"
         disabled={status === "loading"}
+        aria-label={buttonAriaLabel}
         className={`shrink-0 font-semibold text-on-accent bg-accent hover:bg-accent-dark disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 ${
           isInline
             ? "px-6 py-3 rounded-lg text-sm whitespace-nowrap shadow-sm"

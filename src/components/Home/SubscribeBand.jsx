@@ -25,7 +25,7 @@ const SubscribeBand = () => (
           </p>
         </div>
         <div className="w-full md:w-5/12">
-          <NewsletterForm variant="band" buttonText="Subscribe" placeholder="you@company.com" />
+          <NewsletterForm variant="band" buttonText="Subscribe" placeholder="you@company.com" buttonAriaLabel="Subscribe to the newsletter at the end of this article" />
         </div>
       </div>
     </div>

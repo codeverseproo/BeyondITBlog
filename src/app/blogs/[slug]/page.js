@@ -301,7 +301,6 @@ export default async function BlogPage({ params }) {
                 className="w-full h-auto object-contain"
                 priority
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 800px"
               />
             </div>
             {blog.imageAlt && (

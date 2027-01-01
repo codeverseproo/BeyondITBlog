@@ -43,7 +43,7 @@ const AuthorBox = ({ variant = "full" }) => {
           <a href={author.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm font-medium text-accent">
             GitHub
           </a>
-          <Link href="/newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
+          <Link href="/newsletter" aria-label="Follow BeyondIT — subscribe to the newsletter" className="inline-flex items-center justify-center min-h-9 px-4 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
             Follow
           </Link>
         </span>
@@ -91,7 +91,7 @@ const AuthorBox = ({ variant = "full" }) => {
             <Link href={author.url} className="link-sweep text-sm font-medium text-accent">
               More about BeyondIT
             </Link>
-            <Link href="/newsletter" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
+            <Link href="/newsletter" aria-label="Subscribe to the BeyondIT newsletter from the author card" className="ml-auto inline-flex items-center justify-center min-h-10 px-5 rounded-md bg-accent text-on-accent font-semibold text-sm hover:bg-accent-dark transition-colors">
               Subscribe
             </Link>
           </div>

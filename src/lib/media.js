@@ -20,9 +20,18 @@ export const VARIANT_WIDTHS = {
   inbody: [480, 768, 1200],
 };
 
-/** `sizes` per variant — must match the real layout (Phase 13 §3.4). */
+/** `sizes` per variant — must match the real layout (Phase 13 §3.4).
+    Hero (article page): the article column is 8 of 12 grid columns
+    inside max-w-[1200px] with px-8 and a 64px column gap, i.e.
+    8 × ((1200 − 64 − 11 × 64) / 12) + 7 × 64 = 736px on desktop —
+    measured 734px by PageSpeed Insights 1 Jan 2027 (its 1350px
+    viewport minus scrollbar). The old `800px` made the browser pick
+    the 1200w hero on desktop (PSI: "1200x675 file for displayed
+    734x413"); 736px picks the 768w candidate. Below lg the article
+    is a single full-width column, so the slot is the viewport minus
+    the page padding (32px < sm, 48px sm–lg). */
 export const SIZES = {
-  hero: '(max-width: 1024px) 100vw, 800px',
+  hero: '(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 736px',
   cover: '(max-width: 1024px) 100vw, 1200px',
   card: '(max-width: 1024px) 50vw, 300px',
   thumb: '96px',

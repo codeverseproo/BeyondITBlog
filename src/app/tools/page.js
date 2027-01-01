@@ -18,7 +18,7 @@ export const metadata = {
 export default function ToolkitsPage() {
   const publishedBlogs = getPublishedBlogs(blogs);
   return (
-    <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
       <div className="flex flex-col items-start justify-center mb-6 border-b border-border pb-6">
         <h1 className="font-mr font-semibold text-[40px] leading-[1.08] tracking-[-0.015em]">
           Toolkits
@@ -28,6 +28,6 @@ export default function ToolkitsPage() {
         </p>
       </div>
       <ToolkitTable blogs={publishedBlogs} showEmptyState />
-    </main>
+    </div>
   );
 }

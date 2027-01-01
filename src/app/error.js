@@ -2,7 +2,7 @@
 
 export default function Error({ error, reset }) {
   return (
-    <main className="w-full min-h-[60vh] flex flex-col items-center justify-center px-4 text-center text-dark dark:text-light">
+    <div className="w-full min-h-[60vh] flex flex-col items-center justify-center px-4 text-center text-dark dark:text-light">
       <p className="font-mr text-2xl font-bold tracking-tight">BeyondIT</p>
       <h1 className="mt-4 text-xl font-semibold">Something went wrong</h1>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">
@@ -16,6 +16,6 @@ export default function Error({ error, reset }) {
       >
         Try again
       </button>
-    </main>
+    </div>
   );
 }

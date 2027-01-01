@@ -111,7 +111,7 @@ const categories = [...new Set(tools.map((t) => t.category))];
 
 export default function ToolsPage() {
   return (
-    <main id="main-content" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
         <p className="text-sm font-medium text-muted-foreground mb-4">
           Resources
@@ -161,6 +161,6 @@ export default function ToolsPage() {
           </a>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

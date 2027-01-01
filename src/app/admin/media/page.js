@@ -28,7 +28,7 @@ export default async function MediaAdminPage() {
   const reused = items.filter((item) => (item.usedBy || []).length > 1);
 
   return (
-    <main className="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-10 text-dark dark:text-light">
+    <div className="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-10 text-dark dark:text-light">
       <h1 className="font-mr font-semibold text-3xl mb-2">Media library</h1>
       <p className="text-muted-foreground mb-6">
         {items.length} unique images · {formatBytes(totalBytes)} · {reused.length} reused by more than one post.
@@ -57,6 +57,6 @@ export default async function MediaAdminPage() {
       {items.length === 0 && (
         <p className="text-muted-foreground mt-8">No images in the registry yet. Run <code>node scripts/generate-media-registry.mjs</code>.</p>
       )}
-    </main>
+    </div>
   );
 }

@@ -169,11 +169,14 @@ export default function RootLayout({ children }) {
             }
           `}
         </Script>
-        {/* Merge fix: the skip link above targets #main-content, but no
-            element carried that id on most pages (only a few static pages
-            had it on their own <main>). A <div> wrapper gives every page
-            a valid target without nesting <main> elements. */}
-        <div id="main-content">{children}</div>
+        {/* Phase 14: the skip link above targets #main-content, and
+            this is the page's ONE <main> landmark (PageSpeed Insights
+            1 Jan 2027: "Document does not have a main landmark"). It
+            used to be a <div> because some pages carried their own
+            <main>; those pages now use a plain <div> instead — a page
+            must have exactly one <main>, and it lives here so every
+            route (including article pages) has one. */}
+        <main id="main-content">{children}</main>
         <SessionReadCounter />
         <Footer />
         {/* Phase 13: real-user Core Web Vitals, sampled 10% — log-only

@@ -8,7 +8,7 @@ export const metadata = {
 // links. No joke, no illustration.
 export default function NotFound() {
   return (
-    <main className="my-24 w-full flex justify-center px-4">
+    <div className="my-24 w-full flex justify-center px-4">
       <div className="flex flex-col items-start max-w-xl w-full">
         <h1 className="font-mr text-3xl sm:text-4xl font-bold text-dark dark:text-light leading-tight">
           This page does not exist.
@@ -28,6 +28,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

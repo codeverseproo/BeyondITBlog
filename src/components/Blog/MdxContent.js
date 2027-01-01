@@ -1,7 +1,6 @@
 import * as runtime from 'react/jsx-runtime'
 import React from 'react'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
 import InArticleAd from '../ads/InArticleAd'
 import OptimizedImage from './OptimizedImage'
 import { isMediaRef, mediaIdFromRef } from '@/src/lib/media'
@@ -9,9 +8,12 @@ import { isMediaRef, mediaIdFromRef } from '@/src/lib/media'
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
 import JsonLd from './JsonLd'
 
-const CurrentTaxSavingsCalculator = dynamic(() => import('../algoviz/finance/CurrentTaxSavingsCalculator'))
-const TaxBracketAnalysisTool = dynamic(() => import('../algoviz/finance/TaxBracketAnalysisTool'))
-const RetirementContributionPlanner = dynamic(() => import('../algoviz/finance/RetirementContributionPlanner'))
+// Phase 14: the calculators load through CalculatorSlot (client
+// component, dynamic + ssr:false) — see that file. Importing them
+// with dynamic() here, in this server component, put framer-motion
+// in every article page's client manifest even when the post renders
+// no calculator.
+import CalculatorSlot from './CalculatorSlot'
 import Blockquote from '../MDX/Blockquote'
 import { LayerDiagram, FlowDiagram, DuelDiagram } from './Diagram'
 
@@ -87,9 +89,17 @@ const sharedComponents = {
   JsonLd,
 
   ChapterNavigation,
-  CurrentTaxSavingsCalculator,
-  TaxBracketAnalysisTool,
-  RetirementContributionPlanner,
+  // Phase 14: the MDX names resolve to CalculatorSlot, which lazy-loads
+  // the real calculator (and framer-motion) only when rendered.
+  CurrentTaxSavingsCalculator: (props) => (
+    <CalculatorSlot name="CurrentTaxSavingsCalculator" {...props} />
+  ),
+  TaxBracketAnalysisTool: (props) => (
+    <CalculatorSlot name="TaxBracketAnalysisTool" {...props} />
+  ),
+  RetirementContributionPlanner: (props) => (
+    <CalculatorSlot name="RetirementContributionPlanner" {...props} />
+  ),
   // Real diagrams (src/components/Blog/Diagram.js). ASCII box-drawing
   // in ```text fences renders as a <pre>, not a diagram — never again.
   LayerDiagram,
@@ -104,10 +114,19 @@ const sharedComponents = {
 // CSP correctly has no 'unsafe-eval'. Previously RenderMdx was "use client",
 // so the browser tried to eval every article body and hydration threw
 // EvalError on every article page. See DIAG-ARTICLE-CRASH.md.
+export { sharedComponents };
+
 const useMDXComponent = (code) => {
   const fn = new Function(code)
   return fn({ ...runtime }).default
 }
+
+// Phase 14: RenderMdx calls the compiled MDX component as a plain
+// function to get its element tree, then interleaves server-rendered
+// ad slots into it (see RenderMdx). The compiled component is a pure
+// function of its props (no hooks), so calling it during the server
+// render is safe.
+export { useMDXComponent as getMdxComponent };
 
 const MDXContent = ({ code, components, ...props }) => {
   const Component = useMDXComponent(code)

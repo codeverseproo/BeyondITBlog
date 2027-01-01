@@ -19,7 +19,7 @@ export const metadata = {
 export default function ArchivePage() {
   const issues = getIssues(getPublishedBlogs(blogs)).slice().reverse();
   return (
-    <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 text-dark dark:text-light">
       <div className="flex flex-col items-start justify-center mb-6 border-b border-border pb-6">
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-2">
           {issues.length} {issues.length === 1 ? "ISSUE" : "ISSUES"} — NEWEST FIRST
@@ -32,6 +32,6 @@ export default function ArchivePage() {
         </p>
       </div>
       <IssueIndex issues={issues} withThumbs />
-    </main>
+    </div>
   );
 }
