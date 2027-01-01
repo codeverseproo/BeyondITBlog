@@ -12,6 +12,7 @@ import Script from "next/script";
 import WebMCP from '@/src/components/SEO/WebMCP';
 import SessionReadCounter from "@/src/components/Blog/SessionReadCounter";
 import GoogleAdProvider from "@/src/components/ads/GoogleAdProvider";
+import VitalsReporter from "@/src/components/VitalsReporter";
 
 // Ink & Signal type: Newsreader for display/H1 (font-mr), Archivo for
 // UI + body (font-in), JetBrains Mono for code. Self-hosted via next/font.
@@ -92,13 +93,13 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="/atom.xml" />
 
 
-        {/* Phase 4: only the image CDN is preconnected on first paint.
-            Ad domains (doubleclick / googlesyndication / googletagservices)
-            and the Beehiiv API used to preconnect here too — GPT loads
-            afterInteractive and the newsletter API only on submit, so
-            those preconnects cost first-paint time for nothing. */}
-        <link rel="preconnect" href="https://ucarecdn.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://ucarecdn.com" />
+        {/* Phase 13: no image CDN is preconnected on first paint — all
+            article images are local prebuilt derivatives (public/_media/),
+            so there is no remote image host left to preconnect. Ad
+            domains and the Beehiiv API are likewise not preconnected:
+            GPT loads afterInteractive and the newsletter API only on
+            submit, so those preconnects would cost first-paint time
+            for nothing. */}
 
         {/* Reveal-on-scroll must not hide content when JS is off. */}
         <noscript>
@@ -175,6 +176,9 @@ export default function RootLayout({ children }) {
         <div id="main-content">{children}</div>
         <SessionReadCounter />
         <Footer />
+        {/* Phase 13: real-user Core Web Vitals, sampled 10% — log-only
+            beacon to /api/vitals (see src/app/api/vitals/route.js). */}
+        <VitalsReporter />
       </body>
     </html>
   );

@@ -67,7 +67,7 @@ This architectural guide provides exact remediation steps for the most prevalent
 > * **VS Code Config:** Don't disable linting. Map `*.css` to `tailwindcss` in settings.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/f275a46f-15d0-4b46-a246-013ed3fd56c9/-/preview/700x700/"
+  src="media:3021ffd1373e"
   alt="Terminal output showing Cannot apply unknown utility class fatal error after upgrading to Tailwind CSS v4"
   width={700}
   height={700}
@@ -76,7 +76,7 @@ This architectural guide provides exact remediation steps for the most prevalent
 ### The Architectural Shift to the Oxide Engine (TTI Metrics)
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/923f455a-1233-4b47-a7a7-28c54d4b2c47/-/preview/700x700/"
+  src="media:e8c559a8beb5"
   alt="Bar chart comparing Tailwind CSS v3 vs v4 Oxide engine build times showing 182x faster incremental rebuilds"
   width={700}
   height={700}
@@ -135,7 +135,7 @@ If your project relies heavily on legacy JavaScript configuration for custom col
 Tailwind v4 is significantly stricter regarding the naming and location of the global CSS entry point. Internal heuristics for Next.js projects prioritize a singular `global.css` file located directly within the `/app` root.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/6cfb415c-9800-44e3-80fc-5d9579e47735/-/preview/700x700/"
+  src="media:6043d3856ddc"
   alt="Correct directory structure for Next.js 15 App Router with Tailwind v4 showing global.css at the root and correct @reference imports"
   width={700}
   height={700}
@@ -169,7 +169,7 @@ If you are experiencing the exact issue of Tailwind v4 not scanning `node_module
 ### Visual Evidence: Fixing VS Code "Unknown At-Rule" Warnings
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/cc8d8f9a-cf13-4cd8-9b3d-b5bc90a056f2/-/preview/700x700/"
+  src="media:8eab5bb7638a"
   alt="VS Code editor showing Unknown at rule @theme and css(unknownAtRules) warning with red squiggly lines"
   width={700}
   height={700}

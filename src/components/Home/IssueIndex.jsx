@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import OptimizedImage from "../Blog/OptimizedImage";
 import { formatIssueDate } from "@/src/lib/issue";
 import { essayInitials } from "./ContentsList";
 
@@ -45,13 +45,11 @@ const IssueIndex = ({ issues, withThumbs = false }) => {
                   {withThumbs && (
                     issue.lead.image?.src ? (
                       <span className="relative hidden sm:block w-24 h-[72px] shrink-0 overflow-hidden rounded bg-muted">
-                        <Image
-                          src={issue.lead.image.src}
-                          placeholder="blur"
-                          blurDataURL={issue.lead.image.blurDataURL}
+                        {/* Phase 13: prebuilt 192w thumbnail from the manifest. */}
+                        <OptimizedImage
+                          blog={issue.lead}
+                          variant="thumb"
                           alt=""
-                          width={96}
-                          height={72}
                           className="w-full h-full object-cover"
                           sizes="96px"
                         />

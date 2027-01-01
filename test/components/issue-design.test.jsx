@@ -69,7 +69,14 @@ describe('cover contract (Phase 12 spec §11 guard 2)', () => {
     expect(headings[0]).toHaveTextContent('The Guardrail Gap: When Safety Blocks Defenders');
     const img = container.querySelector('img');
     expect(img).not.toBeNull();
-    expect(img.getAttribute('src')).toBe('/blogs/banner-1d4e86a7.jpg');
+    // Phase 13: the cover is a prebuilt derivative from the manifest,
+    // not the Velite JPEG — AVIF/WebP srcset, true dimensions.
+    expect(img.getAttribute('src')).toBe('/_media/aa4b9b8c16e9/aa4b9b8c16e9-1200.webp');
+    expect(img.getAttribute('width')).toBe('1376');
+    expect(img.getAttribute('height')).toBe('768');
+    const avif = container.querySelector('source[type="image/avif"]');
+    expect(avif).not.toBeNull();
+    expect(avif.getAttribute('srcset')).toContain('aa4b9b8c16e9-1200.avif');
     expect(img.className).toContain('aspect-[16/9]');
     const panel = container.querySelector('[data-cover-panel]');
     expect(panel).not.toBeNull();
@@ -93,8 +100,20 @@ describe('thumbnail contract (Phase 12 spec §11 guard 3)', () => {
     const { container } = render(<ContentsList contents={issue.contents} totalEssays={157} isThinWeek />);
     const imgs = [...container.querySelectorAll('img')];
     expect(imgs).toHaveLength(6);
+    // Phase 13: real slugs resolve to prebuilt /_media/ derivatives;
+    // fictional fixture slugs (not in the manifest) fall back to the
+    // legacy Velite JPEG. Either way every row has a real <img> with
+    // a truthy src, never an empty box.
     for (const img of imgs) {
       expect(img.getAttribute('src')).toBeTruthy();
+      expect(img.getAttribute('src')).toMatch(/^\/(blogs|_media)\//);
+    }
+    // First three rows are real posts: derivatives, not JPEGs.
+    for (const img of imgs.slice(0, 3)) {
+      expect(img.getAttribute('src')).toMatch(/^\/_media\//);
+    }
+    // Last three rows are fictional fixture slugs: legacy fallback.
+    for (const img of imgs.slice(3)) {
       expect(img.getAttribute('src')).toMatch(/^\/blogs\//);
     }
     expect(screen.getByText(/ROWS 02–06 ARE FROM THE ARCHIVE/)).toBeInTheDocument();
@@ -118,6 +137,11 @@ describe('thumbnail contract (Phase 12 spec §11 guard 3)', () => {
     const { container } = render(<BackIssues issues={backIssues} />);
     const imgs = [...container.querySelectorAll('img')];
     expect(imgs).toHaveLength(2);
+    // Phase 13: both leads are real posts, so both render prebuilt
+    // /_media/ card images, not Velite JPEGs.
+    for (const img of imgs) {
+      expect(img.getAttribute('src')).toMatch(/^\/_media\//);
+    }
     expect(screen.getByText(/ISSUE Nº 37 — SUNDAY 7 JUNE 2026/)).toBeInTheDocument();
     expect(screen.getAllByText(/1 ESSAY/)).toHaveLength(2);
   });

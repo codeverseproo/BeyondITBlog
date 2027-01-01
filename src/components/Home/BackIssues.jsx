@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import OptimizedImage from "../Blog/OptimizedImage";
 import { formatIssueDateLong } from "@/src/lib/issue";
 import { essayInitials } from "./ContentsList";
 
@@ -21,13 +21,11 @@ const BackIssues = ({ issues }) => {
         <Link key={issue.number} href={issue.lead.url} prefetch={false} className="group block">
           {issue.lead.image?.src ? (
             <span className="relative block aspect-[16/10] overflow-hidden rounded bg-muted">
-              <Image
-                src={issue.lead.image.src}
-                placeholder="blur"
-                blurDataURL={issue.lead.image.blurDataURL}
+              {/* Phase 13: prebuilt 480/768w card image from the manifest. */}
+              <OptimizedImage
+                blog={issue.lead}
+                variant="card"
                 alt=""
-                width={480}
-                height={300}
                 className="w-full h-full object-cover"
                 sizes="(max-width: 1024px) 50vw, 300px"
               />

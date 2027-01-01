@@ -1,7 +1,7 @@
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import OptimizedImage from "../Blog/OptimizedImage";
 import { slug } from "@/src/utils/slug";
 
 // Contents rows (Phase 12, "The Current Issue" spec §3.2) — the one
@@ -41,13 +41,12 @@ function RowThumb({ blog, className }) {
   if (blog.image?.src) {
     return (
       <span className={`relative block shrink-0 overflow-hidden rounded bg-muted ${className}`}>
-        <Image
-          src={blog.image.src}
-          placeholder="blur"
-          blurDataURL={blog.image.blurDataURL}
+        {/* Phase 13: prebuilt 192w thumbnail from the manifest — lazy,
+            fixed 96×72, never runtime-optimised. */}
+        <OptimizedImage
+          blog={blog}
+          variant="thumb"
           alt=""
-          width={96}
-          height={72}
           className="w-full h-full object-cover"
           sizes="96px"
         />

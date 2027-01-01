@@ -90,7 +90,7 @@ This isn't just a wrapper; it's a complete architectural overhaul using parallel
 
 ## How Zerobrew Architecture Achieves 20x Speed
 
-![Architecture diagram of Zerobrew showing parallel streaming via Tokio and Content-Addressable Storage (CAS) for O(1) lookups.](https://3jnky0vh98.ucarecd.net/cb994aa1-9ac7-4e85-8c97-52b4277a32d7/-/preview/1000x666/)
+![Architecture diagram of Zerobrew showing parallel streaming via Tokio and Content-Addressable Storage (CAS) for O(1) lookups.](media:9a58d481e61f)
 
 Zerobrew achieves its velocity by abandoning the sequential processing model of legacy package managers.
 
@@ -106,7 +106,7 @@ Legacy managers install to versioned directories (e.g., `/usr/local/Cellar`). Ze
 
 ### 3. The "Killer Feature": APFS Clonefiles
 
-![Visual explanation of APFS Clonefiles showing Copy-on-Write (CoW) technology vs traditional physical file duplication on macOS.](https://3jnky0vh98.ucarecd.net/38d4768f-4a71-4e9c-9500-2efecdec7edc/-/preview/1000x666/)
+![Visual explanation of APFS Clonefiles showing Copy-on-Write (CoW) technology vs traditional physical file duplication on macOS.](media:9628e852c700)
 
 On macOS, Zerobrew leverages the Apple File System's **copy-on-write** capability. When you install a package, Zerobrew creates a "clonefile"—a filesystem reference to the existing data blocks in the store.
 

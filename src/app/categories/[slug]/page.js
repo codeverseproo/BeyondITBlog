@@ -6,7 +6,7 @@ import { sortBlogs, getPublishedBlogs } from "@/src/utils";
 import { getContentStats } from "@/src/lib/content";
 import FirstPartyData from "@/src/components/ads/FirstPartyData";
 import HeaderAd from "@/src/components/ads/HeaderAd";
-import Image from "next/image";
+import OptimizedImage from "@/src/components/Blog/OptimizedImage";
 import Link from "next/link";
 
 export async function generateStaticParams() {
@@ -76,15 +76,15 @@ function HubCover({ lead, title, blurb }) {
     <div className="w-full mt-8">
       {lead.image?.src ? (
         <div className="relative w-full overflow-hidden bg-[#1B1A17]">
-          <Image
-            src={lead.image.src}
-            placeholder="blur"
-            blurDataURL={lead.image.blurDataURL}
+          {/* Phase 13: prebuilt AVIF/WebP cover from the manifest — the
+              hub page's only priority image. */}
+          <OptimizedImage
+            blog={lead}
+            variant="cover"
             alt={lead.imageAlt || lead.title}
-            width={lead.image.width || 1200}
-            height={lead.image.height || 675}
             className="aspect-[16/10] sm:aspect-[16/9] w-full object-cover object-center"
             sizes="(max-width: 1024px) 100vw, 1200px"
+            priority
           />
         </div>
       ) : (

@@ -43,7 +43,7 @@ Hey, welcome back to BeyondIT. Today we're going to discuss the biggest misunder
 
 While 72% of global internet traffic is handled by CDNs, completely relying on CDN for performance optimization is a fallacy. Let's break this down with data.
 
-![CDN Performance Study](https://3jnky0vh98.ucarecd.net/5fec53df-0af1-4627-bc5c-3983060a2cfd/-/preview/500x488/)
+![CDN Performance Study](media:11794f4bfd46)
 
 According to the study "[The limited impact of CDN on modern web performance](https://homes.cs.washington.edu/~tom/support/imc-cdn.pdf)" (University of Washington 2023), they A/B tested 10,000 websites. The study concluded that **CDN can improve metrics by only 15%**, but **85% of performance gains come from**:
 
@@ -78,7 +78,7 @@ The role of CDN is to transfer files from server to client as fast as possible. 
 
 Let's understand the three core pillars of Core Web Vitals and why CDNs fail to optimize them.
 
-![CDN vs Architecture Gap](https://3jnky0vh98.ucarecd.net/3c5c9b91-1c7c-48e1-bdab-f2dab3cbf820/-/preview/500x493/)
+![CDN vs Architecture Gap](media:c97988d0d7dc)
 
 <AdSlot baseLabel="inarticle" slotNumber={3} />
 
@@ -94,7 +94,7 @@ CDN can solve the issue of improving _Resource load time_, but it _cannot solve 
 
 ### Airbnb Case Study
 
-![Airbnb LCP Optimization](https://3jnky0vh98.ucarecd.net/a3dc5ef2-e3ef-4fc5-ae53-7b6095c3ed26/-/preview/500x268/)
+![Airbnb LCP Optimization](media:be808cfe757b)
 
 **Airbnb** found that their _LCP was stagnating at 4.2 seconds_, despite using a sophisticated CDN setup. Their hero image was delivered from CDN but still was not rendering early.
 
@@ -125,7 +125,7 @@ Simply, it cannot be solved by CDN. _CDN delivers JavaScript files fast, but it 
 
 ### Case Study: Shopify's Checkout Investigation
 
-![Shopify INP Optimization](https://3jnky0vh98.ucarecd.net/b9132555-4506-45c6-9ebf-2ae855dc07f5/-/preview/500x493/)
+![Shopify INP Optimization](media:51f5cf99b2ff)
 
 **Shopify** found that their _checkout button had an INP of **450ms**_. In the world of e-commerce, a half-second delay can lead to _abandoned carts_ and huge revenue loss.
 
@@ -151,7 +151,7 @@ CLS happens when visible elements change after initial rendering. In most cases,
 
 ### Case Study: Wayfair's Revenue Impact Study
 
-![Wayfair CLS Study](https://3jnky0vh98.ucarecd.net/c8840a8c-823e-403e-99b0-fc3db9f505ef/-/preview/500x488/)
+![Wayfair CLS Study](media:2863b847933f)
 
 **Wayfair** conducted an elaborate study on the relation between CLS and revenue impact. According to the study, _0.1 increase in CLS led to **1.2% loss** in revenue_.
 
@@ -173,7 +173,7 @@ If the CDN delivers assets in unpredictable order, it can worsen CLS. You have t
 
 #### Step 1: Run PageSpeed Insights Like a Pro
 
-![PageSpeed Insights](https://3jnky0vh98.ucarecd.net/7207d147-8ba2-479f-b5f0-29373dbde03c/-/preview/500x499/)
+![PageSpeed Insights](media:cdd313f9be4c)
 
 - **Run PageSpeed Insights** on important pages like Homepage, Product Page, and Checkout page
  - Homepage: [https://developers.google.com/speed/pagespeed/insights/?url=YOUR_URL](https://developers.google.com/speed/pagespeed/insights)
@@ -183,7 +183,7 @@ If the CDN delivers assets in unpredictable order, it can worsen CLS. You have t
 
 #### Step 2: CDN Cache Hit Ratio Analysis
 
-![CDN Cache Analysis](https://3jnky0vh98.ucarecd.net/f0e88c16-cb58-440f-a2d8-c403f59bb783/-/preview/500x499/)
+![CDN Cache Analysis](media:8e46f17c779b)
 
 - Analyze _CDN hit ratio vs. origin calls_
  - **Cloudflare**: Analytics → Cache tab
@@ -202,7 +202,7 @@ curl -I <your-image-url> | grep "Cache-Control"
 
 #### Step 3: Install & Configure Web Vitals Extension
 
-![Web Vitals Extension](https://3jnky0vh98.ucarecd.net/1b8fb0d4-be15-4b88-a7f6-ec749c05b110/-/preview/500x492/)
+![Web Vitals Extension](media:27be10f5ddb6)
 
 _Track Web Vitals on every page navigation_. Correlate with business metrics and set up alerts for degradation.
 
@@ -217,7 +217,7 @@ _Track Web Vitals on every page navigation_. Correlate with business metrics and
 
 ### Phase 2: Week 1 Actions (Strategic Foundation)
 
-![Week 1 Actions](https://3jnky0vh98.ucarecd.net/2a674880-c6f0-46d9-9b13-aea280a13ab5/-/preview/500x490/)
+![Week 1 Actions](media:25fe01824b71)
 
 #### Step 1: Set Up RUM (Real User Monitoring) Like SpeedCurve
 
@@ -281,7 +281,7 @@ This helps you understand where you are lacking.
 
 ### Phase 3: Font Loading Optimization
 
-![Font Loading](https://3jnky0vh98.ucarecd.net/24f60838-c882-4c14-babd-63ca078761d3/-/preview/500x496/)
+![Font Loading](media:ae288cc6fc28)
 
 Let's learn to optimize **_font loading as GitHub does_**. First load the system fonts—now the page appears instantly. In the background, load custom fonts; it does not create delay. Manage CLS so text does not jump or move.
 
@@ -352,7 +352,7 @@ This code tells the browser that when Inter font finishes loading, use it on the
 
 In this month, the goal is to build a strong performance foundation. We need not just to fix bugs but change how your team writes and ships code.
 
-![Month 1 Phase](https://3jnky0vh98.ucarecd.net/41bc0c00-507e-4799-9693-b031ab96da1d/-/preview/500x750/)
+![Month 1 Phase](media:6096bd899642)
 
 #### Step 1 — Set Performance Budgets (Like Walmart)
 

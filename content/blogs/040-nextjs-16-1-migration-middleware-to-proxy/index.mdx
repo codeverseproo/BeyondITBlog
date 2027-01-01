@@ -33,7 +33,7 @@ For years, `middleware.ts` was the Wild West. Developers treated it like an Expr
 Next.js 16.1 rebrands this to **Proxy** to enforce a strict mental model: this file is a network gatekeeper, not a backend server.
 
 <Image 
-  src="https://3jnky0vh98.ucarecd.net/62f4b03d-18cd-46f0-903e-60836e5c54a6/-/preview/566x1000/" 
+  src="media:5c29c34c346f" 
   alt="Architecture diagram comparing the legacy Next.js 15 Edge runtime middleware against the new Next.js 16.1 Node.js thin proxy model." 
   width={566} 
   height={1000} 
@@ -85,7 +85,7 @@ The Next.js 16.1 philosophy is the **"Thin Proxy"** pattern:
 2.  **In Server Components:** Perform the secure, authoritative validation of the user's session and permissions.
 
 <Image 
-  src="https://3jnky0vh98.ucarecd.net/2944894d-82c4-4b05-b1f5-f9f3606cde2f/-/preview/1000x981/" 
+  src="media:c61240a6d60e" 
   alt="Flowchart illustrating the Next.js 16.1 request lifecycle, showing lightweight session checks in proxy.ts routing to secure Data Access Layer validation in Server Components." 
   width={1000} 
   height={981} 

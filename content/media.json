@@ -1,6 +1,97 @@
 {
-  "generatedAt": "2026-12-31T15:50:02.829Z",
+  "generatedAt": "2027-01-01T05:28:33.495Z",
   "items": [
+    {
+      "id": "5c29c34c346f",
+      "sha256": "5c29c34c346f68c3d088d2308540545d7e9309baabed45f1f2e04dbfc4fbf133",
+      "file": "content/media/in-body/5c29c34c346f.webp",
+      "width": 1532,
+      "height": 2705,
+      "bytes": 393000,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-1-migration-middleware-to-proxy"
+      ]
+    },
+    {
+      "id": "8e46f17c779b",
+      "sha256": "8e46f17c779be9e9e9b14cb00144ca9361f0dfc49311e07a12ee514b7dcc7c4a",
+      "file": "content/media/in-body/8e46f17c779b.webp",
+      "width": 1600,
+      "height": 1597,
+      "bytes": 347798,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "6096bd899642",
+      "sha256": "6096bd8996429f5b8d4a993a0919e343cd861705c3a381f886c41a3ecc97eb35",
+      "file": "content/media/in-body/6096bd899642.webp",
+      "width": 1316,
+      "height": 1987,
+      "bytes": 265838,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "25fe01824b71",
+      "sha256": "25fe01824b71b69a38bca87276398b9f84d6b2c777d1309f87ad0ba0f4633c51",
+      "file": "content/media/in-body/25fe01824b71.webp",
+      "width": 1600,
+      "height": 1571,
+      "bytes": 246852,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "cdd313f9be4c",
+      "sha256": "cdd313f9be4cea8e965ec4f8ae0dddf11796ece3ec578d023bad5886834364cc",
+      "file": "content/media/in-body/cdd313f9be4c.webp",
+      "width": 1600,
+      "height": 1608,
+      "bytes": 245818,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "51f5cf99b2ff",
+      "sha256": "51f5cf99b2ff166fa27f64aefba30647c682858bad03de0a510f1d94d732ca52",
+      "file": "content/media/in-body/51f5cf99b2ff.webp",
+      "width": 1600,
+      "height": 1580,
+      "bytes": 234216,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "11794f4bfd46",
+      "sha256": "11794f4bfd46888d357ad7329a0f996964603d8330ffe467ed4097f01c274423",
+      "file": "content/media/in-body/11794f4bfd46.webp",
+      "width": 1600,
+      "height": 1582,
+      "bytes": 228442,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
     {
       "id": "23bbc364d65c",
       "sha256": "23bbc364d65c663a899e6c06da9f4ac104ae925f932ce45640c31478c09db991",
@@ -9,8 +100,61 @@
       "height": 1024,
       "bytes": 227958,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "success-archaeology-5-lost-productivity-secrets"
+      ]
+    },
+    {
+      "id": "ae288cc6fc28",
+      "sha256": "ae288cc6fc28ed9ff378f8b4386860b2f0c755e432787bac20b295f0897d967b",
+      "file": "content/media/in-body/ae288cc6fc28.webp",
+      "width": 1600,
+      "height": 1589,
+      "bytes": 227196,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "c97988d0d7dc",
+      "sha256": "c97988d0d7dc4d8fc4f3b907cfba0ad4137ba0b3cbffd1dbd3e1328a53c45cdf",
+      "file": "content/media/in-body/c97988d0d7dc.webp",
+      "width": 1600,
+      "height": 1589,
+      "bytes": 227158,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "2863b847933f",
+      "sha256": "2863b847933f6ef3ae6fb8835a53ef1bdda2b2556f0889330b7cdcc81d283bc8",
+      "file": "content/media/in-body/2863b847933f.webp",
+      "width": 1600,
+      "height": 1563,
+      "bytes": 216518,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "27be10f5ddb6",
+      "sha256": "27be10f5ddb6589ff60cccf9167a6394442f1ad8fc1f6fcefbe227cbf8513db5",
+      "file": "content/media/in-body/27be10f5ddb6.webp",
+      "width": 1600,
+      "height": 1575,
+      "bytes": 211640,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
       ]
     },
     {
@@ -21,8 +165,35 @@
       "height": 1024,
       "bytes": 188370,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Nostalgia-Power-5-Steps-to-Boost-Focus--Creativity"
+      ]
+    },
+    {
+      "id": "5cb41e3678b8",
+      "sha256": "5cb41e3678b8fbb8cb5b6231e1e48dd75c24119b05baf02f2aef76b7d0a422aa",
+      "file": "content/media/in-body/5cb41e3678b8.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 183388,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Einstein-s-7-Rules-for-a-Better-Life"
+      ]
+    },
+    {
+      "id": "9ea2b86bfa82",
+      "sha256": "9ea2b86bfa821f15969b75d70d48c5ada432393af23701446315289fd56abb38",
+      "file": "content/media/in-body/9ea2b86bfa82.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 167966,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "5-Habits-of-Transformative-Leaders-Unlock-Your-Impact"
       ]
     },
     {
@@ -33,6 +204,7 @@
       "height": 1024,
       "bytes": 163374,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "escape-the-hammock-of-competence-the-4-step-code-to-engineer-your-career-breakthroughs"
       ]
@@ -45,8 +217,35 @@
       "height": 1024,
       "bytes": 151489,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"
+      ]
+    },
+    {
+      "id": "7e5f763a42fc",
+      "sha256": "7e5f763a42fc5ea2de6fb1e666bda87e01db8e921b9c0081cf9fa1ca07e92eb8",
+      "file": "content/media/in-body/7e5f763a42fc.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 150060,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
+      ]
+    },
+    {
+      "id": "fa5a1787c54c",
+      "sha256": "fa5a1787c54c38815df69928ebd87d1b5924f502fef1b398215daebdace15989",
+      "file": "content/media/in-body/fa5a1787c54c.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 141132,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
       ]
     },
     {
@@ -57,8 +256,35 @@
       "height": 768,
       "bytes": 140885,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "ai-security-guardrail-vulnerability"
+      ]
+    },
+    {
+      "id": "c61240a6d60e",
+      "sha256": "c61240a6d60e918ffc40b37808d49f0d0a7e59de0e055e4bb7ff1d2a5c16a773",
+      "file": "content/media/in-body/c61240a6d60e.webp",
+      "width": 1600,
+      "height": 1571,
+      "bytes": 138786,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-1-migration-middleware-to-proxy"
+      ]
+    },
+    {
+      "id": "4d52a6a4b5cf",
+      "sha256": "4d52a6a4b5cf6076cde5c8ba4a493e5bc55d1b5a56bb01c6ae8c23907423bdd4",
+      "file": "content/media/in-body/4d52a6a4b5cf.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 129534,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-Only-Frontend-Roadmap-You-Need-for-2025"
       ]
     },
     {
@@ -69,6 +295,7 @@
       "height": 1024,
       "bytes": 128729,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-Only-Frontend-Roadmap-You-Need-for-2025"
       ]
@@ -81,6 +308,7 @@
       "height": 1024,
       "bytes": 128714,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Einstein-s-7-Rules-for-a-Better-Life"
       ]
@@ -93,6 +321,7 @@
       "height": 893,
       "bytes": 123696,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "nextjs-16-2-ai-debugging-agents-md"
       ]
@@ -105,8 +334,22 @@
       "height": 1024,
       "bytes": 122987,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "7-reasons-top-engineering-teams-are-ditching-mcp"
+      ]
+    },
+    {
+      "id": "fc0f340556f5",
+      "sha256": "fc0f340556f5e3f4dc6fd50817ade85733e1d96b430220ceacffab6a295f39c2",
+      "file": "content/media/in-body/fc0f340556f5.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 119130,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
       ]
     },
     {
@@ -117,8 +360,35 @@
       "height": 1024,
       "bytes": 115234,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"
+      ]
+    },
+    {
+      "id": "f498974bf5df",
+      "sha256": "f498974bf5dfd50bbadc5fa15e0b6a6050a3bff23f52094ced28aa1d1fda3744",
+      "file": "content/media/in-body/f498974bf5df.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 113960,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
+      ]
+    },
+    {
+      "id": "be808cfe757b",
+      "sha256": "be808cfe757b0d7ebb419ab9a45356295321d2da3f955dddf1bbfa9726507ed0",
+      "file": "content/media/in-body/be808cfe757b.webp",
+      "width": 1600,
+      "height": 860,
+      "bytes": 112066,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "no-nonsense-guide-to-fixing-web-vitals"
       ]
     },
     {
@@ -129,6 +399,7 @@
       "height": 1024,
       "bytes": 109501,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"
       ]
@@ -141,8 +412,48 @@
       "height": 1024,
       "bytes": 107982,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"
+      ]
+    },
+    {
+      "id": "c74ed245bbfc",
+      "sha256": "c74ed245bbfcec1a89428a8cf15afe3d8ff3d3887d8397359d9bbf5cfd0cb232",
+      "file": "content/media/in-body/c74ed245bbfc.webp",
+      "width": 1600,
+      "height": 1427,
+      "bytes": 104752,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "3187fa15ca87",
+      "sha256": "3187fa15ca87c7b61e4561c4e33b0dd14c84ca11b5db73b046512c4b00814d8b",
+      "file": "content/media/in-body/3187fa15ca87.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 102852,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
+      ]
+    },
+    {
+      "id": "b2694cca4b54",
+      "sha256": "b2694cca4b549d2f549bd1df7471f60b00fcfbd59f8f2b91ff4fa92c74e53b76",
+      "file": "content/media/in-body/b2694cca4b54.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 102126,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-identity-crisis-software-engineers-2026"
       ]
     },
     {
@@ -153,8 +464,35 @@
       "height": 1024,
       "bytes": 101944,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "5-Habits-of-Transformative-Leaders-Unlock-Your-Impact"
+      ]
+    },
+    {
+      "id": "b9d3bb6e28c2",
+      "sha256": "b9d3bb6e28c2a8a1f847c0d8bc4ccb282a63a8bd95b7c1bcb9db58a4ac464676",
+      "file": "content/media/in-body/b9d3bb6e28c2.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 101836,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
+      ]
+    },
+    {
+      "id": "bd281fe705bd",
+      "sha256": "bd281fe705bd8c8964d5c8e8566ad3bcbe200f061ec762a143cfc5785934ca26",
+      "file": "content/media/in-body/bd281fe705bd.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 99126,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
       ]
     },
     {
@@ -165,8 +503,61 @@
       "height": 841,
       "bytes": 98285,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "40dbfd5d4932",
+      "sha256": "40dbfd5d49328b6dccc53442752e31cf6a5ef3831508d34192986c893ccc8d29",
+      "file": "content/media/in-body/40dbfd5d4932.webp",
+      "width": 1120,
+      "height": 1120,
+      "bytes": 93966,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Learn-Anything-Faster-Stop-Wasting-Study-Effort"
+      ]
+    },
+    {
+      "id": "05b4fd704269",
+      "sha256": "05b4fd704269e8814719836ec600f89d2a70f8451a5904e1caa174d9987fc3cd",
+      "file": "content/media/in-body/05b4fd704269.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 93498,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
+      ]
+    },
+    {
+      "id": "236a1d8e22bc",
+      "sha256": "236a1d8e22bc40b46f5cc6df42146152d5fba940435c412307d52257bf71f16c",
+      "file": "content/media/in-body/236a1d8e22bc.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 92348,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-identity-crisis-software-engineers-2026"
+      ]
+    },
+    {
+      "id": "27173ebd02bd",
+      "sha256": "27173ebd02bd7a6648ac1e8e82875ff0e1214a0a5a5aefff50a259042537f2af",
+      "file": "content/media/in-body/27173ebd02bd.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 91596,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
       ]
     },
     {
@@ -177,6 +568,7 @@
       "height": 1024,
       "bytes": 91306,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"
       ]
@@ -189,8 +581,48 @@
       "height": 845,
       "bytes": 90310,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "7-signs-youre-in-the-ai-career-trap"
+      ]
+    },
+    {
+      "id": "c07d1bd6b9df",
+      "sha256": "c07d1bd6b9df5849e5ceecd50d1da888d8eb7d814f055c9ad1d6bc033ec3f78b",
+      "file": "content/media/in-body/c07d1bd6b9df.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 90294,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "8KB-of-Magic-How-Alpine-js-Creates-Perfect-Dropdowns-for-Static-Sites"
+      ]
+    },
+    {
+      "id": "6043d3856ddc",
+      "sha256": "6043d3856ddc66a4e0373e9019eeccbba8e8b0c2932b5867a4636da3398f86eb",
+      "file": "content/media/in-body/6043d3856ddc.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 89786,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "tailwind-v4-migration-guide"
+      ]
+    },
+    {
+      "id": "1b548a12593b",
+      "sha256": "1b548a12593b0997cd4f289bedbc0ee0cc77aa48d726bd807903dc4058cbe9b6",
+      "file": "content/media/in-body/1b548a12593b.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 89442,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Chronos-Kairos-Matrix-Unlock-5X-Your-Productivity"
       ]
     },
     {
@@ -201,8 +633,74 @@
       "height": 1024,
       "bytes": 89396,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "nextjs-14-server-actions-deep-dive-real-world-guide"
+      ]
+    },
+    {
+      "id": "83fdd5e39317",
+      "sha256": "83fdd5e393174a4cf0cf6e9a64033cb4c9ea961926fbd88718de165a4cfdbb7f",
+      "file": "content/media/in-body/83fdd5e39317.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 88678,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-Anti-Productivity-Manifesto-How-Wasted-Time-Creates-Breakthrough-Value"
+      ]
+    },
+    {
+      "id": "37a2dd463f2c",
+      "sha256": "37a2dd463f2c522fa36c0ba0e3d7fb35af0a8eb7848009a6915af7fe8c713fd7",
+      "file": "content/media/in-body/37a2dd463f2c.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 86212,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-identity-crisis-software-engineers-2026"
+      ]
+    },
+    {
+      "id": "3021ffd1373e",
+      "sha256": "3021ffd1373eb5bfb3608fd22301604f72b926897600956fb0e21b61ec3b4869",
+      "file": "content/media/in-body/3021ffd1373e.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 86032,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "tailwind-v4-migration-guide"
+      ]
+    },
+    {
+      "id": "5f2802285d02",
+      "sha256": "5f2802285d02c2c07c6952a5de9ac3e99301e3139695cb4f9c3ea994ee9788af",
+      "file": "content/media/in-body/5f2802285d02.webp",
+      "width": 1600,
+      "height": 873,
+      "bytes": 84788,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "925e78dc500a",
+      "sha256": "925e78dc500ab706c0057ac3c8634904d809c44759027680c53834571d58a967",
+      "file": "content/media/in-body/925e78dc500a.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 84156,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
       ]
     },
     {
@@ -213,6 +711,7 @@
       "height": 1024,
       "bytes": 84121,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Inside-Netflixs-1-Billion-Algorithm"
       ]
@@ -225,6 +724,7 @@
       "height": 1024,
       "bytes": 84035,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "mcp-token-overhead-cli-code-mode-production"
       ]
@@ -237,6 +737,7 @@
       "height": 1024,
       "bytes": 82496,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"
       ]
@@ -249,11 +750,25 @@
       "height": 854,
       "bytes": 81384,
       "format": "webp",
+      "kind": "banner",
       "usedBy": [
         "roth-ira-vs-401k-tax-free-wealth-blueprint",
         "life-insurance-vs-roth-ira-2025",
         "estate-planning-strategies-2025",
         "ecommerce-wealth-blueprint-2025"
+      ]
+    },
+    {
+      "id": "6fbf800ccd2c",
+      "sha256": "6fbf800ccd2c290342faa570cf08701d15e2219f5bc1c195aefcc77a8be53212",
+      "file": "content/media/in-body/6fbf800ccd2c.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 80780,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
       ]
     },
     {
@@ -264,8 +779,61 @@
       "height": 845,
       "bytes": 80676,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "ai-identity-crisis-software-engineers-2026"
+      ]
+    },
+    {
+      "id": "d4689e71415f",
+      "sha256": "d4689e71415f6495d73a59cccc254a8568f1ea627f0beaf79d9f03afe64867ac",
+      "file": "content/media/in-body/d4689e71415f.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 80604,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"
+      ]
+    },
+    {
+      "id": "88bd68d57645",
+      "sha256": "88bd68d57645fc7ab13560755ccca36037aea12f19ba6a72c28547b9111baabf",
+      "file": "content/media/in-body/88bd68d57645.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 80474,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "eefe0ec6af61",
+      "sha256": "eefe0ec6af610e99be983a1181147ac5feca92ed3853c3899aeb4f1bca673f10",
+      "file": "content/media/in-body/eefe0ec6af61.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 76726,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
+      ]
+    },
+    {
+      "id": "6562a33ab16f",
+      "sha256": "6562a33ab16fcf1b254deeac824faaf3a29c1ddd0064f4db28bc09932df01cf7",
+      "file": "content/media/in-body/6562a33ab16f.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 76178,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
       ]
     },
     {
@@ -276,6 +844,46 @@
       "height": 1024,
       "bytes": 75872,
       "format": "jpeg",
+      "kind": "banner",
+      "usedBy": [
+        "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
+      ]
+    },
+    {
+      "id": "2a86b5db7b7f",
+      "sha256": "2a86b5db7b7f608770f57d5e3c1211c66c0be5b7a6e1ac0c1c8dc70d35cecfdb",
+      "file": "content/media/in-body/2a86b5db7b7f.webp",
+      "width": 1600,
+      "height": 819,
+      "bytes": 75710,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "e709ffa3ec8c",
+      "sha256": "e709ffa3ec8ce727c06d92ff3027cb755264619f56626a48882140a18be968a0",
+      "file": "content/media/in-body/e709ffa3ec8c.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 73738,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
+      ]
+    },
+    {
+      "id": "896dcc15971e",
+      "sha256": "896dcc15971e8fa60501eeb4ae2cbb674684001902a6f6c8feed6c116b733e2d",
+      "file": "content/media/in-body/896dcc15971e.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 73668,
+      "format": "webp",
+      "kind": "in-body",
       "usedBy": [
         "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
       ]
@@ -288,6 +896,7 @@
       "height": 832,
       "bytes": 72513,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "Learn-Anything-Faster-Stop-Wasting-Study-Effort"
       ]
@@ -300,8 +909,35 @@
       "height": 442,
       "bytes": 70810,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-Five-Seasons-of-You-Ditch-the-Age-Clock"
+      ]
+    },
+    {
+      "id": "eae73dd4d76c",
+      "sha256": "eae73dd4d76c489cd4e2819f7d80ed28b9536bc7beffdd5a27aa4aba393408ec",
+      "file": "content/media/in-body/eae73dd4d76c.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 69688,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "8f45ec493b8a",
+      "sha256": "8f45ec493b8a26cba26922b50ef85fd6c89c86f570fb92520aab8de01eb8f2c6",
+      "file": "content/media/in-body/8f45ec493b8a.webp",
+      "width": 1600,
+      "height": 873,
+      "bytes": 68800,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
       ]
     },
     {
@@ -312,8 +948,22 @@
       "height": 1024,
       "bytes": 68490,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "0dceecf0a4e6",
+      "sha256": "0dceecf0a4e6a051d3643cf3df05d2a4543b70f36e994e005820f90f731aa1dc",
+      "file": "content/media/in-body/0dceecf0a4e6.webp",
+      "width": 1193,
+      "height": 806,
+      "bytes": 68072,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-security-guardrail-vulnerability"
       ]
     },
     {
@@ -324,8 +974,22 @@
       "height": 630,
       "bytes": 66891,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "no-nonsense-guide-to-fixing-web-vitals"
+      ]
+    },
+    {
+      "id": "dc839df3adf8",
+      "sha256": "dc839df3adf847ed42afff60ea67cf9cfb995b397a5dba5bf0ff17d8a1c46d71",
+      "file": "content/media/in-body/dc839df3adf8.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 66656,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-identity-crisis-software-engineers-2026"
       ]
     },
     {
@@ -336,8 +1000,35 @@
       "height": 630,
       "bytes": 66037,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "zerobrew-guide"
+      ]
+    },
+    {
+      "id": "38ff8ca5eb4b",
+      "sha256": "38ff8ca5eb4b10da99c25c395879dde439ccf748265e6e6726a1f6ad0954714d",
+      "file": "content/media/in-body/38ff8ca5eb4b.webp",
+      "width": 1155,
+      "height": 992,
+      "bytes": 65056,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "cde9ddd3bcbc",
+      "sha256": "cde9ddd3bcbcddc0cffa66bec19984b89d02365f33cf764fde6ba9099f2c5b1a",
+      "file": "content/media/in-body/cde9ddd3bcbc.webp",
+      "width": 805,
+      "height": 982,
+      "bytes": 64680,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
       ]
     },
     {
@@ -348,8 +1039,22 @@
       "height": 1024,
       "bytes": 64177,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "DSA-Fundamentals-2-guide-to-computer-number-systems"
+      ]
+    },
+    {
+      "id": "9a591d35a411",
+      "sha256": "9a591d35a411e376187c0b6e8a2a7ea15781226de33f859aad8becd121a53179",
+      "file": "content/media/in-body/9a591d35a411.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 63848,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
       ]
     },
     {
@@ -360,8 +1065,22 @@
       "height": 1024,
       "bytes": 63688,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-tRPC-Secret-to-100-Type-Safe-TypeScript"
+      ]
+    },
+    {
+      "id": "4eb8f59e5956",
+      "sha256": "4eb8f59e59561b06e39327505cf69c27147c379bb2ec9ddc888950f614477aa8",
+      "file": "content/media/in-body/4eb8f59e5956.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 63416,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
       ]
     },
     {
@@ -372,6 +1091,7 @@
       "height": 630,
       "bytes": 62668,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
       ]
@@ -384,6 +1104,7 @@
       "height": 630,
       "bytes": 62561,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "nextjs-16-1-migration-middleware-to-proxy"
       ]
@@ -396,6 +1117,7 @@
       "height": 630,
       "bytes": 62530,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "tailwind-v4-migration-guide"
       ]
@@ -408,8 +1130,35 @@
       "height": 510,
       "bytes": 61790,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-8-Rules-of-Getting-Things-Done"
+      ]
+    },
+    {
+      "id": "4beb96f8c8b2",
+      "sha256": "4beb96f8c8b23949beda64284cbedddd1f4e6c9fefefc71ed14f392c177289a8",
+      "file": "content/media/in-body/4beb96f8c8b2.webp",
+      "width": 1200,
+      "height": 896,
+      "bytes": 61290,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-security-guardrail-vulnerability"
+      ]
+    },
+    {
+      "id": "a7b8bc62377f",
+      "sha256": "a7b8bc62377f55317308e9c4b48221c92f848165990bfe0048877f0dad980f6b",
+      "file": "content/media/in-body/a7b8bc62377f.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 60846,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Replace-Your-Entire-React-App-with-20-Lines-of-HTMX-A-Step-by-Step-Guide"
       ]
     },
     {
@@ -420,6 +1169,7 @@
       "height": 1024,
       "bytes": 60806,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
       ]
@@ -432,6 +1182,7 @@
       "height": 630,
       "bytes": 60654,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "i-let-3-ai-agents-touch-my-typescript-codebase"
       ]
@@ -444,6 +1195,7 @@
       "height": 630,
       "bytes": 60553,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "optimize-website-for-ai-agents-aeo-strategies-2026"
       ]
@@ -456,6 +1208,7 @@
       "height": 1024,
       "bytes": 60103,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "The-Open-Source-AI-Browser-Agents-Revolution-Changing-How-We-Work"
       ]
@@ -468,6 +1221,7 @@
       "height": 1024,
       "bytes": 59987,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
       ]
@@ -480,8 +1234,22 @@
       "height": 832,
       "bytes": 59730,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "what-if-recursion-isnt-about-the-stack-but-the-now"
+      ]
+    },
+    {
+      "id": "c59c08098301",
+      "sha256": "c59c08098301a915fc7a98de8d0d58fdb6b935bee3e8c981d6fd4aa05a440285",
+      "file": "content/media/in-body/c59c08098301.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 59672,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
       ]
     },
     {
@@ -492,6 +1260,7 @@
       "height": 1024,
       "bytes": 59543,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "only-claude-md-post-worth-reading-hidden-disclaimer"
       ]
@@ -504,8 +1273,74 @@
       "height": 816,
       "bytes": 59230,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "dsa-fundamentals-4-guide-to-number-theory-for-programmers"
+      ]
+    },
+    {
+      "id": "64c6504879b0",
+      "sha256": "64c6504879b069f73066b2f181b8421c1b917c55caa030ea9dfe67d1d244b696",
+      "file": "content/media/in-body/64c6504879b0.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 58966,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "42e1e9a8d988",
+      "sha256": "42e1e9a8d98841c16c25c583fbbb227741170bdd9e171e1ccea3d463af55a3cb",
+      "file": "content/media/in-body/42e1e9a8d988.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 58876,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
+      ]
+    },
+    {
+      "id": "26a1553d8573",
+      "sha256": "26a1553d8573da3daae5b9ee62fc8b495f199e83d426947b399ce0d2ffedf6e9",
+      "file": "content/media/in-body/26a1553d8573.webp",
+      "width": 1024,
+      "height": 1061,
+      "bytes": 57390,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ingress-nginx-open-source-sustainability"
+      ]
+    },
+    {
+      "id": "a1a308537927",
+      "sha256": "a1a308537927b78e3536da9112f91e39acb7bf48de082685fc022a403ea45245",
+      "file": "content/media/in-body/a1a308537927.webp",
+      "width": 1600,
+      "height": 848,
+      "bytes": 56754,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "0d57b7feaa68",
+      "sha256": "0d57b7feaa684b989fac1bfe1055b2cec3e0227b21422d3c4b311abc962a9040",
+      "file": "content/media/in-body/0d57b7feaa68.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 56538,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
       ]
     },
     {
@@ -516,8 +1351,9 @@
       "height": 832,
       "bytes": 56506,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
-        "Bored-Out-vs-Burned-Out-The-Real-Reason-You",
+        "Bored-Out-vs-Burned-Out-The-Real-Reason-You're-Exhausted",
         "complete-guide-modern-it-professional-skills-2026",
         "cloud-computing-fundamentals-aws-azure-gcp",
         "devops-cicd-pipelines-infrastructure-code",
@@ -631,6 +1467,110 @@
       ]
     },
     {
+      "id": "1b5443a8d1d4",
+      "sha256": "1b5443a8d1d474ed1b496356d221ee704b25a7d8d31c578b8f27e8c6b98864dd",
+      "file": "content/media/in-body/1b5443a8d1d4.webp",
+      "width": 1373,
+      "height": 983,
+      "bytes": 56248,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "ae54fb3ac15f",
+      "sha256": "ae54fb3ac15f1bbc0ff5380d5956b5f04a6c6026a946c39e59a0a9432a067c2e",
+      "file": "content/media/in-body/ae54fb3ac15f.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 55674,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "mcp-token-overhead-cli-code-mode-production"
+      ]
+    },
+    {
+      "id": "cfccfcc6f78d",
+      "sha256": "cfccfcc6f78d907499c511d01b21b6ac4914ff0ea399bbb3b9ea56b8a987fe7e",
+      "file": "content/media/in-body/cfccfcc6f78d.webp",
+      "width": 910,
+      "height": 699,
+      "bytes": 55574,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ingress-nginx-open-source-sustainability"
+      ]
+    },
+    {
+      "id": "05d4c041a0b1",
+      "sha256": "05d4c041a0b102d84b76f9f839cce95a30dffba7bcb99de7e8946110fff53244",
+      "file": "content/media/in-body/05d4c041a0b1.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 55380,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "CRA-to-Next-js-Unlock-5x-Performance-Perfect-SEO"
+      ]
+    },
+    {
+      "id": "94d83a9a5af9",
+      "sha256": "94d83a9a5af940b9104436bc93d5fa425ec39d8bc1575f6496abc734e2783ed0",
+      "file": "content/media/in-body/94d83a9a5af9.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 55238,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Why-I-Replaced-Traditional-Frontends-with-MCP-Servers"
+      ]
+    },
+    {
+      "id": "bb8abc3bd272",
+      "sha256": "bb8abc3bd272b9cf78aa7d0032337cff51a0edb200a5423a06fa8f4e0465031a",
+      "file": "content/media/in-body/bb8abc3bd272.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 55156,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "b16766f2a3d7",
+      "sha256": "b16766f2a3d74744f1a2b402bb46a725e9f098bff992046e3e43d6575f2f4812",
+      "file": "content/media/in-body/b16766f2a3d7.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 54684,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "ad023ee1bc3e",
+      "sha256": "ad023ee1bc3efdb07f1ea256f0773d172af2fc906ee23b40ba81b55e7c010f93",
+      "file": "content/media/in-body/ad023ee1bc3e.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 54508,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
       "id": "706f3cbdafc5",
       "sha256": "706f3cbdafc54f2e7e2df126d72d650f3c86a46e73745a7492453040f7ead4a1",
       "file": "content/blogs/049-three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade/banner.jpg",
@@ -638,8 +1578,35 @@
       "height": 1024,
       "bytes": 53973,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "three-tools-in-your-typescript-stack-will-break-on-the-7-0-upgrade"
+      ]
+    },
+    {
+      "id": "e67f8aad453c",
+      "sha256": "e67f8aad453ca3fa350bc4dc00837e71dc53c52c1ef1def226d1106785863449",
+      "file": "content/media/in-body/e67f8aad453c.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 52536,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "95ff0c54c764",
+      "sha256": "95ff0c54c764f97f240def8ad4229f6646a4aae33542b6119f39b7af0df196a6",
+      "file": "content/media/in-body/95ff0c54c764.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 52452,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
       ]
     },
     {
@@ -650,8 +1617,243 @@
       "height": 1024,
       "bytes": 52240,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "react-19-fibre-deadlock-inside-nextjs-server-actions"
+      ]
+    },
+    {
+      "id": "46d3c08c96b6",
+      "sha256": "46d3c08c96b654932f49be150d854a36518fa32fd80751d07af4bc8c7f978871",
+      "file": "content/media/in-body/46d3c08c96b6.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 52164,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "e8c559a8beb5",
+      "sha256": "e8c559a8beb53aac912e9aa296e6cf73d06618b315134bb9e10e1b9f8c96590e",
+      "file": "content/media/in-body/e8c559a8beb5.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 51950,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "tailwind-v4-migration-guide"
+      ]
+    },
+    {
+      "id": "112409fafcab",
+      "sha256": "112409fafcab54170567ad9389b7b26a4fc908fd883be941918007396080d2de",
+      "file": "content/media/in-body/112409fafcab.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 51602,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "88933d0b83fb",
+      "sha256": "88933d0b83fb2f383114f18fee2c0e6bef5f74222e19a705e3758716c32ab4e0",
+      "file": "content/media/in-body/88933d0b83fb.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 51438,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "8eab5bb7638a",
+      "sha256": "8eab5bb7638a291b0e6fa29c667bbda438ca3996593171bfd035a121a4ddd2a2",
+      "file": "content/media/in-body/8eab5bb7638a.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 51280,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "tailwind-v4-migration-guide"
+      ]
+    },
+    {
+      "id": "877c9b89bba4",
+      "sha256": "877c9b89bba449de7a04f2a52b16d440c22eeff2c63fea9ab9de3f1e3f510ea3",
+      "file": "content/media/in-body/877c9b89bba4.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 50590,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+      ]
+    },
+    {
+      "id": "b5d8b0769c7f",
+      "sha256": "b5d8b0769c7f7c4f4434ab9e4f2e44a8440a95bc357706f35793a6e5a8ead578",
+      "file": "content/media/in-body/b5d8b0769c7f.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 50066,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "3f4e9b76983a",
+      "sha256": "3f4e9b76983aa147782a43b890b741aa2966e2bd90dbd67fff9973ff5cb72411",
+      "file": "content/media/in-body/3f4e9b76983a.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 49872,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "f387817ac29b",
+      "sha256": "f387817ac29b31bb1dc165f54944f5663a4df1b5240638b4c8346b8f297c8b9b",
+      "file": "content/media/in-body/f387817ac29b.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 49500,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "d11ac757f672",
+      "sha256": "d11ac757f6721a844776f7d11eb98a562ed80ab8593a41370975176b624c2b15",
+      "file": "content/media/in-body/d11ac757f672.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 49478,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "d09fe828c569",
+      "sha256": "d09fe828c569c812a864514d67ae1fd565b8267045bf7703388c024f81398584",
+      "file": "content/media/in-body/d09fe828c569.webp",
+      "width": 1600,
+      "height": 914,
+      "bytes": 49028,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "3076585d6317",
+      "sha256": "3076585d63179b055c8c979d1d5a045b05723f1bb90f60a71ffa677cb0b33cd5",
+      "file": "content/media/in-body/3076585d6317.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 47594,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-4-guide-to-number-theory-for-programmers"
+      ]
+    },
+    {
+      "id": "9fea6e2e20e8",
+      "sha256": "9fea6e2e20e8c7d9add6f0e1a96a3d10e034f03bab981aa7c5b96cdb749e12d1",
+      "file": "content/media/in-body/9fea6e2e20e8.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 47414,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "8f5c9cfda052",
+      "sha256": "8f5c9cfda052c664f549822c2c14673975a5090027ee6df987780b3796447b9b",
+      "file": "content/media/in-body/8f5c9cfda052.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 45892,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-2-ai-debugging-agents-md"
+      ]
+    },
+    {
+      "id": "d88587c4e06c",
+      "sha256": "d88587c4e06c6b51d270329c73aa6d8bbc8f53e84118c8437cecac5821692f06",
+      "file": "content/media/in-body/d88587c4e06c.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 44516,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
+      ]
+    },
+    {
+      "id": "943812a9635b",
+      "sha256": "943812a9635b39b402f57563407323fef73ea5e3909135001e3de06570ecd965",
+      "file": "content/media/in-body/943812a9635b.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 44114,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+      ]
+    },
+    {
+      "id": "f6fc132f82f1",
+      "sha256": "f6fc132f82f1d1886b49fcda298a0b7f5f6f73d093400552bb5adfa0bfde9108",
+      "file": "content/media/in-body/f6fc132f82f1.webp",
+      "width": 1600,
+      "height": 533,
+      "bytes": 43624,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "ai-agent-backpressure-guide"
+      ]
+    },
+    {
+      "id": "35626f5402ab",
+      "sha256": "35626f5402abb48121726a6caa9526040b445f1c6071eed1ca69789ec07c86f1",
+      "file": "content/media/in-body/35626f5402ab.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 43066,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
       ]
     },
     {
@@ -662,6 +1864,7 @@
       "height": 1024,
       "bytes": 39757,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "DSA-Fundamentals-1-A-Practical-Guide-to-Propositional-Logic"
       ]
@@ -674,8 +1877,61 @@
       "height": 630,
       "bytes": 39351,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "04c50f746254",
+      "sha256": "04c50f746254993c727a3fbb89b99841aa55bd7f02e866c98aeacc5b193564aa",
+      "file": "content/media/in-body/04c50f746254.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 37408,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
+      ]
+    },
+    {
+      "id": "e320de9d49f9",
+      "sha256": "e320de9d49f94ad64b8b71864d430a6ebe236ab218196b333c4f445fec9cda49",
+      "file": "content/media/in-body/e320de9d49f9.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 35762,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
+      ]
+    },
+    {
+      "id": "6e1a409fbfb6",
+      "sha256": "6e1a409fbfb6fef61c941b9f6b7d4493acd71054a15e174ca5a94ac9463b3a6a",
+      "file": "content/media/in-body/6e1a409fbfb6.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 35268,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+      ]
+    },
+    {
+      "id": "9672188af55d",
+      "sha256": "9672188af55d779d4e394ae7c5c88b2e27a33ce3dc349fa2e5e0efdaccf3976f",
+      "file": "content/media/in-body/9672188af55d.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 34414,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-MCP-Servers-Every-Developer-Needs-NOW"
       ]
     },
     {
@@ -686,8 +1942,243 @@
       "height": 473,
       "bytes": 33494,
       "format": "jpeg",
+      "kind": "banner",
       "usedBy": [
         "ingress-nginx-open-source-sustainability"
+      ]
+    },
+    {
+      "id": "275045092299",
+      "sha256": "275045092299b701e5d9f82ea4b687e2b85bc924a017f6391c07b7805c8ad093",
+      "file": "content/media/in-body/275045092299.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 33238,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
+      ]
+    },
+    {
+      "id": "a2726ef45b91",
+      "sha256": "a2726ef45b91d86ad12de8551aae3ed11c5bd8d13cc4d8fed0c45ab20b34d0a9",
+      "file": "content/media/in-body/a2726ef45b91.webp",
+      "width": 1200,
+      "height": 630,
+      "bytes": 31648,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "2b5ada68799a",
+      "sha256": "2b5ada68799a8069e928cef994e9a1060fe050880684dd6bbc77b26829772105",
+      "file": "content/media/in-body/2b5ada68799a.webp",
+      "width": 1600,
+      "height": 893,
+      "bytes": 31514,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "9a58d481e61f",
+      "sha256": "9a58d481e61fab11da3a0405708b1776baea3d3b5aa00bad8df5ead3c766bfc3",
+      "file": "content/media/in-body/9a58d481e61f.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 30736,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "zerobrew-guide"
+      ]
+    },
+    {
+      "id": "c46684e402d9",
+      "sha256": "c46684e402d90b26a4beb145d74608b6b1679bfad311e8c85fe4bec0a4ab5681",
+      "file": "content/media/in-body/c46684e402d9.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 29264,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
+      ]
+    },
+    {
+      "id": "f2359b3ce1df",
+      "sha256": "f2359b3ce1df5daf3e8b5c329527fa90deb3261c63c5ebcee096541e997f4bed",
+      "file": "content/media/in-body/f2359b3ce1df.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 27704,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "next-js-16-mcp-security-fixing-the-clinejection-vulnerability"
+      ]
+    },
+    {
+      "id": "419ea7974912",
+      "sha256": "419ea79749128f016d2e4997e57a0e3ea99db0ef5afa6c668482e6e44d654295",
+      "file": "content/media/in-body/419ea7974912.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 24538,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "optimize-website-for-ai-agents-aeo-strategies-2026"
+      ]
+    },
+    {
+      "id": "91b7781c9e71",
+      "sha256": "91b7781c9e7166ef543b4f81c5836d6db92b1bb5e56b60204f16f9cb5b1998ab",
+      "file": "content/media/in-body/91b7781c9e71.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 24228,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-4-guide-to-number-theory-for-programmers"
+      ]
+    },
+    {
+      "id": "9628e852c700",
+      "sha256": "9628e852c700d96be15394b4f70aa06e11fb5fbeb13668fa1f331e8e5bb87f65",
+      "file": "content/media/in-body/9628e852c700.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 23060,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "zerobrew-guide"
+      ]
+    },
+    {
+      "id": "5abded1efef5",
+      "sha256": "5abded1efef50e22e1af2e28dc021669c567ccad786536025565db6aa4655758",
+      "file": "content/media/in-body/5abded1efef5.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 22762,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
+      ]
+    },
+    {
+      "id": "ab95497ed3e9",
+      "sha256": "ab95497ed3e96fc3aa30970bc60f59a5848ed78ed74a737f14102addd1c8c5cf",
+      "file": "content/media/in-body/ab95497ed3e9.webp",
+      "width": 968,
+      "height": 487,
+      "bytes": 21972,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Inside-Netflixs-1-Billion-Algorithm"
+      ]
+    },
+    {
+      "id": "54c0da33a01d",
+      "sha256": "54c0da33a01d3ed207d4c3c37869e6820bdf48f19c7143494d68bb2f62fd37f8",
+      "file": "content/media/in-body/54c0da33a01d.webp",
+      "width": 800,
+      "height": 489,
+      "bytes": 19298,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "Tired-of-Distraction-Try-the-70-30-Formula-for-Peak-Productivity"
+      ]
+    },
+    {
+      "id": "ae9b8fdf8f1d",
+      "sha256": "ae9b8fdf8f1d8c9dc8128550e0ae020c08cdda6ac9ac6a52e357357147107428",
+      "file": "content/media/in-body/ae9b8fdf8f1d.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 18882,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-3-guide-to-flowcharts-and-code-tracing"
+      ]
+    },
+    {
+      "id": "979423eb9034",
+      "sha256": "979423eb9034b057c0938cf61b39c042a19b008d9a51dba9ca581fdee122a3bb",
+      "file": "content/media/in-body/979423eb9034.webp",
+      "width": 1462,
+      "height": 572,
+      "bytes": 18776,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-16-vs-tanstack-start-data-comparison"
+      ]
+    },
+    {
+      "id": "6a3e6ddf0e4f",
+      "sha256": "6a3e6ddf0e4fd52c30e4b83c7fb42d30c40bd359cf7be6cf0e28d0529ea62c42",
+      "file": "content/media/in-body/6a3e6ddf0e4f.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 17526,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "10-JavaScript-Data-Structure-Tricks-to-Ace-Coding-Interviews"
+      ]
+    },
+    {
+      "id": "2ea0f85cc03c",
+      "sha256": "2ea0f85cc03cd36350defca5aa8700b457b40c2a44285f7e846b054cd86ce04f",
+      "file": "content/media/in-body/2ea0f85cc03c.webp",
+      "width": 917,
+      "height": 251,
+      "bytes": 16620,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-14-server-actions-deep-dive-real-world-guide"
+      ]
+    },
+    {
+      "id": "37e9fc0aa82f",
+      "sha256": "37e9fc0aa82fb2ac47ee53da0654dc733bd1d4880cede6a1bc32a1e5b20e210e",
+      "file": "content/media/in-body/37e9fc0aa82f.webp",
+      "width": 927,
+      "height": 306,
+      "bytes": 15982,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "nextjs-14-server-actions-deep-dive-real-world-guide"
+      ]
+    },
+    {
+      "id": "827f165cfcfa",
+      "sha256": "827f165cfcfaeca21b21847d84c5d79226aebef5a8383ad3c31337c62f10917d",
+      "file": "content/media/in-body/827f165cfcfa.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 12930,
+      "format": "webp",
+      "kind": "in-body",
+      "usedBy": [
+        "dsa-fundamentals-4-guide-to-number-theory-for-programmers"
       ]
     }
   ]

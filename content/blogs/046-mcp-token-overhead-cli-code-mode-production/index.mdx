@@ -54,7 +54,7 @@ MCP's tool schema overhead had already consumed **72–74% of the available 200,
 ***
 
 <Image
- src="https://3jnky0vh98.ucarecd.net/a516bfcf-2e99-4243-90fa-85510221a47a/-/preview/1000x666/"
+ src="media:42e1e9a8d988"
  alt="Bar diagram comparing context window usage across three agent architectures: Raw MCP consumes 72–74% before first prompt, CLI uses under 1%, Code Mode uses approximately 2–3%"
  width={1000}
  height={666}
@@ -79,7 +79,7 @@ The schema overhead alone — before the agent processes its first useful token 
 And that is exactly why the smartest teams are jumping ship.
 
 <Image
- src="https://3jnky0vh98.ucarecd.net/184a6974-b151-4397-b246-f1e460804c2d/-/preview/1000x666/"
+ src="media:ae54fb3ac15f"
  alt="Bar chart showing token count and task success rate for Raw MCP (44,026 tokens, 72% success), CLI (1,365 tokens, 100% success), and Code Mode MCP (600–2,000 tokens, 98.7% success)"
  width={1000}
  height={666}
@@ -140,7 +140,7 @@ The MCPGAUGE study found MCP's context window tax degrades agent reasoning accur
 High token counts act as noise. The signal your agent needs — the actual task, the business logic, the relevant data — gets drowned out by thousands of tokens describing tool schemas it will never use in that session.
 
 <Image
- src="https://3jnky0vh98.ucarecd.net/e5ea9132-8100-4edc-9ae7-0d00fc539cad/-/preview/1000x666/"
+ src="media:c59c08098301"
  alt="Line graph showing AI agent reasoning accuracy declining as context window fills, with markers at 50% peak intelligence, 60% proactive rotation threshold, and 80% auto-compaction zone"
  width={1000}
  height={666}
@@ -221,7 +221,7 @@ async function runOrchestration(env) {
 ```
 
 <Image
- src="https://3jnky0vh98.ucarecd.net/550017d4-02f2-4643-a476-1ed3b533ab80/-/preview/1000x666/"
+ src="media:4eb8f59e5956"
  alt="Flow diagram comparing Raw MCP full schema load, CLI targeted bash output, and Code Mode MCP sandboxed script execution, with token cost labelled at each stage"
  width={1000}
  height={666}
@@ -365,7 +365,7 @@ It reads a structured handover contract, does its discrete task, writes its outp
 One thing that bites teams at this step: the `AGENT_API_TOKEN` is never visible in the prompt or the LLM's context. In a production ephemeral runtime, it must be injected into the isolated container via a secrets manager — [HashiCorp Vault](https://developer.hashicorp.com/vault/docs/secrets/aws) or AWS Secrets Manager using short-lived STS tokens. The agent executes the script; the infrastructure handles the authentication.
 
 <Image
- src="https://3jnky0vh98.ucarecd.net/40a1544e-1678-4b69-a1c9-ddb6f62dff09/-/preview/1000x666/"
+ src="media:3187fa15ca87"
  alt="Three-stage ephemeral agent pipeline diagram with Code Review, Test Runner, and Deploy Summary agents each reading a handover contract and terminating, contrasted with a degrading long-running MCP session"
  width={1000}
  height={666}

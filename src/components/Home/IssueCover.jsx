@@ -1,7 +1,7 @@
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import OptimizedImage from "../Blog/OptimizedImage";
 import { essayTagLabel } from "./ContentsList";
 
 // The cover (Phase 12 spec §3.1): the lead essay as the cover story of
@@ -21,13 +21,13 @@ const IssueCover = ({ issue, lead }) => {
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-10" aria-label="Current issue cover">
       {lead.image?.src ? (
         <div className="relative w-full overflow-hidden bg-[#1B1A17]">
-          <Image
-            src={lead.image.src}
-            placeholder="blur"
-            blurDataURL={lead.image.blurDataURL}
+          {/* Phase 13: prebuilt AVIF/WebP cover from the manifest — no
+              runtime optimisation. This is the homepage's only priority
+              image. */}
+          <OptimizedImage
+            blog={lead}
+            variant="cover"
             alt={lead.imageAlt || lead.title}
-            width={lead.image.width || 1200}
-            height={lead.image.height || 675}
             className={
               narrow
                 ? "mx-auto h-auto max-w-full"

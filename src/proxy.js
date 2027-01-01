@@ -49,8 +49,9 @@ const securityHeaders = {
   ].join(', '),
 
   // Cross-Origin policies. Phase 1: COEP: require-corp + CORP:
-  // same-origin were REMOVED — they block the cross-origin images/ads
-  // this site loads (ucarecdn, Google ads), which carry no CORP header.
+  // same-origin were REMOVED — they block the cross-origin ads this
+  // site loads (Google ads), which carry no CORP header. (Phase 13
+  // localised all ucarecdn images, so no cross-origin images remain.)
   // A static blog gains nothing from cross-origin isolation (no
   // SharedArrayBuffer use). COOP: same-origin is harmless and kept.
   'Cross-Origin-Opener-Policy': 'same-origin',

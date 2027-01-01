@@ -3,6 +3,8 @@ import React from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import InArticleAd from '../ads/InArticleAd'
+import OptimizedImage from './OptimizedImage'
+import { isMediaRef, mediaIdFromRef } from '@/src/lib/media'
 
 import ChapterNavigation from '../ChapterNavigation/ChapterNavigation'
 import JsonLd from './JsonLd'
@@ -31,21 +33,55 @@ const sharedComponents = {
   h1: (props) => <h2 {...props} />,
   pre: PreWithCopy,
 
-  Image: (props) => (
-    <div className="flex justify-center">
-      <Image {...props} sizes={props.sizes || '100vw'} />
-    </div>
-  ),
-  img: (props) => (
-    <span className="flex justify-center my-6" style={{ display: 'flex' }}>
-      <img
-        {...props}
-        loading={props.loading || 'lazy'}
-        decoding="async"
-        className="rounded-lg border border-border bg-muted max-w-full h-auto"
-      />
-    </span>
-  ),
+  // In-body images (Phase 13): MDX refs are `media:<id>` (see
+  // scripts/localise-remote-images.mjs) and resolve to prebuilt
+  // AVIF/WebP derivatives via the manifest — lazy, fixed aspect, blur
+  // placeholder, no runtime optimisation. Anything else keeps the
+  // legacy rendering; check-images.mjs fails the build if a remote
+  // image URL remains in any post.
+  Image: (props) => {
+    if (isMediaRef(props.src)) {
+      return (
+        <div className="flex justify-center">
+          <OptimizedImage
+            imageId={mediaIdFromRef(props.src)}
+            variant="inbody"
+            alt={props.alt || ''}
+            className="rounded-lg border border-border bg-muted max-w-full h-auto"
+          />
+        </div>
+      );
+    }
+    return (
+      <div className="flex justify-center">
+        <Image {...props} sizes={props.sizes || '100vw'} />
+      </div>
+    );
+  },
+  img: (props) => {
+    if (isMediaRef(props.src)) {
+      return (
+        <span className="flex justify-center my-6" style={{ display: 'flex' }}>
+          <OptimizedImage
+            imageId={mediaIdFromRef(props.src)}
+            variant="inbody"
+            alt={props.alt || ''}
+            className="rounded-lg border border-border bg-muted max-w-full h-auto"
+          />
+        </span>
+      );
+    }
+    return (
+      <span className="flex justify-center my-6" style={{ display: 'flex' }}>
+        <img
+          {...props}
+          loading={props.loading || 'lazy'}
+          decoding="async"
+          className="rounded-lg border border-border bg-muted max-w-full h-auto"
+        />
+      </span>
+    );
+  },
   AdSlot: InArticleAd,
   SubscriptionComponent: () => null,
   JsonLd,

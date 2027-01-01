@@ -60,23 +60,12 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 86400, // CWV: Cache optimized images for 24 hours
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '3jnky0vh98.ucarecd.net',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ucarecd.net',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ucarecdn.com',
-        pathname: '/**',
-      },
-    ],
+    // Phase 13: NO remote image hosts. All article images are local
+    // prebuilt derivatives (public/_media/) or Velite JPEG copies.
+    // If a remote image host ever needs allowing again, it must come
+    // with a check-images.mjs exemption and a reason — remote images
+    // bypass optimisation, blur placeholders and CLS guarantees.
+    remotePatterns: [],
   },
   async headers() {
     return [

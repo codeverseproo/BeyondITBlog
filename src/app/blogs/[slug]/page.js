@@ -6,7 +6,7 @@ import { blogs } from '@/.velite/generated';
 import { getPublishedBlogs } from "@/src/utils";
 import { slug as slugify } from "@/src/utils/slug";
 import { getIABCategory } from "@/src/config/ads.config";
-import Image from "next/image";
+import OptimizedImage from "@/src/components/Blog/OptimizedImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import HeaderAd from "@/src/components/ads/HeaderAd";
@@ -288,17 +288,16 @@ export default async function BlogPage({ params }) {
           </div>
 
           {/* Standardized Hero Image (Uncropped) — the only priority
-              image on the article route. Banner, 16/9, with caption. */}
+              image on the article route. Banner, 16/9, with caption.
+              Phase 13: prebuilt AVIF/WebP hero from the manifest — no
+              runtime optimisation. */}
           {blog.image?.src ? (
           <figure className="w-full mb-12">
             <div className="relative w-full rounded-md overflow-hidden flex items-center justify-center bg-muted border border-border">
-              <Image
-                src={blog.image.src}
-                placeholder="blur"
-                blurDataURL={blog.image.blurDataURL}
+              <OptimizedImage
+                blog={blog}
+                variant="hero"
                 alt={blog.imageAlt || blog.title}
-                width={blog.image.width || 1200}
-                height={blog.image.height || 600}
                 className="w-full h-auto object-contain"
                 priority
                 fetchPriority="high"

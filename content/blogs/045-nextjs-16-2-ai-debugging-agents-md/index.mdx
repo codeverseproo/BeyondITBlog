@@ -33,7 +33,7 @@ This post is how I stopped being the copy‑paste middleman and made Next.js 16.
 **AI doesn’t need better prompts. It needs visibility into your app.**
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/da915916-ea2c-44ee-8d9b-763619888acb/-/preview/1000x545/"
+  src="media:8f45ec493b8a"
   alt="Code editor with AGENTS.md open beside the Next.js docs folder path in node_modules, showing rules that tell AI agents to read local docs first."
   width={1000}
   height={545}
@@ -71,7 +71,7 @@ You get a few key pieces:
 Each piece is small. Together, they give your AI visibility.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/cd6c9354-4849-4074-8755-68681f1a9b38/-/preview/1000x558/"
+  src="media:8f5c9cfda052"
   alt="Architecture diagram showing AGENTS.md and local Next.js docs feeding an AI agent, browser logs flowing into the terminal, and agent‑browser connecting the agent to a headless browser and the Next dev server."
   width={1000}
   height={558}
@@ -146,7 +146,7 @@ export default nextConfig;
 A React hydration error happens in the browser → The message shows up in `next dev` output → Your agent can now read it directly, without any screenshots or copy‑paste.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/1fcd1f1c-0a5b-4344-83dc-4f7b14e51be5/-/preview/1000x558/"
+  src="media:88bd68d57645"
   alt="Dark terminal running next dev with browser‑style warning and error logs flowing down from browser windows into the CLI, showing browser logs forwarded to the terminal."
   width={1000}
   height={558}
@@ -163,7 +163,7 @@ Before 16.2, I already had `next dev` running. The agent decided to “help” a
 Next.js 16.2 writes a dev server lock file at `.next/dev/lock` when the dev server starts. When a second process tries to start, Next can now successfully tell the agent there's already a server running, handing off the PID and port.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/739266bf-8a2e-4c3e-91a6-272395469915/-/preview/1000x558/"
+  src="media:112409fafcab"
   alt="Terminal showing next dev already running with a message pointing to a .next/dev/lock file and an existing PID, representing Next.js 16.2 dev server locking."
   width={1000}
   height={558}
@@ -200,7 +200,7 @@ I had a button that “didn’t show up.” My agent kept suggesting scroll tric
 In reality, a parent wrapper had `opacity: 0`. The button was real. The CSS just hid the whole section. With `agent-browser tree`, the agent can see something like:
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/340b282a-1f62-48bb-8d4e-6e18615e2f96/-/preview/1000x558/"
+  src="media:eae73dd4d76c"
   alt="Terminal output from agent‑browser tree showing an accessibility tree for an analytics dashboard, including a hidden Export Report button inside an opacity: 0 wrapper."
   width={1000}
   height={558}
@@ -231,7 +231,7 @@ My first move was panic logging. Then I wired it through the agent. Using `agent
 That was enough to stop flailing. I moved the fetch into a smaller component behind `<Suspense>`. Re‑running the inspection confirmed the shell stayed static. Time to fix went from ~40 minutes of guesswork to ~5 minutes of targeted surgery.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/9260abdd-a799-4947-aa67-2a0ad57b500b/-/preview/1000x545/"
+  src="media:5f2802285d02"
   alt="Two‑panel diagram comparing a PPR page where a top‑level getVisitorCount call blocks the whole shell versus a version where the fetch is moved into a small Suspense leaf component."
   width={1000}
   height={545}
@@ -250,7 +250,7 @@ Hydration mismatches used to be the final boss. Newer Next 16 versions ship with
 With browser logs piped into the terminal and this diff in place, the agent saw the mismatch line directly. It traced cookie vs localStorage and suggested normalizing on one source of truth.
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/e0ac63d2-9c95-4c0a-99e0-5b16c61ce7c4/-/preview/1000x511/"
+  src="media:2a86b5db7b7f"
   alt="Terminal close‑up showing a Next.js hydration mismatch diff where the server rendered Admin and the client rendered User at app/layout.tsx line 42."
   width={1000}
   height={511}
@@ -336,7 +336,7 @@ Give it visibility.
 **AI doesn’t need better prompts. It needs access to your app.**
 
 <Image
-  src="https://3jnky0vh98.ucarecd.net/cd6c9354-4849-4074-8755-68681f1a9b38/-/preview/1000x558/"
+  src="media:8f5c9cfda052"
   alt="Architecture diagram showing AGENTS.md and local Next.js docs feeding an AI agent, browser logs flowing into the terminal, and agent‑browser connecting the agent to a headless browser and the Next dev server."
   width={1000}
   height={558}

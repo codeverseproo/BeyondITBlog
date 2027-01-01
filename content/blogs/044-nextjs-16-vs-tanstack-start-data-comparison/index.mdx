@@ -93,7 +93,7 @@ Choosing a framework in 2026 is no longer just about developer experience. It is
 The market is defining a [platform vs primitives architectural split](https://tanstack.com/start/latest/docs/framework/react/start-vs-nextjs). You either buy into a platform play—tight integration, enterprise SLAs, and managed infrastructure—or a primitives play. Primitives optimize for composability, portability, and a lower infrastructure ceiling. We wanted the latter.
 
 <Image
-  src="https://ucarecdn.com/e8567bee-43c3-446c-b503-61ee90bbf55e/-/preview/1000x525/"
+  src="media:a2726ef45b91"
   alt="Side-by-side architecture diagram comparing Next.js 16 App Router and TanStack Start with Vite, showing server components, routing, and deployment layers."
   width={1000}
   height={525}
@@ -147,7 +147,7 @@ It didn't promise magic. It promised less surprise.
 ### The Next.js 16 vs TanStack Start Schism inside React
 
 <Image
-  src="https://ucarecdn.com/9714f322-72c3-4e32-96b0-78c5002c32d9/-/preview/1000x558/"
+  src="media:46d3c08c96b6"
   alt="Side-by-side architecture diagram comparing Next.js 16 App Router and TanStack Start with Vite, showing server components, routing, and deployment layers."
   width={1000}
   height={558}
@@ -178,7 +178,7 @@ The goal is not "new magic." It is "more explicit, less surprise."
 ### Dev Server Speed: Next.js 16 Turbopack vs Vite
 
 <Image
-  src="https://ucarecdn.com/7f607173-fe9a-4a9d-86ee-337dfce81704/-/preview/1000x558/"
+  src="media:2b5ada68799a"
   alt="Bar chart comparing local development startup time between Next.js 16 and TanStack Start, showing 10–12 seconds vs 2–3 seconds."
   width={1000}
   height={558}
@@ -191,7 +191,7 @@ Under Next.js—with the full weight of the App Router, RSCs, and Turbopack expe
 They switched to TanStack Start. The first load immediately dropped to 2 to 3 seconds. Subsequent routes felt instant. That is roughly an 83% reduction in local dev time.
 
 <Image
-  src="https://ucarecdn.com/53192195-2bf0-48dd-950a-7f552039dbcd/-/preview/1000x391/"
+  src="media:979423eb9034"
   alt="Screenshot quote from the Inngest engineering blog highlighting an 83% reduction in local development time after moving to TanStack Start."
   width={1000}
   height={391}
@@ -210,7 +210,7 @@ Turbopack is fast. The extra overhead comes from the Server Components pipeline 
 We don't need to be alarmist here. We do need to look at what's actually happening in production clusters.
 
 <Image
-  src="https://ucarecdn.com/987aa429-1bac-4f76-97db-f1ecc69d6d7a/-/preview/999x891/"
+  src="media:c74ed245bbfc"
   alt="Screenshot of GitHub issue #88603 showing reports of Next.js 16 Out-Of-Memory (OOM) crashes and linear memory growth."
   width={999}
   height={891}
@@ -225,7 +225,7 @@ With TanStack Start, we still have to profile our long‑lived SSR processes. Th
 ### The RSC Security Model Shift in React 19
 
 <Image
-  src="https://ucarecdn.com/b794220e-9220-4534-8107-3443b93b19a1/-/preview/1000x558/"
+  src="media:6fbf800ccd2c"
   alt="Security boundary comparison between React Server Components Flight protocol and a standard JSON API architecture."
   width={1000}
   height={558}
@@ -246,7 +246,7 @@ TanStack Start avoids this specific vector by avoiding RSCs entirely. It goes ba
 ### Next.js RSCs vs TanStack Loaders: How the Code Feels
 
 <Image
-  src="https://ucarecdn.com/cc30f896-a238-44da-96f1-a131ecca9de9/-/preview/1000x558/"
+  src="media:9a591d35a411"
   alt="Flow diagram comparing React Server Components data flow in Next.js with explicit route loaders in TanStack Start."
   width={1000}
   height={558}
@@ -340,7 +340,7 @@ But we pushed through. When we finally merged, the dev velocity gains paid off a
 ### Next.js 16 vs TanStack Start: Executive Risk Matrix
 
 <Image
-  src="https://ucarecdn.com/943c045b-71b2-4da0-80fb-c105aaf521d9/-/preview/1000x558/"
+  src="media:35626f5402ab"
   alt="Quadrant chart comparing Next.js 16 and TanStack Start by vendor lock-in and developer velocity."
   width={1000}
   height={558}

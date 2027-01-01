@@ -78,7 +78,7 @@ The AI generated this code in 4 minutes. You've spent 20 minutes understanding i
 > *"We have ironically promoted ourselves to an expensive clipboard doing mechanical work between two machines."*
 > — Lucas Costa, [Backpressure is all you need](https://lucasfcosta.com/blog/backpressure-is-all-you-need) (Quote, n=1 opinion)
 
-![Illustration of engineer as clipboard between AI code generator and human reviewer, symbolizing the bottleneck and review fatigue problem](https://ucarecdn.com/d0cdf150-fd42-4bf6-a393-fe36998b3463/-/preview/1000x666/)
+![Illustration of engineer as clipboard between AI code generator and human reviewer, symbolizing the bottleneck and review fatigue problem](media:fa5a1787c54c)
 
 ---
 
@@ -130,7 +130,7 @@ capacity_pressure = (pr_growth / hiring_growth) - 1
 # Result: ~0.24 = 24% more load per reviewer
 ```
 
-![Chart showing 29% PR volume growth vs 4% reviewer headcount growth creating 24% increased load per reviewer](https://ucarecdn.com/10999e1e-ed21-4105-8a57-a56b4d5c7604/-/preview/1000x625/)
+![Chart showing 29% PR volume growth vs 4% reviewer headcount growth creating 24% increased load per reviewer](media:64c6504879b0)
 
 (Author's model) This suggests each reviewer handles proportionally more code without additional capacity. The correlation between this gap and review quality degradation is our hypothesis, not proven fact.
 
@@ -223,7 +223,7 @@ Instead of dropping data (bad code) or overwhelming the consumer (burnout), back
 
 ### Backpressure in Code Review: The 4 Components
 
-![The 4-Component Backpressure Framework: Volume Control, PR Triage, Exploratory Review, and Approval Workflow with automated quality gates between AI generation and human review](https://ucarecdn.com/7cdb85ef-57c3-4baf-9b74-61976519e97d/-/preview/1000x666/)
+![The 4-Component Backpressure Framework: Volume Control, PR Triage, Exploratory Review, and Approval Workflow with automated quality gates between AI generation and human review](media:bb8abc3bd272)
 
 <FlowDiagram
   title="Backpressure in Code Review"
@@ -272,7 +272,7 @@ def check_review_backpressure(repo_config):
 | Yellow | New logic, touches APIs | Senior review required |
 | Red | Auth, payments, infrastructure | Pair review + explicit sign-off |
 
-![PR Triage system showing Green low-risk PRs under 50 lines, Yellow medium-risk with new logic, and Red high-risk auth/payment/infrastructure PRs with different reviewer requirements](https://ucarecdn.com/c19c0706-89ef-46de-831f-78503c370d06/-/preview/1000x571/)
+![PR Triage system showing Green low-risk PRs under 50 lines, Yellow medium-risk with new logic, and Red high-risk auth/payment/infrastructure PRs with different reviewer requirements](media:d09fe828c569)
 
 **Edge cases that broke our first version**:
 - Infrastructure PRs looked "Green" by lines but were high-risk
@@ -333,7 +333,7 @@ def check_review_backpressure(repo_config):
 | Post-merge incidents | 1.2/week | 0.7/week | -42% |
 | Review depth score* | 4.2/10 | 6.8/10 | +62% |
 
-![6-month results showing 41% reduction in review cycles, 22% faster time to merge, and 42% fewer post-merge incidents after implementing backpressure framework](https://ucarecdn.com/194839c2-d58c-4d34-aad8-7b98ffc1bd06/-/preview/1000x625/)
+![6-month results showing 41% reduction in review cycles, 22% faster time to merge, and 42% fewer post-merge incidents after implementing backpressure framework](media:3f4e9b76983a)
 
 *Depth score: Our internal metric combining comment quality, test coverage, and post-merge success.
 
@@ -369,7 +369,7 @@ def check_review_backpressure(repo_config):
 
 > **Get the full implementation toolkit**: [Download Checklist (PDF)](https://drive.google.com/file/d/1Y0uKOGK4zXUn0-9p3j_SbDtxTQLWu1TE/view?usp=share_link) | [GitHub Code Repo](https://github.com/codeverseproo/Demo-Codes/tree/master/Backpressure)
 
-![5-week implementation timeline showing Audit, Triage, Volume Control, Checklists, and Measure phases with deliverables at each step](https://ucarecdn.com/15e4e0b3-5b24-472f-95a3-eb8857fc8104/-/preview/1000x333/)
+![5-week implementation timeline showing Audit, Triage, Volume Control, Checklists, and Measure phases with deliverables at each step](media:f6fc132f82f1)
 
 ### Step 1: Audit Current State (Week 1)
 

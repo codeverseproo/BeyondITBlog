@@ -20,7 +20,7 @@
     "lint": "eslint src scripts velite.config.js next.config.js --max-warnings=15",
     "lint:size": "node scripts/check-loc.js",
     "perf:lhci": "lhci autorun --config=./lighthouserc.json",
-    "prebuild": "velite && node scripts/check-slugs.mjs && node scripts/check-seo-lengths.mjs && node scripts/generate-search-index.mjs && node scripts/generate-llms.mjs && node scripts/generate-media-registry.mjs && node scripts/check-layout.mjs",
+    "prebuild": "velite && node scripts/check-slugs.mjs && node scripts/check-seo-lengths.mjs && node scripts/generate-media-registry.mjs && node scripts/generate-llms.mjs && node scripts/build-images.mjs && node scripts/generate-search-index.mjs && node scripts/check-images.mjs && node scripts/check-layout.mjs",
     "start": "next start",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

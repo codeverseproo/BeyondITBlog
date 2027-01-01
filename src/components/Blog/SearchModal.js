@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
@@ -120,16 +119,23 @@ const SearchModal = ({ posts = [], onClose }) => {
                   }`}
                 >
                   {/* Thumbnail rows (2026 platform spec §4): 48×36 thumb,
-                      title, tag, date. No dead space in the modal. */}
-                  {post.image ? (
+                      title, tag, date. No dead space in the modal.
+                      Phase 13: plain <img> from the search index's
+                      prebuilt 192w WebP thumb — no next/image (this is
+                      a client component; the manifest must not ship to
+                      the client) and no runtime optimisation. No thumb
+                      renders the accent block, never a full-size JPEG
+                      squeezed into 48px. */}
+                  {post.thumb ? (
                     <span className="relative block w-12 h-9 shrink-0 overflow-hidden rounded-md bg-muted">
-                      <Image
-                        src={post.image}
+                      <img
+                        src={post.thumb}
                         alt=""
                         width={48}
                         height={36}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
-                        sizes="48px"
                       />
                     </span>
                   ) : (

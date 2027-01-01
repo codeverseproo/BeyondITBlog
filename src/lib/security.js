@@ -362,7 +362,8 @@ export const cspConfig = {
       "'self'",
       'data:',
       'blob:',
-      'https:', // Allow HTTPS images (ucarecdn, ad creatives)
+      'https:', // Allow HTTPS images (ad creatives — article images are
+      // local since Phase 13, but ad slots still load remote creatives)
     ],
 
     'font-src': [

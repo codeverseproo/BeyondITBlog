@@ -1,7 +1,7 @@
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import OptimizedImage from "../Blog/OptimizedImage";
 import { slug } from "@/src/utils/slug";
 
 // One department column (Phase 12 spec §3.5): name + blurb + post
@@ -35,13 +35,11 @@ const DepartmentColumn = ({ pillar, blogs }) => {
           <Link key={blog.slug} href={blog.url} prefetch={false} className="group flex items-center gap-3">
             {blog.image?.src ? (
               <span className="relative block w-12 h-9 shrink-0 overflow-hidden rounded bg-muted">
-                <Image
-                  src={blog.image.src}
-                  placeholder="blur"
-                  blurDataURL={blog.image.blurDataURL}
+                {/* Phase 13: prebuilt 192w thumbnail from the manifest. */}
+                <OptimizedImage
+                  blog={blog}
+                  variant="thumb"
                   alt=""
-                  width={48}
-                  height={36}
                   className="w-full h-full object-cover"
                   sizes="48px"
                 />
